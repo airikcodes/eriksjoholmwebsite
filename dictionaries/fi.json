@@ -46,8 +46,8 @@
     "preamble": "",
     "heading": "Mikä laulu tai tarina yrittää tavoittaa sinut tänä iltana?",
     "timeSlots": {
-      "morning": "tänään",
-      "afternoon": "tänään",
+      "morning": "tänä aamuna",
+      "afternoon": "tänä iltapäivänä",
       "evening": "tänä iltana",
       "night": "tänä yönä"
     },
@@ -349,5 +349,35 @@
     "comingSoon": "Tulossa pian",
     "concertMeta": "Elävää tarinankerrontaa ja musiikkia",
     "storiesMeta": "Muistiinpanoja tien päältä"
+  },
+  "book": {
+    "eyebrow": "Varaa",
+    "heading": "Varaa kerrottu ja laulettu ilta.",
+    "intro": "Yhdistyksille, konferensseille, festivaaleille, kouluille ja yritystapahtumiin. Yksi ihminen, yksi kitara, kertomus ja sen laulut, muotoiltuna huoneen ihmisten mukaan.",
+    "chips": [
+      "Yhdistykset",
+      "Konferenssit",
+      "Festivaalit",
+      "Koulut",
+      "Yritystapahtumat",
+      "Olohuoneet"
+    ],
+    "formTitle": "Tiedustelu",
+    "name": "Nimesi",
+    "namePh": "Nimi",
+    "org": "Organisaatio",
+    "orgPh": "Yhdistys, yritys, koulu …",
+    "email": "Sähköposti",
+    "emailPh": "sina@esimerkki.fi",
+    "piece": "Mikä esitys?",
+    "unsure": "En ole vielä varma",
+    "when": "Suunnilleen milloin ja kuinka monta henkilöä?",
+    "whenPh": "esim. keväällä, noin 80 vierasta",
+    "about": "Mistä tilaisuudessa on kyse?",
+    "aboutPh": "Muutama rivi ryhmästä ja tilaisuudesta",
+    "submit": "Lähetä tiedustelu",
+    "hint": "Avaa sähköpostiohjelmasi valmiin viestin kanssa.",
+    "subject": "Varaustiedustelu",
+    "error": "Lisää nimi ja sähköposti."
   }
 }

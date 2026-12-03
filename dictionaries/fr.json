@@ -46,10 +46,10 @@
     "preamble": "",
     "heading": "Quelle chanson ou quelle histoire essaie de vous rejoindre ce soir ?",
     "timeSlots": {
-      "morning": "aujourd'hui",
-      "afternoon": "aujourd'hui",
+      "morning": "ce matin",
+      "afternoon": "cet après-midi",
       "evening": "ce soir",
-      "night": "ce soir"
+      "night": "cette nuit"
     },
     "placeholder": "Un mot, un instant, une personne — tout est permis…",
     "or": "ou",
@@ -349,5 +349,35 @@
     "comingSoon": "Bientôt",
     "concertMeta": "Conte et musique en direct",
     "storiesMeta": "Notes de la route"
+  },
+  "book": {
+    "eyebrow": "Réserver",
+    "heading": "Réservez une soirée racontée et chantée.",
+    "intro": "Pour associations, conférences, festivals, écoles et événements d'entreprise. Une personne, une guitare, un récit et ses chansons, façonnés autour des personnes présentes dans la salle.",
+    "chips": [
+      "Associations",
+      "Conférences",
+      "Festivals",
+      "Écoles",
+      "Événements d'entreprise",
+      "Salons privés"
+    ],
+    "formTitle": "Demande",
+    "name": "Votre nom",
+    "namePh": "Nom",
+    "org": "Organisation",
+    "orgPh": "Association, entreprise, école …",
+    "email": "E-mail",
+    "emailPh": "vous@exemple.com",
+    "piece": "Quel spectacle ?",
+    "unsure": "Pas encore sûr",
+    "when": "À peu près quand, et combien de personnes ?",
+    "whenPh": "p. ex. printemps, environ 80 invités",
+    "about": "De quoi parle la rencontre ?",
+    "aboutPh": "Quelques lignes sur le groupe et l'occasion",
+    "submit": "Envoyer la demande",
+    "hint": "Ouvre votre messagerie avec le message prêt.",
+    "subject": "Demande de réservation",
+    "error": "Merci d'indiquer votre nom et votre e-mail."
   }
 }

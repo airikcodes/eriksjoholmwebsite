@@ -46,9 +46,9 @@
     "preamble": "",
     "heading": "What song or story is trying to reach you tonight?",
     "timeSlots": {
-      "morning": "today",
-      "afternoon": "today",
-      "evening": "tonight",
+      "morning": "this morning",
+      "afternoon": "this afternoon",
+      "evening": "this evening",
       "night": "tonight"
     },
     "placeholder": "A word, a moment, a person — anything goes…",
@@ -349,5 +349,35 @@
     "comingSoon": "Coming soon",
     "concertMeta": "Live storytelling and music",
     "storiesMeta": "Notes from the road"
+  },
+  "book": {
+    "eyebrow": "Book",
+    "heading": "Book a told-and-sung evening.",
+    "intro": "For associations, conferences, festivals, schools and company events. One person, one guitar, a telling and its songs, shaped around the people in the room.",
+    "chips": [
+      "Associations",
+      "Conferences",
+      "Festivals",
+      "Schools",
+      "Company events",
+      "Living rooms"
+    ],
+    "formTitle": "Enquiry",
+    "name": "Your name",
+    "namePh": "Name",
+    "org": "Organisation",
+    "orgPh": "Association, company, school …",
+    "email": "Email",
+    "emailPh": "you@example.com",
+    "piece": "Which piece?",
+    "unsure": "Not sure yet",
+    "when": "Roughly when, and how many people?",
+    "whenPh": "e.g. spring, about 80 guests",
+    "about": "What is the gathering about?",
+    "aboutPh": "A few lines about the group and the occasion",
+    "submit": "Send enquiry",
+    "hint": "Opens your email app with the message ready.",
+    "subject": "Booking enquiry",
+    "error": "Please add your name and email."
   }
 }

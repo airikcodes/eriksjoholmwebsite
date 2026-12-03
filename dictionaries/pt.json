@@ -46,8 +46,8 @@
     "preamble": "",
     "heading": "Que canção ou história está tentando chegar até você esta noite?",
     "timeSlots": {
-      "morning": "hoje",
-      "afternoon": "hoje",
+      "morning": "esta manhã",
+      "afternoon": "esta tarde",
       "evening": "esta noite",
       "night": "esta noite"
     },
@@ -349,5 +349,35 @@
     "comingSoon": "Em breve",
     "concertMeta": "Histórias e música ao vivo",
     "storiesMeta": "Notas da estrada"
+  },
+  "book": {
+    "eyebrow": "Reservar",
+    "heading": "Reserve uma noite contada e cantada.",
+    "intro": "Para associações, conferências, festivais, escolas e eventos de empresas. Uma pessoa, uma guitarra, uma história e as suas canções, feitas à medida das pessoas na sala.",
+    "chips": [
+      "Associações",
+      "Conferências",
+      "Festivais",
+      "Escolas",
+      "Eventos de empresa",
+      "Salas de estar"
+    ],
+    "formTitle": "Pedido",
+    "name": "O seu nome",
+    "namePh": "Nome",
+    "org": "Organização",
+    "orgPh": "Associação, empresa, escola …",
+    "email": "E-mail",
+    "emailPh": "voce@exemplo.com",
+    "piece": "Qual espetáculo?",
+    "unsure": "Ainda não sei",
+    "when": "Aproximadamente quando, e quantas pessoas?",
+    "whenPh": "p. ex. primavera, cerca de 80 convidados",
+    "about": "Do que trata o encontro?",
+    "aboutPh": "Algumas linhas sobre o grupo e a ocasião",
+    "submit": "Enviar pedido",
+    "hint": "Abre o seu programa de e-mail com a mensagem pronta.",
+    "subject": "Pedido de reserva",
+    "error": "Indique o nome e o e-mail."
   }
 }

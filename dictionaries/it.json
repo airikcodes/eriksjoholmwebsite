@@ -46,8 +46,8 @@
     "preamble": "",
     "heading": "Quale canzone o storia sta cercando di raggiungerti stasera?",
     "timeSlots": {
-      "morning": "oggi",
-      "afternoon": "oggi",
+      "morning": "stamattina",
+      "afternoon": "oggi pomeriggio",
       "evening": "stasera",
       "night": "stanotte"
     },
@@ -349,5 +349,35 @@
     "comingSoon": "In arrivo",
     "concertMeta": "Storytelling dal vivo e musica",
     "storiesMeta": "Appunti dalla strada"
+  },
+  "book": {
+    "eyebrow": "Prenota",
+    "heading": "Prenota una serata raccontata e cantata.",
+    "intro": "Per associazioni, conferenze, festival, scuole ed eventi aziendali. Una persona, una chitarra, un racconto e le sue canzoni, pensati intorno alle persone presenti nella sala.",
+    "chips": [
+      "Associazioni",
+      "Conferenze",
+      "Festival",
+      "Scuole",
+      "Eventi aziendali",
+      "Salotti"
+    ],
+    "formTitle": "Richiesta",
+    "name": "Il tuo nome",
+    "namePh": "Nome",
+    "org": "Organizzazione",
+    "orgPh": "Associazione, azienda, scuola …",
+    "email": "E-mail",
+    "emailPh": "tu@esempio.com",
+    "piece": "Quale spettacolo?",
+    "unsure": "Non so ancora",
+    "when": "Più o meno quando, e quante persone?",
+    "whenPh": "es. primavera, circa 80 ospiti",
+    "about": "Di cosa parla l'incontro?",
+    "aboutPh": "Poche righe sul gruppo e sull'occasione",
+    "submit": "Invia richiesta",
+    "hint": "Apre il tuo programma di posta con il messaggio pronto.",
+    "subject": "Richiesta di prenotazione",
+    "error": "Inserisci nome ed e-mail."
   }
 }

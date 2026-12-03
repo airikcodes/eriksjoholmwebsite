@@ -46,8 +46,8 @@
     "preamble": "",
     "heading": "¿Qué canción o historia intenta llegar a ti esta noche?",
     "timeSlots": {
-      "morning": "hoy",
-      "afternoon": "hoy",
+      "morning": "esta mañana",
+      "afternoon": "esta tarde",
       "evening": "esta noche",
       "night": "esta noche"
     },
@@ -349,5 +349,35 @@
     "comingSoon": "Próximamente",
     "concertMeta": "Narración en vivo y música",
     "storiesMeta": "Notas del camino"
+  },
+  "book": {
+    "eyebrow": "Reservar",
+    "heading": "Reserva una velada contada y cantada.",
+    "intro": "Para asociaciones, conferencias, festivales, escuelas y eventos de empresa. Una persona, una guitarra, un relato y sus canciones, pensados para las personas que están en la sala.",
+    "chips": [
+      "Asociaciones",
+      "Conferencias",
+      "Festivales",
+      "Escuelas",
+      "Eventos de empresa",
+      "Salones de casa"
+    ],
+    "formTitle": "Consulta",
+    "name": "Tu nombre",
+    "namePh": "Nombre",
+    "org": "Organización",
+    "orgPh": "Asociación, empresa, escuela …",
+    "email": "Correo electrónico",
+    "emailPh": "tu@ejemplo.com",
+    "piece": "¿Qué espectáculo?",
+    "unsure": "Aún no lo sé",
+    "when": "¿Más o menos cuándo, y cuántas personas?",
+    "whenPh": "p. ej. primavera, unas 80 personas",
+    "about": "¿De qué trata el encuentro?",
+    "aboutPh": "Unas líneas sobre el grupo y la ocasión",
+    "submit": "Enviar consulta",
+    "hint": "Abre tu programa de correo con el mensaje listo.",
+    "subject": "Consulta de reserva",
+    "error": "Indica tu nombre y tu correo."
   }
 }

@@ -46,8 +46,8 @@
     "preamble": "",
     "heading": "Welches Lied oder welche Geschichte versucht dich heute Abend zu erreichen?",
     "timeSlots": {
-      "morning": "heute",
-      "afternoon": "heute",
+      "morning": "heute Morgen",
+      "afternoon": "heute Nachmittag",
       "evening": "heute Abend",
       "night": "heute Nacht"
     },
@@ -349,5 +349,35 @@
     "comingSoon": "Demnächst",
     "concertMeta": "Live-Erzählung und Musik",
     "storiesMeta": "Notizen von unterwegs"
+  },
+  "book": {
+    "eyebrow": "Buchen",
+    "heading": "Einen erzählten und gesungenen Abend buchen.",
+    "intro": "Für Vereine, Konferenzen, Festivals, Schulen und Firmenevents. Eine Person, eine Gitarre, eine Erzählung und ihre Lieder, zugeschnitten auf die Menschen im Raum.",
+    "chips": [
+      "Vereine",
+      "Konferenzen",
+      "Festivals",
+      "Schulen",
+      "Firmenevents",
+      "Wohnzimmer"
+    ],
+    "formTitle": "Anfrage",
+    "name": "Ihr Name",
+    "namePh": "Name",
+    "org": "Organisation",
+    "orgPh": "Verein, Firma, Schule …",
+    "email": "E-Mail",
+    "emailPh": "sie@beispiel.ch",
+    "piece": "Welches Stück?",
+    "unsure": "Noch unsicher",
+    "when": "Ungefähr wann, und wie viele Personen?",
+    "whenPh": "z. B. Frühling, etwa 80 Gäste",
+    "about": "Worum geht es bei dem Anlass?",
+    "aboutPh": "Ein paar Zeilen zur Gruppe und zum Anlass",
+    "submit": "Anfrage senden",
+    "hint": "Öffnet Ihr E-Mail-Programm mit der fertigen Nachricht.",
+    "subject": "Buchungsanfrage",
+    "error": "Bitte Name und E-Mail angeben."
   }
 }

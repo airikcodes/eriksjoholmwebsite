@@ -46,8 +46,8 @@
     "preamble": "",
     "heading": "Vilken låt eller berättelse försöker nå dig i kväll?",
     "timeSlots": {
-      "morning": "i dag",
-      "afternoon": "i dag",
+      "morning": "i förmiddag",
+      "afternoon": "i eftermiddag",
       "evening": "i kväll",
       "night": "i natt"
     },
@@ -349,5 +349,35 @@
     "comingSoon": "Kommer snart",
     "concertMeta": "Levande berättande och musik",
     "storiesMeta": "Anteckningar från vägen"
+  },
+  "book": {
+    "eyebrow": "Boka",
+    "heading": "Boka en berättad och sjungen kväll.",
+    "intro": "För föreningar, konferenser, festivaler, skolor och företagsevent. En person, en gitarr, en berättelse och dess sånger, formade efter människorna i rummet.",
+    "chips": [
+      "Föreningar",
+      "Konferenser",
+      "Festivaler",
+      "Skolor",
+      "Företagsevent",
+      "Vardagsrum"
+    ],
+    "formTitle": "Förfrågan",
+    "name": "Ditt namn",
+    "namePh": "Namn",
+    "org": "Organisation",
+    "orgPh": "Förening, företag, skola …",
+    "email": "E-post",
+    "emailPh": "du@exempel.se",
+    "piece": "Vilken föreställning?",
+    "unsure": "Vet inte än",
+    "when": "Ungefär när, och hur många är ni?",
+    "whenPh": "t.ex. våren, ungefär 80 gäster",
+    "about": "Vad handlar sammankomsten om?",
+    "aboutPh": "Några rader om gruppen och tillfället",
+    "submit": "Skicka förfrågan",
+    "hint": "Öppnar ditt e-postprogram med meddelandet färdigt.",
+    "subject": "Bokningsförfrågan",
+    "error": "Fyll i namn och e-post."
   }
 }
