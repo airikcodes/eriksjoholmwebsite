@@ -2155,7 +2155,7 @@ html[data-home] .bk-sub { margin: 0; text-align: center; color: var(--color-ink-
 .ts-book--band .ts-book-inner { gap: clamp(1.6rem, 4vw, 2.4rem); }
 /* contact photo above the mailing list: pure-white background multiplied into the page paper, so no box edge shows */
 .contact-photo { position: relative; z-index: 1; width: 100%; max-width: calc(60rem + 2 * var(--content-pad, 1.25rem)); margin: 0 auto; padding: clamp(2rem, 6svh, 4rem) var(--content-pad, 1.25rem) 0; box-sizing: border-box; }
-.contact-photo img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.contact-photo img { display: block; width: 100%; height: auto; }
 /* mv1 */
 /* mv2 1796336663 */
 
@@ -2164,8 +2164,11 @@ html[data-home] .bk-sub { margin: 0; text-align: center; color: var(--color-ink-
 /* mv3 */
 html[data-home] .contact-photo { background: #FCFAF6; }
 /* mv4 1796336785 */
-html[data-home] .contact-photo img { filter: none !important; }
 /* mv5 1796336833 */
-html[data-theme="light"][data-tone="night"][data-home] .contact-photo img { filter: none !important; }
-html[data-theme="light"][data-tone="night"][data-home] .contact-photo { background: #FCFAF6; }
 /* mv6 1796336871 */
+
+/* cut-out figure: the page-paper wrapper stays (the strip above the mailing list is transparent); the figure fades softly into the section below, never at the top */
+.contact-photo { padding-bottom: 0 !important; }
+.contact-photo img { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 80%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0, #000 80%, transparent 100%); }
+/* co1 1796336951 */
+/* co2 1796336983 */

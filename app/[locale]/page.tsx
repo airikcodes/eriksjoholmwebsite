@@ -118,7 +118,7 @@ export default async function Home({
 
       {/* Contact photo: sits directly above the closing mailing-list block */}
       <div className="contact-photo">
-        <Image src="/images/contact/erik-clapping.webp" alt="Erik Sjøholm smiling and clapping, holding a classical guitar" width={1600} height={1195} sizes="(min-width: 1000px) 960px, 100vw" loading="lazy" />
+        <Image src="/images/contact/erik-clapping.webp" alt="Erik Sjøholm smiling and clapping, holding a classical guitar" width={1600} height={1195} sizes="(min-width: 1000px) 960px, 100vw" loading="lazy" unoptimized />
       </div>
 
       {/* ── Section 3: the mailing list — its own full-height section ─────── */}
