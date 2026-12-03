@@ -2007,3 +2007,25 @@ html[data-home] .hero-copy-pos { bottom: calc(var(--water-h) + var(--hero-gap) +
 /* r4 */
 
 /* r5 1796331527 */
+
+/* ── Concierge block: more air (2026-12-03, staging) ──
+   heading 2.5rem above search, search 1.5rem above chips, chips clearly apart from the cover wall (3.5-5rem),
+   wall rows 2.75rem apart, quieter meta/year lines, toggle sits 2rem below the fade. Top padding trimmed so the block stays ~one screen. */
+html[data-home] .conc-main > div:first-child { padding-top: clamp(0.75rem, 2.5svh, 1.75rem) !important; padding-bottom: 0.25rem !important; }
+html[data-home] .concierge-heading { margin-bottom: 2.5rem !important; }
+html[data-home] .conc-quick { margin-top: 1.5rem; }
+html[data-home] .conc-main > .acc { margin-top: clamp(4rem, 8svh, 5rem); margin-bottom: 0; }
+html[data-home] #listen.ts-section { padding-bottom: clamp(2.5rem, 6svh, 4rem); }
+.acc-grid { gap: 2.75rem 1.4rem; }
+.acc-title { margin-top: 0.7rem; line-height: 1.4; text-wrap: balance; }
+.acc-meta { font-size: 0.64rem; line-height: 1.4; letter-spacing: 0.05em; opacity: 0.78; text-wrap: balance; }
+.acc-meta.acc-yr { margin-top: 0.2rem; opacity: 0.62; letter-spacing: 0.08em; }
+@media (max-width: 1000px) { .acc-grid { gap: 2.25rem 1.1rem; } }
+@media (max-width: 640px)  { .acc-grid { gap: 1.9rem 0.8rem; } }
+/* collapsed toggle: the fade ends at the clip edge, the label sits 2rem below it */
+.acc[data-open="false"] .acc-wall { padding-bottom: 6.75rem; }
+.acc-fade { height: calc(150px + 6.75rem); padding: 0 0 2rem; background: linear-gradient(to bottom, rgba(252,250,246,0) 0, rgba(252,250,246,0.7) 70px, #FCFAF6 128px, #FCFAF6 100%); }
+
+/* sp 1796331830 */
+
+/* sp 1796331851 */
