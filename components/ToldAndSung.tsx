@@ -16,7 +16,7 @@ export default function ToldAndSung({ listen, quote, book }: { listen?: ReactNod
       {/* Mountain ridge: sky cut out, so the hero shows through and the peaks form the edge; its foot fades into the page paper. Decorative. */}
       <div className="ridge" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/ridge/ridge-2000.webp" srcSet="/images/ridge/ridge-900.webp 900w, /images/ridge/ridge-2000.webp 1988w" sizes="100vw" width={1988} height={562} alt="" decoding="async" />
+        <img src="/images/ridge/ridge-2000.webp" srcSet="/images/ridge/ridge-900.webp 900w, /images/ridge/ridge-2000.webp 1988w" sizes="100vw" width={1988} height={559} alt="" decoding="async" />
       </div>
       {/* Section 2: the song concierge comes first, straight after the hero (Erik, 2026-12-03) */}
       {listen}

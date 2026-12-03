@@ -1976,7 +1976,12 @@ html[data-home] .hero-section::after { content: ""; position: absolute; inset: 0
 
 /* ── Mountain ridge edge (replaces the straight lifted-sheet edge) ──
    Sits on top of the white layer, behind its content (z-index -1 inside .ts-wrap). Tune: --ridge-h (height), --ridge-in (share that sinks into the page), --ridge-shadow. */
-html[data-home] { --ridge-h: clamp(200px, 28vw, 420px); --ridge-in: 36%; --ridge-shadow: drop-shadow(0 -14px 20px rgba(0,0,0,0.38)) drop-shadow(0 -2px 3px rgba(0,0,0,0.35)); }
-html[data-home] .ridge { position: absolute; left: 0; right: 0; bottom: 100%; height: var(--ridge-h); z-index: -1; pointer-events: none; transform: translateY(var(--ridge-in)); clip-path: inset(-140px 0 0 0); }
-html[data-home] .ridge img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 0; filter: var(--ridge-shadow); }
+html[data-home] { --ridge-h: clamp(200px, 28vw, 420px); --ridge-in: 8%; --ridge-shadow: drop-shadow(0 -14px 20px rgba(0,0,0,0.38)) drop-shadow(0 -2px 3px rgba(0,0,0,0.35)); }
+html[data-home] .ridge { position: absolute; left: 0; right: 0; bottom: 100%; height: var(--ridge-h); z-index: -1; pointer-events: none; transform: translateY(var(--ridge-in)); clip-path: inset(-140px 0 -48px 0); filter: var(--ridge-shadow); }
+html[data-home] .ridge::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 3px); height: 51px; background: #FCFAF6; }
+html[data-home][data-home][data-home] .ridge img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 0; filter: none !important; }
+/* Concierge section starts clearly below the ridge's solid foot */
+html[data-home] #listen.ts-section { padding-top: clamp(4.5rem, 8svh, 7rem); }
+
+
 
