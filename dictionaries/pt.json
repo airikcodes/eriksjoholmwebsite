@@ -361,7 +361,6 @@
   },
   "book": {
     "showsHeading": "O que te derrete?",
-    "showsCta": "Reservar agora",
     "mythsText": "Antigos mitos nórdicos, recontados e cantados. Uma pessoa, uma guitarra e as canções que nasceram das histórias.",
     "foxText": "Histórias e canções do norte, contadas e cantadas. Criado para o festival de contadores de histórias Alden Biesen, na Bélgica.",
     "glennText": "Um concerto de histórias sobre as coisas de que não falamos. Contado e cantado em inglês, com cerca de uma hora de duração.",
@@ -370,8 +369,8 @@
     "onlyYouText": "Uma performance de contar histórias criada com Pleun van Vliet, com música ao vivo. Apresentada pela primeira vez em Amesterdão.",
     "freedombirdText": "The Bird That Would Not Stop Singing: um concerto de histórias bilingue, em alemão e inglês, para crianças e famílias, construído em torno de um conto popular antiquíssimo. Com Kathleen Rappolt.",
     "luckText": "Um espetáculo de contar histórias com Kathleen Rappolt, em alemão e inglês, sobre o anseio e o desejo de ter um filho.",
-    "eyebrow": "Reservar",
-    "heading": "Reserve uma noite contada e cantada.",
+    "eyebrow": "Pedido",
+    "heading": "Peça uma experiência ao vivo.",
     "intro": "Para associações, conferências, festivais, escolas e eventos de empresas. Uma pessoa, uma guitarra, uma história e as suas canções, feitas à medida das pessoas na sala.",
     "chips": [
       "Associações",

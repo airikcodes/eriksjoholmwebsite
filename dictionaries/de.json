@@ -361,7 +361,6 @@
   },
   "book": {
     "showsHeading": "Was bringt dich zum Schmelzen?",
-    "showsCta": "Jetzt buchen",
     "mythsText": "Alte nordische Mythen, neu erzählt und gesungen. Eine Person, eine Gitarre und die Lieder, die aus den Geschichten gewachsen sind.",
     "foxText": "Geschichten und Lieder aus dem Norden, erzählt und gesungen. Entstanden für das Erzählfestival Alden Biesen in Belgien.",
     "glennText": "Ein Erzählkonzert über die Dinge, über die wir nicht sprechen. Erzählt und gesungen auf Englisch, etwa eine Stunde lang.",
@@ -370,8 +369,8 @@
     "onlyYouText": "Eine Erzählperformance, entstanden mit Pleun van Vliet, mit Live-Musik. Erstmals in Amsterdam aufgeführt.",
     "freedombirdText": "The Bird That Would Not Stop Singing: ein zweisprachiges deutsch–englisches Erzählkonzert für Kinder und Familien, aufgebaut um ein uraltes Volksmärchen. Mit Kathleen Rappolt.",
     "luckText": "Eine Erzählshow mit Kathleen Rappolt, auf Deutsch und Englisch, über Sehnsucht und den Wunsch nach einem Kind.",
-    "eyebrow": "Buchen",
-    "heading": "Einen erzählten und gesungenen Abend buchen.",
+    "eyebrow": "Anfrage",
+    "heading": "Ein Live-Erlebnis anfragen.",
     "intro": "Für Vereine, Konferenzen, Festivals, Schulen und Firmenevents. Eine Person, eine Gitarre, eine Erzählung und ihre Lieder, zugeschnitten auf die Menschen im Raum.",
     "chips": [
       "Vereine",

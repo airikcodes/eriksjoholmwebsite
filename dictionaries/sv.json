@@ -361,7 +361,6 @@
   },
   "book": {
     "showsHeading": "Vad får dig att smälta?",
-    "showsCta": "Boka nu",
     "mythsText": "Gamla nordiska myter, berättade och sjungna. En person, en gitarr och sånger som växte fram ur berättelserna.",
     "foxText": "Sagor och sånger från norr, berättade och sjungna. Skapad för berättarfestivalen Alden Biesen i Belgien.",
     "glennText": "En berättarkonsert om det vi inte talar om. Berättad och sjungen på engelska, ungefär en timme lång.",
@@ -370,8 +369,8 @@
     "onlyYouText": "En berättarföreställning skapad tillsammans med Pleun van Vliet, med levande musik. Först framförd i Amsterdam.",
     "freedombirdText": "The Bird That Would Not Stop Singing: en tvåspråkig tysk–engelsk berättarkonsert för barn och familjer, byggd kring en urgammal folksaga. Med Kathleen Rappolt.",
     "luckText": "En berättarföreställning med Kathleen Rappolt, på tyska och engelska, om längtan och önskan om ett barn.",
-    "eyebrow": "Boka",
-    "heading": "Boka en berättad och sjungen kväll.",
+    "eyebrow": "Förfrågan",
+    "heading": "Fråga efter en liveupplevelse.",
     "intro": "För föreningar, konferenser, festivaler, skolor och företagsevent. En person, en gitarr, en berättelse och dess sånger, formade efter människorna i rummet.",
     "chips": [
       "Föreningar",

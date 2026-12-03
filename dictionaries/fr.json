@@ -361,7 +361,6 @@
   },
   "book": {
     "showsHeading": "Qu'est-ce qui te fait fondre ?",
-    "showsCta": "Réserver",
     "mythsText": "Anciens mythes nordiques, racontés et chantés. Une personne, une guitare et les chansons nées des histoires.",
     "foxText": "Contes et chansons du nord, racontés et chantés. Créé pour le festival de contes Alden Biesen, en Belgique.",
     "glennText": "Un concert-conte sur ce dont nous ne parlons pas. Raconté et chanté en anglais, d'environ une heure.",
@@ -370,8 +369,8 @@
     "onlyYouText": "Une performance de contes créée avec Pleun van Vliet, avec de la musique en direct. Présentée pour la première fois à Amsterdam.",
     "freedombirdText": "The Bird That Would Not Stop Singing : un concert-conte bilingue allemand–anglais pour enfants et familles, construit autour d'un très ancien conte populaire. Avec Kathleen Rappolt.",
     "luckText": "Un spectacle de contes avec Kathleen Rappolt, en allemand et en anglais, sur le manque et le désir d'avoir un enfant.",
-    "eyebrow": "Réserver",
-    "heading": "Réservez une soirée racontée et chantée.",
+    "eyebrow": "Demande",
+    "heading": "Demandez une expérience live.",
     "intro": "Pour associations, conférences, festivals, écoles et événements d'entreprise. Une personne, une guitare, un récit et ses chansons, façonnés autour des personnes présentes dans la salle.",
     "chips": [
       "Associations",

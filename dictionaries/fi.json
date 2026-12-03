@@ -361,7 +361,6 @@
   },
   "book": {
     "showsHeading": "Mikä saa sinut sulamaan?",
-    "showsCta": "Varaa nyt",
     "mythsText": "Muinaisia pohjoismaisia myyttejä, kerrottuina ja laulettuina. Yksi ihminen, yksi kitara ja tarinoista kasvaneet laulut.",
     "foxText": "Tarinoita ja lauluja pohjoisesta, kerrottuina ja laulettuina. Tehty Alden Biesenin tarinankerrontafestivaalille Belgiassa.",
     "glennText": "Tarinakonsertti asioista, joista emme puhu. Kerrottu ja laulettu englanniksi, kestää noin tunnin.",
@@ -370,8 +369,8 @@
     "onlyYouText": "Tarinaesitys, joka on tehty yhdessä Pleun van Vlietin kanssa, live-musiikilla. Esitettiin ensimmäisen kerran Amsterdamissa.",
     "freedombirdText": "The Bird That Would Not Stop Singing: kaksikielinen saksa–englanti-tarinakonsertti lapsille ja perheille, rakennettu ikivanhan kansansadun ympärille. Mukana Kathleen Rappolt.",
     "luckText": "Tarinaesitys Kathleen Rappoltin kanssa, saksaksi ja englanniksi, kaipuusta ja lapsen toiveesta.",
-    "eyebrow": "Varaa",
-    "heading": "Varaa kerrottu ja laulettu ilta.",
+    "eyebrow": "Tiedustelu",
+    "heading": "Tiedustele live-elämystä.",
     "intro": "Yhdistyksille, konferensseille, festivaaleille, kouluille ja yritystapahtumiin. Yksi ihminen, yksi kitara, kertomus ja sen laulut, muotoiltuna huoneen ihmisten mukaan.",
     "chips": [
       "Yhdistykset",

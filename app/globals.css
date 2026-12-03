@@ -1909,10 +1909,6 @@ html[data-home] .ts-section, html[data-home] .rv-section {
 html[data-home] .mail-section { min-height: 82vh; min-height: var(--section-min); }
 html[data-home] .mail-inner { padding-bottom: calc(var(--water-h, 140px) * 0.3 + 1rem); }
 
-.shows-cta { text-align: center; margin: clamp(1.8rem, 4.5svh, 3rem) 0 0; }
-.shows-cta-btn { justify-content: center; background: transparent; transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease; }
-.shows-cta-btn:hover { background: #8A6A1F; color: #FFFFFF; border-color: #8A6A1F; }
-.shows-cta-btn:focus-visible { outline: 2px solid #6E5316; outline-offset: 3px; }
 
 /* ── Trial: Erik's handwriting on the concierge heading only. To revert, delete this block. ── */
 @font-face { font-family: 'Erik Hand'; src: url(/fonts/Erik-Hand.woff2) format('woff2'), url(/fonts/Erik-Hand.ttf) format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
@@ -2035,3 +2031,39 @@ html[data-home] .ts-shows { min-height: 0; padding-top: clamp(3rem, 7svh, 5rem);
 .acc-open:focus-visible { outline: 2px solid #6E5316; outline-offset: 3px; border-radius: 2px; }
 
 /* nf 1796333231 */
+
+/* ── One shared column (2026-12-03, staging): the concierge search field sets the width (--col-w = 50rem, same as .concierge-form).
+   Cover wall, show cards, booking and mailing list run on that column; the ice band stays full bleed. ── */
+html[data-home] { --col-w: 50rem; }
+html[data-home] .conc-main > .acc { max-width: var(--col-w); margin-left: auto; margin-right: auto; }
+html[data-home] .bk-shows { max-width: var(--col-w); margin-left: auto; margin-right: auto; }
+html[data-home] .ts-book-inner { max-width: var(--col-w); }
+html[data-home] .ts-book .ts-lede, html[data-home] .ts-book .ts-h2--sub { max-width: none; }
+html[data-home] .ts-book .bk-who { flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+html[data-home] .ts-book .bk-who li { padding: 0.5rem 1rem; }
+html[data-home] .ts-book .bk-form { width: 100%; }
+html[data-theme][data-home] .mail-inner { max-width: calc(var(--col-w) + 2 * var(--content-pad)); }
+html[data-theme][data-home] .mail-inner > div { max-width: var(--col-w); }
+html[data-theme][data-home] .mail-form { max-width: none; width: 100%; }
+html[data-theme][data-home] .mail-inner .body-copy { max-width: none; }
+/* cover wall: 5 columns at this width (3 on phones, 2 on very small) */
+.acc-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 640px) { .acc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 360px) { .acc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.bk-hint, .bk-err { text-align: center; }
+.bk-form .ts-btn { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
+@media (min-width: 900px) {
+  html[data-home] .bk-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; align-content: start; }
+  .bk-form > .bk-title, .bk-form > label[for=bk-when], .bk-form > #bk-when, .bk-form > label[for=bk-about], .bk-form > #bk-about, .bk-form > .bk-err, .bk-form > .ts-btn, .bk-form > .bk-hint { grid-column: 1 / -1; }
+  .bk-form > label[for=bk-name], .bk-form > #bk-name, .bk-form > label[for=bk-email], .bk-form > #bk-email { grid-column: 1; }
+  .bk-form > label[for=bk-org], .bk-form > #bk-org, .bk-form > label[for=bk-piece], .bk-form > #bk-piece { grid-column: 2; }
+  .bk-form > label[for=bk-name], .bk-form > label[for=bk-org] { grid-row: 2; }
+  .bk-form > #bk-name, .bk-form > #bk-org { grid-row: 3; }
+  .bk-form > label[for=bk-email], .bk-form > label[for=bk-piece] { grid-row: 4; }
+  .bk-form > #bk-email, .bk-form > #bk-piece { grid-row: 5; }
+}
+@media (max-width: 640px) { .bk-shows .conc-fan { padding-left: 0; scroll-padding-left: 0; } }
+
+/* c1 1796333659 */
+
+/* c2 1796333683 */
