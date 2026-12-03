@@ -1606,8 +1606,11 @@ html[data-home] .hero-section { align-items: center !important; padding-left: cl
 @media (prefers-reduced-motion: reduce) { .hero-wordmark { opacity: 1; animation: none; } }
 
 /* Hero name as text in a serif like the wordmark (2026-12-03) */
-.hero-name { margin: 0 0 1.4rem; color: #fff; font-weight: 500; line-height: 1; opacity: 0; animation: hwFade 1.4s ease 0.4s forwards; text-shadow: 0 2px 26px rgba(0,0,0,0.55); }
-.hero-name-text { display: inline-flex; align-items: center; font-size: clamp(3.2rem, 11vw, 9rem); letter-spacing: 0.07em; white-space: nowrap; }
-.hero-name-bar { display: inline-block; width: 0.045em; height: 1.05em; background: currentColor; margin: 0 0.32em 0 0.25em; border-radius: 1em; }
+.hero-name { margin: 0 0 1.6rem; color: #fff; font-weight: 700; line-height: 1; opacity: 0; animation: hwFade 1.4s ease 0.4s forwards; text-shadow: 0 2px 26px rgba(0,0,0,0.55); }
+.hero-name-text { display: inline-flex; align-items: center; font-size: clamp(2.8rem, 9vw, 7.5rem); letter-spacing: 0.06em; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .hero-name { opacity: 1; animation: none; } }
 /* t */
+
+/* Hero block sits lower, language selector further below */
+html[data-home] .hero-section { padding-top: clamp(9rem, 30svh, 18rem) !important; justify-content: center !important; }
+.hero-copy--center .hero-langs-wrap, .hero-copy--center > div:last-child { margin-top: clamp(3.5rem, 9svh, 6rem) !important; }
