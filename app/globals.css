@@ -1564,7 +1564,7 @@ html[data-home] .mail-section { min-height: 70svh !important; }
 .hw-line { margin: 0 0 0.9em; line-height: 1.5; }
 .hw-q { font-size: clamp(1.9rem, 4.4vw, 3.4rem); line-height: 1.12; }
 .hw-p { font-size: clamp(1.05rem, 1.9vw, 1.45rem); color: rgba(255,255,255,0.92); }
-.hw-a { font-size: clamp(2rem, 4.6vw, 3.6rem); line-height: 1.25; }
+.hw-a { font-size: clamp(1.8rem, 4vw, 3.2rem); line-height: 1.25; }
 .hw-em { color: #E8B54D; }
 .hw-w { display: inline-block; white-space: nowrap; }
 .hw-c { display: inline-block; white-space: pre; clip-path: inset(-20% 100% -20% 0); animation: hwWipe 0.24s cubic-bezier(.3,.6,.4,1) forwards; }

@@ -44,15 +44,6 @@ const pieces: Piece[] = [
   },
 ];
 
-const places = [
-  "Amsterdam Storytelling Festival",
-  "Storying, Croatia",
-  "Zwolle",
-  "OASE, Berlin",
-  "Tumanyan, Armenia",
-  "Alden Biesen, Belgium",
-  "Heidelberg",
-];
 
 
 export default function ToldAndSung({ listen }: { listen?: ReactNode }) {
@@ -103,8 +94,7 @@ export default function ToldAndSung({ listen }: { listen?: ReactNode }) {
           </RevealSection>
           <RevealSection>
             <p className="body-copy ts-lede">
-              Festivals, theatres, schools, associations, company events and living rooms. Told and sung in 10 countries,
-              including {places.slice(0, 4).join(", ")}.
+              Festivals, theatres, schools, associations, company events and living rooms.
             </p>
           </RevealSection>
         </div>
