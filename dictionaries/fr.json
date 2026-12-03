@@ -53,7 +53,7 @@
   },
   "concierge": {
     "preamble": "",
-    "heading": "Coucou toi, comment te sens-tu ce soir ?",
+    "heading": "Salut, qu'est-ce que tu ressens ce soir ?",
     "timeSlots": {
       "morning": "ce matin",
       "afternoon": "cet après-midi",
