@@ -53,7 +53,7 @@
   },
   "concierge": {
     "preamble": "",
-    "title": "Which path do you want to take?",
+    "title": "Which path shall we take?",
     "subtitle": "Discover my songs and stories.",
     "tabSongs": "Songs",
     "tabStories": "Stories",
