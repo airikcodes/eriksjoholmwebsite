@@ -1,6 +1,4 @@
-"use client";
-
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import RevealSection from "@/components/RevealSection";
 
@@ -56,48 +54,20 @@ const places = [
   "Heidelberg",
 ];
 
-const who = ["Associations", "Conferences", "Festivals", "Schools", "Company events", "Living rooms"];
 
 export default function ToldAndSung({ listen }: { listen?: ReactNode }) {
-  const [mode, setMode] = useState<"live" | "rec">("live");
-
   return (
     <div className="ts-wrap">
-      {/* ── Proof strip: one quiet line right under the hero ──────────── */}
-      <section id="on-stage" aria-label="On stage" className="ts-strip">
-        <div className="ts-inner ts-strip-inner">
-          <p className="ts-strip-lead font-[family-name:var(--font-cormorant)] font-light">
-            Told and sung in <em>10 countries</em>
-          </p>
-          <ul className="ts-strip-list" aria-label="Some places">
-            {places.map((x) => <li key={x}>{x}</li>)}
-          </ul>
-        </div>
-      </section>
-
-      {/* ── Told and sung ─────────────────────────────────────────────── */}
+      {/* 1 · The shows */}
       <section id="told-and-sung" aria-labelledby="ts-heading" className="ts-section">
         <div className="ts-inner">
           <RevealSection>
-            <div className="ts-head">
-              <div>
-                <div className="ts-eyebrow">
-                  <span className="ts-rule" />
-                  <p className="eyebrow-label" style={{ color: "var(--accent-ink)" }}>Told and sung</p>
-                </div>
-                <h2 id="ts-heading" className="ts-h2 font-[family-name:var(--font-cormorant)] font-light">
-                  Every song comes with its telling.
-                </h2>
-                <p className="body-copy ts-lede">
-                  A piece is the telling and the songs that grew out of it, kept together. Sit in the room for it, or take it
-                  home and listen alone.
-                </p>
-              </div>
-              <div className="ts-modes" role="group" aria-label="Choose how to enter">
-                <button type="button" aria-pressed={mode === "live"} onClick={() => setMode("live")}>In a room</button>
-                <button type="button" aria-pressed={mode === "rec"} onClick={() => setMode("rec")}>In your ears</button>
-              </div>
-            </div>
+            <h2 id="ts-heading" className="ts-h2 font-[family-name:var(--font-cormorant)] font-light">
+              Three told-and-sung evenings.
+            </h2>
+            <p className="body-copy ts-lede">
+              A story, told, and the songs that grew out of it. One person, one guitar, in a room with you.
+            </p>
           </RevealSection>
 
           <div className="ts-pieces">
@@ -110,14 +80,7 @@ export default function ToldAndSung({ listen }: { listen?: ReactNode }) {
                   <div className="ts-pbody">
                     <p className="ts-tagline">{p.tagline}</p>
                     <p className="body-copy ts-pcopy">{p.body}</p>
-                    <p className="ts-facts">
-                      <b>{mode === "live" ? "Live" : "Recorded"}:</b> {mode === "live" ? p.live : p.rec}
-                    </p>
-                    {mode === "live" ? (
-                      <Link href="/contact" className="ts-btn ts-btn--solid">Book this evening</Link>
-                    ) : (
-                      <a href="#mailing-list" className="ts-btn">Tell me when it exists</a>
-                    )}
+                    <p className="ts-facts">{p.live}</p>
                   </div>
                 </article>
               </RevealSection>
@@ -126,29 +89,23 @@ export default function ToldAndSung({ listen }: { listen?: ReactNode }) {
         </div>
       </section>
 
-      {/* ── Listen (the jukebox), passed in from the page ───────────── */}
+      {/* 2 · Hear a song */}
       {listen}
 
-      {/* ── Book: one band ────────────────────────────────────────────── */}
+      {/* 3 · Book */}
       <section id="book" aria-labelledby="ts-book-heading" className="ts-section ts-book">
         <div className="ts-inner ts-book-inner">
           <RevealSection>
-            <div className="ts-eyebrow">
-              <span className="ts-rule" />
-              <p className="eyebrow-label" style={{ color: "var(--accent-ink)" }}>Book</p>
-            </div>
             <h2 id="ts-book-heading" className="ts-h2 font-[family-name:var(--font-cormorant)] font-light">
-              Book a told-and-sung evening.
+              Book an evening.
             </h2>
             <Link href="/contact" className="ts-btn ts-btn--solid">Send an enquiry</Link>
           </RevealSection>
           <RevealSection>
             <p className="body-copy ts-lede">
-              One person, one guitar, a telling and its songs, shaped around the people in the room.
+              Festivals, theatres, schools, associations, company events and living rooms. Told and sung in 10 countries,
+              including {places.slice(0, 4).join(", ")}.
             </p>
-            <ul className="ts-places" aria-label="Who this is for">
-              {who.map((x) => <li key={x}>{x}</li>)}
-            </ul>
           </RevealSection>
         </div>
       </section>

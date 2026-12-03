@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import SongConcierge from "@/components/SongConcierge";
 import HeroLanguages from "@/components/HeroLanguages";
 import HeroWriting from "@/components/HeroWriting";
@@ -89,63 +90,13 @@ export default async function Home({
           chipMostPlayed={t.concierge.chips.mostPlayed}
           chipUnexpected={t.concierge.chips.unexpected}
         />
+              <p style={{ textAlign: "center", marginTop: "2.2rem" }}>
+                <Link href="/works" className="ts-btn">All songs and albums</Link>
+              </p>
             </div>
           </section>
         }
       />
-
-      {/* ── Section 2: portal panel over the video ────────────────────────
-          The hero above stays untouched. From here on the background video
-          recedes behind a near-opaque wash so type and cover art read cleanly. */}
-      <div
-        className="library-wrap"
-        style={{
-          position:   "relative",
-          zIndex:     2,
-          background: "var(--page-solid)",
-        }}
-      >
-        {/* ── Section 2: portal to the Library ─────────────── */}
-        <section
-          id="library"
-          aria-labelledby="library-heading"
-          style={{ width: "100%", maxWidth: "1120px", margin: "0 auto", padding: "8rem 1.25rem 6rem" }}
-        >
-          <RevealSection>
-            <div style={{ marginBottom: "3.25rem" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "1.5rem" }}>
-                <span className="block" style={{ width: "2rem", height: "1px", background: "#C8922A" }} />
-                <p className="eyebrow-label" style={{ color: "var(--accent-ink)" }}>{t.home.portal.eyebrow}</p>
-              </div>
-              <h2
-                id="library-heading"
-                className="font-[family-name:var(--font-cormorant)] font-light"
-                style={{
-                  fontSize:      "clamp(2.7rem, 7.5vw, 5.4rem)",
-                  lineHeight:    0.98,
-                  letterSpacing: "0.01em",
-                  color:         "var(--color-ink-primary)",
-                  marginBottom:  "1.5rem",
-                }}
-              >
-                {t.home.portal.heading}
-              </h2>
-              <p className="body-copy" style={{ maxWidth: "46ch" }}>
-                {t.home.portal.intro}
-              </p>
-            </div>
-          </RevealSection>
-
-          <RevealSection>
-            <HomePortal
-              t={t.home.portal}
-              comingSoon={t.library.comingSoon}
-              latestLabel={t.concierge.chips.latest}
-              latestNoteTitle={notes[0]?.title}
-            />
-          </RevealSection>
-        </section>
-      </div>
 
       {/* ── Section 3: the mailing list — its own full-height section ─────── */}
       <section
