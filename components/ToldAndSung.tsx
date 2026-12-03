@@ -1,29 +1,38 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
 import RevealSection from "@/components/RevealSection";
+import BookingForm, { type BookCopy } from "@/components/BookingForm";
 
-// Home sections after the concierge: the Book band. The three-evenings block was removed 2026-12-03
-// (the show cards under the concierge replace it).
+// Home sections after the hero: 2 · the concierge (passed in as `listen`), 3 · Book.
+// Book mirrors the v4 mock-up (eyebrow, headline, lede, audience chips; enquiry form on the right).
 
-export default function ToldAndSung({ listen }: { listen?: ReactNode }) {
+export type BookDict = BookCopy & { eyebrow: string; heading: string; intro: string; chips: string[] };
+
+export default function ToldAndSung({ listen, book }: { listen?: ReactNode; book: BookDict }) {
   return (
     <div className="ts-wrap">
       {/* Section 2: the song concierge comes first, straight after the hero (Erik, 2026-12-03) */}
       {listen}
 
-      {/* 3 · Book */}
+      {/* Section 3: Book */}
       <section id="book" aria-labelledby="ts-book-heading" className="ts-section ts-book">
         <div className="ts-inner ts-book-inner">
+          <div>
+            <RevealSection>
+              <div className="bk-eyebrow">
+                <span aria-hidden="true" />
+                <p className="eyebrow-label" style={{ color: "var(--accent-ink)" }}>{book.eyebrow}</p>
+              </div>
+              <h2 id="ts-book-heading" className="ts-h2 font-[family-name:var(--font-cormorant)] font-light">
+                {book.heading}
+              </h2>
+              <p className="body-copy ts-lede">{book.intro}</p>
+              <ul className="bk-who" aria-label={book.eyebrow}>
+                {book.chips.map((x) => <li key={x}>{x}</li>)}
+              </ul>
+            </RevealSection>
+          </div>
           <RevealSection>
-            <h2 id="ts-book-heading" className="ts-h2 font-[family-name:var(--font-cormorant)] font-light">
-              Book an evening.
-            </h2>
-            <Link href="/contact" className="ts-btn ts-btn--solid">Send an enquiry</Link>
-          </RevealSection>
-          <RevealSection>
-            <p className="body-copy ts-lede">
-              Festivals, theatres, schools, associations, company events and living rooms.
-            </p>
+            <BookingForm c={book} />
           </RevealSection>
         </div>
       </section>

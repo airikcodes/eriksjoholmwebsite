@@ -96,6 +96,7 @@ export default async function Home({
             </div>
           </section>
         }
+        book={t.book}
       />
 
       {/* ── Section 3: the mailing list — its own full-height section ─────── */}

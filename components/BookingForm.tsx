@@ -1,0 +1,66 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+
+export type BookCopy = {
+  formTitle: string;
+  name: string; namePh: string;
+  org: string; orgPh: string;
+  email: string; emailPh: string;
+  piece: string; unsure: string;
+  when: string; whenPh: string;
+  about: string; aboutPh: string;
+  submit: string; hint: string; subject: string; error: string;
+};
+
+const TO = "erik@eriksjoholm.com";
+const PIECES = ["Myths Unplugged", "Fox Fire", "GLENN"];
+
+// No mail server is set up for this site, so the enquiry opens the visitor's own
+// email app with everything filled in. Nothing is sent from the site itself.
+export default function BookingForm({ c }: { c: BookCopy }) {
+  const [err, setErr] = useState(false);
+
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const get = (k: string) => String(f.get(k) ?? "").trim();
+    if (!get("name") || !get("email")) { setErr(true); return; }
+    setErr(false);
+    const body = [
+      `${c.name}: ${get("name")}`,
+      `${c.org}: ${get("org")}`,
+      `${c.email}: ${get("email")}`,
+      `${c.piece} ${get("piece")}`,
+      `${c.when} ${get("when")}`,
+      "",
+      `${c.about}`,
+      get("about"),
+    ].join("\n");
+    window.location.href = `mailto:${TO}?subject=${encodeURIComponent(`${c.subject}: ${get("name")}`)}&body=${encodeURIComponent(body)}`;
+  }
+
+  return (
+    <form className="bk-form" onSubmit={onSubmit} noValidate>
+      <h3 className="bk-title font-[family-name:var(--font-cormorant)]">{c.formTitle}</h3>
+      <label htmlFor="bk-name">{c.name}</label>
+      <input id="bk-name" name="name" autoComplete="name" placeholder={c.namePh} required />
+      <label htmlFor="bk-org">{c.org}</label>
+      <input id="bk-org" name="org" autoComplete="organization" placeholder={c.orgPh} />
+      <label htmlFor="bk-email">{c.email}</label>
+      <input id="bk-email" name="email" type="email" autoComplete="email" placeholder={c.emailPh} required />
+      <label htmlFor="bk-piece">{c.piece}</label>
+      <select id="bk-piece" name="piece" defaultValue={c.unsure}>
+        <option>{c.unsure}</option>
+        {PIECES.map((p) => <option key={p}>{p}</option>)}
+      </select>
+      <label htmlFor="bk-when">{c.when}</label>
+      <input id="bk-when" name="when" placeholder={c.whenPh} />
+      <label htmlFor="bk-about">{c.about}</label>
+      <textarea id="bk-about" name="about" placeholder={c.aboutPh} />
+      {err && <p className="bk-err" role="alert">{c.error}</p>}
+      <button type="submit" className="ts-btn ts-btn--solid">{c.submit}</button>
+      <p className="bk-hint">{c.hint}</p>
+    </form>
+  );
+}
