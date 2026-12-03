@@ -53,7 +53,7 @@
   },
   "concierge": {
     "preamble": "",
-    "heading": "Quale canzone sta cercando di raggiungerti stasera?",
+    "heading": "Ciao tu, come ti senti stasera?",
     "timeSlots": {
       "morning": "stamattina",
       "afternoon": "oggi pomeriggio",
@@ -360,7 +360,11 @@
     "storiesMeta": "Appunti dalla strada"
   },
   "book": {
-    "showsCta": "Prenota un concerto di storie",
+    "showsHeading": "Prenota un concerto di storie",
+    "showsCta": "Prenota ora",
+    "mythsText": "Antichi miti nordici, raccontati e cantati. Una persona, una chitarra e le canzoni nate dalle storie.",
+    "foxText": "Storie e canzoni dal nord, raccontate e cantate. Creato per il festival di narrazione Alden Biesen, in Belgio.",
+    "glennText": "Un concerto di storie su ciò di cui non parliamo. Raccontato e cantato in inglese, della durata di circa un'ora.",
     "eyebrow": "Prenota",
     "heading": "Prenota una serata raccontata e cantata.",
     "intro": "Per associazioni, conferenze, festival, scuole ed eventi aziendali. Una persona, una chitarra, un racconto e le sue canzoni, pensati intorno alle persone presenti nella sala.",

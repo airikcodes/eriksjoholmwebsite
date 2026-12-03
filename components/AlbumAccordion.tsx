@@ -19,7 +19,8 @@ export default function AlbumAccordion({ label, allLabel, closeLabel, groups }: 
   const [pv, setPv] = useState<number | null>(null);       // height of the first row (the collapsed preview)
   const [inView, setInView] = useState(false);              // open wall is on screen -> show the sticky close
   const [mounted, setMounted] = useState(false);
-  const [years, setYears] = useState<{ year: string; top: number }[]>([]);   // vertical year labels, level with the first cover of each year
+  const [endInView, setEndInView] = useState(false);     // the end-of-wall close button is on screen -> hide the floating pill
+  const endRef = useRef<HTMLButtonElement>(null);
   const id = useId();
   const panelId = `${id}-panel`;
   const rootRef = useRef<HTMLDivElement>(null);
@@ -34,7 +35,6 @@ export default function AlbumAccordion({ label, allLabel, closeLabel, groups }: 
       const inner = innerRef.current;
       const items = Array.from(inner.querySelectorAll<HTMLElement>("a.acc-item"));
       const ir = inner.getBoundingClientRect();
-      setYears(items.filter((el) => el.dataset.year && el.dataset.first === "1").map((el) => ({ year: el.dataset.year!, top: Math.round(el.getBoundingClientRect().top - ir.top) })));
       const row1 = items[0]?.getBoundingClientRect().top;
       const next = items.find((el) => el.getBoundingClientRect().top > (row1 ?? 0) + 4);
       if (next) {
@@ -79,9 +79,17 @@ export default function AlbumAccordion({ label, allLabel, closeLabel, groups }: 
     return () => io.disconnect();
   }, [open]);
 
+  useEffect(() => {
+    const el = endRef.current;
+    if (!open || !el) { setEndInView(false); return; }
+    const io = new IntersectionObserver(([e]) => setEndInView(e.isIntersecting), { threshold: 0 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [open]);
+
   function close() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const h = document.querySelector<HTMLElement>(".concierge-heading");
+    const h = Array.from(document.querySelectorAll<HTMLElement>(".concierge-heading")).find((x) => !x.closest(".water")) ?? null;
     setOpen(false);
     if (!h) return;
     // The question sits above the wall: only bring it back if it has scrolled out of view.
@@ -96,11 +104,6 @@ export default function AlbumAccordion({ label, allLabel, closeLabel, groups }: 
   return (
     <div className="acc" data-open={open ? "true" : "false"} ref={rootRef}>
       <div id={panelId} className="acc-wall" role="region" aria-label={label}>
-        <div className="acc-years" aria-hidden="true">
-          {years.filter((y) => open || y.top < 40).map((y) => (
-            <span key={y.year} className="acc-year" style={{ top: y.top }}>{y.year}</span>
-          ))}
-        </div>
         <div className="acc-clip" ref={clipRef} style={open ? (full ? { height: full } : undefined) : (pv ? { height: pv } : undefined)}>
           <div className="acc-inner" ref={innerRef}>
             <div className="acc-grid">
@@ -108,12 +111,21 @@ export default function AlbumAccordion({ label, allLabel, closeLabel, groups }: 
                 <Link key={e.id} href={e.href} className="acc-item" data-year={e.year} data-first={e.firstOfYear ? "1" : "0"}>
                   <img src={e.cover} alt="" width={112} height={112} loading="lazy" className="acc-cover" />
                   <span className="acc-title">{e.title}</span>
-                  {e.meta || e.year ? <span className="acc-meta">{e.meta}{e.year ? <span className="acc-yr">{e.meta ? " · " : ""}{e.year}</span> : null}</span> : null}
+                  {e.meta ? <span className="acc-meta">{e.meta}</span> : null}
+                  {e.year ? <span className="acc-meta acc-yr">{e.year}</span> : null}
                 </Link>
               ))}
             </div>
           </div>
         </div>
+        {open && (
+          <div className="acc-end-row">
+            <button type="button" className="acc-end" ref={endRef} aria-expanded={true} aria-controls={panelId} onClick={close}>
+              {closeLabel}
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </button>
+          </div>
+        )}
         {!open && (
           <button type="button" className="acc-fade" aria-label={allLabel} aria-expanded={false} aria-controls={panelId} onClick={() => setOpen(true)}>
             <span className="acc-more">
@@ -124,7 +136,7 @@ export default function AlbumAccordion({ label, allLabel, closeLabel, groups }: 
         )}
       </div>
       {mounted && open && createPortal(
-        <button type="button" className="acc-close" data-show={inView ? "true" : "false"} aria-label={closeLabel} aria-expanded={true} aria-controls={panelId} tabIndex={inView ? 0 : -1} onClick={close}>
+        <button type="button" className="acc-close" data-show={inView && !endInView ? "true" : "false"} aria-label={closeLabel} aria-expanded={true} aria-controls={panelId} tabIndex={inView && !endInView ? 0 : -1} onClick={close}>
           <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
           <span className="sr-only">{closeLabel}</span>
         </button>,

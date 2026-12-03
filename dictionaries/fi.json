@@ -53,7 +53,7 @@
   },
   "concierge": {
     "preamble": "",
-    "heading": "Mikä laulu yrittää tavoittaa sinut tänä iltana?",
+    "heading": "Hei sinä, miltä tuntuu tänä iltana?",
     "timeSlots": {
       "morning": "tänä aamuna",
       "afternoon": "tänä iltapäivänä",
@@ -360,7 +360,11 @@
     "storiesMeta": "Muistiinpanoja tien päältä"
   },
   "book": {
-    "showsCta": "Varaa tarinakonsertti",
+    "showsHeading": "Varaa tarinakonsertti",
+    "showsCta": "Varaa nyt",
+    "mythsText": "Muinaisia pohjoismaisia myyttejä, kerrottuina ja laulettuina. Yksi ihminen, yksi kitara ja tarinoista kasvaneet laulut.",
+    "foxText": "Tarinoita ja lauluja pohjoisesta, kerrottuina ja laulettuina. Tehty Alden Biesenin tarinankerrontafestivaalille Belgiassa.",
+    "glennText": "Tarinakonsertti asioista, joista emme puhu. Kerrottu ja laulettu englanniksi, kestää noin tunnin.",
     "eyebrow": "Varaa",
     "heading": "Varaa kerrottu ja laulettu ilta.",
     "intro": "Yhdistyksille, konferensseille, festivaaleille, kouluille ja yritystapahtumiin. Yksi ihminen, yksi kitara, kertomus ja sen laulut, muotoiltuna huoneen ihmisten mukaan.",

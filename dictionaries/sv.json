@@ -53,7 +53,7 @@
   },
   "concierge": {
     "preamble": "",
-    "heading": "Vilken låt försöker nå dig i kväll?",
+    "heading": "Hej du, hur känns det i kväll?",
     "timeSlots": {
       "morning": "i förmiddag",
       "afternoon": "i eftermiddag",
@@ -360,7 +360,11 @@
     "storiesMeta": "Anteckningar från vägen"
   },
   "book": {
-    "showsCta": "Boka en berättarkonsert",
+    "showsHeading": "Boka en berättarkonsert",
+    "showsCta": "Boka nu",
+    "mythsText": "Gamla nordiska myter, berättade och sjungna. En person, en gitarr och sånger som växte fram ur berättelserna.",
+    "foxText": "Sagor och sånger från norr, berättade och sjungna. Skapad för berättarfestivalen Alden Biesen i Belgien.",
+    "glennText": "En berättarkonsert om det vi inte talar om. Berättad och sjungen på engelska, ungefär en timme lång.",
     "eyebrow": "Boka",
     "heading": "Boka en berättad och sjungen kväll.",
     "intro": "För föreningar, konferenser, festivaler, skolor och företagsevent. En person, en gitarr, en berättelse och dess sånger, formade efter människorna i rummet.",

@@ -1893,28 +1893,53 @@ html[data-home] .mail-inner { max-width: var(--content-w); padding-left: var(--c
 html[data-home] .mail-inner > div { max-width: 46rem; margin-left: auto; margin-right: auto; }
 html[data-home] .home-footer { padding-left: var(--content-pad); padding-right: var(--content-pad); }
 
-/* Year labels: small vertical serif in the side margin, level with the first cover of each year. Never in the grid. */
-.acc-years { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
-.acc-year { position: absolute; left: -2.1rem; writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-cormorant), serif; font-weight: 400; font-size: 0.95rem; letter-spacing: 0.22em; color: #8A7A55; white-space: nowrap; padding-top: 4px; }
-/* Year in the caption: read by screen readers always, shown only where the side label is hidden */
-.acc-yr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@media (max-width: 640px) {
-  .acc-years { display: none; }
-  .acc-yr { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
-}
+/* End-of-wall close button: mirrors the open toggle */
+.acc-end-row { display: flex; justify-content: center; padding: 1.4rem 0 0; }
+.acc-end { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0 0.9rem; border: 0; background: transparent; cursor: pointer; font-family: var(--font-inter); font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: #6E5316; transition: color 200ms ease; }
+.acc-end svg { transition: transform 240ms ease; }
+.acc-end:hover, .acc-end:focus-visible { color: #1C1A17; }
+.acc-end:hover svg { transform: translateY(-2px); }
+.acc-end:focus-visible { outline: 2px solid #6E5316; outline-offset: 3px; border-radius: 2px; }
+/* Year sits on its own line under the credit, same style as the credit line */
+.acc-yr { margin-top: 0.1rem; }
+/* An open wall grows naturally: no full-viewport minimum, only normal bottom padding */
+html[data-home] :is(.ts-section, .rv-section):has(.acc) { min-height: 0; }
 
 /* ── Every home section gets its own screen (2026-12-03, staging). No scroll-snap; sections grow when content is taller. ──
    Content is centred in the visible area: top pad clears the header, bottom pad clears the fixed waterline band. */
+html[data-home] { --section-min: min(70svh, 34rem); }
 html[data-home] .ts-section, html[data-home] .rv-section {
-  min-height: 100vh; min-height: 100svh;
+  min-height: 82vh; min-height: var(--section-min);
   display: flex; flex-direction: column; justify-content: center;
-  padding-top: clamp(4rem, 9svh, 6rem); padding-bottom: calc(var(--water-h, 140px) + 1.5rem);
+  padding-top: clamp(3.5rem, 6svh, 5rem); padding-bottom: calc(var(--water-h, 140px) * 0.3 + 1rem);
 }
-html[data-home] .mail-section { min-height: 100vh; min-height: 100svh; }
-html[data-home] .mail-inner { padding-bottom: calc(var(--water-h, 140px) + 1.5rem); }
+html[data-home] .mail-section { min-height: 82vh; min-height: var(--section-min); }
+html[data-home] .mail-inner { padding-bottom: calc(var(--water-h, 140px) * 0.3 + 1rem); }
 
 .shows-cta { text-align: center; margin: clamp(1.8rem, 4.5svh, 3rem) 0 0; }
 .shows-cta-btn { justify-content: center; background: transparent; transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease; }
 .shows-cta-btn:hover { background: #8A6A1F; color: #FFFFFF; border-color: #8A6A1F; }
 .shows-cta-btn:focus-visible { outline: 2px solid #6E5316; outline-offset: 3px; }
+
+/* ── Trial: Erik's handwriting on the concierge heading only. To revert, delete this block. ── */
+@font-face { font-family: 'Erik Hand'; src: url(/fonts/Erik-Hand.woff2) format('woff2'), url(/fonts/Erik-Hand.ttf) format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+/* Erik Hand is unused for now: add it back by putting it first in the .home-title font stack. */
+
+.shows-h2 { text-align: center; white-space: nowrap; font-size: var(--fit-size, clamp(1.15rem, 4.2vw, 2.6rem)); line-height: 1.15; letter-spacing: 0.01em; color: #1C1A17; margin: 0 0 clamp(1.6rem, 4.5svh, 2.8rem); }
+
+/* Show captions: a few short lines, centred, even height across the three cards */
+.bk-shows .conc-fan { align-items: start; }
+.bk-shows .conc-tag { max-width: 34ch; margin: 0.9rem auto 0; text-align: center; text-wrap: balance; line-height: 1.45; min-height: 4.4em; }
+
+/* Quick mode buttons under the search field: same width as the field, one centred row */
+.conc-quick { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; max-width: 50rem; margin: 1rem auto 0; }
+.conc-quick-btn { min-height: 44px; padding: 0 1.1rem; border-radius: 999px; background: #FFFFFF; border: 1px solid rgba(110,83,22,0.4); color: #6E5316; font-family: var(--font-inter); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease; }
+.conc-quick-btn:hover { border-color: #8A6A1F; color: #1C1A17; }
+.conc-quick-btn[aria-pressed="true"] { border-color: #6E5316; background: #FCFAF6; color: #1C1A17; }
+.conc-quick-btn:focus-visible { outline: 2px solid #6E5316; outline-offset: 3px; }
+
+/* Shared title class (concierge heading + shows title): hero serif, weight 600 (loaded by next/font, no synthetic bold) */
+html[data-home] .home-title { font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif !important; font-weight: 600 !important; font-synthesis: none; letter-spacing: 0 !important; line-height: 1.1 !important; color: #1C1A17; }
+html[data-home] .shows-h2.home-title { font-size: var(--fit-size, clamp(1.3rem, 3.4vw, 3rem)); }
+
 

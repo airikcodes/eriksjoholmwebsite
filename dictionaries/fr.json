@@ -53,7 +53,7 @@
   },
   "concierge": {
     "preamble": "",
-    "heading": "Quelle chanson essaie de vous rejoindre ce soir ?",
+    "heading": "Coucou toi, comment te sens-tu ce soir ?",
     "timeSlots": {
       "morning": "ce matin",
       "afternoon": "cet après-midi",
@@ -360,7 +360,11 @@
     "storiesMeta": "Notes de la route"
   },
   "book": {
-    "showsCta": "Réserver un concert-conte",
+    "showsHeading": "Réserver un concert-conte",
+    "showsCta": "Réserver",
+    "mythsText": "Anciens mythes nordiques, racontés et chantés. Une personne, une guitare et les chansons nées des histoires.",
+    "foxText": "Contes et chansons du nord, racontés et chantés. Créé pour le festival de contes Alden Biesen, en Belgique.",
+    "glennText": "Un concert-conte sur ce dont nous ne parlons pas. Raconté et chanté en anglais, d'environ une heure.",
     "eyebrow": "Réserver",
     "heading": "Réservez une soirée racontée et chantée.",
     "intro": "Pour associations, conférences, festivals, écoles et événements d'entreprise. Une personne, une guitare, un récit et ses chansons, façonnés autour des personnes présentes dans la salle.",

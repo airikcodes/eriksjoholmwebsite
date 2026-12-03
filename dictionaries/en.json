@@ -53,7 +53,7 @@
   },
   "concierge": {
     "preamble": "",
-    "heading": "What song is trying to reach you tonight?",
+    "heading": "Hey you, how are you feeling tonight?",
     "timeSlots": {
       "morning": "this morning",
       "afternoon": "this afternoon",
@@ -360,7 +360,11 @@
     "storiesMeta": "Notes from the road"
   },
   "book": {
-    "showsCta": "Book a storytelling concert",
+    "showsHeading": "Book a storytelling concert",
+    "showsCta": "Book now",
+    "mythsText": "Old Nordic myths, retold and sung. One person, one guitar, and the songs that grew out of the stories.",
+    "foxText": "Tales and songs from the north, told and sung. Created for the Alden Biesen storytelling festival in Belgium.",
+    "glennText": "A storytelling concert about the things we don't talk about. Told and sung in English, about an hour long.",
     "eyebrow": "Book",
     "heading": "Book a told-and-sung evening.",
     "intro": "For associations, conferences, festivals, schools and company events. One person, one guitar, a telling and its songs, shaped around the people in the room.",

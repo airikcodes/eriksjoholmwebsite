@@ -15,7 +15,7 @@ const QUOTES: Quote[] = [
 export default function Reviews({ heading, glenn }: { heading: string; glenn: string }) {
   if (QUOTES.length === 0) return null;
   return (
-    <div className="ts-wrap">
+    <>
       <section id="reviews" aria-labelledby="reviews-heading" className="ts-section rv-section">
         <div className="ts-inner">
           <RevealSection>
@@ -33,6 +33,6 @@ export default function Reviews({ heading, glenn }: { heading: string; glenn: st
           </div>
         </div>
       </section>
-    </div>
+    </>
   );
 }

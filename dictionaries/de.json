@@ -53,7 +53,7 @@
   },
   "concierge": {
     "preamble": "",
-    "heading": "Welches Lied versucht dich heute Abend zu erreichen?",
+    "heading": "Hallo du, wie fühlst du dich heute Abend?",
     "timeSlots": {
       "morning": "heute Morgen",
       "afternoon": "heute Nachmittag",
@@ -360,7 +360,11 @@
     "storiesMeta": "Notizen von unterwegs"
   },
   "book": {
-    "showsCta": "Ein Erzählkonzert buchen",
+    "showsHeading": "Ein Erzählkonzert buchen",
+    "showsCta": "Jetzt buchen",
+    "mythsText": "Alte nordische Mythen, neu erzählt und gesungen. Eine Person, eine Gitarre und die Lieder, die aus den Geschichten gewachsen sind.",
+    "foxText": "Geschichten und Lieder aus dem Norden, erzählt und gesungen. Entstanden für das Erzählfestival Alden Biesen in Belgien.",
+    "glennText": "Ein Erzählkonzert über die Dinge, über die wir nicht sprechen. Erzählt und gesungen auf Englisch, etwa eine Stunde lang.",
     "eyebrow": "Buchen",
     "heading": "Einen erzählten und gesungenen Abend buchen.",
     "intro": "Für Vereine, Konferenzen, Festivals, Schulen und Firmenevents. Eine Person, eine Gitarre, eine Erzählung und ihre Lieder, zugeschnitten auf die Menschen im Raum.",

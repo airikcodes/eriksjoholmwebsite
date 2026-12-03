@@ -105,11 +105,10 @@ export default async function Home({
             </div>
           </section>
         }
+        reviews={<Reviews heading={t.reviews.heading} glenn={t.reviews.glenn} />}
         book={t.book}
       />
 
-      {/* ── Section 4: reviews (real quotes only; hidden when there are none) ── */}
-      <Reviews heading={t.reviews.heading} glenn={t.reviews.glenn} />
 
       {/* ── Section 3: the mailing list — its own full-height section ─────── */}
       <section

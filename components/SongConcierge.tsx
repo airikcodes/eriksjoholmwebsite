@@ -524,6 +524,7 @@ export default function SongConcierge({
     const ro = new ResizeObserver(fit);
     ro.observe(box);
     document.fonts?.ready.then(fit);
+    document.fonts?.load('1em "Erik Hand"').then(fit).catch(() => {});   // handwriting trial: re-fit once it has loaded
     return () => ro.disconnect();
   }, [displayHeading]);
 
@@ -665,7 +666,7 @@ export default function SongConcierge({
       )}
       <h2
         ref={headingRef}
-        className="concierge-heading font-[family-name:var(--font-cormorant)] font-light text-center"
+        className="concierge-heading home-title font-[family-name:var(--font-cormorant)] font-light text-center"
         style={{ fontSize: "clamp(1.65rem, 3.8vw, 2rem)", lineHeight: 1.65, letterSpacing: "0.02em", marginBottom: "2rem" }}
       >
         {displayHeading}
@@ -703,6 +704,11 @@ export default function SongConcierge({
           </svg>
         </button>
       </form>
+      <div className="conc-quick" role="group" aria-label={labels.slice(0, 3).join(" / ")}>
+        {chips.map((c) => (
+          <button key={c.id} type="button" className="conc-quick-btn" aria-pressed={activeChip === c.id} onClick={() => handleChip(c.id)}>{c.label}</button>
+        ))}
+      </div>
 
       {results.length > 0 && (
         <div ref={resultsRef} className="flex flex-col gap-3 concierge-results" style={{ marginTop: "2rem" }}>
