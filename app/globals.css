@@ -1748,7 +1748,13 @@ html[data-home] .mail-form form input {
   color: #F1EADF !important;
 }
 /* reflection would double the page copy over the video: keep it off the homepage */
-html[data-home] .bg-mirror { display: none !important; }
+/* Reflection on the homepage = the VIDEO only (canvas .bg-mirror, drawn by PersistentBackground), never the page copy.
+   The opaque paper-coloured .water band used to cover the bottom of the video with a flat block: on the homepage it
+   is transparent and its page-copy mirror is off, so the video fills the viewport and its flipped, faded copy
+   (.bg-mirror) sits in the bottom band. */
+html[data-home] .water { background: transparent !important; }
+html[data-home] .water-mirror { display: none !important; }
+html[data-home] .bg-mirror { display: block; }
 
 html[data-theme][data-tone][data-home] .home-footer,
 html[data-theme][data-home] .home-footer {
@@ -1786,3 +1792,4 @@ html[data-home] .rv-fig { background: transparent; border-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   .acc-region, .acc-chev, .acc-cover { transition: none !important; }
 }
+
