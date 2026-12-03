@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SongConcierge from "@/components/SongConcierge";
 import HeroLanguages from "@/components/HeroLanguages";
+import HeroWriting from "@/components/HeroWriting";
 import HomePortal from "@/components/HomePortal";
 import ToldAndSung from "@/components/ToldAndSung";
 import { getLatestRelease } from "@/lib/latest-release";
@@ -53,10 +54,8 @@ export default async function Home({
         style={{ minHeight: "100svh", zIndex: 2, position: "relative", padding: "4rem clamp(1.25rem, 5vw, 1.5rem)" }}
       >
         <div className="hero-copy">
-          <p className="hero-kicker">Storyteller &amp; songwriter · live</p>
-          <h1 className="hero-line font-[family-name:var(--font-cormorant)] font-light">
-            I tell stories and sing <em>the songs that grew out of them.</em>
-          </h1>
+          <p className="hero-kicker">Erik Sjöholm · storyteller &amp; songwriter</p>
+          <HeroWriting />
           <div className="hero-doors">
             <a href="#told-and-sung" className="ts-btn ts-btn--solid">See the shows</a>
             <a href="#book" className="ts-btn hero-btn-ghost">Book a show</a>

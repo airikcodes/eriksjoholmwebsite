@@ -1557,3 +1557,20 @@ html[data-theme="light"][data-tone="night"][data-home] .bg-slideshow { display: 
 /* The video lives in the hero only: everything after it sits on solid ground. */
 html[data-home] .library-wrap { position: relative; z-index: 2; background: var(--page-solid) !important; min-height: auto !important; padding-top: clamp(3rem, 7vw, 5.5rem); padding-bottom: clamp(3rem, 7vw, 5.5rem); }
 html[data-home] .mail-section { min-height: 70svh !important; }
+
+/* ── Hero: the text writes itself ─────────────────────────────────────── */
+.hero-writing { margin: 0 0 2rem; max-width: min(100%, 46rem); color: #fff; text-transform: uppercase; letter-spacing: 0.045em; text-shadow: 0 1px 14px rgba(0,0,0,0.55); font-weight: 400; }
+.hw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hw-line { margin: 0 0 0.9em; line-height: 1.5; }
+.hw-q { font-size: clamp(1.9rem, 4.4vw, 3.4rem); line-height: 1.12; }
+.hw-p { font-size: clamp(1.05rem, 1.9vw, 1.45rem); color: rgba(255,255,255,0.92); }
+.hw-a { font-size: clamp(2rem, 4.6vw, 3.6rem); line-height: 1.25; }
+.hw-em { color: #E8B54D; }
+.hw-w { display: inline-block; white-space: nowrap; }
+.hw-c { display: inline-block; white-space: pre; clip-path: inset(-20% 100% -20% 0); animation: hwWipe 0.24s cubic-bezier(.3,.6,.4,1) forwards; }
+@keyframes hwWipe { to { clip-path: inset(-20% -12% -20% 0); } }
+@media (prefers-reduced-motion: reduce) { .hw-c { animation: none; clip-path: none; } }
+.hero-doors { opacity: 0; animation: hwFade 0.8s ease 1.2s forwards; }
+@keyframes hwFade { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hero-doors { opacity: 1; animation: none; } }
+
