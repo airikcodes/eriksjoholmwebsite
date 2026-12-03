@@ -1870,8 +1870,6 @@ html[data-home] .home-footer, html[data-home] .home-footer a, html[data-home] .h
 
 
 /* Imagery first, words under it (Erik, 2026-12-03): shows cards then their heading; covers strip above the concierge heading */
-.bk-shows-head { margin-top: clamp(2rem, 5vw, 3.2rem); }
-.bk-shows .bk-shows-head .ts-lede { margin-bottom: 0; }
 .conc-main > .acc { margin-top: 0; margin-bottom: 0.4rem; }
 html[data-home] .conc-main > .acc + div { max-width: 100% !important; padding-top: clamp(2rem, 6svh, 3.5rem) !important; padding-bottom: 0 !important; }
 
