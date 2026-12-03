@@ -15,7 +15,7 @@ export type BookCopy = {
 };
 
 const TO = "erik@eriksjoholm.com";
-const PIECES = ["GLENN", "Fox Fire", "Myths Unplugged", "Freedombird", "The Donkey's Jaw", "The Whistler of Dreams", "Only You", "A Touch of Luck"];
+const PIECES = ["GLENN", "The Donkey's Jaw", "Freedombird", "Fox Fire", "Myths Unplugged", "The Whistler of Dreams", "Only You", "A Touch of Luck"];
 const PICK_EVENT = "book:pick"; // fired by the show cards (ShowWindow)
 
 // No mail server is set up for this site, so the enquiry opens the visitor's own

@@ -11,10 +11,10 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 // duotone/photo crops with the title and name as live text on the card.
 const shows = [
   { id: "glenn", title: "GLENN", src: "/images/shows/show-glenn.jpg", baked: true },
+  { id: "donkey", title: "The Donkey's Jaw", src: "/images/shows/show-donkey-duo.jpg", baked: false },
+  { id: "freedombird", title: "Freedombird", src: "/images/shows/show-freedombird.jpg", baked: false },
   { id: "fox", title: "Fox Fire", src: "/images/shows/show-fox.jpg", baked: true },
   { id: "myths", title: "Myths Unplugged", src: "/images/shows/show-myths.jpg", baked: true },
-  { id: "freedombird", title: "Freedombird", src: "/images/shows/show-freedombird.jpg", baked: false },
-  { id: "donkey", title: "The Donkey's Jaw", src: "/images/shows/show-donkey-duo.jpg", baked: false },
   { id: "whistler", title: "The Whistler of Dreams", src: "/images/shows/show-whistler-photo.jpg", baked: false },
   { id: "onlyyou", title: "Only You", src: "/images/shows/show-onlyyou.jpg", baked: false },
   { id: "luck", title: "A Touch of Luck", src: "/images/shows/show-luck.jpg", baked: false },
