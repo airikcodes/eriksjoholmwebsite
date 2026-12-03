@@ -45,6 +45,9 @@
   "reviews": {
     "heading": "Was sie sagen."
   },
+  "releasedMusic": {
+    "toggle": "Veröffentlichte Musik"
+  },
   "concierge": {
     "preamble": "",
     "heading": "Welches Lied versucht dich heute Abend zu erreichen?",

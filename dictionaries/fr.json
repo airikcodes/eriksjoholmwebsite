@@ -45,6 +45,9 @@
   "reviews": {
     "heading": "Ce qu'ils en disent."
   },
+  "releasedMusic": {
+    "toggle": "Musique sortie"
+  },
   "concierge": {
     "preamble": "",
     "heading": "Quelle chanson essaie de vous rejoindre ce soir ?",

@@ -7,6 +7,8 @@ import HeroName from "@/components/HeroName";
 import HomePortal from "@/components/HomePortal";
 import ToldAndSung from "@/components/ToldAndSung";
 import Reviews from "@/components/Reviews";
+import AlbumAccordion, { type AccEntry, type AccGroup } from "@/components/AlbumAccordion";
+import { buildLibrary, groupEntries } from "@/lib/library";
 import { getLatestRelease } from "@/lib/latest-release";
 import RevealSection from "@/components/RevealSection";
 import BeehiivForm from "@/components/BeehiivForm";
@@ -44,6 +46,19 @@ export default async function Home({
   if (!hasLocale(locale)) notFound();
   const t = await getDictionary(locale);
   const notes = await getNotes();
+
+  // Released covers for the accordion: same data and grouping as /works, released albums, EPs and singles with a cover.
+  const released = buildLibrary(notes, {
+    concertTitle: t.home.portal.titles.concert, concertMeta: t.library.concertMeta,
+    storiesTitle: t.home.portal.titles.stories, storiesMeta: t.library.storiesMeta,
+  }).filter((e) => e.cover && !e.ongoing && !e.upcoming && (e.kind === "album" || e.kind === "ep" || e.kind === "single"));
+  const toAcc = (e: (typeof released)[number]): AccEntry => ({ id: e.id, title: e.title, meta: e.meta, cover: e.cover!, href: e.href });
+  const accGroups: AccGroup[] = groupEntries(released).map((g) => ({
+    key: g.key, label: g.year ? String(g.year) : t.library.undated, entries: g.entries.map(toAcc),
+  }));
+  const flat = accGroups.flatMap((g) => g.entries);
+  const preferred = ["for-att-do-maste-vi-leva", "stanna", "lycka"].map((slug) => flat.find((e) => e.href === `/works/${slug}`)).filter(Boolean) as AccEntry[];
+  const accRecent = [...preferred, ...flat.filter((e) => !preferred.includes(e))].slice(0, 6);
 
   return (
     <>
@@ -90,6 +105,7 @@ export default async function Home({
               <p style={{ textAlign: "center", marginTop: "2.2rem" }}>
                 <Link href="/works" className="ts-btn">All songs and albums</Link>
               </p>
+              <AlbumAccordion label={t.releasedMusic.toggle} recent={accRecent} groups={accGroups} />
               </div>
             </div>
           </section>

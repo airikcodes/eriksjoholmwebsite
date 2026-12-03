@@ -45,6 +45,9 @@
   "reviews": {
     "heading": "Mitä he sanovat."
   },
+  "releasedMusic": {
+    "toggle": "Julkaistu musiikki"
+  },
   "concierge": {
     "preamble": "",
     "heading": "Mikä laulu yrittää tavoittaa sinut tänä iltana?",

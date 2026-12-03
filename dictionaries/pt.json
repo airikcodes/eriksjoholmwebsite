@@ -45,6 +45,9 @@
   "reviews": {
     "heading": "O que dizem."
   },
+  "releasedMusic": {
+    "toggle": "Música lançada"
+  },
   "concierge": {
     "preamble": "",
     "heading": "Que canção está tentando chegar até você esta noite?",

@@ -1757,3 +1757,31 @@ html[data-theme][data-home] .home-footer {
 }
 html[data-home] .rv-fig { background: transparent; border-color: transparent; }
 
+
+/* ── Album accordion under "All songs and albums" (2026-12-03, staging) ───────────────────────────── */
+.acc { margin-top: 2.2rem; text-align: center; }
+.acc-region { display: grid; transition: grid-template-rows 520ms cubic-bezier(.22,.8,.3,1), opacity 380ms ease; }
+.acc-region > .acc-inner { overflow: hidden; min-height: 0; }
+.acc-region--preview { grid-template-rows: 1fr; opacity: 1; }
+.acc-region--full { grid-template-rows: 0fr; opacity: 0; }
+.acc[data-open="true"] .acc-region--preview { grid-template-rows: 0fr; opacity: 0; }
+.acc[data-open="true"] .acc-region--full { grid-template-rows: 1fr; opacity: 1; }
+.acc-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; padding: 4px 0 1.1rem; }
+.acc-item { display: block; color: #F1EADF; text-decoration: none; }
+.acc-cover { display: block; border-radius: 2px; background: rgba(255,255,255,0.08); object-fit: cover; box-shadow: 0 2px 14px rgba(0,0,0,0.5); transition: transform 220ms ease; }
+.acc-item--sm .acc-cover { width: clamp(52px, 13vw, 72px); height: clamp(52px, 13vw, 72px); }
+.acc-item--lg .acc-cover { width: 100%; height: auto; aspect-ratio: 1; }
+.acc-item:hover .acc-cover, .acc-item:focus-visible .acc-cover { transform: translateY(-2px); }
+.acc-item:focus-visible, .acc-toggle:focus-visible { outline: 2px solid #E8B54D; outline-offset: 3px; }
+.acc-group { padding: 0.4rem 0 1.4rem; }
+.acc-group-h { font-size: clamp(1.5rem, 4vw, 2rem); color: #F1EADF; margin: 0.6rem 0 1rem; text-align: center; }
+.acc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 1.1rem 0.9rem; max-width: 40rem; margin: 0 auto; padding: 4px; }
+.acc-title { display: block; margin-top: 0.5rem; font-size: 0.8rem; line-height: 1.35; color: #F1EADF; text-align: center; }
+.acc-meta { display: block; margin-top: 0.15rem; font-size: 0.68rem; letter-spacing: 0.06em; color: #D3CBC0; }
+.acc-toggle { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.4rem 0.9rem; background: transparent; border: 0; color: #E8B54D; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; }
+.acc-toggle:hover { color: #F2C766; }
+.acc-chev { transition: transform 360ms ease; }
+.acc[data-open="true"] .acc-chev { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .acc-region, .acc-chev, .acc-cover { transition: none !important; }
+}

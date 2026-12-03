@@ -45,6 +45,9 @@
   "reviews": {
     "heading": "Vad de säger."
   },
+  "releasedMusic": {
+    "toggle": "Utgiven musik"
+  },
   "concierge": {
     "preamble": "",
     "heading": "Vilken låt försöker nå dig i kväll?",
