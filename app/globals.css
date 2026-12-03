@@ -2203,3 +2203,21 @@ html[data-home] .contact-photo--snow img { -webkit-mask-image: none; mask-image:
 @media (max-width: 640px) { html[data-home] .contact-photo--snow { overflow: hidden; } html[data-home] .contact-photo--snow img { width: 190%; max-width: none; margin-left: -45%; height: 15rem; object-position: 50% 52%; } }
 /* sn6 1796339496 */
 /* sn7 1796339529 */
+
+/* paraglider variant: white sky multiplied into the paper, blue haze fades out at the bottom into the paper */
+html[data-home] .contact-photo--sky img { height: clamp(22rem, 39vw, 37.5rem); object-fit: cover; object-position: 50% 0; mix-blend-mode: multiply; filter: none !important; -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 70%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0, #000 70%, transparent 100%); }
+html[data-theme="light"][data-tone="night"][data-home] .contact-photo--sky img { filter: none !important; }
+@media (max-width: 640px) { html[data-home] .contact-photo--sky { overflow: hidden; } html[data-home] .contact-photo--sky img { width: 150%; max-width: none; margin-left: -25%; height: auto; } }
+/* sk1 1796339704 */
+/* sk2 1796339739 */
+
+/* transparent paraglider cut-out: sits on the paper as is, no blend, no fade, no night dimming */
+html[data-home] .contact-photo--cut img { width: auto; max-width: min(100%, 90vw); height: clamp(20rem, 40vw, 35rem); object-fit: contain; margin-left: auto; margin-right: auto; mix-blend-mode: normal; filter: none !important; -webkit-mask-image: none; mask-image: none; }
+html[data-theme="light"][data-tone="night"][data-home] .contact-photo--cut img { filter: none !important; }
+@media (max-width: 640px) { html[data-home] .contact-photo--cut img { width: 88vw; height: auto; max-width: none; } }
+/* ct1 1796339798 */
+.contact-photo--cut { padding-bottom: clamp(1.5rem, 4vw, 3rem) !important; }
+/* ct2 1796339801 */
+/* ct3 1796339840 */
+
+/* ct4 1796339883 */

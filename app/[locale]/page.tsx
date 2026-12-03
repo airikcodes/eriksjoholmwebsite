@@ -117,9 +117,9 @@ export default async function Home({
 
 
       {/* Contact photo: sits directly above the closing mailing-list block */}
-      <div className="contact-photo contact-photo--snow">
-        {/* Swap back: <Image src="/images/contact/erik-clapping.webp" alt="Erik Sjøholm smiling and clapping, holding a classical guitar" width={1600} height={1289} sizes="(min-width: 1000px) 960px, 100vw" loading="lazy" unoptimized /> (and drop the contact-photo--snow class on the wrapper) */}
-        <Image src="/images/contact/snow-figure-blend.webp" alt="A lone hiker on a snow field" width={2000} height={1464} sizes="(min-width: 1000px) 960px, 100vw" loading="lazy" />
+      <div className="contact-photo contact-photo--cut">
+        {/* Swap back: clapping = <Image src="/images/contact/erik-clapping.webp" alt="Erik Sjøholm smiling and clapping, holding a classical guitar" width={1600} height={1289} sizes="(min-width: 1000px) 960px, 100vw" loading="lazy" unoptimized /> (class contact-photo only); snow = <Image src="/images/contact/snow-figure-blend.webp" alt="A lone hiker on a snow field" width={2000} height={1464} sizes="(min-width: 1000px) 960px, 100vw" loading="lazy" /> (class contact-photo--snow); haze paraglider = <Image src="/images/contact/paraglider-sky-blend.webp" alt="A paraglider above the mountains" width={2000} height={1493} sizes="(min-width: 1000px) 960px, 100vw" loading="lazy" /> (class contact-photo--sky). Their CSS is still in globals.css. */}
+        <Image src="/images/contact/paraglider-cut-web.webp" alt="A paraglider above the mountains" width={1100} height={1190} sizes="(min-width: 640px) 560px, 90vw" loading="lazy" unoptimized />
       </div>
 
       {/* ── Section 3: the mailing list — its own full-height section ─────── */}
