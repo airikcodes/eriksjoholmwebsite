@@ -8,7 +8,7 @@ import ShowsCta from "@/components/ShowsCta";
 // Home sections after the hero: 2 · the concierge (passed in as `listen`), 3 · Book.
 // Book mirrors the v4 mock-up (eyebrow, headline, lede, audience chips; enquiry form on the right).
 
-export type BookDict = BookCopy & { showsHeading: string; donkeyText: string; whistlerText: string; onlyYouText: string; freedombirdText: string; luckText: string; glennText: string; showsCta: string; eyebrow: string; heading: string; intro: string; chips: string[] };
+export type BookDict = BookCopy & { showsHeading: string; showsAll: string; showsLess: string; donkeyText: string; whistlerText: string; onlyYouText: string; freedombirdText: string; luckText: string; glennText: string; showsCta: string; eyebrow: string; heading: string; intro: string; chips: string[] };
 
 export default function ToldAndSung({ listen, quote, book }: { listen?: ReactNode; quote?: { quote: string; name: string; place: string }; book: BookDict }) {
   return (
@@ -26,7 +26,7 @@ export default function ToldAndSung({ listen, quote, book }: { listen?: ReactNod
       <section id="shows" aria-labelledby="shows-heading" className="ts-section ts-shows">
         <div className="ts-inner bk-shows">
           <FitH2 id="shows-heading" className="shows-h2 home-title font-[family-name:var(--font-cormorant)] font-light">{book.showsHeading}</FitH2>
-          <ShowWindow quote={quote} texts={{ donkey: book.donkeyText, whistler: book.whistlerText, onlyyou: book.onlyYouText, freedombird: book.freedombirdText, luck: book.luckText, glenn: book.glennText }} />
+          <ShowWindow allLabel={book.showsAll} lessLabel={book.showsLess} quote={quote} texts={{ donkey: book.donkeyText, whistler: book.whistlerText, onlyyou: book.onlyYouText, freedombird: book.freedombirdText, luck: book.luckText, glenn: book.glennText }} />
           <ShowsCta label={book.showsCta} />
         </div>
       </section>

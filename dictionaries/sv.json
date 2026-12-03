@@ -360,7 +360,9 @@
     "storiesMeta": "Anteckningar från vägen"
   },
   "book": {
-    "showsHeading": "Boka en berättarkonsert",
+    "showsHeading": "Vad vill du uppleva?",
+    "showsAll": "Alla liveupplevelser",
+    "showsLess": "Visa mindre",
     "showsCta": "Boka nu",
     "mythsText": "Gamla nordiska myter, berättade och sjungna. En person, en gitarr och sånger som växte fram ur berättelserna.",
     "foxText": "Sagor och sånger från norr, berättade och sjungna. Skapad för berättarfestivalen Alden Biesen i Belgien.",

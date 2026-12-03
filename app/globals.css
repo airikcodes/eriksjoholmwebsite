@@ -1983,8 +1983,27 @@ html[data-home][data-home][data-home] .ridge img { display: block; width: 100%; 
 /* Concierge section starts clearly below the ridge's solid foot */
 html[data-home] #listen.ts-section { padding-top: clamp(4.5rem, 8svh, 7rem); }
 
+/* Shows: collapsed first row + peek, toggle below */
+.sw-wall { position: relative; margin-top: -14px; }
+.sw-inner { padding-top: 14px; }
+.sw-clip { transition: height 560ms cubic-bezier(.22,.8,.3,1); }
+.conc-window[data-open="false"] .sw-clip[style] { overflow: hidden; }
+.sw-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 130px; pointer-events: none; background: linear-gradient(to bottom, rgba(252,250,246,0) 0%, rgba(252,250,246,0.75) 50%, #FCFAF6 92%); }
+.sw-toggle-row { display: flex; justify-content: center; margin-top: 1.5rem; }
+.sw-toggle { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 0.9rem; border: 0; background: transparent; cursor: pointer; font-family: var(--font-inter); font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: #6E5316; transition: color 200ms ease; }
+.sw-toggle:hover, .sw-toggle:focus-visible { color: #1C1A17; }
+.sw-toggle:focus-visible { outline: 2px solid #6E5316; outline-offset: 3px; border-radius: 2px; }
+.sw-toggle svg { transition: transform 240ms ease; }
+@media (prefers-reduced-motion: reduce) { .sw-clip { transition: none; } }
+@media (max-width: 640px) { .sw-wall { margin-top: 0; } .sw-inner { padding-top: 0; } }
 
 
+/* Ridge never touches the hero copy at rest: the hero grows by the part of the ridge that would otherwise reach the tagline (+4rem air); the copy stays where it was relative to the fold. Scrolling still lets the ridge rise over it. */
+html[data-home] { --ridge-extra: max(0px, calc(var(--ridge-h) * 0.92 - var(--water-h) - var(--hero-gap) + 4rem)); }
+html[data-theme][data-home][data-home] .hero-section { min-height: calc(100svh + var(--ridge-extra)) !important; }
+html[data-home] .hero-copy-pos { bottom: calc(var(--water-h) + var(--hero-gap) + var(--ridge-extra)); }
+/* r2 */
+/* r3 */
+/* r4 */
 
-
-
+/* r5 1796331527 */

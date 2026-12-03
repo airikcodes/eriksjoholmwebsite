@@ -360,7 +360,9 @@
     "storiesMeta": "Notas del camino"
   },
   "book": {
-    "showsHeading": "Reservar un concierto de cuentos",
+    "showsHeading": "¿Qué quieres vivir?",
+    "showsAll": "Todas las experiencias en directo",
+    "showsLess": "Mostrar menos",
     "showsCta": "Reservar",
     "mythsText": "Antiguos mitos nórdicos, contados y cantados. Una persona, una guitarra y las canciones nacidas de las historias.",
     "foxText": "Cuentos y canciones del norte, contados y cantados. Creado para el festival de narración Alden Biesen, en Bélgica.",

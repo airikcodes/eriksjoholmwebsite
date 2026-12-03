@@ -360,7 +360,9 @@
     "storiesMeta": "Notes de la route"
   },
   "book": {
-    "showsHeading": "Réserver un concert-conte",
+    "showsHeading": "Qu'aimerais-tu vivre ?",
+    "showsAll": "Toutes les expériences live",
+    "showsLess": "Voir moins",
     "showsCta": "Réserver",
     "mythsText": "Anciens mythes nordiques, racontés et chantés. Une personne, une guitare et les chansons nées des histoires.",
     "foxText": "Contes et chansons du nord, racontés et chantés. Créé pour le festival de contes Alden Biesen, en Belgique.",

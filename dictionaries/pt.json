@@ -360,7 +360,9 @@
     "storiesMeta": "Notas da estrada"
   },
   "book": {
-    "showsHeading": "Reservar um concerto de histórias",
+    "showsHeading": "O que queres viver?",
+    "showsAll": "Todas as experiências ao vivo",
+    "showsLess": "Mostrar menos",
     "showsCta": "Reservar agora",
     "mythsText": "Antigos mitos nórdicos, recontados e cantados. Uma pessoa, uma guitarra e as canções que nasceram das histórias.",
     "foxText": "Histórias e canções do norte, contadas e cantadas. Criado para o festival de contadores de histórias Alden Biesen, na Bélgica.",

@@ -360,7 +360,9 @@
     "storiesMeta": "Notes from the road"
   },
   "book": {
-    "showsHeading": "Book a storytelling concert",
+    "showsHeading": "What do you want to experience?",
+    "showsAll": "All live experiences",
+    "showsLess": "Show less",
     "showsCta": "Book now",
     "mythsText": "Old Nordic myths, retold and sung. One person, one guitar, and the songs that grew out of the stories.",
     "foxText": "Tales and songs from the north, told and sung. Created for the Alden Biesen storytelling festival in Belgium.",
