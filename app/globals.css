@@ -1958,7 +1958,7 @@ html[data-home] {
   --lift-radius: 24px;
   --hero-parallax: 0.5;
 }
-html[data-home] .ts-wrap { border-radius: var(--lift-radius) var(--lift-radius) 0 0; box-shadow: var(--lift-shadow); }
+html[data-home] .ts-wrap { border-radius: 0; box-shadow: none; }
 html[data-home] .hero-section::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: #000; opacity: 0; }
 @keyframes hero-sink { to { transform: translateY(calc(var(--hero-parallax, 0.5) * 100svh)) scale(0.96); opacity: 0.35; } }
 @keyframes hero-dim { to { opacity: 0.45; } }
@@ -1973,4 +1973,10 @@ html[data-home] .hero-section::after { content: ""; position: absolute; inset: 0
 .conc-quote { margin: 1rem auto 0; max-width: 38ch; text-align: center; }
 .conc-quote blockquote { margin: 0; font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 0.95rem; line-height: 1.4; color: var(--accent-ink, #8A6A1F); }
 .conc-quote figcaption { margin-top: 0.45rem; font-family: var(--font-inter); font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: #6E5316; }
+
+/* ── Mountain ridge edge (replaces the straight lifted-sheet edge) ──
+   Sits on top of the white layer, behind its content (z-index -1 inside .ts-wrap). Tune: --ridge-h (height), --ridge-in (share that sinks into the page), --ridge-shadow. */
+html[data-home] { --ridge-h: clamp(200px, 28vw, 420px); --ridge-in: 36%; --ridge-shadow: drop-shadow(0 -14px 20px rgba(0,0,0,0.38)) drop-shadow(0 -2px 3px rgba(0,0,0,0.35)); }
+html[data-home] .ridge { position: absolute; left: 0; right: 0; bottom: 100%; height: var(--ridge-h); z-index: -1; pointer-events: none; transform: translateY(var(--ridge-in)); clip-path: inset(-140px 0 0 0); }
+html[data-home] .ridge img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 0; filter: var(--ridge-shadow); }
 
