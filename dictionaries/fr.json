@@ -53,6 +53,14 @@
   },
   "concierge": {
     "preamble": "",
+    "title": "Chansons et histoires",
+    "tabSongs": "Chansons",
+    "tabStories": "Histoires",
+    "tabsLabel": "Chansons ou histoires",
+    "storyPrompt": "Salut, tu as envie de quelle histoire ce soir ?",
+    "storyChips": {"surprise": "Surprends-moi", "english": "En anglais", "families": "En famille"},
+    "storyNoMatch": "Pas de correspondance exacte, voici toutes les histoires.",
+    "storyShowAll": "Voir toutes les histoires",
     "heading": "Salut, tu as envie de quoi ce soir ?",
     "timeSlots": {
       "morning": "ce matin",

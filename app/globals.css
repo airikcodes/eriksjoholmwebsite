@@ -1850,7 +1850,7 @@ html[data-home] .home-footer, html[data-home] .home-footer a, html[data-home] .h
 
 
 /* Imagery first, words under it (Erik, 2026-12-03): shows cards then their heading; covers strip above the concierge heading */
-.conc-main > .acc { margin-top: clamp(1.8rem, 4.5svh, 2.8rem); margin-bottom: 0.4rem; }
+.ss-panel > .acc { margin-top: clamp(1.8rem, 4.5svh, 2.8rem); margin-bottom: 0.4rem; }
 html[data-home] .conc-main > div:first-child { padding-top: clamp(2rem, 6svh, 3.5rem) !important; }
 
 
@@ -1985,7 +1985,7 @@ html[data-home] .hero-copy-pos { bottom: calc(var(--water-h) + var(--hero-gap) +
 html[data-home] .conc-main > div:first-child { padding-top: clamp(0.75rem, 2.5svh, 1.75rem) !important; padding-bottom: 0.25rem !important; }
 html[data-home] .concierge-heading { margin-bottom: 2.5rem !important; }
 html[data-home] .conc-quick { margin-top: 1.5rem; }
-html[data-home] .conc-main > .acc { margin-top: clamp(4rem, 8svh, 5rem); margin-bottom: 0; }
+html[data-home] .ss-panel > .acc { margin-top: clamp(4rem, 8svh, 5rem); margin-bottom: 0; }
 html[data-home] #listen.ts-section { padding-bottom: clamp(2.5rem, 6svh, 4rem); }
 .acc-grid { gap: 2.75rem 1.4rem; }
 .acc-title { margin-top: 0.7rem; line-height: 1.4; text-wrap: balance; }
@@ -2030,7 +2030,7 @@ html[data-home] .ts-shows { min-height: 0; padding-top: clamp(3rem, 7svh, 5rem);
 /* ── One shared column (2026-12-03, staging): the concierge search field sets the width (--col-w = 50rem, same as .concierge-form).
    Cover wall, show cards, booking and mailing list run on that column; the ice band stays full bleed. ── */
 html[data-home] { --col-w: 50rem; }
-html[data-home] .conc-main > .acc { max-width: var(--col-w); margin-left: auto; margin-right: auto; }
+html[data-home] .ss-panel > .acc { max-width: var(--col-w); margin-left: auto; margin-right: auto; }
 html[data-home] .bk-shows { max-width: var(--col-w); margin-left: auto; margin-right: auto; }
 html[data-home] .ts-book-inner { max-width: var(--col-w); }
 html[data-home] .ts-book .ts-lede, html[data-home] .ts-book .ts-h2--sub { max-width: none; }
@@ -2085,3 +2085,35 @@ html[data-theme][data-home] .mail-inner .body-copy { max-width: none; }
 /* f1 1796334016 */
 
 /* o1 1796334070 */
+
+/* ty1 1796334236 */
+/* the typed greeting must fit the field on phones: scale it with the width, never clip */
+@media (max-width: 640px) { .concierge-ph { left: 1.25rem; max-width: calc(100% - 4rem); font-size: clamp(0.62rem, 2.85vw, 0.95rem); } }
+
+/* ty2 1796334287 */
+
+/* ── Songs and Stories: one section, segmented toggle, shared concierge, two panels ── */
+html[data-home] .concierge-heading { margin-bottom: 1.25rem !important; }
+.ss-tabs { display: flex; width: fit-content; margin: 0 auto 2.25rem; padding: 3px; border: 1px solid rgba(110,83,22,0.4); border-radius: 999px; background: #FFFFFF; }
+.ss-tab { min-height: 44px; min-width: 7.5rem; padding: 0 1.6rem; border: 0; border-radius: 999px; background: transparent; cursor: pointer; font-family: var(--font-inter); font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: #6E5316; transition: background-color 200ms ease, color 200ms ease; }
+.ss-tab:hover { color: #1C1A17; }
+.ss-tab[aria-selected="true"] { background: #6E5316; color: #FFFFFF; }
+.ss-tab:focus-visible { outline: 2px solid #6E5316; outline-offset: 3px; }
+.ss-panels { min-height: 44rem; }
+.ss-panel { width: 100%; margin-top: clamp(3rem, 6svh, 4.5rem); }
+.ss-panel[hidden] { display: none; }
+.ss-panel > .acc { margin-top: 0 !important; }
+.ss-panel:not([hidden]) { animation: ss-in 220ms ease both; }
+@keyframes ss-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ss-panel:not([hidden]) { animation: none; } }
+.ss-status { text-align: center; min-height: 0; }
+.ss-status:not(:empty) { margin: 0 0 1.5rem; }
+.ss-status p { margin: 0 0 0.6rem; font-family: var(--font-inter); font-size: 0.85rem; color: var(--color-ink-meta); }
+.ss-reset { min-height: 44px; padding: 0 0.9rem; border: 0; background: transparent; cursor: pointer; font-family: var(--font-inter); font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: #6E5316; }
+.ss-reset:hover, .ss-reset:focus-visible { color: #1C1A17; }
+.ss-reset:focus-visible { outline: 2px solid #6E5316; outline-offset: 3px; border-radius: 2px; }
+@media (max-width: 640px) { .ss-tab { min-width: 6.5rem; padding: 0 1.1rem; } .ss-panels { min-height: 41rem; } }
+
+/* ss1 1796334518 */
+/* ss2 1796334673 */
+/* ss3 1796334779 */

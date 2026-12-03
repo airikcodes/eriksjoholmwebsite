@@ -53,6 +53,14 @@
   },
   "concierge": {
     "preamble": "",
+    "title": "Músicas e histórias",
+    "tabSongs": "Músicas",
+    "tabStories": "Histórias",
+    "tabsLabel": "Músicas ou histórias",
+    "storyPrompt": "Olá, que história te apetece esta noite?",
+    "storyChips": {"surprise": "Surpreende-me", "english": "Em inglês", "families": "Para famílias"},
+    "storyNoMatch": "Sem correspondência exata, aqui estão todas as histórias.",
+    "storyShowAll": "Mostrar todas as histórias",
     "heading": "Olá, o que te apetece esta noite?",
     "timeSlots": {
       "morning": "esta manhã",

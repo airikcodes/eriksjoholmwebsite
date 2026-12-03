@@ -53,6 +53,14 @@
   },
   "concierge": {
     "preamble": "",
+    "title": "Songs und Geschichten",
+    "tabSongs": "Songs",
+    "tabStories": "Geschichten",
+    "tabsLabel": "Songs oder Geschichten",
+    "storyPrompt": "Hey, auf welche Geschichte hast du heute Abend Lust?",
+    "storyChips": {"surprise": "Überrasch mich", "english": "Auf Englisch", "families": "Für Familien"},
+    "storyNoMatch": "Kein genauer Treffer, hier sind alle Geschichten.",
+    "storyShowAll": "Alle Geschichten zeigen",
     "heading": "Hey, worauf hast du heute Abend Lust?",
     "timeSlots": {
       "morning": "heute Morgen",

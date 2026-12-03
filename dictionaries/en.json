@@ -53,6 +53,14 @@
   },
   "concierge": {
     "preamble": "",
+    "title": "Songs and Stories",
+    "tabSongs": "Songs",
+    "tabStories": "Stories",
+    "tabsLabel": "Songs or stories",
+    "storyPrompt": "Hey, what story are you in the mood for tonight?",
+    "storyChips": {"surprise": "Surprise me", "english": "In English", "families": "For families"},
+    "storyNoMatch": "No exact match, here are all the stories.",
+    "storyShowAll": "Show all stories",
     "heading": "Hey, what are you in the mood for tonight?",
     "timeSlots": {
       "morning": "this morning",

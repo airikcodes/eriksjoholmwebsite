@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import RevealSection from "@/components/RevealSection";
 import BookingForm, { type BookCopy } from "@/components/BookingForm";
-import ShowWindow from "@/components/ShowWindow";
 import IceVideo from "@/components/IceVideo";
 
 // Home sections after the hero: 2 · the concierge (passed in as `listen`), 3 · Book.
@@ -9,7 +8,7 @@ import IceVideo from "@/components/IceVideo";
 
 export type BookDict = BookCopy & { showsHeading: string; showsAll: string; showsLess: string; donkeyText: string; whistlerText: string; onlyYouText: string; freedombirdText: string; luckText: string; glennText: string; eyebrow: string; heading: string; intro: string; chips: string[] };
 
-export default function ToldAndSung({ listen, quote, book }: { listen?: ReactNode; quote?: { quote: string; name: string; place: string }; book: BookDict }) {
+export default function ToldAndSung({ listen, book }: { listen?: ReactNode; book: BookDict }) {
   return (
     <div className="ts-wrap">
       {/* Mountain ridge: sky cut out, so the hero shows through and the peaks form the edge; its foot fades into the page paper. Decorative. */}
@@ -22,13 +21,6 @@ export default function ToldAndSung({ listen, quote, book }: { listen?: ReactNod
       {/* Ice-floe film band: decorative, between the concierge and the shows */}
       <IceVideo heading={book.showsHeading} />
 
-      {/* Section 3: Book */}
-      {/* Section 3: the three shows (own screen) */}
-      <section id="shows" aria-labelledby="shows-heading" className="ts-section ts-shows">
-        <div className="ts-inner bk-shows">
-          <ShowWindow allLabel={book.showsAll} lessLabel={book.showsLess} quote={quote} texts={{ glenn: book.glennText, fox: book.foxText, myths: book.mythsText, donkey: book.donkeyText, whistler: book.whistlerText, onlyyou: book.onlyYouText, freedombird: book.freedombirdText, luck: book.luckText }} />
-        </div>
-      </section>
       {/* Section 4: Book (own screen). Picking a card above preselects it in the form. */}
       <section id="book" aria-labelledby="ts-book-heading" className="ts-section ts-book">
         <div className="ts-inner ts-book-inner">

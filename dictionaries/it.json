@@ -53,6 +53,14 @@
   },
   "concierge": {
     "preamble": "",
+    "title": "Canzoni e storie",
+    "tabSongs": "Canzoni",
+    "tabStories": "Storie",
+    "tabsLabel": "Canzoni o storie",
+    "storyPrompt": "Ehi, che storia ti va stasera?",
+    "storyChips": {"surprise": "Sorprendimi", "english": "In inglese", "families": "Per famiglie"},
+    "storyNoMatch": "Nessuna corrispondenza esatta, ecco tutte le storie.",
+    "storyShowAll": "Mostra tutte le storie",
     "heading": "Ehi, che cosa ti va stasera?",
     "timeSlots": {
       "morning": "stamattina",

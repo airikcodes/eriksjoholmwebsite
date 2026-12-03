@@ -53,6 +53,14 @@
   },
   "concierge": {
     "preamble": "",
+    "title": "Låtar och berättelser",
+    "tabSongs": "Låtar",
+    "tabStories": "Berättelser",
+    "tabsLabel": "Låtar eller berättelser",
+    "storyPrompt": "Hej, vilken berättelse har du lust att höra i kväll?",
+    "storyChips": {"surprise": "Överraska mig", "english": "På engelska", "families": "För familjer"},
+    "storyNoMatch": "Ingen exakt träff, här är alla berättelser.",
+    "storyShowAll": "Visa alla berättelser",
     "heading": "Hej, vad har du lust att höra i kväll?",
     "timeSlots": {
       "morning": "i förmiddag",

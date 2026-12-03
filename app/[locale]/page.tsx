@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import SongConcierge from "@/components/SongConcierge";
+import SongsStories from "@/components/SongsStories";
 import HeroLanguages from "@/components/HeroLanguages";
 import HeroName from "@/components/HeroName";
 import HomePortal from "@/components/HomePortal";
 import ToldAndSung from "@/components/ToldAndSung";
 import { FEATURED_QUOTE } from "@/components/Reviews";
-import AlbumAccordion, { type AccEntry, type AccGroup } from "@/components/AlbumAccordion";
+import { type AccEntry, type AccGroup } from "@/components/AlbumAccordion";
 import { buildLibrary, groupEntries } from "@/lib/library";
 import { getLatestRelease } from "@/lib/latest-release";
 import RevealSection from "@/components/RevealSection";
@@ -81,31 +81,36 @@ export default async function Home({
       {/* ── Told and sung: pieces, proof, booking (from the 2026-12-02 mock-up v4) ── */}
       <ToldAndSung
         listen={
-          <section id="listen" aria-label="Listen" className="ts-section">
-            <div className="ts-inner conc-split">
-              <div className="conc-main hero-panel">
-              <SongConcierge
-          preamble={t.concierge.preamble}
-          heading={t.concierge.heading}
-          timeSlots={t.concierge.timeSlots}
-          timeReplace={t.concierge.timeReplace}
-          latest={getLatestRelease()}
-          playPreview={t.concierge.playPreview}
-          closePreview={t.concierge.closePreview}
-          dismiss={t.concierge.dismiss}
-          noMatch={t.concierge.noMatch}
-          chipLatest={t.concierge.chips.latest}
-          chipMostPlayed={t.concierge.chips.mostPlayed}
-          chipUnexpected={t.concierge.chips.unexpected}
-          chipSad={t.concierge.chips.sad}
-          chipHappy={t.concierge.chips.happy}
-        />
-              <AlbumAccordion label={t.releasedMusic.toggle} allLabel={t.releasedMusic.all} closeLabel={t.releasedMusic.close} groups={accGroups} />
-              </div>
-            </div>
-          </section>
+          <SongsStories
+            concierge={{
+              preamble: t.concierge.preamble,
+              title: t.concierge.title,
+              heading: t.concierge.heading,
+              timeSlots: t.concierge.timeSlots,
+              timeReplace: t.concierge.timeReplace,
+              latest: getLatestRelease(),
+              playPreview: t.concierge.playPreview,
+              closePreview: t.concierge.closePreview,
+              dismiss: t.concierge.dismiss,
+              noMatch: t.concierge.noMatch,
+              chipLatest: t.concierge.chips.latest,
+              chipMostPlayed: t.concierge.chips.mostPlayed,
+              chipUnexpected: t.concierge.chips.unexpected,
+              chipSad: t.concierge.chips.sad,
+              chipHappy: t.concierge.chips.happy,
+            }}
+            acc={{ label: t.releasedMusic.toggle, allLabel: t.releasedMusic.all, closeLabel: t.releasedMusic.close, groups: accGroups }}
+            shows={{
+              texts: { glenn: t.book.glennText, fox: t.book.foxText, myths: t.book.mythsText, donkey: t.book.donkeyText, whistler: t.book.whistlerText, onlyyou: t.book.onlyYouText, freedombird: t.book.freedombirdText, luck: t.book.luckText },
+              quote: FEATURED_QUOTE, allLabel: t.book.showsAll, lessLabel: t.book.showsLess,
+            }}
+            labels={{
+              tabSongs: t.concierge.tabSongs, tabStories: t.concierge.tabStories, tabsLabel: t.concierge.tabsLabel,
+              storyPrompt: t.concierge.storyPrompt, storyChips: t.concierge.storyChips,
+              storyNoMatch: t.concierge.storyNoMatch, storyShowAll: t.concierge.storyShowAll,
+            }}
+          />
         }
-        quote={FEATURED_QUOTE}
         book={t.book}
       />
 

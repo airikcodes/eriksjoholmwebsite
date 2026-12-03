@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect, FormEvent } from "react";
+import { useState, useRef, useEffect, type FormEvent, type ReactNode } from "react";
 
 const SPOTIFY_ARTIST = "https://open.spotify.com/artist/1UpcgaCHBwic2IqUQ3hHdp";
 const TIDAL_ARTIST   = "https://tidal.com/artist/47687355";
@@ -446,9 +446,17 @@ interface TimeSlots {
   morning: string; afternoon: string; evening: string; night: string;
 }
 
-interface SongConciergeProps {
+export interface SongConciergeProps {
+  mode?:           "songs" | "stories";
+  tabs?:           ReactNode;   // segmented toggle, rendered under the heading
+  storyPrompt?:    string;      // greeting typed in the field in stories mode
+  storyChips?:     { id: string; label: string }[];
+  activeStoryChip?: string | null;
+  onStoryQuery?:   (q: string) => void;
+  onStoryChip?:    (id: string) => void;
   preamble?:       string;
-  heading?:        string;
+  title?:          string;   // the visible section heading ("Songs")
+  heading?:        string;   // the greeting typed into the field (time-of-day swap applies)
   timeSlots?:      TimeSlots;
   timeReplace?:    string;
   chipLatest?:     string;
@@ -465,7 +473,15 @@ interface SongConciergeProps {
 }
 
 export default function SongConcierge({
+  mode           = "songs",
+  tabs,
+  storyPrompt    = "",
+  storyChips     = [],
+  activeStoryChip = null,
+  onStoryQuery,
+  onStoryChip,
   preamble       = "",
+  title          = "Songs",
   heading        = "What song can I play for you?",
   timeSlots,
   timeReplace    = "right now",
@@ -495,6 +511,7 @@ export default function SongConcierge({
   const resultsRef = useRef<HTMLDivElement>(null);
 
   const [displayHeading, setDisplayHeading] = useState(heading);
+  const [displayStory, setDisplayStory] = useState(storyPrompt);
   useEffect(() => {
     if (!timeSlots) return;
     const hour = new Date().getHours();
@@ -507,8 +524,9 @@ export default function SongConcierge({
     // time, so swapping in the time-of-day heading before hydration would mismatch the
     // server-rendered markup.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (slot) setDisplayHeading(heading.replace(timeReplace, slot));
-  }, [heading, timeSlots, timeReplace]);
+    if (slot) { setDisplayHeading(heading.replace(timeReplace, slot)); setDisplayStory(storyPrompt.replace(timeReplace, slot)); }
+  }, [heading, storyPrompt, timeSlots, timeReplace]);
+  const greeting = mode === "stories" && displayStory ? displayStory : displayHeading;
 
   // The question never wraps: the heading is nowrap and shrinks (px, via --ch-size) until it fits its container.
   useEffect(() => {
@@ -526,13 +544,14 @@ export default function SongConcierge({
     document.fonts?.ready.then(fit);
     document.fonts?.load('1em "Erik Hand"').then(fit).catch(() => {});   // handwriting trial: re-fit once it has loaded
     return () => ro.disconnect();
-  }, [displayHeading]);
+  }, [title]);
 
-  const chips = [
+  const songChips = [
     { label: chipLatest,     id: "latest" },
     { label: chipMostPlayed, id: "wake-up" },
     { label: chipUnexpected, id: "night" },
   ];
+  const chips = mode === "stories" ? storyChips : songChips;
 
   // The three modes live in the field itself: the placeholder cycles through their labels, and typing one of
   // them (current locale or English) runs the same mode the buttons used to.
@@ -540,8 +559,8 @@ export default function SongConcierge({
   const modeFor = (q: string) => {
     const k = q.trim().toLowerCase();
     const en = ["latest release", "most played", "unexpected"];
-    const i = chips.findIndex((c, n) => c.label.trim().toLowerCase() === k || en[n] === k);
-    return i >= 0 ? chips[i].id : null;
+    const i = songChips.findIndex((c, n) => c.label.trim().toLowerCase() === k || en[n] === k);
+    return i >= 0 ? songChips[i].id : null;
   };
 
   useEffect(() => {
@@ -555,9 +574,9 @@ export default function SongConcierge({
 
   // Typewriter hint over the empty field: types a phrase, holds, erases, moves on. Stops on focus, with text,
   // when the tab is hidden or the field is off-screen, and never animates under reduced motion.
-  const phrases = [chipLatest, chipMostPlayed, chipUnexpected, chipSad, chipHappy];
+  const phrases = [greeting];   // the field greets with the question; it types once, holds, and the field stays usable
   const running = !reduced && !focused && input === "" && !tabHidden && onScreen;
-  const tw = useRef({ idx: 0, len: 0, mode: "type" as "type" | "hold" | "erase" | "gap" });
+  const tw = useRef({ idx: 0, len: 0, mode: "type" as "type" | "hold" | "erase" | "gap" | "done" });
   useEffect(() => {
     const on = () => setTabHidden(document.hidden);
     document.addEventListener("visibilitychange", on);
@@ -566,6 +585,9 @@ export default function SongConcierge({
     if (el && io) io.observe(el);
     return () => { document.removeEventListener("visibilitychange", on); io?.disconnect(); };
   }, []);
+  useEffect(() => { tw.current = { idx: 0, len: 0, mode: "type" }; setTyped(""); }, [greeting]);
+  // switching tab starts the other mode clean: field, results and chip state reset
+  useEffect(() => { setInput(""); setResults([]); setNotice(""); setActiveChip(null); }, [mode]);
   useEffect(() => {
     if (!running) return;
     let t: ReturnType<typeof setTimeout>;
@@ -573,9 +595,10 @@ export default function SongConcierge({
       const st = tw.current;
       const phrase = phrases[st.idx % phrases.length];
       let delay = 70;
+      if (st.mode === "done") return;   // typed once: the greeting stays, the caret keeps blinking
       if (st.mode === "type") {
         st.len += 1; setTyped(phrase.slice(0, st.len));
-        if (st.len >= phrase.length) { st.mode = "hold"; delay = 1400; } else delay = 60 + Math.random() * 30;
+        if (st.len >= phrase.length) { st.mode = "done"; return; } else delay = 60 + Math.random() * 30;
       } else if (st.mode === "hold") { st.mode = "erase"; delay = 35; }
       else if (st.mode === "erase") {
         st.len -= 1; setTyped(phrase.slice(0, Math.max(st.len, 0)));
@@ -586,14 +609,15 @@ export default function SongConcierge({
     t = setTimeout(step, 400);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [running, chipLatest, chipMostPlayed, chipUnexpected, chipSad, chipHappy]);
+  }, [running, greeting]);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     const q = input.trim();
     if (!q || busy) return;
-    const mode = modeFor(q);
-    if (mode) { handleChip(mode); return; }
+    if (mode === "stories") { onStoryQuery?.(q); inputRef.current?.blur(); return; }
+    const m = modeFor(q);
+    if (m) { handleChip(m); return; }
     setActiveChip(null);
     setBusy(true);
     // Lyrics first (they carry the matching line), then genuine mood matches. The guessed
@@ -669,8 +693,9 @@ export default function SongConcierge({
         className="concierge-heading home-title font-[family-name:var(--font-cormorant)] font-light text-center"
         style={{ fontSize: "clamp(1.65rem, 3.8vw, 2rem)", lineHeight: 1.65, letterSpacing: "0.02em", marginBottom: "2rem" }}
       >
-        {displayHeading}
+        {title}
       </h2>
+      {tabs}
 
       {/* Input */}
       <form onSubmit={handleSubmit} className="relative concierge-form">
@@ -683,7 +708,7 @@ export default function SongConcierge({
             if (results.length > 0 && !activeChip) { setResults([]); setNotice(""); }
           }}
           className="concierge-input"
-          aria-label={labels.join(" / ")}
+          aria-label={greeting}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           style={{ width: "100%", padding: "1.1rem 3rem 1.1rem 1.25rem", fontSize: "0.95rem", letterSpacing: "0.02em", fontFamily: "var(--font-inter)" }}
@@ -706,11 +731,11 @@ export default function SongConcierge({
       </form>
       <div className="conc-quick" role="group" aria-label={labels.slice(0, 3).join(" / ")}>
         {chips.map((c) => (
-          <button key={c.id} type="button" className="conc-quick-btn" aria-pressed={activeChip === c.id} onClick={() => handleChip(c.id)}>{c.label}</button>
+          <button key={c.id} type="button" className="conc-quick-btn" aria-pressed={(mode === "stories" ? activeStoryChip : activeChip) === c.id} onClick={() => (mode === "stories" ? onStoryChip?.(c.id) : handleChip(c.id))}>{c.label}</button>
         ))}
       </div>
 
-      {results.length > 0 && (
+      {mode === "songs" && results.length > 0 && (
         <div ref={resultsRef} className="flex flex-col gap-3 concierge-results" style={{ marginTop: "2rem" }}>
           {notice && (
             <p style={{ fontFamily: "var(--font-inter)", fontSize: "0.85rem", color: "var(--color-ink-meta)", textAlign: "center", margin: "0 0 0.5rem" }}>{notice}</p>

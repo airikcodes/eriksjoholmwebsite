@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 // The three shows Erik focuses on, as cards at the top of the Book section.
 // Covers: Svenska kulturfonden application (Myths Unplugged, Fox Fire) plus a GLENN cover in the same style.
@@ -20,11 +20,37 @@ const shows = [
   { id: "luck", title: "A Touch of Luck", src: "/images/shows/show-luck.jpg", baked: false },
 ] as const;
 
+// Facts taken from the captions, used by the Stories chips and search (no invented data).
+export const SHOW_TAGS: Record<string, string[]> = {
+  english: ["glenn", "donkey", "whistler", "freedombird", "luck"],   // captions: told in English / bilingual German–English / German and English
+  families: ["freedombird"],                                          // caption: for children and families
+};
+const TAG_WORDS: Record<string, string> = { glenn: "english", donkey: "english", whistler: "english", freedombird: "english german children families family kids", luck: "english german" };
+const STOP = new Set(["what", "story", "stories", "tonight", "mood", "hey", "with", "that", "this", "from", "have", "want", "some", "about"]);
+const flat = (x: string) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+/** Client-side match of a query against the show titles, captions and caption facts. Returns ids, best first; [] when nothing matches. */
+export function matchShows(query: string, texts: ShowTexts): string[] {
+  const tokens = flat(query).split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !STOP.has(w));
+  if (tokens.length === 0) return [];
+  return shows
+    .map((s, i) => {
+      const hay = flat(`${s.title} ${texts[s.id]} ${TAG_WORDS[s.id] ?? ""}`);
+      return { id: s.id, i, score: tokens.filter((w) => hay.includes(w)).length };
+    })
+    .filter((m) => m.score > 0)
+    .sort((a, b) => b.score - a.score || a.i - b.i)
+    .map((m) => m.id);
+}
+export const ALL_SHOW_IDS: string[] = shows.map((s) => s.id);
+
 export const BOOK_PICK_EVENT = "book:pick";
 
 export type ShowTexts = { glenn: string; fox: string; myths: string; donkey: string; whistler: string; onlyyou: string; freedombird: string; luck: string };
 
-export default function ShowWindow({ texts, quote, allLabel, lessLabel }: { texts: ShowTexts; quote?: { quote: string; name: string; place: string }; allLabel: string; lessLabel: string }) {
+export default function ShowWindow({ texts, quote, allLabel, lessLabel, order = null, status = null }: { texts: ShowTexts; quote?: { quote: string; name: string; place: string }; allLabel: string; lessLabel: string; order?: readonly string[] | null; status?: ReactNode }) {
+  const list = order ? order.map((id) => shows.find((x) => x.id === id)).filter((x): x is (typeof shows)[number] => !!x) : [...shows];
+  const orderKey = list.map((x) => x.id).join(",");
   // Collapsed: the first three shows (one row), cut crisply; the toggle sits 2rem below. Phones (carousel) simply hide the rest.
   const SHOWN = 3;
   const [open, setOpen] = useState(false);
@@ -40,10 +66,13 @@ export default function ShowWindow({ texts, quote, allLabel, lessLabel }: { text
     if (!inner) return;
     setFull(inner.scrollHeight);
     if (window.matchMedia("(max-width: 640px)").matches) { setPv(null); return; }
-    const cards = Array.from(inner.querySelectorAll<HTMLElement>(".conc-show")).slice(0, SHOWN);
+    const all = Array.from(inner.querySelectorAll<HTMLElement>(".conc-show"));
+    if (all.length <= SHOWN) { setPv(null); return; }   // nothing hidden: no clip
+    const cards = all.slice(0, SHOWN);
     const bottom = Math.max(...cards.map((c) => c.getBoundingClientRect().bottom));
     setPv(Math.round(bottom - inner.getBoundingClientRect().top) + 6);
   }, []);
+  useEffect(() => { measure(); }, [measure, orderKey]);
   useEffect(() => {
     measure();
     const ro = new ResizeObserver(measure);
@@ -58,7 +87,7 @@ export default function ShowWindow({ texts, quote, allLabel, lessLabel }: { text
     Array.from(inner.querySelectorAll<HTMLElement>(".conc-show")).forEach((el, i) => {
       if (!open && i >= SHOWN) el.setAttribute("inert", ""); else el.removeAttribute("inert");
     });
-  }, [open]);
+  }, [open, orderKey]);
 
   function toggle() {
     const next = !open;
@@ -82,10 +111,11 @@ export default function ShowWindow({ texts, quote, allLabel, lessLabel }: { text
 
   return (
     <aside className="conc-window" aria-label="Storytelling shows" data-open={open ? "true" : "false"} ref={asideRef}>
+      {status}
       <div id={panelId} className="sw-clip" style={open ? (full ? { height: full } : undefined) : (pv !== null ? { height: pv } : undefined)}>
       <div className="sw-inner" ref={innerRef}>
       <div className="conc-fan">
-        {shows.map((s) => (
+        {list.map((s) => (
           <article key={s.id} className="conc-show" aria-label={s.title}>
             <button type="button" onClick={() => pick(s.title)} className={`conc-cover conc-cover--${s.id}`} aria-label={s.title} title={s.title}>
               <Image src={s.src} alt="" width={800} height={1192} sizes="(min-width: 1240px) 380px, (min-width: 901px) 30vw, (min-width: 641px) 45vw, 62vw" />
@@ -103,6 +133,7 @@ export default function ShowWindow({ texts, quote, allLabel, lessLabel }: { text
       </div>
       </div>
       </div>
+      {list.length > SHOWN && (
       <div className="acc-open-row">
         <button type="button" className="acc-open" aria-expanded={open} aria-controls={panelId} onClick={toggle}>
           <span className="acc-more">
@@ -111,6 +142,7 @@ export default function ShowWindow({ texts, quote, allLabel, lessLabel }: { text
           </span>
         </button>
       </div>
+      )}
     </aside>
   );
 }

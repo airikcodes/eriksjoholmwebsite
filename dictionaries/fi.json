@@ -53,6 +53,14 @@
   },
   "concierge": {
     "preamble": "",
+    "title": "Biisit ja tarinat",
+    "tabSongs": "Biisit",
+    "tabStories": "Tarinat",
+    "tabsLabel": "Biisit tai tarinat",
+    "storyPrompt": "Hei, mitä tarinaa haluaisit kuulla tänä iltana?",
+    "storyChips": {"surprise": "Yllätä minut", "english": "Englanniksi", "families": "Perheille"},
+    "storyNoMatch": "Ei täsmällistä osumaa, tässä kaikki tarinat.",
+    "storyShowAll": "Näytä kaikki tarinat",
     "heading": "Hei, mitä haluaisit kuulla tänä iltana?",
     "timeSlots": {
       "morning": "tänä aamuna",
