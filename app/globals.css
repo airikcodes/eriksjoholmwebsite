@@ -1352,8 +1352,7 @@ html[data-theme="light"][data-tone="night"] .mail-section { background: transpar
 /* The moon sits *behind* the page at night (z-index -1, by design — see SunOrb.tsx), so the only way for it to
    show through the full-screen Index menu is a lighter overlay background there, same trick as .mail-section above. */
 html[data-theme="light"][data-tone="night"] #nav-overlay { background: rgba(var(--page-rgb), 0.55) !important; }
-html[data-theme="light"][data-tone="night"] .bg-slideshow,
-html[data-theme="light"][data-tone="night"] .bg-solid { display: none !important; }
+html[data-theme="light"][data-tone="night"] .bg-solid { display: none !important; }   /* .bg-slideshow no longer hidden at night: the hero video plays (2026-12-03) */
 
 
 /* ── Reflection (components/WaterReflection.tsx) ──────────────────────────────
@@ -1461,3 +1460,78 @@ html[data-theme="light"][data-tone="night"] .mail-inner {
   .consent { right: 12px; bottom: 12px; width: calc(100vw - 24px); }
 }
 @media print { .consent { display: none; } }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   HERO VIDEO (2026-12-03, staging) — the Glenn clips play behind the hero.
+   The hero is transparent; a dark veil keeps the concierge readable; the
+   concierge colours are forced light on any theme. Section 2 onward is
+   unchanged (paper covers the fixed video there).
+   ══════════════════════════════════════════════════════════════════════════ */
+html[data-home] .bg-slideshow { display: block !important; }
+html[data-home] .hero-section {
+  background: transparent !important;
+  --lang-active: #ffffff;
+  --lang-idle:   rgba(255,255,255,0.82);
+  --lang-halo:   0 0 12px rgba(0,0,0,0.65);
+}
+html[data-home] .hero-section::before {
+  content: "";
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(10,8,6,0.50) 0%, rgba(10,8,6,0.38) 45%, rgba(10,8,6,0.66) 100%);
+}
+html[data-home] .hero-section .hero-panel { position: relative; z-index: 1; }
+html[data-home] .hero-section .concierge-preamble { color: rgba(255,255,255,0.86); }
+html[data-home] .hero-section .concierge-heading  { color: #ffffff; text-shadow: 0 2px 24px rgba(0,0,0,0.5); }
+html[data-home] .hero-section .concierge-tagline  { color: rgba(255,255,255,0.7); }
+html[data-home] .hero-section .concierge-or       { color: rgba(255,255,255,0.75); }
+html[data-home] .hero-section .concierge-chip     { color: rgba(255,255,255,0.88); border-color: rgba(255,255,255,0.4); background: rgba(10,8,6,0.28); }
+html[data-home] .hero-section .concierge-input    { color: #fff; background: rgba(10,8,6,0.38); border-color: rgba(255,255,255,0.45); }
+html[data-home] .hero-section .concierge-input::placeholder { color: rgba(255,255,255,0.6); }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   TOLD AND SUNG (2026-12-03, staging) — components/ToldAndSung.tsx
+   Sits between the hero and the Library; solid page colour so the fixed hero
+   video never shows through it. Colours come from the site tokens.
+   ══════════════════════════════════════════════════════════════════════════ */
+.ts-wrap { position: relative; z-index: 2; background: var(--page-solid); }
+.ts-section { padding: clamp(4.5rem, 10vw, 8rem) 1.25rem; }
+.ts-section--alt { background: var(--tile-bg, rgba(255,255,255,0.03)); }
+.ts-inner { width: 100%; max-width: 1120px; margin: 0 auto; }
+.ts-eyebrow { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.ts-rule { display: block; width: 2rem; height: 1px; background: #C8922A; }
+.ts-h2 { font-size: clamp(2.4rem, 6.5vw, 4.6rem); line-height: 1; letter-spacing: 0.01em; color: var(--color-ink-primary); margin-bottom: 1.4rem; }
+.ts-h2--small { font-size: clamp(1.7rem, 4vw, 2.7rem); max-width: 26ch; }
+.ts-lede { max-width: 52ch; font-size: 1.05rem; }
+.ts-big { font-size: clamp(4rem, 12vw, 8rem); line-height: 0.95; color: var(--accent-ink); margin-bottom: 1rem; }
+.ts-modes { display: inline-flex; margin-top: 2rem; border: 1px solid var(--accent-ink); border-radius: 999px; overflow: hidden; }
+.ts-modes button { padding: 0.8rem 1.4rem; font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-ink); background: transparent; cursor: pointer; min-height: 44px; }
+.ts-modes button[aria-pressed="true"] { background: var(--accent-ink); color: var(--page-solid); }
+.ts-pieces { display: grid; gap: 2.5rem; margin-top: 3.5rem; }
+.ts-piece { display: grid; gap: 0; grid-template-columns: 1fr; }
+@media (min-width: 820px) { .ts-piece { grid-template-columns: 0.9fr 1.3fr; } }
+.ts-poster { display: flex; align-items: flex-end; min-height: 16rem; padding: 1.6rem; color: #F6F0E6; }
+.ts-poster h3 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1; }
+.ts-poster--myths { background: linear-gradient(160deg, #0F2742 0%, #1B4A6B 55%, #C8532A 130%); }
+.ts-poster--fox   { background: linear-gradient(160deg, #1A1410 0%, #7A3B14 60%, #E8A23A 130%); }
+.ts-poster--bird  { background: linear-gradient(160deg, #101418 0%, #2B3A3F 55%, #C8922A 130%); }
+.ts-pbody { padding: 1.8rem 0 0; }
+@media (min-width: 820px) { .ts-pbody { padding: 0.4rem 0 0 2.4rem; } }
+.ts-tagline { font-family: var(--font-cormorant), serif; font-style: italic; font-size: 1.5rem; color: var(--accent-ink); margin-bottom: 0.9rem; }
+.ts-facts { margin: 1.2rem 0 1.4rem; font-size: 0.86rem; line-height: 1.6; color: var(--color-ink-meta); max-width: 56ch; }
+.ts-facts b { color: var(--color-ink-body, inherit); font-weight: 500; }
+.ts-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0.8rem 1.5rem; border: 1px solid var(--accent-ink); border-radius: 2px; font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-ink); }
+.ts-btn--solid { background: var(--accent-ink); color: var(--page-solid); }
+.ts-places { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.8rem; list-style: none; padding: 0; }
+.ts-places li { padding: 0.5rem 1rem; border: 1px solid var(--hairline, rgba(255,255,255,0.15)); font-size: 0.8rem; color: var(--color-ink-body, inherit); }
+
+/* Hero copy (v2 mock-up hero, 2026-12-03) */
+.hero-copy { position: relative; z-index: 1; max-width: 62rem; text-align: left; width: 100%; }
+.hero-kicker { font-size: 0.76rem; letter-spacing: 0.22em; text-transform: uppercase; color: #E8B54D; margin-bottom: 1.6rem; }
+.hero-line { font-size: clamp(2.6rem, 7.2vw, 5.6rem); line-height: 1.02; letter-spacing: 0.005em; color: #fff; text-shadow: 0 2px 28px rgba(0,0,0,0.5); }
+.hero-line em { font-style: italic; color: #F2D9A0; }
+.hero-doors { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.2rem; }
+.hero-btn-ghost { color: #fff !important; border-color: rgba(255,255,255,0.55) !important; background: rgba(10,8,6,0.25); }
+html[data-home] .hero-section .ts-btn--solid { background: #E8B54D; color: #14100C; border-color: #E8B54D; }
+html[data-home] .hero-section { align-items: flex-start !important; padding-left: clamp(1.25rem, 6vw, 5rem) !important; }
+/* The hero video shows at night too (the night tone used to hide the background layers). */
+html[data-theme="light"][data-tone="night"][data-home] .bg-slideshow { display: block !important; }

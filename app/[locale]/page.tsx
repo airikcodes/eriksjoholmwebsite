@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import SongConcierge from "@/components/SongConcierge";
 import HeroLanguages from "@/components/HeroLanguages";
 import HomePortal from "@/components/HomePortal";
+import ToldAndSung from "@/components/ToldAndSung";
 import { getLatestRelease } from "@/lib/latest-release";
 import RevealSection from "@/components/RevealSection";
 import BeehiivForm from "@/components/BeehiivForm";
@@ -51,8 +52,29 @@ export default async function Home({
         className="hero-section relative flex flex-col items-center justify-center"
         style={{ minHeight: "100svh", zIndex: 2, position: "relative", padding: "4rem clamp(1.25rem, 5vw, 1.5rem)" }}
       >
-        <div className="hero-panel">
-        <SongConcierge
+        <div className="hero-copy">
+          <p className="hero-kicker">Storyteller &amp; songwriter · live</p>
+          <h1 className="hero-line font-[family-name:var(--font-cormorant)] font-light">
+            I tell stories and sing <em>the songs that grew out of them.</em>
+          </h1>
+          <div className="hero-doors">
+            <a href="#told-and-sung" className="ts-btn ts-btn--solid">See the shows</a>
+            <a href="#book" className="ts-btn hero-btn-ghost">Book a show</a>
+          </div>
+          <div style={{ marginTop: "2.5rem" }}>
+            <HeroLanguages />
+          </div>
+        </div>
+      </section>
+
+      {/* Video band parked — see components/VideoBand.tsx to bring it back. */}
+
+      {/* ── Told and sung: pieces, proof, booking (from the 2026-12-02 mock-up v4) ── */}
+      <ToldAndSung
+        listen={
+          <section id="listen" aria-label="Listen" className="ts-section">
+            <div className="ts-inner hero-panel" style={{ maxWidth: "46rem" }}>
+              <SongConcierge
           preamble={t.concierge.preamble}
           heading={t.concierge.heading}
           timeSlots={t.concierge.timeSlots}
@@ -67,13 +89,10 @@ export default async function Home({
           chipMostPlayed={t.concierge.chips.mostPlayed}
           chipUnexpected={t.concierge.chips.unexpected}
         />
-        <div style={{ marginTop: "2.5rem" }}>
-          <HeroLanguages />
-        </div>
-        </div>
-      </section>
-
-      {/* Video band parked — see components/VideoBand.tsx to bring it back. */}
+            </div>
+          </section>
+        }
+      />
 
       {/* ── Section 2: portal panel over the video ────────────────────────
           The hero above stays untouched. From here on the background video
@@ -83,7 +102,7 @@ export default async function Home({
         style={{
           position:   "relative",
           zIndex:     2,
-          background: "var(--section2-bg)",
+          background: "var(--page-solid)",
         }}
       >
         {/* ── Section 2: portal to the Library ─────────────── */}
