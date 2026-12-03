@@ -13,7 +13,7 @@ import { getNotes } from "@/lib/notes";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
 
 export const metadata: Metadata = {
-  title: "Erik Sjöholm",
+  title: "ERIK SJØHOLM",
   description:
     "Singer-songwriter and storyteller from Ostrobothnia, Finland, based in Luzern, Switzerland. Songs built from real moments, lived quietly and felt deeply.",
   alternates: { canonical: "https://eriksjoholm.com" },
