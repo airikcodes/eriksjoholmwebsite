@@ -1795,7 +1795,8 @@ html[data-home] .rv-fig { background: transparent; border-color: transparent; }
 
 
 /* ── Hero call to action + corner language pill (2026-12-03, staging) ── */
-.hero-lang-corner { position: fixed; top: 24px; right: calc(26px + 4.5rem + 0.6rem); z-index: 56; }
+.hero-lang-corner { position: fixed; top: 24px; left: calc(24px + 52px + 0.5rem); z-index: 56; }   /* right of the portrait avatar, same top as MENU */
+.hero-lang:hover { color: #F1EADF !important; }
 html:not([data-home]) .hero-lang-corner { display: none; }
 .hero-lang:focus-visible, .hero-cue:focus-visible { outline: 2px solid #E8B54D; outline-offset: 3px; }
 .hero-cue { position: absolute; left: 50%; bottom: clamp(1.2rem, 4svh, 2.2rem); transform: translateX(-50%); display: flex; align-items: center; justify-content: center;
