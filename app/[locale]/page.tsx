@@ -71,7 +71,6 @@ export default async function Home({
         listen={
           <section id="listen" aria-label="Listen" className="ts-section">
             <div className="ts-inner conc-split">
-              <ShowWindow />
               <div className="conc-main hero-panel">
               <SongConcierge
           preamble={t.concierge.preamble}
@@ -93,6 +92,7 @@ export default async function Home({
                 <Link href="/works" className="ts-btn">All songs and albums</Link>
               </p>
               </div>
+              <ShowWindow />
             </div>
           </section>
         }

@@ -16,7 +16,7 @@ export default function ShowWindow() {
       <div className="conc-fan">
         {shows.map((s) => (
           <Link key={s.id} href={s.href} className={`conc-cover conc-cover--${s.id}`} aria-label={s.title} title={s.title}>
-            <Image src={s.src} alt={s.alt} width={800} height={1192} sizes="(min-width: 960px) 250px, 56vw" />
+            <Image src={s.src} alt={s.alt} width={800} height={1192} sizes="(min-width: 960px) 300px, (min-width: 641px) 30vw, 62vw" />
           </Link>
         ))}
       </div>
