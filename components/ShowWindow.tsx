@@ -1,24 +1,34 @@
-import Link from "next/link";
+"use client";
+
 import Image from "next/image";
 
-// "Shop window" beside the song concierge: the three shows Erik focuses on,
-// using the covers from the Svenska kulturfonden application (Myths Unplugged,
-// Fox Fire) plus a GLENN cover in the same style. Myths/Fox have no page yet, so they lead to the Book band.
+// The three shows Erik focuses on, as cards at the top of the Book section.
+// Covers: Svenska kulturfonden application (Myths Unplugged, Fox Fire) plus a GLENN cover in the same style.
+// Clicking a card preselects that show in the enquiry form and scrolls to it (no page navigation).
 const shows = [
-  { id: "myths", title: "Myths Unplugged", href: "#book", tag: "Norse myth, told and sung.", src: "/images/shows/show-myths.jpg", alt: "Cover: Myths Unplugged, Nordic mythology told and sung" },
-  { id: "fox", title: "Fox Fire", href: "#book", tag: "Songs and tales from the north.", src: "/images/shows/show-fox.jpg", alt: "Cover: Fox Fire, Finnish tales told and sung" },
-  { id: "glenn", title: "GLENN", href: "/storyteller", tag: "Berättarkonsert om det vi inte talar om", src: "/images/shows/show-glenn.jpg", alt: "Cover: GLENN, a storytelling concert" },
+  { id: "myths", title: "Myths Unplugged", tag: "Norse myth, told and sung.", src: "/images/shows/show-myths.jpg", alt: "Cover: Myths Unplugged, Nordic mythology told and sung" },
+  { id: "fox", title: "Fox Fire", tag: "Songs and tales from the north.", src: "/images/shows/show-fox.jpg", alt: "Cover: Fox Fire, Finnish tales told and sung" },
+  { id: "glenn", title: "GLENN", tag: "Berättarkonsert om det vi inte talar om", src: "/images/shows/show-glenn.jpg", alt: "Cover: GLENN, a storytelling concert" },
 ];
 
+export const BOOK_PICK_EVENT = "book:pick";
+
 export default function ShowWindow() {
+  function pick(title: string) {
+    window.dispatchEvent(new CustomEvent(BOOK_PICK_EVENT, { detail: title }));
+    const form = document.getElementById("bk-form");
+    form?.scrollIntoView({ behavior: "smooth", block: "center" });
+    window.setTimeout(() => document.getElementById("bk-piece")?.focus({ preventScroll: true }), 450);
+  }
+
   return (
     <aside className="conc-window" aria-label="Storytelling shows">
       <div className="conc-fan">
         {shows.map((s) => (
           <div key={s.id} className="conc-show">
-            <Link href={s.href} className={`conc-cover conc-cover--${s.id}`} aria-label={s.title} title={s.title}>
+            <button type="button" onClick={() => pick(s.title)} className={`conc-cover conc-cover--${s.id}`} aria-label={s.title} title={s.title}>
               <Image src={s.src} alt={s.alt} width={800} height={1192} sizes="(min-width: 960px) 300px, (min-width: 641px) 30vw, 62vw" />
-            </Link>
+            </button>
             <p className="conc-tag">{s.tag}</p>
           </div>
         ))}

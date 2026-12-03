@@ -1644,3 +1644,13 @@ html[data-theme="light"][data-home] .conc-main.hero-panel { max-width: 46rem; ma
 .bk-err { margin-top: 1rem; color: #E8B54D; font-size: 0.9rem; }
 .bk-hint { margin-top: 0.8rem; font-size: 0.8rem; opacity: 0.6; }
 /* t */
+
+/* Show cards now sit at the top of the Book section; they are buttons that preselect the show */
+button.conc-cover { appearance: none; border: 0; padding: 0; background: none; cursor: pointer; width: 100%; }
+.bk-shows { margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+.bk-shows .conc-fan { max-width: 56rem; }
+.bk-shows .ts-h2 { margin-bottom: 0.8rem; }
+.bk-shows .ts-lede { max-width: 40rem; margin-bottom: clamp(1.6rem, 4vw, 2.6rem); }
+.bk-shows .conc-fan { max-width: none; }
+.ts-book .ts-h2--sub { font-size: clamp(1.7rem, 3.6vw, 2.6rem); }
+/* t */

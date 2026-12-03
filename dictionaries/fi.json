@@ -44,7 +44,7 @@
   },
   "concierge": {
     "preamble": "",
-    "heading": "Mikä laulu tai tarina yrittää tavoittaa sinut tänä iltana?",
+    "heading": "Mikä laulu yrittää tavoittaa sinut tänä iltana?",
     "timeSlots": {
       "morning": "tänä aamuna",
       "afternoon": "tänä iltapäivänä",
@@ -354,6 +354,8 @@
     "eyebrow": "Varaa",
     "heading": "Varaa kerrottu ja laulettu ilta.",
     "intro": "Yhdistyksille, konferensseille, festivaaleille, kouluille ja yritystapahtumiin. Yksi ihminen, yksi kitara, kertomus ja sen laulut, muotoiltuna huoneen ihmisten mukaan.",
+    "showsHeading": "Kolme kerrottua ja laulettua iltaa.",
+    "showsIntro": "Tarina kerrottuna ja laulut, jotka kasvoivat siitä. Yksi ihminen, yksi kitara, samassa huoneessa kanssasi.",
     "chips": [
       "Yhdistykset",
       "Konferenssit",

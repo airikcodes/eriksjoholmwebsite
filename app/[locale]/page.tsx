@@ -6,7 +6,6 @@ import HeroLanguages from "@/components/HeroLanguages";
 import HeroName from "@/components/HeroName";
 import HomePortal from "@/components/HomePortal";
 import ToldAndSung from "@/components/ToldAndSung";
-import ShowWindow from "@/components/ShowWindow";
 import { getLatestRelease } from "@/lib/latest-release";
 import RevealSection from "@/components/RevealSection";
 import BeehiivForm from "@/components/BeehiivForm";
@@ -92,7 +91,6 @@ export default async function Home({
                 <Link href="/works" className="ts-btn">All songs and albums</Link>
               </p>
               </div>
-              <ShowWindow />
             </div>
           </section>
         }

@@ -44,7 +44,7 @@
   },
   "concierge": {
     "preamble": "",
-    "heading": "Welches Lied oder welche Geschichte versucht dich heute Abend zu erreichen?",
+    "heading": "Welches Lied versucht dich heute Abend zu erreichen?",
     "timeSlots": {
       "morning": "heute Morgen",
       "afternoon": "heute Nachmittag",
@@ -354,6 +354,8 @@
     "eyebrow": "Buchen",
     "heading": "Einen erzählten und gesungenen Abend buchen.",
     "intro": "Für Vereine, Konferenzen, Festivals, Schulen und Firmenevents. Eine Person, eine Gitarre, eine Erzählung und ihre Lieder, zugeschnitten auf die Menschen im Raum.",
+    "showsHeading": "Drei erzählte und gesungene Abende.",
+    "showsIntro": "Eine Geschichte, erzählt, und die Lieder, die aus ihr gewachsen sind. Eine Person, eine Gitarre, in einem Raum mit dir.",
     "chips": [
       "Vereine",
       "Konferenzen",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 
 export type BookCopy = {
   formTitle: string;
@@ -15,11 +15,22 @@ export type BookCopy = {
 
 const TO = "erik@eriksjoholm.com";
 const PIECES = ["Myths Unplugged", "Fox Fire", "GLENN"];
+const PICK_EVENT = "book:pick"; // fired by the show cards (ShowWindow)
 
 // No mail server is set up for this site, so the enquiry opens the visitor's own
 // email app with everything filled in. Nothing is sent from the site itself.
 export default function BookingForm({ c }: { c: BookCopy }) {
   const [err, setErr] = useState(false);
+  const [piece, setPiece] = useState(c.unsure);
+
+  useEffect(() => {
+    const on = (e: Event) => {
+      const v = (e as CustomEvent<string>).detail;
+      if (PIECES.includes(v)) setPiece(v);
+    };
+    window.addEventListener(PICK_EVENT, on);
+    return () => window.removeEventListener(PICK_EVENT, on);
+  }, []);
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -41,7 +52,7 @@ export default function BookingForm({ c }: { c: BookCopy }) {
   }
 
   return (
-    <form className="bk-form" onSubmit={onSubmit} noValidate>
+    <form id="bk-form" className="bk-form" onSubmit={onSubmit} noValidate>
       <h3 className="bk-title font-[family-name:var(--font-cormorant)]">{c.formTitle}</h3>
       <label htmlFor="bk-name">{c.name}</label>
       <input id="bk-name" name="name" autoComplete="name" placeholder={c.namePh} required />
@@ -50,7 +61,7 @@ export default function BookingForm({ c }: { c: BookCopy }) {
       <label htmlFor="bk-email">{c.email}</label>
       <input id="bk-email" name="email" type="email" autoComplete="email" placeholder={c.emailPh} required />
       <label htmlFor="bk-piece">{c.piece}</label>
-      <select id="bk-piece" name="piece" defaultValue={c.unsure}>
+      <select id="bk-piece" name="piece" value={piece} onChange={(e) => setPiece(e.target.value)}>
         <option>{c.unsure}</option>
         {PIECES.map((p) => <option key={p}>{p}</option>)}
       </select>
