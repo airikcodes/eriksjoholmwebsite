@@ -14,6 +14,7 @@ export default function SmoothScroll() {
       syncTouch:   false,  // keep native momentum on touch/trackpad
     });
 
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;   // lets components (cover wall) scroll through Lenis
     let rafId: number;
     function raf(time: number) {
       lenis.raf(time);
@@ -23,6 +24,7 @@ export default function SmoothScroll() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      delete (window as unknown as { __lenis?: Lenis }).__lenis;
       lenis.destroy();
     };
   }, []);

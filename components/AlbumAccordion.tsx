@@ -2,9 +2,10 @@
 
 import { useState, useId, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
+import { createPortal } from "react-dom";
 
 // The wall of cover art above the concierge. Collapsed: a fixed-height preview (first rows) fading into the page;
-// the fade zone at its foot is the (invisible) toggle that opens the whole wall; a quiet up-chevron below closes it.
+// the fade zone at its foot is the (invisible) toggle that opens the whole wall; a sticky up-chevron pill closes it from anywhere in the wall.
 // Data comes from lib/library.ts via the page (grouped by year like /works), nothing is duplicated here.
 
 export type AccEntry = { id: string; title: string; meta?: string; cover: string; href: string };
@@ -13,6 +14,9 @@ export type AccGroup = { key: string; label: string; entries: AccEntry[] };
 export default function AlbumAccordion({ label, allLabel, closeLabel, groups }: { label: string; allLabel: string; closeLabel: string; groups: AccGroup[] }) {
   const [open, setOpen] = useState(false);
   const [full, setFull] = useState<number | null>(null);   // measured height of the whole wall
+  const [pv, setPv] = useState<number | null>(null);       // height of the first row (the collapsed preview)
+  const [inView, setInView] = useState(false);              // open wall is on screen -> show the sticky close
+  const [mounted, setMounted] = useState(false);
   const id = useId();
   const panelId = `${id}-panel`;
   const rootRef = useRef<HTMLDivElement>(null);
@@ -21,13 +25,19 @@ export default function AlbumAccordion({ label, allLabel, closeLabel, groups }: 
   const first = useRef(true);
 
   const measure = useCallback(() => {
-    if (innerRef.current) setFull(innerRef.current.scrollHeight);
+    if (innerRef.current) {
+      setFull(innerRef.current.scrollHeight);
+      const g = innerRef.current.firstElementChild as HTMLElement | null;
+      if (g) setPv(g.offsetHeight);
+    }
   }, []);
 
   useEffect(() => {
     measure();
     const ro = new ResizeObserver(measure);
-    if (innerRef.current) ro.observe(innerRef.current);
+    if (innerRef.current) { ro.observe(innerRef.current); if (innerRef.current.firstElementChild) ro.observe(innerRef.current.firstElementChild); }
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true);
     return () => ro.disconnect();
   }, [measure]);
 
@@ -35,10 +45,9 @@ export default function AlbumAccordion({ label, allLabel, closeLabel, groups }: 
   const syncInert = useCallback(() => {
     const clip = clipRef.current;
     if (!clip) return;
-    const limit = clip.clientHeight * 0.6;   // the fade-zone button covers the bottom ~40%
-    const top = clip.getBoundingClientRect().top;
+    const firstGroup = clip.querySelector(".acc-group");
     clip.querySelectorAll<HTMLAnchorElement>("a.acc-item").forEach((a) => {
-      const hidden = !open && a.getBoundingClientRect().top - top > limit;
+      const hidden = !open && a.closest(".acc-group") !== firstGroup;
       if (hidden) a.setAttribute("inert", ""); else a.removeAttribute("inert");
     });
   }, [open]);
@@ -48,21 +57,33 @@ export default function AlbumAccordion({ label, allLabel, closeLabel, groups }: 
     return () => window.removeEventListener("resize", syncInert);
   }, [syncInert, full]);
 
-  // After closing, keep the top of the wall in view.
+  // Sticky close is only shown while the open wall is on screen.
   useEffect(() => {
-    if (first.current) { first.current = false; return; }
-    if (open) return;
-    const root = rootRef.current;
-    if (!root) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const y = root.getBoundingClientRect().top;
-    if (y < 80) window.scrollTo({ top: window.scrollY + y - 96, behavior: reduce ? "auto" : "smooth" });
+    const el = clipRef.current;
+    if (!open || !el) { setInView(false); return; }
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0 });
+    io.observe(el);
+    return () => io.disconnect();
   }, [open]);
+
+  function close() {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const h = document.querySelector<HTMLElement>(".concierge-heading");
+    setOpen(false);
+    if (!h) return;
+    // The question sits above the wall: only bring it back if it has scrolled out of view.
+    const top = h.getBoundingClientRect().top;
+    if (top > 60) return;
+    const target = Math.max(0, window.scrollY + top - 120);
+    const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number, o?: object) => void } }).__lenis;
+    if (lenis) lenis.scrollTo(target, reduce ? { immediate: true } : { duration: 1.1 });
+    else window.scrollTo({ top: target, behavior: reduce ? "auto" : "smooth" });
+  }
 
   return (
     <div className="acc" data-open={open ? "true" : "false"} ref={rootRef}>
       <div id={panelId} className="acc-wall" role="region" aria-label={label}>
-        <div className="acc-clip" ref={clipRef} style={open && full ? { height: full } : undefined}>
+        <div className="acc-clip" ref={clipRef} style={open ? (full ? { height: full } : undefined) : (pv ? { height: pv } : undefined)}>
           <div className="acc-inner" ref={innerRef}>
             {groups.map((g) => (
               <section key={g.key} className="acc-group" aria-label={g.label}>
@@ -85,10 +106,12 @@ export default function AlbumAccordion({ label, allLabel, closeLabel, groups }: 
           </button>
         )}
       </div>
-      {open && (
-        <button type="button" className="acc-close" aria-label={closeLabel} title={closeLabel} aria-expanded={true} aria-controls={panelId} onClick={() => setOpen(false)}>
-          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </button>
+      {mounted && open && createPortal(
+        <button type="button" className="acc-close" data-show={inView ? "true" : "false"} aria-label={closeLabel} aria-expanded={true} aria-controls={panelId} tabIndex={inView ? 0 : -1} onClick={close}>
+          <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <span className="sr-only">{closeLabel}</span>
+        </button>,
+        document.body
       )}
     </div>
   );

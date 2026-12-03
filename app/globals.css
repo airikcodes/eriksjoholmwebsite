@@ -1792,18 +1792,21 @@ html[data-home] .home-footer { padding-bottom: calc(var(--water-h) + 1rem); }
 /* ── Cover wall above the concierge (2026-12-03, staging): preview fades into the page, button opens it ── */
 .acc { margin-top: 0; text-align: center; }
 .acc-wall { position: relative; }
-.acc-clip { height: 452px; overflow: hidden; transition: height 560ms cubic-bezier(.22,.8,.3,1); }
+.acc-clip { height: 340px; overflow: hidden; transition: height 560ms cubic-bezier(.22,.8,.3,1); }
 .acc[data-open="true"] .acc-clip { overflow: visible; }
-.acc-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; min-height: 110px; padding: 0; border: 0; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; background: linear-gradient(to bottom, rgba(252,250,246,0), #FCFAF6 92%); }
+.acc-group:first-child { padding-bottom: 2.6rem; }   /* room for the toggle strip under the first row */
+.acc-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; padding: 0; border: 0; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; background: linear-gradient(to bottom, rgba(252,250,246,0), rgba(252,250,246,0.9)); }
 .acc-dots { display: flex; gap: 6px; padding-bottom: 10px; opacity: 0.4; transition: opacity 220ms ease; }
 .acc-dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--accent-ink); }
 .acc-fade:hover .acc-dots, .acc-fade:focus-visible .acc-dots { opacity: 0.9; }
 .acc-wall:has(.acc-fade:hover) .acc-cover { transform: translateY(-2px); }
 .acc-wall:has(.acc-fade:focus-visible) { outline: 2px solid var(--accent-ink); outline-offset: 6px; border-radius: 2px; }
 .acc-fade:focus-visible { outline: none; }
-.acc-close { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: transparent; border: 0; color: var(--accent-ink); opacity: 0.75; cursor: pointer; transition: opacity 200ms ease; }
-.acc-close:hover, .acc-close:focus-visible { opacity: 1; }
-.acc-close:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+/* Sticky close for the open wall: portalled to body, above the waterline band, below header/mute. */
+.acc-close { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 8px); z-index: 40; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 999px; background: #FFFFFF; color: #6E5316; border: 1px solid rgba(110,83,22,0.55); box-shadow: 0 6px 20px rgba(28,26,23,0.18); cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 240ms ease, transform 240ms ease, visibility 0s linear 240ms; }
+.acc-close[data-show="true"] { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
+.acc-close:hover { background: #FCFAF6; }
+.acc-close:focus-visible { outline: 2px solid #6E5316; outline-offset: 3px; }
 .acc-item { display: block; color: var(--color-ink-primary); text-decoration: none; }
 .acc-cover { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 2px; background: rgba(28,26,23,0.06); object-fit: cover; box-shadow: 0 2px 10px rgba(28,26,23,0.25); transition: transform 220ms ease; }
 .acc-item:hover .acc-cover, .acc-item:focus-visible .acc-cover { transform: translateY(-2px); }
@@ -1811,7 +1814,7 @@ html[data-home] .home-footer { padding-bottom: calc(var(--water-h) + 1rem); }
 .acc-group { padding: 0.4rem 0 1.2rem; }
 .acc-group-h { font-size: clamp(1.5rem, 4vw, 2rem); color: var(--color-ink-primary); margin: 0.2rem 0 0.9rem; text-align: center; }
 .acc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 1.1rem 0.9rem; max-width: 40rem; margin: 0 auto; padding: 4px; }
-@media (max-width: 640px) { .acc-grid { grid-template-columns: repeat(3, 1fr); } .acc-clip { height: 440px; } .acc-fade { height: 42%; } }
+@media (max-width: 640px) { .acc-grid { grid-template-columns: repeat(3, 1fr); } }
 .acc-title { display: block; margin-top: 0.5rem; font-size: 0.8rem; line-height: 1.35; color: var(--color-ink-primary); text-align: center; }
 .acc-meta { display: block; margin-top: 0.15rem; font-size: 0.68rem; letter-spacing: 0.06em; color: var(--color-ink-meta); }
 @media (prefers-reduced-motion: reduce) { .acc-clip, .acc-dots, .acc-cover, .acc-close { transition: none !important; } }
@@ -1860,8 +1863,8 @@ html[data-home] .home-footer, html[data-home] .home-footer a, html[data-home] .h
 
 
 /* Imagery first, words under it (Erik, 2026-12-03): shows cards then their heading; covers strip above the concierge heading */
-.conc-main > .acc { margin-top: 0; margin-bottom: 0.4rem; }
-html[data-home] .conc-main > .acc + div { max-width: 100% !important; padding-top: clamp(1.8rem, 4.5svh, 2.8rem) !important; padding-bottom: 0 !important; }
+.conc-main > .acc { margin-top: clamp(1.8rem, 4.5svh, 2.8rem); margin-bottom: 0.4rem; }
+html[data-home] .conc-main > div:first-child { padding-top: clamp(2rem, 6svh, 3.5rem) !important; }
 
 
 
@@ -1872,7 +1875,4 @@ html[data-home] .conc-main > .acc + div { max-width: 100% !important; padding-to
 .concierge-caret { display: inline-block; width: 1.5px; height: 1.25em; margin-left: 2px; background: #1C1A17; animation: conc-caret 1s steps(1) infinite; }
 @keyframes conc-caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .concierge-caret { animation: none; opacity: 1; } }
-
-
-
 

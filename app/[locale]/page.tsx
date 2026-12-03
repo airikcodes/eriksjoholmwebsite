@@ -84,7 +84,6 @@ export default async function Home({
           <section id="listen" aria-label="Listen" className="ts-section">
             <div className="ts-inner conc-split">
               <div className="conc-main hero-panel">
-              <AlbumAccordion label={t.releasedMusic.toggle} allLabel={t.releasedMusic.all} closeLabel={t.releasedMusic.close} groups={accGroups} />
               <SongConcierge
           preamble={t.concierge.preamble}
           heading={t.concierge.heading}
@@ -101,6 +100,7 @@ export default async function Home({
           chipSad={t.concierge.chips.sad}
           chipHappy={t.concierge.chips.happy}
         />
+              <AlbumAccordion label={t.releasedMusic.toggle} allLabel={t.releasedMusic.all} closeLabel={t.releasedMusic.close} groups={accGroups} />
               </div>
             </div>
           </section>
