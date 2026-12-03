@@ -27,8 +27,14 @@ export default function AlbumAccordion({ label, allLabel, closeLabel, groups }: 
   const measure = useCallback(() => {
     if (innerRef.current) {
       setFull(innerRef.current.scrollHeight);
-      const g = innerRef.current.firstElementChild as HTMLElement | null;
-      if (g) setPv(g.offsetHeight);
+      // Collapsed height: the whole first row plus a peek (about 40%) at the top of the next row's covers.
+      const inner = innerRef.current;
+      const g = inner.firstElementChild as HTMLElement | null;
+      const cover = inner.children[1]?.querySelector<HTMLElement>(".acc-cover");
+      if (cover) {
+        const r = cover.getBoundingClientRect(), ir = inner.getBoundingClientRect();
+        setPv(Math.round(r.top - ir.top + r.height * 0.4));
+      } else if (g) setPv(g.offsetHeight);
     }
   }, []);
 
@@ -102,7 +108,10 @@ export default function AlbumAccordion({ label, allLabel, closeLabel, groups }: 
         </div>
         {!open && (
           <button type="button" className="acc-fade" aria-label={allLabel} aria-expanded={false} aria-controls={panelId} onClick={() => setOpen(true)}>
-            <span className="acc-dots" aria-hidden="true"><i /><i /><i /></span>
+            <span className="acc-more">
+              {allLabel}
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </span>
           </button>
         )}
       </div>

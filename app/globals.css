@@ -1509,9 +1509,9 @@ html[data-home] .hero-section .concierge-input::placeholder { color: rgba(255,25
    video never shows through it. Colours come from the site tokens.
    ══════════════════════════════════════════════════════════════════════════ */
 .ts-wrap { position: relative; z-index: 2; background: var(--page-solid); }
-.ts-section { padding: clamp(3rem, 7vw, 5.5rem) 1.25rem; }
+.ts-section { padding: clamp(3rem, 7vw, 5.5rem) var(--content-pad, 1.25rem); }
 .ts-section--alt { background: var(--tile-bg, rgba(255,255,255,0.03)); }
-.ts-inner { width: 100%; max-width: 1120px; margin: 0 auto; }
+.ts-inner { width: 100%; max-width: var(--content-w, 1120px); margin: 0 auto; }
 .ts-eyebrow { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
 .ts-rule { display: block; width: 2rem; height: 1px; background: #C8922A; }
 .ts-h2 { font-size: clamp(2.4rem, 6.5vw, 4.6rem); line-height: 1; letter-spacing: 0.01em; color: var(--color-ink-primary); margin-bottom: 1.4rem; }
@@ -1608,7 +1608,7 @@ html[data-home] .hero-section { padding-top: clamp(12rem, 40svh, 26rem) !importa
 @media (max-width: 640px) { .hero-copy--center .hero-tagline { font-size: 0.78rem; letter-spacing: 0.24em; padding-left: 0.24em; } }
 
 /* ── Concierge + show cards (2026-12-03): question first, then three equal cards ── */
-.conc-split { display: flex; flex-direction: column; gap: clamp(3rem, 7vw, 5rem); max-width: 64rem; margin-left: auto; margin-right: auto; }
+.conc-split { display: flex; flex-direction: column; gap: clamp(3rem, 7vw, 5rem); max-width: var(--content-w, 64rem); margin-left: auto; margin-right: auto; }
 .conc-main { min-width: 0; }
 html[data-theme="light"][data-home] .conc-main.hero-panel { max-width: 46rem; margin: 0 auto; }
 .conc-window { width: 100%; }
@@ -1794,11 +1794,11 @@ html[data-home] .home-footer { padding-bottom: calc(var(--water-h) + 1rem); }
 .acc-wall { position: relative; }
 .acc-clip { height: 340px; overflow: hidden; transition: height 560ms cubic-bezier(.22,.8,.3,1); }
 .acc[data-open="true"] .acc-clip { overflow: visible; }
-.acc-group:first-child { padding-bottom: 2.6rem; }   /* room for the toggle strip under the first row */
-.acc-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; padding: 0; border: 0; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; background: linear-gradient(to bottom, rgba(252,250,246,0), rgba(252,250,246,0.9)); }
-.acc-dots { display: flex; gap: 6px; padding-bottom: 10px; opacity: 0.4; transition: opacity 220ms ease; }
-.acc-dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--accent-ink); }
-.acc-fade:hover .acc-dots, .acc-fade:focus-visible .acc-dots { opacity: 0.9; }
+.acc-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; padding: 0 0 6px; border: 0; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; background: linear-gradient(to bottom, rgba(252,250,246,0) 0%, rgba(252,250,246,0.7) 45%, #FCFAF6 82%); }
+.acc-more { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 0.6rem; font-family: var(--font-inter); font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: #6E5316; transition: color 200ms ease, transform 200ms ease; }
+.acc-more svg { transition: transform 240ms ease; }
+.acc-fade:hover .acc-more, .acc-fade:focus-visible .acc-more { color: #1C1A17; }
+.acc-fade:hover .acc-more svg { transform: translateY(2px); }
 .acc-wall:has(.acc-fade:hover) .acc-cover { transform: translateY(-2px); }
 .acc-wall:has(.acc-fade:focus-visible) { outline: 2px solid var(--accent-ink); outline-offset: 6px; border-radius: 2px; }
 .acc-fade:focus-visible { outline: none; }
@@ -1813,8 +1813,6 @@ html[data-home] .home-footer { padding-bottom: calc(var(--water-h) + 1rem); }
 .acc-item:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
 .acc-group { padding: 0.4rem 0 1.2rem; }
 .acc-group-h { font-size: clamp(1.5rem, 4vw, 2rem); color: var(--color-ink-primary); margin: 0.2rem 0 0.9rem; text-align: center; }
-.acc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 1.1rem 0.9rem; max-width: 40rem; margin: 0 auto; padding: 4px; }
-@media (max-width: 640px) { .acc-grid { grid-template-columns: repeat(3, 1fr); } }
 .acc-title { display: block; margin-top: 0.5rem; font-size: 0.8rem; line-height: 1.35; color: var(--color-ink-primary); text-align: center; }
 .acc-meta { display: block; margin-top: 0.15rem; font-size: 0.68rem; letter-spacing: 0.06em; color: var(--color-ink-meta); }
 @media (prefers-reduced-motion: reduce) { .acc-clip, .acc-dots, .acc-cover, .acc-close { transition: none !important; } }
@@ -1875,4 +1873,20 @@ html[data-home] .conc-main > div:first-child { padding-top: clamp(2rem, 6svh, 3.
 .concierge-caret { display: inline-block; width: 1.5px; height: 1.25em; margin-left: 2px; background: #1C1A17; animation: conc-caret 1s steps(1) infinite; }
 @keyframes conc-caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .concierge-caret { animation: none; opacity: 1; } }
+
+/* ── One content width for everything below the hero (2026-12-03, staging) ──
+   --content-w is the shared outer width; --content-pad the side padding that shrinks on tablet/phone.
+   Concierge, cover wall, show cards, booking, reviews, mailing list and footer all hang off it. */
+html[data-home] { --content-w: 1200px; --content-pad: clamp(1.25rem, 4vw, 2.5rem); }
+html[data-theme][data-home] .conc-main.hero-panel { max-width: none; width: 100%; margin: 0 auto; }
+/* question + search field stay centred at about two thirds of the content width */
+html[data-theme][data-home] .conc-main.hero-panel > div:first-child { max-width: min(100%, 50rem) !important; margin-left: auto; margin-right: auto; }
+.acc { width: 100%; }
+.acc-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.1rem 0.9rem; max-width: none; margin: 0; padding: 4px 0; }
+.acc-item { flex: 0 0 calc((100% - 5 * 0.9rem) / 6); min-width: 0; }
+@media (max-width: 1000px) { .acc-item { flex-basis: calc((100% - 4 * 0.9rem) / 5); } }
+@media (max-width: 640px) { .acc-item { flex-basis: calc((100% - 2 * 0.9rem) / 3); } .acc-grid { gap: 1rem 0.9rem; } }
+html[data-home] .mail-inner { max-width: var(--content-w); padding-left: var(--content-pad); padding-right: var(--content-pad); }
+html[data-home] .mail-inner > div { max-width: 46rem; margin-left: auto; margin-right: auto; }
+html[data-home] .home-footer { padding-left: var(--content-pad); padding-right: var(--content-pad); }
 
