@@ -369,7 +369,7 @@
     "storiesMeta": "Notes from the road"
   },
   "book": {
-    "showsHeading": "What makes you melt?",
+    "showsHeading": "What experience do you want to share?",
     "showsAll": "All live performances",
     "showsLess": "Show less",
     "eventLabel": "What kind of event?",
@@ -383,7 +383,7 @@
     "freedombirdText": "The Bird That Would Not Stop Singing: a bilingual German–English storytelling concert for children and families, built around an ancient folktale. With Kathleen Rappolt.",
     "luckText": "A storytelling show with Kathleen Rappolt, in German and English, about longing and the wish for a child.",
     "eyebrow": "Request",
-    "heading": "Request a custom song or live experience.",
+    "heading": "Request a custom song or live performance",
     "chips": [
       "Associations",
       "Conferences",
@@ -403,7 +403,7 @@
     "piece": "Which piece?",
     "unsure": "Not sure yet",
     "req": {
-      "tabLive": "Live experience",
+      "tabLive": "Live performance",
       "tabSong": "Custom song",
       "tabsLabel": "Type of request",
       "typeHead": "Type of request",

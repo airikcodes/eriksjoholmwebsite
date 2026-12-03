@@ -369,7 +369,7 @@
     "storiesMeta": "Muistiinpanoja tien päältä"
   },
   "book": {
-    "showsHeading": "Mikä saa sinut sulamaan?",
+    "showsHeading": "Minkä elämyksen haluat jakaa?",
     "showsAll": "Kaikki live-esitykset",
     "showsLess": "Näytä vähemmän",
     "eventLabel": "Millainen tapahtuma?",
@@ -383,7 +383,7 @@
     "freedombirdText": "The Bird That Would Not Stop Singing: kaksikielinen saksa–englanti-tarinakonsertti lapsille ja perheille, rakennettu ikivanhan kansansadun ympärille. Mukana Kathleen Rappolt.",
     "luckText": "Tarinaesitys Kathleen Rappoltin kanssa, saksaksi ja englanniksi, kaipuusta ja lapsen toiveesta.",
     "eyebrow": "Tiedustelu",
-    "heading": "Tiedustele omaa biisiä tai live-elämystä.",
+    "heading": "Tiedustele omaa biisiä tai live-esitystä",
     "chips": [
       "Yhdistykset",
       "Konferenssit",
@@ -403,7 +403,7 @@
     "piece": "Mikä esitys?",
     "unsure": "En ole vielä varma",
     "req": {
-      "tabLive": "Live-elämys",
+      "tabLive": "Live-esitys",
       "tabSong": "Oma biisi",
       "tabsLabel": "Pyynnön tyyppi",
       "typeHead": "Pyynnön tyyppi",

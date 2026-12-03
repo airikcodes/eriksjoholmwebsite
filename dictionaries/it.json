@@ -369,7 +369,7 @@
     "storiesMeta": "Appunti dalla strada"
   },
   "book": {
-    "showsHeading": "Cosa ti fa sciogliere?",
+    "showsHeading": "Quale esperienza vuoi condividere?",
     "showsAll": "Tutte le esibizioni dal vivo",
     "showsLess": "Mostra meno",
     "eventLabel": "Che tipo di evento?",
@@ -383,7 +383,7 @@
     "freedombirdText": "The Bird That Would Not Stop Singing: un concerto di narrazione bilingue tedesco–inglese per bambini e famiglie, costruito attorno a un'antichissima fiaba popolare. Con Kathleen Rappolt.",
     "luckText": "Uno spettacolo di narrazione con Kathleen Rappolt, in tedesco e inglese, sulla nostalgia e sul desiderio di avere un figlio.",
     "eyebrow": "Richiesta",
-    "heading": "Richiedi una canzone su misura o un'esperienza dal vivo.",
+    "heading": "Richiedi una canzone su misura o un'esibizione dal vivo",
     "chips": [
       "Associazioni",
       "Conferenze",
@@ -403,7 +403,7 @@
     "piece": "Quale spettacolo?",
     "unsure": "Non so ancora",
     "req": {
-      "tabLive": "Esperienza dal vivo",
+      "tabLive": "Esibizione dal vivo",
       "tabSong": "Canzone su misura",
       "tabsLabel": "Tipo di richiesta",
       "typeHead": "Tipo di richiesta",

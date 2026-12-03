@@ -369,7 +369,7 @@
     "storiesMeta": "Anteckningar från vägen"
   },
   "book": {
-    "showsHeading": "Vad får dig att smälta?",
+    "showsHeading": "Vilken upplevelse vill du dela?",
     "showsAll": "Alla liveframträdanden",
     "showsLess": "Visa mindre",
     "eventLabel": "Vilken typ av event?",
@@ -383,7 +383,7 @@
     "freedombirdText": "The Bird That Would Not Stop Singing: en tvåspråkig tysk–engelsk berättarkonsert för barn och familjer, byggd kring en urgammal folksaga. Med Kathleen Rappolt.",
     "luckText": "En berättarföreställning med Kathleen Rappolt, på tyska och engelska, om längtan och önskan om ett barn.",
     "eyebrow": "Förfrågan",
-    "heading": "Beställ en egen låt eller en liveupplevelse.",
+    "heading": "Beställ en egen låt eller ett liveframträdande",
     "chips": [
       "Föreningar",
       "Konferenser",
@@ -403,7 +403,7 @@
     "piece": "Vilken föreställning?",
     "unsure": "Vet inte än",
     "req": {
-      "tabLive": "Liveupplevelse",
+      "tabLive": "Liveframträdande",
       "tabSong": "Egen låt",
       "tabsLabel": "Typ av förfrågan",
       "typeHead": "Typ av förfrågan",

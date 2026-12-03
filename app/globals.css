@@ -2180,3 +2180,9 @@ html[data-home] .concierge-sub { margin-bottom: clamp(1.4rem, 3.5vw, 2rem); }
 /* sb1 */
 /* sb2 1796337286 */
 /* tg1 1796337735 */
+
+/* request title must shrink with FitH2, never push its column wider than the viewport */
+.ts-book--band .ts-book-inner > *, .bk-head { min-width: 0; max-width: 100%; }
+.bk-head .bk-h2 { max-width: 100%; }
+/* fit1 */
+/* fit2 1796338733 */

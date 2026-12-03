@@ -369,7 +369,7 @@
     "storiesMeta": "Notizen von unterwegs"
   },
   "book": {
-    "showsHeading": "Was bringt dich zum Schmelzen?",
+    "showsHeading": "Welches Erlebnis möchtest du teilen?",
     "showsAll": "Alle Live-Auftritte",
     "showsLess": "Weniger anzeigen",
     "eventLabel": "Welche Art von Veranstaltung?",
@@ -383,7 +383,7 @@
     "freedombirdText": "The Bird That Would Not Stop Singing: ein zweisprachiges deutsch–englisches Erzählkonzert für Kinder und Familien, aufgebaut um ein uraltes Volksmärchen. Mit Kathleen Rappolt.",
     "luckText": "Eine Erzählshow mit Kathleen Rappolt, auf Deutsch und Englisch, über Sehnsucht und den Wunsch nach einem Kind.",
     "eyebrow": "Anfrage",
-    "heading": "Einen eigenen Song oder ein Live-Erlebnis anfragen.",
+    "heading": "Einen eigenen Song oder einen Live-Auftritt anfragen",
     "chips": [
       "Vereine",
       "Konferenzen",
@@ -403,7 +403,7 @@
     "piece": "Welches Stück?",
     "unsure": "Noch unsicher",
     "req": {
-      "tabLive": "Live-Erlebnis",
+      "tabLive": "Live-Auftritt",
       "tabSong": "Eigener Song",
       "tabsLabel": "Art der Anfrage",
       "typeHead": "Art der Anfrage",
