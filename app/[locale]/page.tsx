@@ -144,8 +144,8 @@ export default async function Home({
 
       {/* ── Footer ───────────────────────────────────────── */}
       <footer
-        className="flex flex-col items-center justify-end gap-5 px-6 pb-10"
-        style={{ zIndex: 2, position: "relative", minHeight: "7rem", background: "var(--page-solid)" }}
+        className="home-footer flex flex-col items-center justify-end gap-5 px-6 pb-10"
+        style={{ zIndex: 2, position: "relative", minHeight: "7rem" }}
       >
         {/* Copyright */}
         <div className="flex items-center gap-8">

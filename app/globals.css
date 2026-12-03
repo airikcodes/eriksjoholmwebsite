@@ -1681,3 +1681,70 @@ button.conc-cover { appearance: none; border: 0; padding: 0; background: none; c
 .rv-cap span { display: block; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 0.2rem; }
 @media (max-width: 760px) { .rv-grid { grid-template-columns: 1fr; gap: 2.4rem; } }
 /* t3 */
+
+/* ══════════════════════════════════════════════════════════════════════════
+   VIDEO BEHIND EVERY SECTION (2026-12-03, staging)
+   The fixed PersistentBackground video shows through all homepage sections.
+   A dark scrim (0.62) keeps text AA-legible; dark-theme tokens are forced on
+   these wrappers so light/night themes can't put dark ink on the dark scrim.
+   ══════════════════════════════════════════════════════════════════════════ */
+html[data-home] .ts-wrap,
+html[data-home] .mail-section,
+html[data-home] .home-footer {
+  --color-ink-primary: #F1EADF;
+  --color-ink-body:    #D3CBC0;
+  --color-ink-meta:    #B8B0A6;
+  --accent-ink:        #E8B54D;
+  --accent-ink-hover:  #F2C766;
+  --page-solid:        #0D0B09;
+  --page-rgb:          13,11,9;
+  --hairline:          rgba(255,255,255,0.16);
+  --field-bg:          rgba(10,8,6,0.55);
+  --field-border:      rgba(255,255,255,0.28);
+  --footer-ink:        rgba(241,234,223,0.72);
+  --fg-rgb:            255,255,255;
+  --ink-rgb:           241,234,223;
+  color: #F1EADF;
+}
+html[data-home] .ts-wrap,
+html[data-home] .library-wrap,
+html[data-theme][data-home] .mail-section,
+html[data-home] .home-footer {
+  background: rgba(10,8,6,0.62) !important;
+  -webkit-backdrop-filter: blur(2px);
+          backdrop-filter: blur(2px);
+}
+/* one continuous scrim: sections inside .ts-wrap add no extra layer except the booking band */
+html[data-home] .ts-section--alt { background: transparent; }
+html[data-home] .ts-book { background: rgba(10,8,6,0.38); }
+html[data-home] .ts-section, html[data-home] .ts-section h2, html[data-home] .ts-section h3,
+html[data-home] .mail-inner h2, html[data-home] .mail-inner .eyebrow-label {
+  text-shadow: 0 1px 14px rgba(0,0,0,0.6);
+}
+html[data-home] .mail-inner .body-copy, html[data-home] .ts-lede { text-shadow: 0 1px 10px rgba(0,0,0,0.55); }
+/* the photo + radial scrim of the old mail section are replaced by the video */
+html[data-home] .mail-bg, html[data-home] .mail-scrim { display: none !important; }
+html[data-home] .mail-section { min-height: 60svh !important; position: relative; z-index: 2; }
+/* panels that must stay crisp */
+html[data-home] .rv-fig, html[data-home] .bk-form, html[data-home] .ts-book-inner form {
+  background: rgba(10,8,6,0.55);
+  border-color: rgba(255,255,255,0.14);
+}
+html[data-home] .ts-wrap input, html[data-home] .ts-wrap select, html[data-home] .ts-wrap textarea,
+html[data-home] .mail-form form input {
+  background: rgba(10,8,6,0.62) !important;
+  border-color: rgba(255,255,255,0.3) !important;
+  color: #F1EADF !important;
+}
+/* reflection would double the page copy over the video: keep it off the homepage */
+html[data-home] .bg-mirror { display: none !important; }
+
+html[data-theme][data-tone][data-home] .mail-section,
+html[data-theme][data-tone][data-home] .home-footer,
+html[data-theme][data-home] .home-footer {
+  background: rgba(10,8,6,0.66) !important;
+  -webkit-backdrop-filter: blur(2px);
+          backdrop-filter: blur(2px);
+}
+html[data-home] .rv-fig { background: transparent; border-color: transparent; }
+
