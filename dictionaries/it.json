@@ -44,25 +44,26 @@
   },
   "concierge": {
     "preamble": "",
-    "heading": "Quale canzone posso suonarti adesso?",
+    "heading": "Quale canzone o storia sta cercando di raggiungerti stasera?",
     "timeSlots": {
-      "morning": "stamattina",
-      "afternoon": "questo pomeriggio",
+      "morning": "oggi",
+      "afternoon": "oggi",
       "evening": "stasera",
       "night": "stanotte"
     },
-    "placeholder": "Qualcosa di tranquillo per tardi la notte…",
+    "placeholder": "Una parola, un momento, una persona — va bene tutto…",
     "or": "oppure",
     "chips": {
       "latest": "Ultimo rilascio",
       "mostPlayed": "Più ascoltata",
       "unexpected": "Sorpresa"
     },
-    "timeReplace": "adesso",
+    "timeReplace": "stasera",
     "playPreview": "Ascolta l'anteprima",
     "closePreview": "Chiudi l'anteprima",
     "dismiss": "Chiudi",
-    "noMatch": "Niente di preciso per questa richiesta — ecco tre punti di partenza."
+    "noMatch": "Niente di preciso per questa richiesta — ecco tre punti di partenza.",
+    "tagline": "Dimmi cosa porti con te. Starò in ascolto."
   },
   "about": {
     "subtitle": "Singer-songwriter · Luzern",

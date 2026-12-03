@@ -44,25 +44,26 @@
   },
   "concierge": {
     "preamble": "",
-    "heading": "Minkä kappaleen voisin soittaa sinulle juuri nyt?",
+    "heading": "Mikä laulu tai tarina yrittää tavoittaa sinut tänä iltana?",
     "timeSlots": {
-      "morning": "tänä aamuna",
-      "afternoon": "tänä iltapäivänä",
+      "morning": "tänään",
+      "afternoon": "tänään",
       "evening": "tänä iltana",
       "night": "tänä yönä"
     },
-    "placeholder": "Jotain hiljaista myöhäiseen yöhön…",
+    "placeholder": "Sana, hetki, ihminen — mikä vain käy…",
     "or": "tai",
     "chips": {
       "latest": "Uusin julkaisu",
       "mostPlayed": "Eniten soitettu",
       "unexpected": "Yllätys"
     },
-    "timeReplace": "juuri nyt",
+    "timeReplace": "tänä iltana",
     "playPreview": "Toista esikuuntelu",
     "closePreview": "Sulje esikuuntelu",
     "dismiss": "Sulje",
-    "noMatch": "Tähän ei löydy täsmällistä osumaa — tässä kolme aloituskohtaa."
+    "noMatch": "Tähän ei löydy täsmällistä osumaa — tässä kolme aloituskohtaa.",
+    "tagline": "Kerro, mitä kannat mukanasi. Kuuntelen sitä."
   },
   "about": {
     "subtitle": "Singer-songwriter · Luzern",

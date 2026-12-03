@@ -44,25 +44,26 @@
   },
   "concierge": {
     "preamble": "",
-    "heading": "Qual música posso tocar para você agora?",
+    "heading": "Que canção ou história está tentando chegar até você esta noite?",
     "timeSlots": {
-      "morning": "esta manhã",
-      "afternoon": "esta tarde",
+      "morning": "hoje",
+      "afternoon": "hoje",
       "evening": "esta noite",
       "night": "esta noite"
     },
-    "placeholder": "Algo tranquilo para o final da noite…",
+    "placeholder": "Uma palavra, um momento, uma pessoa — tudo vale…",
     "or": "ou",
     "chips": {
       "latest": "Último lançamento",
       "mostPlayed": "Mais tocada",
       "unexpected": "Surpresa"
     },
-    "timeReplace": "agora",
+    "timeReplace": "esta noite",
     "playPreview": "Ouvir prévia",
     "closePreview": "Fechar prévia",
     "dismiss": "Dispensar",
-    "noMatch": "Nada corresponde exatamente — aqui ficam três pontos de partida."
+    "noMatch": "Nada corresponde exatamente — aqui ficam três pontos de partida.",
+    "tagline": "Diga-me o que você carrega. Eu escuto por isso."
   },
   "about": {
     "subtitle": "Cantor-compositor · Luzern",

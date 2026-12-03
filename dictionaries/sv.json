@@ -44,25 +44,26 @@
   },
   "concierge": {
     "preamble": "",
-    "heading": "Vilken låt kan jag spela för dig just nu?",
+    "heading": "Vilken låt eller berättelse försöker nå dig i kväll?",
     "timeSlots": {
-      "morning": "i morse",
-      "afternoon": "i eftermiddag",
+      "morning": "i dag",
+      "afternoon": "i dag",
       "evening": "i kväll",
       "night": "i natt"
     },
-    "placeholder": "Något stilla för sent på kvällen…",
+    "placeholder": "Ett ord, ett ögonblick, en människa — allt går bra…",
     "or": "eller",
     "chips": {
       "latest": "Senaste släppet",
       "mostPlayed": "Mest spelad",
       "unexpected": "Oväntat"
     },
-    "timeReplace": "just nu",
+    "timeReplace": "i kväll",
     "playPreview": "Spela förhandslyssning",
     "closePreview": "Stäng förhandslyssning",
     "dismiss": "Stäng",
-    "noMatch": "Inget matchar riktigt — här är tre ställen att börja."
+    "noMatch": "Inget matchar riktigt — här är tre ställen att börja.",
+    "tagline": "Berätta vad du bär på. Jag lyssnar efter det."
   },
   "about": {
     "subtitle": "Singer-songwriter · Luzern",

@@ -44,25 +44,26 @@
   },
   "concierge": {
     "preamble": "",
-    "heading": "¿Qué canción puedo tocarte ahora mismo?",
+    "heading": "¿Qué canción o historia intenta llegar a ti esta noche?",
     "timeSlots": {
-      "morning": "esta mañana",
-      "afternoon": "esta tarde",
+      "morning": "hoy",
+      "afternoon": "hoy",
       "evening": "esta noche",
       "night": "esta noche"
     },
-    "placeholder": "Algo tranquilo para tarde en la noche…",
+    "placeholder": "Una palabra, un momento, una persona — todo vale…",
     "or": "o",
     "chips": {
       "latest": "Último lanzamiento",
       "mostPlayed": "Más escuchado",
       "unexpected": "Sorpresa"
     },
-    "timeReplace": "ahora mismo",
+    "timeReplace": "esta noche",
     "playPreview": "Escuchar avance",
     "closePreview": "Cerrar avance",
     "dismiss": "Descartar",
-    "noMatch": "No encuentro nada exacto — aquí tienes tres lugares para empezar."
+    "noMatch": "No encuentro nada exacto — aquí tienes tres lugares para empezar.",
+    "tagline": "Cuéntame qué llevas contigo. Yo escucharé."
   },
   "about": {
     "subtitle": "Cantautor · Luzern",

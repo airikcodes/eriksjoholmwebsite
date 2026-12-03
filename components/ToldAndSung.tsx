@@ -49,6 +49,9 @@ const pieces: Piece[] = [
 export default function ToldAndSung({ listen }: { listen?: ReactNode }) {
   return (
     <div className="ts-wrap">
+      {/* Section 2: the song concierge comes first, straight after the hero (Erik, 2026-12-03) */}
+      {listen}
+
       {/* 1 · The shows */}
       <section id="told-and-sung" aria-labelledby="ts-heading" className="ts-section">
         <div className="ts-inner">
@@ -81,7 +84,6 @@ export default function ToldAndSung({ listen }: { listen?: ReactNode }) {
       </section>
 
       {/* 2 · Hear a song */}
-      {listen}
 
       {/* 3 · Book */}
       <section id="book" aria-labelledby="ts-book-heading" className="ts-section ts-book">

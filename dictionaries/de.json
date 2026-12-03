@@ -44,25 +44,26 @@
   },
   "concierge": {
     "preamble": "",
-    "heading": "Welches Lied soll ich dir gerade spielen?",
+    "heading": "Welches Lied oder welche Geschichte versucht dich heute Abend zu erreichen?",
     "timeSlots": {
-      "morning": "heute Morgen",
-      "afternoon": "heute Nachmittag",
+      "morning": "heute",
+      "afternoon": "heute",
       "evening": "heute Abend",
       "night": "heute Nacht"
     },
-    "placeholder": "Etwas Leises für spät in der Nacht…",
+    "placeholder": "Ein Wort, ein Augenblick, ein Mensch — alles darf sein…",
     "or": "oder",
     "chips": {
       "latest": "Neueste Veröffentlichung",
       "mostPlayed": "Meistgehört",
       "unexpected": "Überraschung"
     },
-    "timeReplace": "gerade",
+    "timeReplace": "heute Abend",
     "playPreview": "Vorschau abspielen",
     "closePreview": "Vorschau schließen",
     "dismiss": "Schließen",
-    "noMatch": "Dazu finde ich nichts Passendes — hier sind drei Einstiege."
+    "noMatch": "Dazu finde ich nichts Passendes — hier sind drei Einstiege.",
+    "tagline": "Sag mir, was du mit dir trägst. Ich höre danach."
   },
   "about": {
     "subtitle": "Singer-Songwriter · Luzern",

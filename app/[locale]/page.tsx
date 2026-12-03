@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import SongConcierge from "@/components/SongConcierge";
 import HeroLanguages from "@/components/HeroLanguages";
-import HeroWriting from "@/components/HeroWriting";
+import HeroName from "@/components/HeroName";
 import HomePortal from "@/components/HomePortal";
 import ToldAndSung from "@/components/ToldAndSung";
 import { getLatestRelease } from "@/lib/latest-release";
@@ -47,21 +47,16 @@ export default async function Home({
   return (
     <>
     {/* Preload first slideshow image — avoids LCP delay from CSS background discovery */}
-    <link rel="preload" as="image" href="/images/bg/bg-01.jpg" fetchPriority="high" />
+    <link rel="preload" as="image" href="/images/bg/hero-wide.jpg" fetchPriority="high" />
     <main style={{ background: "transparent" }}>
       {/* ── Hero: Concierge ──────────────────────────────── */}
       <section
         className="hero-section relative flex flex-col items-center justify-center"
         style={{ minHeight: "100svh", zIndex: 2, position: "relative", padding: "4rem clamp(1.25rem, 5vw, 1.5rem)" }}
       >
-        <div className="hero-paper" aria-hidden="true" />
-        <div className="hero-copy">
-          <p className="hero-kicker">Erik Sjöholm · storyteller &amp; songwriter</p>
-          <HeroWriting />
-          <div className="hero-doors">
-            <a href="#told-and-sung" className="ts-btn ts-btn--solid">See the shows</a>
-            <a href="#book" className="ts-btn hero-btn-ghost">Book a show</a>
-          </div>
+        <div className="hero-copy hero-copy--center">
+          <HeroName />
+          <p className="hero-kicker hero-tagline">Storyteller &amp; songwriter</p>
           <div style={{ marginTop: "2.5rem" }}>
             <HeroLanguages />
           </div>
@@ -81,6 +76,7 @@ export default async function Home({
           timeSlots={t.concierge.timeSlots}
           timeReplace={t.concierge.timeReplace}
           placeholder={t.concierge.placeholder}
+          tagline={t.concierge.tagline}
           latest={getLatestRelease()}
           playPreview={t.concierge.playPreview}
           closePreview={t.concierge.closePreview}

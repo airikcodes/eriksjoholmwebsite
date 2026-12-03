@@ -8,7 +8,7 @@ const hand = Architects_Daughter({ weight: "400", subsets: ["latin"], display: "
 type Block = { cls: string; text: string; em?: string };
 
 const blocks: Block[] = [
-  { cls: "hw-a", text: "Stories that connect us,", em: "stories that touch the depths of who we are." },
+  { cls: "hw-n", text: "Erik Sjöholm" },
 ];
 
 const PER_CHAR = 0.048; // seconds per letter

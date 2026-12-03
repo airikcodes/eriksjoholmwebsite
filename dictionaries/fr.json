@@ -44,25 +44,26 @@
   },
   "concierge": {
     "preamble": "",
-    "heading": "Quelle chanson puis-je vous jouer en ce moment ?",
+    "heading": "Quelle chanson ou quelle histoire essaie de vous rejoindre ce soir ?",
     "timeSlots": {
-      "morning": "ce matin",
-      "afternoon": "cet après-midi",
+      "morning": "aujourd'hui",
+      "afternoon": "aujourd'hui",
       "evening": "ce soir",
       "night": "ce soir"
     },
-    "placeholder": "Quelque chose de doux pour tard le soir…",
+    "placeholder": "Un mot, un instant, une personne — tout est permis…",
     "or": "ou",
     "chips": {
       "latest": "Dernière sortie",
       "mostPlayed": "La plus écoutée",
       "unexpected": "Surprise"
     },
-    "timeReplace": "en ce moment",
+    "timeReplace": "ce soir",
     "playPreview": "Écouter un extrait",
     "closePreview": "Fermer l'extrait",
     "dismiss": "Fermer",
-    "noMatch": "Rien ne correspond exactement — voici trois façons d'entrer."
+    "noMatch": "Rien ne correspond exactement — voici trois façons d'entrer.",
+    "tagline": "Dites-moi ce que vous portez en vous. J'écouterai."
   },
   "about": {
     "subtitle": "Auteur-compositeur-interprète · Luzern",

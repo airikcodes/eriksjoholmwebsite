@@ -4,30 +4,34 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { SUBDOMAIN_HOSTS } from "@/lib/subdomain-routes";
 
+// Play order (each clip once, never the same clip twice in a row). Chosen by looking at the frames:
+// 04 + 09 + 03 are WIDE shots of the whole stage (04 first: whole stage, him small beside his guitar;
+// 09 he arrives; 03 he walks/steps across), then medium shots, then the close-ups last.
 const videos = [
-  "/videos/glenn/glenn-01.mp4",
-  "/videos/glenn/glenn-02.mp4",
-  "/videos/glenn/glenn-03.mp4",
   "/videos/glenn/glenn-04.mp4",
+  "/videos/glenn/glenn-09.mp4",
+  "/videos/glenn/glenn-03.mp4",
+  "/videos/glenn/glenn-07.mp4",
+  "/videos/glenn/glenn-10.mp4",
+  "/videos/glenn/glenn-12.mp4",
+  "/videos/glenn/glenn-11.mp4",
+  "/videos/glenn/glenn-02.mp4",
+  "/videos/glenn/glenn-01.mp4",
+  "/videos/glenn/glenn-08.mp4",
   "/videos/glenn/glenn-05.mp4",
   "/videos/glenn/glenn-06.mp4",
-  "/videos/glenn/glenn-07.mp4",
-  "/videos/glenn/glenn-08.mp4",
-  "/videos/glenn/glenn-09.mp4",
-  "/videos/glenn/glenn-10.mp4",
-  "/videos/glenn/glenn-11.mp4",
-  "/videos/glenn/glenn-12.mp4",
 ];
 
 const images = [
-  "/images/bg/bg-01.jpg",
+  "/images/bg/hero-wide.jpg",   // = frame of the first (wide) clip, so there is no close-up flash before the video
   "/images/bg/bg-02.jpg",
   "/images/bg/bg-03.jpg",
   "/images/bg/bg-04.jpg",
   "/images/bg/bg-05.jpg",
 ];
 
-const CYCLE_MS = 30_000;
+const CYCLE_MS = 30_000;       // image fallback only (mobile / no video)
+const FADE_S   = 1.5;          // crossfade length; the next clip starts this long before the current one ends
 const LOCALE_HOME_RE = /^\/([a-z]{2})?\/?$/;
 // Driven by --bg-filter (globals.css) so the light theme can brighten the media.
 // Dark default there is brightness(0.85) contrast(0.92) saturate(1).
@@ -106,9 +110,18 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
   const mutedRef     = useRef(true);
   const volumeRef    = useRef(0.6);
   const videoEnabled = useRef(false); // true only on desktop + fast connection
+  const flipRef      = useRef(false); // mirrors `flip` for use in media event handlers
+  const advancing    = useRef(false);
+  const sunVideoRef  = useRef(false);
+  const reducedMotionRef = useRef(false);
+  const fadeFrom     = useRef<HTMLVideoElement | null>(null); // outgoing slot while crossfading (for the mirror)
+  const swapAt       = useRef(0);
+  const mirrorRef    = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => { mutedRef.current  = muted;  }, [muted]);
   useEffect(() => { volumeRef.current = volume; }, [volume]);
+  useEffect(() => { sunVideoRef.current = sunVideo; }, [sunVideo]);
+  useEffect(() => { reducedMotionRef.current = reducedMotion; }, [reducedMotion]);
 
   // Detect capabilities; kick off initial playback
   useEffect(() => {
@@ -158,37 +171,54 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
     return () => mq.removeEventListener("change", h);
   }, []);
 
-  // Cycling — swaps video slots and advances image index every 30 s
+  // ── Video sequence ─────────────────────────────────────────────────────────
+  // Each clip plays ONCE, straight through (no `loop`, no restart), in the order of `videos`.
+  // Shortly before the active clip ends the other slot (already preloaded with the next clip)
+  // starts playing and the two crossfade (.bg-slide opacity transition). The slot that just
+  // faded out is then loaded with the clip after that. With 12 clips the same clip can never
+  // follow itself; after the last clip the sequence starts again from the first.
+  const advance = () => {
+    if (advancing.current) return;
+    advancing.current = true;
+    const f = flipRef.current;
+    const incoming = f ? slotA.current : slotB.current;
+    const outgoing = f ? slotB.current : slotA.current;
+    const nextIdx = (idxRef.current + 1) % videos.length;
+    idxRef.current = nextIdx;
+    fadeFrom.current = outgoing;
+    swapAt.current = performance.now();
+    if (incoming) {
+      incoming.muted  = mutedRef.current || sunVideoRef.current;
+      incoming.volume = volumeRef.current;
+      incoming.currentTime = 0;
+      incoming.play().catch(() => {});
+    }
+    flipRef.current = !f;
+    setFlip(!f);
+    window.setTimeout(() => {
+      if (outgoing) {
+        outgoing.pause();
+        outgoing.muted = true;
+        outgoing.src = videos[(nextIdx + 1) % videos.length];
+        outgoing.load();
+      }
+      fadeFrom.current = null;
+      advancing.current = false;
+    }, (FADE_S + 0.3) * 1000);
+  };
+
+  // Called from timeupdate / ended on both slots; only the active slot may advance.
+  const onVideoTime = (slot: "a" | "b") => (e: React.SyntheticEvent<HTMLVideoElement>) => {
+    if (!videoEnabled.current || reducedMotionRef.current) return;
+    if ((slot === "b") !== flipRef.current) return;
+    const v = e.currentTarget;
+    if (v.ended || (v.duration > 0 && v.duration - v.currentTime <= FADE_S)) advance();
+  };
+
+  // Image fallback (mobile / slow connections / video blocked): advance the still every 30 s
   useEffect(() => {
     if (reducedMotion) return;
-
-    const id = setInterval(() => {
-      const nextIdx = idxRef.current + 1;
-      idxRef.current = nextIdx;
-
-      setFlip((f) => {
-        if (videoEnabled.current) {
-          const incoming = f ? slotA.current : slotB.current;
-          const outgoing = f ? slotB.current : slotA.current;
-
-          if (incoming) {
-            incoming.muted       = mutedRef.current;
-            incoming.volume      = volumeRef.current;
-            incoming.currentTime = 0;
-            incoming.play().catch(() => {});
-          }
-          if (outgoing) {
-            outgoing.muted = true;
-            outgoing.src   = videos[(nextIdx + 1) % videos.length];
-            outgoing.load();
-          }
-        }
-        return !f;
-      });
-
-      setImgIdx((i) => i + 1);
-    }, CYCLE_MS);
-
+    const id = setInterval(() => setImgIdx((i) => i + 1), CYCLE_MS);
     return () => clearInterval(id);
   }, [reducedMotion]);
 
@@ -211,6 +241,51 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
     window.addEventListener("sun-video", on);
     return () => window.removeEventListener("sun-video", on);
   }, []);
+
+  // ── Water mirror of the video ──────────────────────────────────────────────
+  // The bottom strip of the hero video (as much as the water band is tall) is drawn flipped into a small
+  // low-res canvas that sits in the water band (same band as components/WaterReflection.tsx), softened and
+  // fading with depth by CSS. ~20 fps, a ~480 px wide canvas, paused when the tab is hidden or the hero has
+  // scrolled away. During a crossfade the outgoing clip is drawn underneath so the mirror fades like the video.
+  useEffect(() => {
+    if (!isHome || reducedMotion || !videoReady) return;
+    const cv = mirrorRef.current;
+    const ctx = cv?.getContext("2d");
+    if (!cv || !ctx) return;
+    let raf = 0, last = 0;
+    const draw = (v: HTMLVideoElement | null, alpha: number) => {
+      if (!v || v.readyState < 2 || !v.videoWidth || alpha <= 0) return;
+      const vw = window.innerWidth, vh = window.innerHeight;
+      const bandPx = cv.getBoundingClientRect().height;
+      const sc = Math.max(vw / v.videoWidth, vh / v.videoHeight);      // object-fit: cover
+      const offY = (vh - v.videoHeight * sc) / 2, offX = (vw - v.videoWidth * sc) / 2;
+      const sx = -offX / sc, sw = vw / sc;
+      const sh = bandPx / sc, sy = (vh - bandPx - offY) / sc;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(0, cv.height); ctx.scale(1, -1);                    // flip about the waterline
+      ctx.drawImage(v, sx, Math.max(0, sy), sw, sh, 0, 0, cv.width, cv.height);
+      ctx.restore();
+    };
+    const tick = (t: number) => {
+      raf = requestAnimationFrame(tick);
+      if (t - last < 50 || document.hidden) return;
+      last = t;
+      const fade = Math.max(0, 1 - window.scrollY / (window.innerHeight * 0.6));   // hero scrolls away -> mirror fades
+      cv.style.opacity = String(0.6 * fade);
+      if (fade <= 0) return;
+      const rect = cv.getBoundingClientRect();
+      const w = 480, h = Math.max(24, Math.round(w * rect.height / Math.max(1, rect.width)));
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      const active = flipRef.current ? slotB.current : slotA.current;
+      const p = Math.min(1, (performance.now() - swapAt.current) / (FADE_S * 1000));
+      if (fadeFrom.current && p < 1) { draw(fadeFrom.current, 1); draw(active, p); }
+      else draw(active, 1);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [isHome, reducedMotion, videoReady]);
 
   // ── Render ────────────────────────────────────────────────────────────────
 
@@ -258,14 +333,19 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
           }}
         >
           <div className={`bg-slide video-slide${!flip ? " active" : ""}`}>
-            <video ref={slotA} muted loop playsInline aria-hidden="true" preload="auto" style={videoStyle} />
+            <video ref={slotA} muted playsInline aria-hidden="true" preload="auto" style={videoStyle}
+              onTimeUpdate={onVideoTime("a")} onEnded={onVideoTime("a")} />
           </div>
           <div className={`bg-slide video-slide${flip ? " active" : ""}`}>
-            <video ref={slotB} muted loop playsInline aria-hidden="true" preload="auto" style={videoStyle} />
+            <video ref={slotB} muted playsInline aria-hidden="true" preload="auto" style={videoStyle}
+              onTimeUpdate={onVideoTime("b")} onEnded={onVideoTime("b")} />
           </div>
         </div>
 
       </div>
+
+      {/* Water mirror of the video's lower edge — see the effect above; styled by .bg-mirror in globals.css */}
+      {videoReady && <canvas ref={mirrorRef} aria-hidden="true" className="bg-mirror" />}
 
       {/* Vignette — colour comes from globals.css so the light theme can swap it */}
       <div aria-hidden="true" className="bg-vignette" style={{

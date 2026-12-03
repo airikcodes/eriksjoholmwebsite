@@ -44,25 +44,26 @@
   },
   "concierge": {
     "preamble": "",
-    "heading": "What song can I play for you right now?",
+    "heading": "What song or story is trying to reach you tonight?",
     "timeSlots": {
-      "morning": "this morning",
-      "afternoon": "this afternoon",
-      "evening": "this evening",
+      "morning": "today",
+      "afternoon": "today",
+      "evening": "tonight",
       "night": "tonight"
     },
-    "placeholder": "Something quiet for late at night…",
+    "placeholder": "A word, a moment, a person — anything goes…",
     "or": "or",
     "chips": {
       "latest": "Latest Release",
       "mostPlayed": "Most Played",
       "unexpected": "Unexpected"
     },
-    "timeReplace": "right now",
+    "timeReplace": "tonight",
     "playPreview": "Play preview",
     "closePreview": "Close preview",
     "dismiss": "Dismiss",
-    "noMatch": "Nothing matches that exactly — here are three places to start."
+    "noMatch": "Nothing matches that exactly — here are three places to start.",
+    "tagline": "Tell me what you're carrying. I'll listen for it."
   },
   "about": {
     "subtitle": "Singer-songwriter · Luzern",
