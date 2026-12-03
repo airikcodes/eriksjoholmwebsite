@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import FitH2 from "./FitH2";
 
-/* Decorative full-bleed ice-floe band between the concierge and the shows. No text, hidden from assistive tech.
+/* Full-bleed ice-floe band between the concierge and the shows; the video is decorative, the heading over it is the shows question.
    The source is attached only when the band is near the viewport and plays only while visible; with reduced motion
    or data-saver it stays a still poster. The section carries the poster as a CSS background, so the water-reflection
    clone (which drops <video>) shows the still instead of a second player. */
-export default function IceVideo() {
+export default function IceVideo({ heading }: { heading: string }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -33,8 +34,12 @@ export default function IceVideo() {
   }, []);
 
   return (
-    <section className="ice-band" aria-hidden="true">
-      <video ref={ref} muted loop playsInline preload="metadata" poster="/videos/ice-section-poster.jpg" tabIndex={-1} disablePictureInPicture />
+    <section className="ice-band" aria-labelledby="shows-heading">
+      <video ref={ref} aria-hidden="true" muted loop playsInline preload="metadata" poster="/videos/ice-section-poster.jpg" tabIndex={-1} disablePictureInPicture />
+      <div className="ice-scrim" aria-hidden="true" />
+      <div className="ice-title">
+        <FitH2 id="shows-heading" className="ice-h2 home-title font-[family-name:var(--font-cormorant)] font-light">{heading}</FitH2>
+      </div>
     </section>
   );
 }

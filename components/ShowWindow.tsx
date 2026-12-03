@@ -73,7 +73,7 @@ export default function ShowWindow({ texts, quote, allLabel, lessLabel }: { text
     setOpen(next);
     if (next) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const h = Array.from(document.querySelectorAll<HTMLElement>("#shows-heading")).find((x) => !x.closest(".water"));
+    const h = Array.from(document.querySelectorAll<HTMLElement>("#shows .conc-window")).find((x) => !x.closest(".water"));
     if (!h) return;
     const top = h.getBoundingClientRect().top;
     if (top > 60) return;   // heading still in view: stay put

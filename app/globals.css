@@ -2037,3 +2037,13 @@ html[data-home] #listen.ts-section { padding-bottom: clamp(2.5rem, 6svh, 4rem); 
 /* ice 1796332747 */
 
 /* ice2 1796332775 */
+
+/* Ice band carries the shows question as its title; the shows section starts straight at the cards */
+.ice-band .ice-scrim { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 62% 42% at 50% 50%, rgba(8,14,22,0.34) 0%, rgba(8,14,22,0.16) 55%, rgba(8,14,22,0) 100%); }
+.ice-band .ice-title { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 var(--content-pad, 1.25rem); text-align: center; }
+html[data-home] .ice-h2.home-title { margin: 0; white-space: nowrap; text-align: center; color: #FCFAF6; font-size: var(--fit-size, clamp(1.6rem, 4.6vw, 3.8rem)); text-shadow: 0 1px 20px rgba(0,0,0,0.38), 0 0 3px rgba(0,0,0,0.22); }
+html[data-home] .ts-shows { min-height: 0; padding-top: clamp(3rem, 7svh, 5rem); }
+
+/* ice3 1796332999 */
+
+/* ice4 1796333052 */
