@@ -7,7 +7,7 @@ export type BookCopy = {
   name: string; namePh: string;
   org: string; orgPh: string;
   email: string; emailPh: string;
-  piece: string; unsure: string;
+  piece: string; unsure: string; customSong: string;
   when: string; whenPh: string;
   about: string; aboutPh: string;
   eventLabel: string; eventPh: string; chips: string[];   // type of event: the options are the audience list
@@ -70,6 +70,7 @@ export default function BookingForm({ c }: { c: BookCopy }) {
       <label htmlFor="bk-piece">{c.piece}</label>
       <select id="bk-piece" name="piece" value={piece} onChange={(e) => setPiece(e.target.value)}>
         <option>{c.unsure}</option>
+        <option>{c.customSong}</option>
         {PIECES.map((p) => <option key={p}>{p}</option>)}
       </select>
       <label htmlFor="bk-when">{c.when}</label>

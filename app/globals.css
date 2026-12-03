@@ -2129,3 +2129,20 @@ html[data-home] .ts-book--band .ts-book-inner { padding-left: var(--content-pad,
 /* ice6 1796335547 */
 html[data-home] .ts-book--band .ts-book-inner { max-width: calc(var(--col-w) + 2 * var(--content-pad, 1.25rem)); }
 /* ice7 1796335574 */
+
+html[data-home] .ice-sub { text-wrap: balance; max-width: 34rem; margin-inline: auto; }
+/* cs1 */
+
+/* one clean focus ring on the request/mail forms: gold border + 1px ring, no offset outline (no doubling) */
+html[data-home] .ts-wrap .bk-form :is(input,select,textarea):is(:focus,:focus-visible), html[data-home] .mail-form form :is(input,select,textarea):is(:focus,:focus-visible) { outline: none !important; outline-offset: 0 !important; border-color: #8A6A1F !important; box-shadow: 0 0 0 1px #8A6A1F !important; }
+/* pe1 */
+
+/* custom chevron on both request-form selects: 1.35rem from the right edge, text never runs under it */
+html[data-home] .ts-wrap .bk-form select { -webkit-appearance: none; -moz-appearance: none; appearance: none; padding-right: 3rem; text-overflow: ellipsis; background-color: rgba(255,255,255,0.05); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%236E5316' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: right 1.35rem center !important; background-size: 12px 8px !important; }
+/* sel1 */
+/* sel2 1796335900 */
+
+/* sel3 */
+/* sel4 1796335983 */
+html[data-home] .ts-wrap .bk-form input { text-overflow: ellipsis; }
+/* ph1 */
