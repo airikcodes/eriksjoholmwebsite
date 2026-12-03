@@ -1771,7 +1771,7 @@ html[data-home] .conc-tag { opacity: 1; }
    hero that is the name and tagline), and the video's own reflection (canvas .bg-mirror) while the hero is at the line.
    Sections are white, so the clone is re-inked light-on-dark and kept faint: calm dark water, legible but quiet. */
 html[data-home] { --water-h: clamp(120px, 20svh, 220px); --hero-gap: clamp(1.2rem, 4.5svh, 2.8rem); }
-html[data-home] .water { display: block !important; background: #0A0806 !important; z-index: 4; }
+html[data-home] .water { display: block !important; background: var(--water-bg, #0A0806) !important; z-index: 4; box-shadow: inset 0 1px 0 rgba(60,52,42, calc(0.14 * var(--wp, 0))); }
 html[data-home] .water-mirror {
   display: block !important; opacity: 0.34; filter: blur(0.9px);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.55) 45%, transparent 100%);
@@ -1784,22 +1784,7 @@ html[data-home] .bg-mirror {
   -webkit-mask-image: none; mask-image: none;
 }
 .hero-copy-pos { position: absolute; left: 0; right: 0; bottom: calc(var(--water-h) + var(--hero-gap)); padding: 0 clamp(1.25rem, 5vw, 1.5rem); display: flex; justify-content: center; z-index: 1; }
-/* the clone: no white grounds, light ink on the dark base */
-html[data-home] .water-mirror .ts-wrap,
-html[data-home] .water-mirror .mail-section {
-  --color-ink-primary: #F1EADF; --color-ink-body: #D3CBC0; --color-ink-meta: #B8B0A6; --accent-ink: #E8B54D; --accent-ink-hover: #F2C766;
-  --page-solid: #0A0806; --page-rgb: 10,8,6; --hairline: rgba(255,255,255,0.18); --fg-rgb: 255,255,255; --ink-rgb: 241,234,223;
-  background: transparent !important; color: #F1EADF;
-}
-html[data-home] .water-mirror .concierge-preamble, html[data-home] .water-mirror .concierge-heading,
-html[data-home] .water-mirror .concierge-tagline, html[data-home] .water-mirror .concierge-or, html[data-home] .water-mirror .concierge-btn { color: #F1EADF !important; }
-html[data-home] .water-mirror .concierge-chip, html[data-home] .water-mirror .concierge-input,
-html[data-home] .water-mirror input, html[data-home] .water-mirror select, html[data-home] .water-mirror textarea {
-  background: rgba(255,255,255,0.06) !important; color: #F1EADF !important; border-color: rgba(255,255,255,0.25) !important;
-}
-html[data-home] .water-mirror .bk-form, html[data-home] .water-mirror .bk-who li { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.16); }
-html[data-home] .water-mirror .rv-fig, html[data-home] .water-mirror .acc-cover { box-shadow: none; }
-html[data-home] .water-mirror .ts-btn, html[data-home] .water-mirror .mail-form button { background: transparent !important; color: #E8B54D !important; border-color: #E8B54D !important; }
+/* the clone keeps its real colours: white name over the dark hero base, dark ink and gold over the white base */
 html[data-home] .home-footer { padding-bottom: calc(var(--water-h) + 1rem); }
 @media (max-width: 640px) { html[data-home] { --water-h: clamp(100px, 16svh, 150px); --hero-gap: clamp(1rem, 3.5svh, 1.8rem); } }
 
@@ -1889,5 +1874,7 @@ html[data-home] .home-footer, html[data-home] .home-footer a, html[data-home] .h
 .bk-shows .bk-shows-head .ts-lede { margin-bottom: 0; }
 .conc-main > .acc { margin-top: 0; margin-bottom: 0.4rem; }
 html[data-home] .conc-main > .acc + div { max-width: 100% !important; padding-top: clamp(2rem, 6svh, 3.5rem) !important; padding-bottom: 0 !important; }
+
+
 
 

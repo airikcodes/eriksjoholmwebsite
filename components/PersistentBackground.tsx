@@ -309,7 +309,7 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
       last = t;
       // The band is fixed at the bottom of the viewport: it shows the video's reflection while the hero is at the
       // bottom edge, then fades out and the page-copy reflection (WaterReflection) takes over.
-      const fade = Math.max(0, 1 - window.scrollY / (window.innerHeight * 0.6));
+      const fade = Math.max(0, 1 - window.scrollY / (window.innerHeight * 0.3));
       cv.style.opacity = String(fade);
       if (fade <= 0) return;
       const rect = cv.getBoundingClientRect();

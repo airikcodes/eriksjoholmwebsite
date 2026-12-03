@@ -29,8 +29,21 @@ export default function WaterReflection() {
     let ro: ResizeObserver | null = null;
     let mo: MutationObserver | null = null;
 
+    // Homepage: the band's base crossfades from the hero's near-black to the section white as the white sections reach it.
+    const tone = () => {
+      const root = document.documentElement;
+      if (!root.hasAttribute("data-home")) return;
+      const bandH = band.offsetHeight || 1;
+      const p = Math.min(1, Math.max(0, (window.scrollY - 0.25 * bandH) / (1.2 * bandH)));
+      const mix = (a: number, b: number) => Math.round(a + (b - a) * p);
+      root.style.setProperty("--wp", p.toFixed(3));
+      root.style.setProperty("--water-bg", `rgb(${mix(10, 252)},${mix(8, 250)},${mix(6, 246)})`);
+    };
+    tone();
+
     const place = () => {
       raf = 0;
+      tone();
       const h = band.offsetHeight;
       const t = window.scrollY + window.innerHeight - h - mainTop;    // mirror axis = top edge of the band
       mirror.style.transform = `translate3d(${mainLeft}px, ${t}px, 0) scaleY(-1)`;
@@ -85,6 +98,7 @@ export default function WaterReflection() {
       window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", schedule);
       window.clearTimeout(timer); if (raf) cancelAnimationFrame(raf);
       mo?.disconnect(); ro?.disconnect();
+      document.documentElement.style.removeProperty("--wp"); document.documentElement.style.removeProperty("--water-bg");
     };
   }, [pathname]);
 
