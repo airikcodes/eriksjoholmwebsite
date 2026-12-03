@@ -43,7 +43,8 @@
     }
   },
   "reviews": {
-    "heading": "Mitä he sanovat."
+    "heading": "Mitä he sanovat.",
+    "glenn": "GLENN tarinakonsertti"
   },
   "releasedMusic": {
     "toggle": "Julkaistu musiikki"

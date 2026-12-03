@@ -43,7 +43,8 @@
     }
   },
   "reviews": {
-    "heading": "Was sie sagen."
+    "heading": "Was sie sagen.",
+    "glenn": "GLENN Erzählkonzert"
   },
   "releasedMusic": {
     "toggle": "Veröffentlichte Musik"

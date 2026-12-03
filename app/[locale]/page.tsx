@@ -114,7 +114,7 @@ export default async function Home({
       />
 
       {/* ── Section 4: reviews (real quotes only; hidden when there are none) ── */}
-      <Reviews heading={t.reviews.heading} />
+      <Reviews heading={t.reviews.heading} glenn={t.reviews.glenn} />
 
       {/* ── Section 3: the mailing list — its own full-height section ─────── */}
       <section

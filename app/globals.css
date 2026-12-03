@@ -1678,6 +1678,7 @@ button.conc-cover { appearance: none; border: 0; padding: 0; background: none; c
 .rv-fig { margin: 0; }
 .rv-quote { font-style: italic; font-weight: 400; font-size: clamp(1.3rem, 2.2vw, 1.65rem); line-height: 1.45; color: var(--color-ink-primary); margin: 0 0 1.1rem; }
 .rv-cap { font-size: 0.72rem; letter-spacing: 0.04em; color: var(--color-ink-body, inherit); }
+.rv-cap .rv-show { display: block; font-style: normal; font-size: 0.72rem; letter-spacing: 0.04em; color: var(--color-ink-body, inherit); margin-bottom: 0.1rem; }
 .rv-cap span { display: block; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 0.2rem; }
 @media (max-width: 760px) { .rv-grid { grid-template-columns: 1fr; gap: 2.4rem; } }
 /* t3 */

@@ -4,15 +4,15 @@ import RevealSection from "@/components/RevealSection";
 // Source: the storyteller page testimonials (guest words after shows). Add more here only when they are real.
 // With no quotes the section is not rendered.
 
-type Quote = { quote: string; name: string; place: string };
+type Quote = { quote: string; name: string; place: string; show?: "glenn" };
 
 const QUOTES: Quote[] = [
-  { quote: "Goose bumps from beginning to end. Your openness is such a gift.", name: "Marielle Dúgdam", place: "Amsterdam" },
-  { quote: "It was really impressive. Your voice as well as the show are so beautiful. I'm truly speechless.", name: "Femke", place: "Tüssenland Festival, Zwolle, NL" },
-  { quote: "Your show was the best end of this day. Thank you for your courage and your honesty. Your beautiful songs touched my heart.", name: "Evelyn", place: "Währinge Wohnzimmer, Vienna" },
+  { quote: "Goose bumps from beginning to end. Your openness is such a gift.", name: "Marielle Dúgdam", place: "Amsterdam", show: "glenn" },
+  { quote: "It was really impressive. Your voice as well as the show are so beautiful. I'm truly speechless.", name: "Femke", place: "Tüssenland Festival, Zwolle, NL", show: "glenn" },
+  { quote: "Your show was the best end of this day. Thank you for your courage and your honesty. Your beautiful songs touched my heart.", name: "Evelyn", place: "Währinge Wohnzimmer, Vienna", show: "glenn" },
 ];
 
-export default function Reviews({ heading }: { heading: string }) {
+export default function Reviews({ heading, glenn }: { heading: string; glenn: string }) {
   if (QUOTES.length === 0) return null;
   return (
     <div className="ts-wrap">
@@ -26,7 +26,7 @@ export default function Reviews({ heading }: { heading: string }) {
               <RevealSection key={q.name}>
                 <figure className="rv-fig">
                   <blockquote className="rv-quote font-[family-name:var(--font-cormorant)]">&ldquo;{q.quote}&rdquo;</blockquote>
-                  <figcaption className="rv-cap"><span>{q.name}</span>{q.place}</figcaption>
+                  <figcaption className="rv-cap"><span>{q.name}</span>{q.show === "glenn" && <em className="rv-show">{glenn}</em>}{q.place}</figcaption>
                 </figure>
               </RevealSection>
             ))}

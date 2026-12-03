@@ -43,7 +43,8 @@
     }
   },
   "reviews": {
-    "heading": "Ce qu'ils en disent."
+    "heading": "Ce qu'ils en disent.",
+    "glenn": "GLENN concert-conte"
   },
   "releasedMusic": {
     "toggle": "Musique sortie"

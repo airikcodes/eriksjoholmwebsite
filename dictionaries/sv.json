@@ -43,7 +43,8 @@
     }
   },
   "reviews": {
-    "heading": "Vad de säger."
+    "heading": "Vad de säger.",
+    "glenn": "GLENN berättarkonsert"
   },
   "releasedMusic": {
     "toggle": "Utgiven musik"

@@ -43,7 +43,8 @@
     }
   },
   "reviews": {
-    "heading": "What they say."
+    "heading": "What they say.",
+    "glenn": "GLENN storytelling concert"
   },
   "releasedMusic": {
     "toggle": "Released music"

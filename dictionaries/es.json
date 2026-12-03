@@ -43,7 +43,8 @@
     }
   },
   "reviews": {
-    "heading": "Lo que dicen."
+    "heading": "Lo que dicen.",
+    "glenn": "GLENN concierto de cuentos"
   },
   "releasedMusic": {
     "toggle": "Música publicada"
