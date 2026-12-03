@@ -55,6 +55,8 @@ export default function ConsentPixel({ lang }: { lang: string }) {
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
+    // Local dev only: no banner, no pixel. NODE_ENV is "production" on Vercel (staging + main).
+    if (process.env.NODE_ENV === "development") return;
     let saved: string | null = null;
     try {
       saved = localStorage.getItem(KEY);
