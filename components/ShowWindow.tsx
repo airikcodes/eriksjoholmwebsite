@@ -7,8 +7,8 @@ import Image from "next/image";
 // Clicking a card preselects that show in the enquiry form and scrolls to it (no page navigation).
 // The six shows, in order. Art: duotone crops (no text baked in), title and name are live text on the card.
 const shows = [
-  { id: "donkey", title: "The Donkey's Jaw", src: "/images/shows/show-donkey.jpg" },
-  { id: "whistler", title: "The Whistler of Dreams", src: "/images/shows/show-whistler.jpg" },
+  { id: "donkey", title: "The Donkey's Jaw", src: "/images/shows/show-donkey-duo.jpg" },
+  { id: "whistler", title: "The Whistler of Dreams", src: "/images/shows/show-whistler-photo.jpg" },
   { id: "onlyyou", title: "Only You", src: "/images/shows/show-onlyyou.jpg" },
   { id: "freedombird", title: "Freedombird", src: "/images/shows/show-freedombird.jpg" },
   { id: "luck", title: "A Touch of Luck", src: "/images/shows/show-luck.jpg" },
