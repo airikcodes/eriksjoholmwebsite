@@ -8,7 +8,7 @@ export default function HeroName() {
     <h1 className={`hero-name ${serif.className}`}>
       <span className="hw-sr">Erik Sjöholm</span>
       <span aria-hidden="true" className="hero-name-text">
-        ERIK&nbsp;&nbsp;SJØHOLM
+        ERIK SJØHOLM
       </span>
     </h1>
   );
