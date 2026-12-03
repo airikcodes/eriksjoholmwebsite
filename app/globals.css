@@ -2241,3 +2241,13 @@ html[data-theme="light"][data-tone="night"][data-home] .contact-photo--photo img
 html[data-home] .contact-photo--photo img { border-radius: 0; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%, #000 82%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 18%, #000 82%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%); mask-composite: intersect; }
 /* fd1 1796340961 */
 /* fd2 1796340964 */
+
+
+/* Contact photo v3: two paragliders cut out, transparent on the paper wrapper (no mask, no blend, no filter). Tight 48px gap to the mailing-list label. */
+html[data-home] .contact-photo--duo img { width: 300px; max-width: 70%; height: auto; margin-left: auto; margin-right: auto; border-radius: 0; mix-blend-mode: normal; filter: none !important; -webkit-mask-image: none; mask-image: none; }
+html[data-theme="light"][data-tone="night"][data-home] .contact-photo--duo img { filter: none !important; }
+.contact-photo--duo { padding-bottom: 3rem !important; }
+html[data-home] .contact-photo ~ .mail-section { align-items: flex-start !important; }
+html[data-home] .contact-photo ~ .mail-section .mail-inner { padding-top: 0 !important; }
+/* duo 1796341237 */
+/* duo2 1796341267 */
