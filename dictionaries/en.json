@@ -49,6 +49,9 @@
   "releasedMusic": {
     "toggle": "Released music"
   },
+  "heroCta": {
+    "scroll": "Scroll down to the songs"
+  },
   "concierge": {
     "preamble": "",
     "heading": "What song is trying to reach you tonight?",

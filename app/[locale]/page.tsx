@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import SongConcierge from "@/components/SongConcierge";
 import HeroLanguages from "@/components/HeroLanguages";
+import HeroScrollCue from "@/components/HeroScrollCue";
 import HeroName from "@/components/HeroName";
 import HomePortal from "@/components/HomePortal";
 import ToldAndSung from "@/components/ToldAndSung";
@@ -73,10 +74,9 @@ export default async function Home({
         <div className="hero-copy hero-copy--center">
           <HeroName />
           <p className="hero-kicker hero-tagline">Storyteller &amp; songwriter</p>
-          <div style={{ marginTop: "2.5rem" }}>
-            <HeroLanguages />
-          </div>
+          <HeroLanguages />
         </div>
+        <HeroScrollCue label={t.heroCta.scroll} />
       </section>
 
       {/* Video band parked — see components/VideoBand.tsx to bring it back. */}

@@ -1793,3 +1793,14 @@ html[data-home] .rv-fig { background: transparent; border-color: transparent; }
   .acc-region, .acc-chev, .acc-cover { transition: none !important; }
 }
 
+
+/* ── Hero call to action + corner language pill (2026-12-03, staging) ── */
+.hero-lang-corner { position: fixed; top: 24px; right: calc(26px + 4.5rem + 0.6rem); z-index: 56; }
+html:not([data-home]) .hero-lang-corner { display: none; }
+.hero-lang:focus-visible, .hero-cue:focus-visible { outline: 2px solid #E8B54D; outline-offset: 3px; }
+.hero-cue { position: absolute; left: 50%; bottom: clamp(1.2rem, 4svh, 2.2rem); transform: translateX(-50%); display: flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; color: #F1EADF; opacity: 0.4; animation: heroCueBob 3.6s ease-in-out infinite; transition: opacity 200ms ease; z-index: 3; }
+.hero-cue:hover, .hero-cue:focus-visible { opacity: 0.85; }
+@keyframes heroCueBob { 0%, 100% { transform: translate(-50%, 0); opacity: 0.28; } 50% { transform: translate(-50%, 6px); opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) { .hero-cue { animation: none; } }
+

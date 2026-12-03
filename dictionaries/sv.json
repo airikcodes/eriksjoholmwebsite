@@ -49,6 +49,9 @@
   "releasedMusic": {
     "toggle": "Utgiven musik"
   },
+  "heroCta": {
+    "scroll": "Scrolla ner till låtarna"
+  },
   "concierge": {
     "preamble": "",
     "heading": "Vilken låt försöker nå dig i kväll?",

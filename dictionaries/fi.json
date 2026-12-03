@@ -49,6 +49,9 @@
   "releasedMusic": {
     "toggle": "Julkaistu musiikki"
   },
+  "heroCta": {
+    "scroll": "Vieritä alas lauluihin"
+  },
   "concierge": {
     "preamble": "",
     "heading": "Mikä laulu yrittää tavoittaa sinut tänä iltana?",

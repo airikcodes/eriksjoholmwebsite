@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
+import { createPortal } from 'react-dom';
 import { LOCALES, DEFAULT_LOCALE } from '@/lib/locales';
 
 function currentLocale(pathname: string): string {
@@ -22,6 +23,9 @@ export default function HeroLanguages() {
   const router   = useRouter();
   const current  = currentLocale(pathname);
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => { setMounted(true); }, []);
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -51,8 +55,10 @@ export default function HeroLanguages() {
 
   const currentName = LOCALES.find((l) => l.code === current)?.name ?? current;
 
-  return (
-    <div ref={rootRef} style={{ position: 'relative', display: 'flex', justifyContent: 'center', width: '100%' }}>
+  if (!mounted) return null;
+  // Portalled to <body>: the hero copy is animated (transform), which would turn position:fixed into position-in-hero.
+  return createPortal(
+    <div ref={rootRef} className="hero-lang-corner">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -64,21 +70,23 @@ export default function HeroLanguages() {
           display:        'inline-flex',
           alignItems:     'center',
           gap:            '0.45rem',
-          background:     'none',
-          border:         '1px solid var(--lang-idle, rgba(232,224,212,0.5))',
+          background:     'rgba(13,11,9,0.55)',
+          border:         '1px solid rgba(232,224,212,0.55)',
           borderRadius:   '999px',
           cursor:         'pointer',
           fontFamily:     'var(--font-inter)',
           fontSize:       '0.62rem',
-          letterSpacing:  '0.24em',
+          letterSpacing:  '0.2em',
           textTransform:  'uppercase',
-          padding:        '0.6rem 1.1rem',
+          padding:        '0 0.9rem',
+          height:         '44px',
           lineHeight:     1,
-          color:          'var(--lang-active, #E8E0D4)',
-          textShadow:     'var(--lang-halo, 0 1px 8px rgba(13,11,9,0.85))',
-          transition:     'border-color 150ms ease, background-color 150ms ease',
+          color:          '#F1EADF',
+          backdropFilter: 'blur(8px)',
+          WebkitBackdropFilter: 'blur(8px)',
         }}
       >
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M2.5 12h19M12 2.5c2.6 2.8 4 6 4 9.5s-1.4 6.700-4 9.500c-2.600-2.800-4-6-4-9.500s1.400-6.700 4-9.500z" /></svg>
         {current}
         <span
           aria-hidden="true"
@@ -101,8 +109,7 @@ export default function HeroLanguages() {
           style={{
             position:      'absolute',
             top:            'calc(100% + 0.6rem)',
-            left:           '50%',
-            transform:      'translateX(-50%)',
+            right:          0,
             display:        'grid',
             gridTemplateColumns: 'repeat(2, auto)',
             gap:            '0.2rem 1.5rem',
@@ -149,6 +156,7 @@ export default function HeroLanguages() {
           })}
         </div>
       )}
-    </div>
+    </div>,
+    document.body,
   );
 }

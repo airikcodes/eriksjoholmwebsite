@@ -49,6 +49,9 @@
   "releasedMusic": {
     "toggle": "Musique sortie"
   },
+  "heroCta": {
+    "scroll": "Défiler vers les chansons"
+  },
   "concierge": {
     "preamble": "",
     "heading": "Quelle chanson essaie de vous rejoindre ce soir ?",
