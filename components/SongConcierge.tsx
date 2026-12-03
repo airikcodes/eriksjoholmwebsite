@@ -454,6 +454,8 @@ interface SongConciergeProps {
   chipLatest?:     string;
   chipMostPlayed?: string;
   chipUnexpected?: string;
+  chipSad?:        string;
+  chipHappy?:      string;
   playPreview?:    string;
   closePreview?:   string;
   dismiss?:        string;
@@ -470,6 +472,8 @@ export default function SongConcierge({
   chipLatest     = "Latest Release",
   chipMostPlayed = "Most Played",
   chipUnexpected = "Unexpected",
+  chipSad        = "Something sad",
+  chipHappy      = "Something happy",
   latest         = null,
   playPreview    = "Play preview",
   closePreview   = "Close preview",
@@ -481,7 +485,9 @@ export default function SongConcierge({
   const [activeChip, setActiveChip] = useState<string | null>(null);
   const [busy, setBusy]       = useState(false);
   const [notice, setNotice]   = useState("");
-  const [phIdx, setPhIdx]     = useState(0);
+  const [typed, setTyped]     = useState("");
+  const [tabHidden, setTabHidden] = useState(false);
+  const [onScreen, setOnScreen]   = useState(true);
   const [focused, setFocused] = useState(false);
   const [reduced, setReduced] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -528,12 +534,40 @@ export default function SongConcierge({
     return () => mq.removeEventListener("change", on);
   }, []);
 
-  const cycling = !reduced && !focused && input === "";
+  // Typewriter hint over the empty field: types a phrase, holds, erases, moves on. Stops on focus, with text,
+  // when the tab is hidden or the field is off-screen, and never animates under reduced motion.
+  const phrases = [chipLatest, chipMostPlayed, chipUnexpected, chipSad, chipHappy];
+  const running = !reduced && !focused && input === "" && !tabHidden && onScreen;
+  const tw = useRef({ idx: 0, len: 0, mode: "type" as "type" | "hold" | "erase" | "gap" });
   useEffect(() => {
-    if (!cycling) return;
-    const t = setInterval(() => setPhIdx((i) => (i + 1) % 3), 3200);
-    return () => clearInterval(t);
-  }, [cycling]);
+    const on = () => setTabHidden(document.hidden);
+    document.addEventListener("visibilitychange", on);
+    const el = inputRef.current;
+    const io = el ? new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting), { threshold: 0.2 }) : null;
+    if (el && io) io.observe(el);
+    return () => { document.removeEventListener("visibilitychange", on); io?.disconnect(); };
+  }, []);
+  useEffect(() => {
+    if (!running) return;
+    let t: ReturnType<typeof setTimeout>;
+    const step = () => {
+      const st = tw.current;
+      const phrase = phrases[st.idx % phrases.length];
+      let delay = 70;
+      if (st.mode === "type") {
+        st.len += 1; setTyped(phrase.slice(0, st.len));
+        if (st.len >= phrase.length) { st.mode = "hold"; delay = 1400; } else delay = 60 + Math.random() * 30;
+      } else if (st.mode === "hold") { st.mode = "erase"; delay = 35; }
+      else if (st.mode === "erase") {
+        st.len -= 1; setTyped(phrase.slice(0, Math.max(st.len, 0)));
+        if (st.len <= 0) { st.len = 0; st.idx += 1; st.mode = "gap"; delay = 380; } else delay = 35;
+      } else { st.mode = "type"; delay = 120; }
+      t = setTimeout(step, delay);
+    };
+    t = setTimeout(step, 400);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [running, chipLatest, chipMostPlayed, chipUnexpected, chipSad, chipHappy]);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -634,8 +668,10 @@ export default function SongConcierge({
           onBlur={() => setFocused(false)}
           style={{ width: "100%", padding: "1.1rem 3rem 1.1rem 1.25rem", fontSize: "0.95rem", letterSpacing: "0.02em", fontFamily: "var(--font-inter)" }}
         />
-        {input === "" && (
-          <span key={reduced || focused ? "still" : phIdx} className="concierge-ph" data-still={reduced || focused ? "true" : "false"} aria-hidden="true">{labels[reduced ? 0 : phIdx]}</span>
+        {input === "" && !focused && (
+          <span className="concierge-ph" data-still={reduced ? "true" : "false"} aria-hidden="true">
+            <span>{reduced ? phrases[0] : typed}</span><i className="concierge-caret" />
+          </span>
         )}
         <button
           type="submit"

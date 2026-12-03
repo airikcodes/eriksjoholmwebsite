@@ -47,10 +47,9 @@
     "glenn": "GLENN storytelling concert"
   },
   "releasedMusic": {
-    "toggle": "Released music"
-  },
-  "heroCta": {
-    "scroll": "Scroll down to the songs"
+    "toggle": "Released music",
+    "all": "All songs and albums",
+    "close": "Show less"
   },
   "concierge": {
     "preamble": "",
@@ -65,7 +64,9 @@
     "chips": {
       "latest": "Latest Release",
       "mostPlayed": "Most Played",
-      "unexpected": "Unexpected"
+      "unexpected": "Unexpected",
+      "sad": "Something sad",
+      "happy": "Something happy"
     },
     "timeReplace": "tonight",
     "playPreview": "Play preview",

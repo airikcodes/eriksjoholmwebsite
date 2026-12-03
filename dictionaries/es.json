@@ -47,10 +47,9 @@
     "glenn": "GLENN concierto de cuentos"
   },
   "releasedMusic": {
-    "toggle": "Música publicada"
-  },
-  "heroCta": {
-    "scroll": "Desplazarse a las canciones"
+    "toggle": "Música publicada",
+    "all": "Todas las canciones y álbumes",
+    "close": "Mostrar menos"
   },
   "concierge": {
     "preamble": "",
@@ -65,7 +64,9 @@
     "chips": {
       "latest": "Último lanzamiento",
       "mostPlayed": "Más escuchado",
-      "unexpected": "Sorpresa"
+      "unexpected": "Sorpresa",
+      "sad": "Algo triste",
+      "happy": "Algo alegre"
     },
     "timeReplace": "esta noche",
     "playPreview": "Escuchar avance",

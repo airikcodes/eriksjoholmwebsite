@@ -47,10 +47,9 @@
     "glenn": "GLENN tarinakonsertti"
   },
   "releasedMusic": {
-    "toggle": "Julkaistu musiikki"
-  },
-  "heroCta": {
-    "scroll": "Vieritä alas lauluihin"
+    "toggle": "Julkaistu musiikki",
+    "all": "Kaikki kappaleet ja albumit",
+    "close": "Näytä vähemmän"
   },
   "concierge": {
     "preamble": "",
@@ -65,7 +64,9 @@
     "chips": {
       "latest": "Uusin julkaisu",
       "mostPlayed": "Eniten soitettu",
-      "unexpected": "Yllätys"
+      "unexpected": "Yllätys",
+      "sad": "Jotain surullista",
+      "happy": "Jotain iloista"
     },
     "timeReplace": "tänä iltana",
     "playPreview": "Toista esikuuntelu",

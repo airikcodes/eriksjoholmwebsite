@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import SongConcierge from "@/components/SongConcierge";
 import HeroLanguages from "@/components/HeroLanguages";
-import HeroScrollCue from "@/components/HeroScrollCue";
 import HeroName from "@/components/HeroName";
 import HomePortal from "@/components/HomePortal";
 import ToldAndSung from "@/components/ToldAndSung";
@@ -58,8 +56,6 @@ export default async function Home({
     key: g.key, label: g.year ? String(g.year) : t.library.undated, entries: g.entries.map(toAcc),
   }));
   const flat = accGroups.flatMap((g) => g.entries);
-  const preferred = ["for-att-do-maste-vi-leva", "stanna", "lycka"].map((slug) => flat.find((e) => e.href === `/works/${slug}`)).filter(Boolean) as AccEntry[];
-  const accLatest = preferred[0] ?? flat[0];
 
   return (
     <>
@@ -78,7 +74,6 @@ export default async function Home({
             <HeroLanguages />
           </div>
         </div>
-        <HeroScrollCue label={t.heroCta.scroll} />
       </section>
 
       {/* Video band parked — see components/VideoBand.tsx to bring it back. */}
@@ -89,7 +84,7 @@ export default async function Home({
           <section id="listen" aria-label="Listen" className="ts-section">
             <div className="ts-inner conc-split">
               <div className="conc-main hero-panel">
-              <AlbumAccordion label={t.releasedMusic.toggle} latest={accLatest} groups={accGroups} />
+              <AlbumAccordion label={t.releasedMusic.toggle} allLabel={t.releasedMusic.all} closeLabel={t.releasedMusic.close} groups={accGroups} />
               <SongConcierge
           preamble={t.concierge.preamble}
           heading={t.concierge.heading}
@@ -103,10 +98,9 @@ export default async function Home({
           chipLatest={t.concierge.chips.latest}
           chipMostPlayed={t.concierge.chips.mostPlayed}
           chipUnexpected={t.concierge.chips.unexpected}
+          chipSad={t.concierge.chips.sad}
+          chipHappy={t.concierge.chips.happy}
         />
-              <p style={{ textAlign: "center", marginTop: "2.2rem" }}>
-                <Link href="/works" className="ts-btn">All songs and albums</Link>
-              </p>
               </div>
             </div>
           </section>

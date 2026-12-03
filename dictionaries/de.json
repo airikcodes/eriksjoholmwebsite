@@ -47,10 +47,9 @@
     "glenn": "GLENN Erzählkonzert"
   },
   "releasedMusic": {
-    "toggle": "Veröffentlichte Musik"
-  },
-  "heroCta": {
-    "scroll": "Nach unten zu den Songs"
+    "toggle": "Veröffentlichte Musik",
+    "all": "Alle Songs und Alben",
+    "close": "Weniger anzeigen"
   },
   "concierge": {
     "preamble": "",
@@ -65,7 +64,9 @@
     "chips": {
       "latest": "Neueste Veröffentlichung",
       "mostPlayed": "Meistgehört",
-      "unexpected": "Überraschung"
+      "unexpected": "Überraschung",
+      "sad": "Etwas Trauriges",
+      "happy": "Etwas Fröhliches"
     },
     "timeReplace": "heute Abend",
     "playPreview": "Vorschau abspielen",

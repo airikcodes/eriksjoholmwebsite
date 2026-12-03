@@ -47,10 +47,9 @@
     "glenn": "GLENN concerto di storie"
   },
   "releasedMusic": {
-    "toggle": "Musica pubblicata"
-  },
-  "heroCta": {
-    "scroll": "Scorri verso le canzoni"
+    "toggle": "Musica pubblicata",
+    "all": "Tutte le canzoni e gli album",
+    "close": "Mostra meno"
   },
   "concierge": {
     "preamble": "",
@@ -65,7 +64,9 @@
     "chips": {
       "latest": "Ultimo rilascio",
       "mostPlayed": "Più ascoltata",
-      "unexpected": "Sorpresa"
+      "unexpected": "Sorpresa",
+      "sad": "Qualcosa di triste",
+      "happy": "Qualcosa di felice"
     },
     "timeReplace": "stasera",
     "playPreview": "Ascolta l'anteprima",

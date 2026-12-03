@@ -47,10 +47,9 @@
     "glenn": "GLENN berättarkonsert"
   },
   "releasedMusic": {
-    "toggle": "Utgiven musik"
-  },
-  "heroCta": {
-    "scroll": "Scrolla ner till låtarna"
+    "toggle": "Utgiven musik",
+    "all": "Alla låtar och album",
+    "close": "Visa mindre"
   },
   "concierge": {
     "preamble": "",
@@ -65,7 +64,9 @@
     "chips": {
       "latest": "Senaste släppet",
       "mostPlayed": "Mest spelad",
-      "unexpected": "Oväntat"
+      "unexpected": "Oväntat",
+      "sad": "Något sorgset",
+      "happy": "Något glatt"
     },
     "timeReplace": "i kväll",
     "playPreview": "Spela förhandslyssning",

@@ -47,10 +47,9 @@
     "glenn": "GLENN concert-conte"
   },
   "releasedMusic": {
-    "toggle": "Musique sortie"
-  },
-  "heroCta": {
-    "scroll": "Défiler vers les chansons"
+    "toggle": "Musique sortie",
+    "all": "Toutes les chansons et albums",
+    "close": "Voir moins"
   },
   "concierge": {
     "preamble": "",
@@ -65,7 +64,9 @@
     "chips": {
       "latest": "Dernière sortie",
       "mostPlayed": "La plus écoutée",
-      "unexpected": "Surprise"
+      "unexpected": "Surprise",
+      "sad": "Quelque chose de triste",
+      "happy": "Quelque chose de joyeux"
     },
     "timeReplace": "ce soir",
     "playPreview": "Écouter un extrait",
