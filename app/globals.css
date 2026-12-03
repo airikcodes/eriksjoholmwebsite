@@ -2221,3 +2221,23 @@ html[data-theme="light"][data-tone="night"][data-home] .contact-photo--cut img {
 /* ct3 1796339840 */
 
 /* ct4 1796339883 */
+
+/* paragliders pair: landscape transparent cut-out on the paper strip, as is (no mask, no blend, no night filter) */
+html[data-home] .contact-photo--pair img { width: 100%; max-width: 40rem; height: auto; object-fit: contain; margin-left: auto; margin-right: auto; mix-blend-mode: normal; filter: none !important; -webkit-mask-image: none; mask-image: none; }
+html[data-theme="light"][data-tone="night"][data-home] .contact-photo--pair img { filter: none !important; }
+.contact-photo--pair { padding-bottom: clamp(1.5rem, 4vw, 3rem) !important; }
+/* pr1 1796340768 */
+/* pr2 1796340809 */
+
+/* normal opaque photo above the mailing list: portrait, capped height, soft corners, no fade/blend/dimming */
+html[data-home] .contact-photo--photo img { width: auto; max-width: 100%; height: clamp(24rem, 44vw, 35rem); object-fit: cover; margin-left: auto; margin-right: auto; border-radius: 10px; mix-blend-mode: normal; filter: none !important; -webkit-mask-image: none; mask-image: none; }
+html[data-theme="light"][data-tone="night"][data-home] .contact-photo--photo img { filter: none !important; }
+.contact-photo--photo { padding-bottom: clamp(1.5rem, 4vw, 3rem) !important; }
+@media (max-width: 640px) { html[data-home] .contact-photo--photo img { width: 100%; height: auto; aspect-ratio: 2 / 3; } }
+/* cl1 1796340874 */
+/* cl2 1796340876 */
+
+/* clouds photo: every edge fades softly into the page paper (wrapper colour), no frame */
+html[data-home] .contact-photo--photo img { border-radius: 0; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%, #000 82%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 18%, #000 82%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%); mask-composite: intersect; }
+/* fd1 1796340961 */
+/* fd2 1796340964 */
