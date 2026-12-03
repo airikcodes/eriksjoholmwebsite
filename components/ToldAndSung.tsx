@@ -10,7 +10,7 @@ import ShowsCta from "@/components/ShowsCta";
 
 export type BookDict = BookCopy & { showsHeading: string; donkeyText: string; whistlerText: string; onlyYouText: string; freedombirdText: string; luckText: string; glennText: string; showsCta: string; eyebrow: string; heading: string; intro: string; chips: string[] };
 
-export default function ToldAndSung({ listen, reviews, book }: { listen?: ReactNode; reviews?: ReactNode; book: BookDict }) {
+export default function ToldAndSung({ listen, quote, book }: { listen?: ReactNode; quote?: { quote: string; name: string; place: string }; book: BookDict }) {
   return (
     <div className="ts-wrap">
       {/* Section 2: the song concierge comes first, straight after the hero (Erik, 2026-12-03) */}
@@ -21,13 +21,10 @@ export default function ToldAndSung({ listen, reviews, book }: { listen?: ReactN
       <section id="shows" aria-labelledby="shows-heading" className="ts-section ts-shows">
         <div className="ts-inner bk-shows">
           <FitH2 id="shows-heading" className="shows-h2 home-title font-[family-name:var(--font-cormorant)] font-light">{book.showsHeading}</FitH2>
-          <ShowWindow texts={{ donkey: book.donkeyText, whistler: book.whistlerText, onlyyou: book.onlyYouText, freedombird: book.freedombirdText, luck: book.luckText, glenn: book.glennText }} />
+          <ShowWindow quote={quote} texts={{ donkey: book.donkeyText, whistler: book.whistlerText, onlyyou: book.onlyYouText, freedombird: book.freedombirdText, luck: book.luckText, glenn: book.glennText }} />
           <ShowsCta label={book.showsCta} />
         </div>
       </section>
-      {/* Section 4: reviews, directly after the shows */}
-      {reviews}
-
       {/* Section 4: Book (own screen). Picking a card above preselects it in the form. */}
       <section id="book" aria-labelledby="ts-book-heading" className="ts-section ts-book">
         <div className="ts-inner ts-book-inner">

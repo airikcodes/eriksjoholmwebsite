@@ -1951,3 +1951,26 @@ html[data-home] .shows-h2.home-title { font-size: var(--fit-size, clamp(1.3rem, 
 .conc-ov em { font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 0.95rem; opacity: 0.85; }
 .bk-shows .conc-tag { max-width: 38ch; min-height: 0; }
 
+/* ── Depth at the hero edge: the white page is a raised sheet that casts a shadow onto the hero ──
+   Tune with --lift-shadow, --lift-radius and --hero-parallax (how far the hero copy lags behind, 0 = none). */
+html[data-home] {
+  --lift-shadow: 0 -1px 0 rgba(0,0,0,0.25), 0 -18px 40px -12px rgba(0,0,0,0.45), 0 -60px 120px -30px rgba(0,0,0,0.55);
+  --lift-radius: 24px;
+  --hero-parallax: 0.5;
+}
+html[data-home] .ts-wrap { border-radius: var(--lift-radius) var(--lift-radius) 0 0; box-shadow: var(--lift-shadow); }
+html[data-home] .hero-section::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: #000; opacity: 0; }
+@keyframes hero-sink { to { transform: translateY(calc(var(--hero-parallax, 0.5) * 100svh)) scale(0.96); opacity: 0.35; } }
+@keyframes hero-dim { to { opacity: 0.45; } }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 641px) {
+    html[data-home] .hero-copy-pos { animation: hero-sink linear both; animation-timeline: scroll(root block); animation-range: 0 100svh; }
+    html[data-home] .hero-section::after { animation: hero-dim linear both; animation-timeline: scroll(root block); animation-range: 0 100svh; }
+  }
+}
+
+/* One quote about GLENN under its card: same italic as the captions, a little smaller */
+.conc-quote { margin: 1rem auto 0; max-width: 38ch; text-align: center; }
+.conc-quote blockquote { margin: 0; font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 0.95rem; line-height: 1.4; color: var(--accent-ink, #8A6A1F); }
+.conc-quote figcaption { margin-top: 0.45rem; font-family: var(--font-inter); font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: #6E5316; }
+

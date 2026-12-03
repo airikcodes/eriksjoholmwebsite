@@ -12,6 +12,9 @@ const QUOTES: Quote[] = [
   { quote: "Your show was the best end of this day. Thank you for your courage and your honesty. Your beautiful songs touched my heart.", name: "Evelyn", place: "Währinge Wohnzimmer, Vienna", show: "glenn" },
 ];
 
+/** One quote about GLENN, shown under its show card (the standalone Reviews section is parked, see page.tsx). */
+export const FEATURED_QUOTE = QUOTES.find((q) => q.name === "Femke")!;
+
 export default function Reviews({ heading, glenn }: { heading: string; glenn: string }) {
   if (QUOTES.length === 0) return null;
   return (

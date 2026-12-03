@@ -5,7 +5,7 @@ import HeroLanguages from "@/components/HeroLanguages";
 import HeroName from "@/components/HeroName";
 import HomePortal from "@/components/HomePortal";
 import ToldAndSung from "@/components/ToldAndSung";
-import Reviews from "@/components/Reviews";
+import { FEATURED_QUOTE } from "@/components/Reviews";
 import AlbumAccordion, { type AccEntry, type AccGroup } from "@/components/AlbumAccordion";
 import { buildLibrary, groupEntries } from "@/lib/library";
 import { getLatestRelease } from "@/lib/latest-release";
@@ -105,7 +105,7 @@ export default async function Home({
             </div>
           </section>
         }
-        reviews={<Reviews heading={t.reviews.heading} glenn={t.reviews.glenn} />}
+        quote={FEATURED_QUOTE}
         book={t.book}
       />
 

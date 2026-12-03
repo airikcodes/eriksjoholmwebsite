@@ -26,7 +26,7 @@ export const BOOK_PICK_EVENT = "book:pick";
 
 export type ShowTexts = { donkey: string; whistler: string; onlyyou: string; freedombird: string; luck: string; glenn: string };
 
-export default function ShowWindow({ texts }: { texts: ShowTexts }) {
+export default function ShowWindow({ texts, quote }: { texts: ShowTexts; quote?: { quote: string; name: string; place: string } }) {
   function pick(title: string) {
     window.dispatchEvent(new CustomEvent(BOOK_PICK_EVENT, { detail: title }));
     const form = document.getElementById("bk-form");
@@ -44,6 +44,12 @@ export default function ShowWindow({ texts }: { texts: ShowTexts }) {
               <span className="conc-ov" aria-hidden="true"><strong>{s.title}</strong><em>Erik Sjöholm</em></span>
             </button>
             <p className="conc-tag">{texts[s.id]}</p>
+            {s.id === "glenn" && quote ? (
+              <figure className="conc-quote">
+                <blockquote>&ldquo;{quote.quote}&rdquo;</blockquote>
+                <figcaption>{quote.name}, {quote.place}</figcaption>
+              </figure>
+            ) : null}
           </article>
         ))}
       </div>
