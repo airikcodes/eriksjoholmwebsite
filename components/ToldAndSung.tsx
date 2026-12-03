@@ -4,6 +4,7 @@ import RevealSection from "@/components/RevealSection";
 import BookingForm, { type BookCopy } from "@/components/BookingForm";
 import ShowWindow from "@/components/ShowWindow";
 import ShowsCta from "@/components/ShowsCta";
+import IceVideo from "@/components/IceVideo";
 
 // Home sections after the hero: 2 · the concierge (passed in as `listen`), 3 · Book.
 // Book mirrors the v4 mock-up (eyebrow, headline, lede, audience chips; enquiry form on the right).
@@ -20,6 +21,8 @@ export default function ToldAndSung({ listen, quote, book }: { listen?: ReactNod
       </div>
       {/* Section 2: the song concierge comes first, straight after the hero (Erik, 2026-12-03) */}
       {listen}
+      {/* Ice-floe film band: decorative, between the concierge and the shows */}
+      <IceVideo />
 
       {/* Section 3: Book */}
       {/* Section 3: the three shows (own screen) */}

@@ -1,0 +1,40 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+/* Decorative full-bleed ice-floe band between the concierge and the shows. No text, hidden from assistive tech.
+   The source is attached only when the band is near the viewport and plays only while visible; with reduced motion
+   or data-saver it stays a still poster. The section carries the poster as a CSS background, so the water-reflection
+   clone (which drops <video>) shows the still instead of a second player. */
+export default function IceVideo() {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || conn?.saveData) return;
+    v.muted = true;
+    let attached = false;
+    let inView = false;
+    const play = () => { if (inView) v.play().catch(() => {}); };
+    v.addEventListener("canplay", play);
+    const near = new IntersectionObserver((es) => {
+      if (es[0].isIntersecting && !attached) { attached = true; v.src = "/videos/ice-section.mp4"; v.load(); near.disconnect(); }
+    }, { rootMargin: "800px 0px" });
+    const vis = new IntersectionObserver((es) => {
+      inView = es[0].isIntersecting;
+      if (!attached) return;
+      if (inView) play(); else v.pause();
+    }, { threshold: 0.1 });
+    near.observe(v);
+    vis.observe(v);
+    return () => { near.disconnect(); vis.disconnect(); v.removeEventListener("canplay", play); };
+  }, []);
+
+  return (
+    <section className="ice-band" aria-hidden="true">
+      <video ref={ref} muted loop playsInline preload="metadata" poster="/videos/ice-section-poster.jpg" tabIndex={-1} disablePictureInPicture />
+    </section>
+  );
+}
