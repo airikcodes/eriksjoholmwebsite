@@ -1516,7 +1516,6 @@ html[data-home] .hero-section .concierge-input::placeholder { color: rgba(255,25
 .ts-rule { display: block; width: 2rem; height: 1px; background: #C8922A; }
 .ts-h2 { font-size: clamp(2.4rem, 6.5vw, 4.6rem); line-height: 1; letter-spacing: 0.01em; color: var(--color-ink-primary); margin-bottom: 1.4rem; }
 .ts-h2--small { font-size: clamp(1.7rem, 4vw, 2.7rem); max-width: 26ch; }
-.ts-lede { max-width: 52ch; font-size: 1.05rem; }
 .ts-big { font-size: clamp(4rem, 12vw, 8rem); line-height: 0.95; color: var(--accent-ink); margin-bottom: 1rem; }
 .ts-modes { display: inline-flex; margin-top: 2rem; border: 1px solid var(--accent-ink); border-radius: 999px; overflow: hidden; }
 .ts-modes button { padding: 0.8rem 1.4rem; font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-ink); background: transparent; cursor: pointer; min-height: 44px; }
@@ -1648,14 +1647,12 @@ button.conc-cover { appearance: none; border: 0; padding: 0; background: none; c
 .bk-shows { margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
 .bk-shows .conc-fan { max-width: 56rem; }
 .bk-shows .ts-h2 { margin-bottom: 0.8rem; }
-.bk-shows .ts-lede { max-width: 40rem; margin-bottom: clamp(1.6rem, 4vw, 2.6rem); }
 .bk-shows .conc-fan { max-width: none; }
 .ts-book .ts-h2--sub { font-size: clamp(1.7rem, 3.6vw, 2.6rem); }
 /* t */
 
 /* Centered homepage sections (Erik, 2026-12-03) */
 .ts-book { text-align: center; }
-.ts-book .ts-lede { margin-left: auto; margin-right: auto; }
 .ts-book .bk-eyebrow { justify-content: center; }
 .ts-book-inner { grid-template-columns: 1fr !important; max-width: 42rem; gap: 2rem; justify-items: stretch; }
 .ts-book .bk-form { text-align: left; }
@@ -1723,7 +1720,7 @@ html[data-theme][data-tone][data-home] .home-footer {
 html[data-home] .ts-section--alt, html[data-home] .ts-book { background: transparent; }
 html[data-home] .ts-section, html[data-home] .ts-section h2, html[data-home] .ts-section h3,
 html[data-home] .mail-inner h2, html[data-home] .mail-inner .eyebrow-label,
-html[data-home] .mail-inner .body-copy, html[data-home] .ts-lede { text-shadow: none; }
+html[data-home] .mail-inner .body-copy { text-shadow: none; }
 html[data-home] .mail-bg, html[data-home] .mail-scrim { display: none !important; }
 html[data-home] .mail-section { min-height: 60svh !important; }
 /* concierge on white */
@@ -2033,7 +2030,6 @@ html[data-home] { --col-w: 50rem; }
 html[data-home] .ss-panel > .acc { max-width: var(--col-w); margin-left: auto; margin-right: auto; }
 html[data-home] .bk-shows { max-width: var(--col-w); margin-left: auto; margin-right: auto; }
 html[data-home] .ts-book-inner { max-width: var(--col-w); }
-html[data-home] .ts-book .ts-lede, html[data-home] .ts-book .ts-h2--sub { max-width: none; }
 html[data-home] .ts-book .bk-form { width: 100%; }
 html[data-theme][data-home] .mail-inner { max-width: calc(var(--col-w) + 2 * var(--content-pad)); }
 html[data-theme][data-home] .mail-inner > div { max-width: var(--col-w); }
@@ -2117,3 +2113,19 @@ html[data-home] .concierge-heading { margin-bottom: 1.25rem !important; }
 /* ss1 1796334518 */
 /* ss2 1796334673 */
 /* ss3 1796334779 */
+
+/* ice-book: the band heads the request section */
+.ts-book--band { padding-top: 0 !important; }
+.ts-book--band .ts-book-inner { padding-top: clamp(2.5rem, 6svh, 4rem); }
+.ice-band .ice-titlebox { width: 100%; display: flex; flex-direction: column; align-items: center; gap: clamp(0.5rem, 1.6vw, 1rem); }
+html[data-home] .ice-sub { margin: 0; text-align: center; color: #FCFAF6; font-family: var(--font-cormorant), serif; font-weight: 400; letter-spacing: 0.04em; font-size: clamp(1.05rem, 2.4vw, 1.55rem); text-shadow: 0 1px 14px rgba(0,0,0,0.5), 0 0 3px rgba(0,0,0,0.3); }
+
+/* ice3 */
+.ts-book--band { padding-left: 0 !important; padding-right: 0 !important; padding-top: 0 !important; }
+/* ice4 1796335457 */
+.ts-book--band .ts-book-inner { padding-left: var(--content-pad, 1.25rem); padding-right: var(--content-pad, 1.25rem); }
+/* ice5 1796335491 */
+html[data-home] .ts-book--band .ts-book-inner { padding-left: var(--content-pad, 1.25rem) !important; padding-right: var(--content-pad, 1.25rem) !important; box-sizing: border-box; }
+/* ice6 1796335547 */
+html[data-home] .ts-book--band .ts-book-inner { max-width: calc(var(--col-w) + 2 * var(--content-pad, 1.25rem)); }
+/* ice7 1796335574 */

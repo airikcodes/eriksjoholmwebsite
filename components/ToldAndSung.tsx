@@ -6,7 +6,7 @@ import IceVideo from "@/components/IceVideo";
 // Home sections after the hero: 2 · the concierge (passed in as `listen`), 3 · Book.
 // Book mirrors the v4 mock-up (eyebrow, headline, lede, audience chips; enquiry form on the right).
 
-export type BookDict = BookCopy & { showsHeading: string; showsAll: string; showsLess: string; donkeyText: string; whistlerText: string; onlyYouText: string; freedombirdText: string; luckText: string; glennText: string; eyebrow: string; heading: string; intro: string; chips: string[] };
+export type BookDict = BookCopy & { showsHeading: string; showsAll: string; showsLess: string; donkeyText: string; whistlerText: string; onlyYouText: string; freedombirdText: string; luckText: string; glennText: string; eyebrow: string; heading: string; chips: string[] };
 
 export default function ToldAndSung({ listen, book }: { listen?: ReactNode; book: BookDict }) {
   return (
@@ -18,24 +18,10 @@ export default function ToldAndSung({ listen, book }: { listen?: ReactNode; book
       </div>
       {/* Section 2: the song concierge comes first, straight after the hero (Erik, 2026-12-03) */}
       {listen}
-      {/* Ice-floe film band: decorative, between the concierge and the shows */}
-      <IceVideo heading={book.showsHeading} />
-
-      {/* Section 4: Book (own screen). Picking a card above preselects it in the form. */}
-      <section id="book" aria-labelledby="ts-book-heading" className="ts-section ts-book">
+      {/* Section 4: Request. The full-bleed ice-floe band is its head (title + subtitle on the film); #book lands at the band's top. Picking a card above preselects it in the form. */}
+      <section id="book" aria-labelledby="shows-heading" className="ts-section ts-book ts-book--band">
+        <IceVideo heading={book.showsHeading} subtitle={book.heading} />
         <div className="ts-inner ts-book-inner">
-          <div>
-            <RevealSection>
-              <div className="bk-eyebrow">
-                <span aria-hidden="true" />
-                <p className="eyebrow-label" style={{ color: "var(--accent-ink)" }}>{book.eyebrow}</p>
-              </div>
-              <h2 id="ts-book-heading" className="ts-h2 ts-h2--sub font-[family-name:var(--font-cormorant)] font-light">
-                {book.heading}
-              </h2>
-              <p className="body-copy ts-lede">{book.intro}</p>
-            </RevealSection>
-          </div>
           <RevealSection>
             <BookingForm c={book} />
           </RevealSection>
