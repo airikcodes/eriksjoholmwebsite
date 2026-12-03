@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import { cookies, headers } from "next/headers";
-import Image from "next/image";
-import Link from "next/link";
 import PersistentBackground from "@/components/PersistentBackground";
 import GradientBlur from "@/components/GradientBlur";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -90,17 +88,6 @@ export default async function RootLayout({
         {/* Sun/moon visibility bootstrap — phones with no stored choice start hidden, before first paint */}
         <script dangerouslySetInnerHTML={{ __html: SUN_VISIBILITY_SCRIPT }} />
         <ThemeController />
-        {/* Portrait mark — global home link, fixed top-left */}
-        <Link href="/" className="portrait-mark" aria-label="Erik Sjøholm — Home">
-          <Image
-            src="/images/portrait.jpg"
-            alt="Erik Sjøholm"
-            width={52}
-            height={52}
-            priority
-          />
-        </Link>
-
         {/* Preload first background video on desktop so it's ready the moment JS enables video mode */}
         <link rel="preload" as="video" href="/videos/glenn/glenn-04.mp4" type="video/mp4" media="(min-width: 768px)" />
         <SmoothScroll />

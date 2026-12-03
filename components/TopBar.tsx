@@ -56,10 +56,26 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
   const [hoveredEntry, setHovered]  = useState<number | null>(null);
   const [menuHover, setMenuHover]   = useState(false);
   const [langOpen, setLangOpen]     = useState(false);
+  const [pastHero, setPastHero]     = useState(false);   // home only: the page has scrolled below the video hero (white sections)
+  const isHome = barePath(pathname) === '/';
   const [expanded, setExpanded]     = useState<Set<number>>(new Set<number>());
   const toggleRef     = useRef<HTMLButtonElement>(null);
   const overlayRef    = useRef<HTMLDivElement>(null);
   const langExpandRef = useRef<HTMLDivElement>(null);
+
+  // On the home page the hamburger sits over the dark video hero first, then over white sections: switch ink.
+  useEffect(() => {
+    if (!isHome) return;
+    const onScroll = () => {
+      const past = window.scrollY > window.innerHeight * 0.92;
+      setPastHero(past);
+      document.documentElement.toggleAttribute('data-past-hero', past);   // lets CSS drop hero-only effects below the video
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); document.documentElement.removeAttribute('data-past-hero'); };
+  }, [isHome]);
 
   // Close on Escape; trap Tab focus inside the overlay
   useEffect(() => {
@@ -178,37 +194,22 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
           </span>
         )}
 
-        {/* Menu toggle */}
+        {/* Menu toggle: three thin lines that morph into an X */}
         <button
           ref={toggleRef}
-          className="menu-toggle-btn"
+          className="menu-toggle-btn hamburger"
           onClick={toggleOverlay}
-          onMouseEnter={() => setMenuHover(true)}
-          onMouseLeave={() => setMenuHover(false)}
-          aria-label="Toggle navigation"
+          aria-label={open ? 'Close menu' : 'Menu'}
           aria-expanded={open}
           aria-controls="nav-overlay"
+          data-open={open ? 'true' : 'false'}
           style={{
-            background:           open ? (menuHover ? 'rgba(var(--fg-rgb),0.10)' : 'rgba(var(--fg-rgb),0.06)') : (menuHover ? 'var(--menu-bg-hover, rgba(var(--page-rgb),0.75))' : 'var(--menu-bg, rgba(var(--page-rgb),0.55))'),
-            border:                open ? (menuHover ? '1px solid rgba(var(--fg-rgb),0.28)' : '1px solid rgba(var(--fg-rgb),0.18)') : (menuHover ? '1px solid var(--menu-border-hover, rgba(200,146,42,0.85))' : '1px solid var(--menu-border, rgba(200,146,42,0.55))'),
-            borderRadius:         'var(--radius-s)',
-            backdropFilter:       'blur(8px)',
-            WebkitBackdropFilter: 'blur(8px)',
-            cursor:               'pointer',
-            color:                 open ? (menuHover ? 'var(--color-ink-primary)' : 'rgba(var(--fg-rgb),0.9)') : (menuHover ? 'var(--menu-fg-hover, #E0A93A)' : 'var(--menu-fg, #C8922A)'),
-            fontFamily:           'var(--font-inter)',
-            fontSize:             '0.62rem',
-            letterSpacing:        '0.22em',
-            textTransform:        'uppercase',
-            padding:              '0.65rem 1rem',
-            lineHeight:           1,
-            display:              'flex',
-            alignItems:           'center',
-            gap:                  '0.55rem',
-            transition:           'color 180ms ease, border-color 180ms ease, background 180ms ease',
+            color: open ? 'rgba(var(--fg-rgb),0.92)' : isHome ? (pastHero ? '#1C1A17' : '#F1EADF') : 'var(--color-ink-primary)',
           }}
         >
-          {open ? 'Close' : 'Menu'}
+          <span className="hb-line hb-1" aria-hidden="true" />
+          <span className="hb-line hb-2" aria-hidden="true" />
+          <span className="hb-line hb-3" aria-hidden="true" />
         </button>
 
       </div>

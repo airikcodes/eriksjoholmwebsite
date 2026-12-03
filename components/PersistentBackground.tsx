@@ -260,6 +260,24 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
     return () => window.removeEventListener("sun-video", on);
   }, []);
 
+  // The video lives in the hero only: pause it once the hero has scrolled out of view, resume when it is back.
+  useEffect(() => {
+    if (!isHome) return;
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const away = window.scrollY > window.innerHeight * 1.05;
+      const a = slotA.current, b = slotB.current;
+      if (away) { a?.pause(); b?.pause(); return; }
+      if (!videoEnabled.current || document.hidden) return;
+      const act = flipRef.current ? b : a;
+      if (act && act.paused && act.src) act.play().catch(() => {});
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); if (raf) cancelAnimationFrame(raf); };
+  }, [isHome]);
+
   // ── Water mirror of the video ──────────────────────────────────────────────
   // The bottom strip of the hero video (as much as the water band is tall) is drawn flipped into a small
   // low-res canvas that sits in the water band (same band as components/WaterReflection.tsx), softened and
