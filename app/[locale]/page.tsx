@@ -6,6 +6,7 @@ import HeroLanguages from "@/components/HeroLanguages";
 import HeroName from "@/components/HeroName";
 import HomePortal from "@/components/HomePortal";
 import ToldAndSung from "@/components/ToldAndSung";
+import ShowWindow from "@/components/ShowWindow";
 import { getLatestRelease } from "@/lib/latest-release";
 import RevealSection from "@/components/RevealSection";
 import BeehiivForm from "@/components/BeehiivForm";
@@ -69,7 +70,9 @@ export default async function Home({
       <ToldAndSung
         listen={
           <section id="listen" aria-label="Listen" className="ts-section">
-            <div className="ts-inner hero-panel" style={{ maxWidth: "46rem" }}>
+            <div className="ts-inner conc-split">
+              <ShowWindow />
+              <div className="conc-main hero-panel">
               <SongConcierge
           preamble={t.concierge.preamble}
           heading={t.concierge.heading}
@@ -89,6 +92,7 @@ export default async function Home({
               <p style={{ textAlign: "center", marginTop: "2.2rem" }}>
                 <Link href="/works" className="ts-btn">All songs and albums</Link>
               </p>
+              </div>
             </div>
           </section>
         }

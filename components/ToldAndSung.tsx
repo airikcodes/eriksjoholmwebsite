@@ -67,7 +67,7 @@ export default function ToldAndSung({ listen }: { listen?: ReactNode }) {
           <div className="ts-pieces">
             {pieces.map((p) => (
               <RevealSection key={p.id}>
-                <article className="ts-piece">
+                <article className="ts-piece" id={`ts-${p.id}`}>
                   <div className={`ts-poster ts-poster--${p.id}`}>
                     <h3 className="font-[family-name:var(--font-cormorant)] font-light">{p.title}</h3>
                   </div>
