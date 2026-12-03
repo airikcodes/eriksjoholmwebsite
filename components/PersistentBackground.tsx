@@ -5,18 +5,18 @@ import { usePathname } from "next/navigation";
 import { SUBDOMAIN_HOSTS } from "@/lib/subdomain-routes";
 
 const videos = [
-  "/videos/bg-01.mp4",
-  "/videos/bg-02.mp4",
-  "/videos/bg-03.mp4",
-  "/videos/bg-04.mp4",
-  "/videos/bg-05.mp4",
-  "/videos/bg-06.mp4",
-  "/videos/bg-07.mp4",
-  "/videos/bg-08.mp4",
-  "/videos/bg-09.mp4",
-  "/videos/bg-10.mp4",
-  "/videos/bg-11.mp4",
-  "/videos/bg-12.mp4",
+  "/videos/glenn/glenn-01.mp4",
+  "/videos/glenn/glenn-02.mp4",
+  "/videos/glenn/glenn-03.mp4",
+  "/videos/glenn/glenn-04.mp4",
+  "/videos/glenn/glenn-05.mp4",
+  "/videos/glenn/glenn-06.mp4",
+  "/videos/glenn/glenn-07.mp4",
+  "/videos/glenn/glenn-08.mp4",
+  "/videos/glenn/glenn-09.mp4",
+  "/videos/glenn/glenn-10.mp4",
+  "/videos/glenn/glenn-11.mp4",
+  "/videos/glenn/glenn-12.mp4",
 ];
 
 const images = [
