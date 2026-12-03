@@ -53,7 +53,8 @@
   },
   "concierge": {
     "preamble": "",
-    "title": "Mihin sinulla on mieli?",
+    "title": "Mitä polkua haluat kulkea?",
+    "subtitle": "Tutustu biiseihini ja tarinoihini.",
     "tabSongs": "Biisit",
     "tabStories": "Tarinat",
     "tabsLabel": "Biisit tai tarinat",

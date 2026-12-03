@@ -53,7 +53,8 @@
   },
   "concierge": {
     "preamble": "",
-    "title": "Che cosa ti va?",
+    "title": "Quale sentiero vuoi prendere?",
+    "subtitle": "Scopri le mie canzoni e storie.",
     "tabSongs": "Canzoni",
     "tabStories": "Storie",
     "tabsLabel": "Canzoni o storie",

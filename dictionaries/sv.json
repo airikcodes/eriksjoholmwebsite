@@ -53,7 +53,8 @@
   },
   "concierge": {
     "preamble": "",
-    "title": "Vad har du lust med?",
+    "title": "Vilken stig vill du gå?",
+    "subtitle": "Upptäck mina låtar och berättelser.",
     "tabSongs": "Låtar",
     "tabStories": "Berättelser",
     "tabsLabel": "Låtar eller berättelser",

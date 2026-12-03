@@ -53,7 +53,8 @@
   },
   "concierge": {
     "preamble": "",
-    "title": "O que te apetece?",
+    "title": "Que caminho queres seguir?",
+    "subtitle": "Descobre as minhas músicas e histórias.",
     "tabSongs": "Músicas",
     "tabStories": "Histórias",
     "tabsLabel": "Músicas ou histórias",

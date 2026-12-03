@@ -455,6 +455,7 @@ export interface SongConciergeProps {
   onStoryQuery?:   (q: string) => void;
   onStoryChip?:    (id: string) => void;
   preamble?:       string;
+  subtitle?:       string;   // smaller line under the title
   title?:          string;   // the visible section heading ("Songs")
   heading?:        string;   // the greeting typed into the field (time-of-day swap applies)
   timeSlots?:      TimeSlots;
@@ -482,6 +483,7 @@ export default function SongConcierge({
   onStoryChip,
   preamble       = "",
   title          = "Songs",
+  subtitle       = "",
   heading        = "What song can I play for you?",
   timeSlots,
   timeReplace    = "right now",
@@ -690,11 +692,12 @@ export default function SongConcierge({
       )}
       <h2
         ref={headingRef}
-        className="concierge-heading home-title font-[family-name:var(--font-cormorant)] font-light text-center"
+        className={`concierge-heading${subtitle ? " has-sub" : ""} home-title font-[family-name:var(--font-cormorant)] font-light text-center`}
         style={{ fontSize: "clamp(1.65rem, 3.8vw, 2rem)", lineHeight: 1.65, letterSpacing: "0.02em", marginBottom: "2rem" }}
       >
         {title}
       </h2>
+      {subtitle && <p className="bk-sub concierge-sub">{subtitle}</p>}
       {tabs}
 
       {/* Input */}

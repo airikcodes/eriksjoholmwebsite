@@ -85,7 +85,7 @@ export default async function Home({
           <SongsStories
             concierge={{
               preamble: t.concierge.preamble,
-              title: t.concierge.title,
+              title: t.concierge.title, subtitle: t.concierge.subtitle,
               heading: t.concierge.heading,
               timeSlots: t.concierge.timeSlots,
               timeReplace: t.concierge.timeReplace,
