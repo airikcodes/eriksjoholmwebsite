@@ -361,6 +361,10 @@
   },
   "book": {
     "showsHeading": "What makes you melt?",
+    "showsAll": "All live performances",
+    "showsLess": "Show less",
+    "eventLabel": "What kind of event?",
+    "eventPh": "Choose an event type",
     "mythsText": "Old Nordic myths, retold and sung. One person, one guitar, and the songs that grew out of the stories.",
     "foxText": "Tales and songs from the north, told and sung. Created for the Alden Biesen storytelling festival in Belgium.",
     "glennText": "A storytelling concert about the things we don't talk about. Told and sung in English, about an hour long.",

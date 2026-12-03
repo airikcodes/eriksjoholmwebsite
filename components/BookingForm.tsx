@@ -10,6 +10,7 @@ export type BookCopy = {
   piece: string; unsure: string;
   when: string; whenPh: string;
   about: string; aboutPh: string;
+  eventLabel: string; eventPh: string; chips: string[];   // type of event: the options are the audience list
   submit: string; hint: string; subject: string; error: string;
 };
 
@@ -42,6 +43,7 @@ export default function BookingForm({ c }: { c: BookCopy }) {
       `${c.name}: ${get("name")}`,
       `${c.org}: ${get("org")}`,
       `${c.email}: ${get("email")}`,
+      get("event") ? `${c.eventLabel} ${get("event")}` : "",
       `${c.piece} ${get("piece")}`,
       `${c.when} ${get("when")}`,
       "",
@@ -60,6 +62,11 @@ export default function BookingForm({ c }: { c: BookCopy }) {
       <input id="bk-org" name="org" autoComplete="organization" placeholder={c.orgPh} />
       <label htmlFor="bk-email">{c.email}</label>
       <input id="bk-email" name="email" type="email" autoComplete="email" placeholder={c.emailPh} required />
+      <label htmlFor="bk-event">{c.eventLabel}</label>
+      <select id="bk-event" name="event" defaultValue="">
+        <option value="">{c.eventPh}</option>
+        {c.chips.map((x) => <option key={x}>{x}</option>)}
+      </select>
       <label htmlFor="bk-piece">{c.piece}</label>
       <select id="bk-piece" name="piece" value={piece} onChange={(e) => setPiece(e.target.value)}>
         <option>{c.unsure}</option>

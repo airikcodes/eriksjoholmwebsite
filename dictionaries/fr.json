@@ -361,6 +361,10 @@
   },
   "book": {
     "showsHeading": "Qu'est-ce qui te fait fondre ?",
+    "showsAll": "Tous les spectacles live",
+    "showsLess": "Voir moins",
+    "eventLabel": "Quel type d'événement ?",
+    "eventPh": "Choisissez un type d'événement",
     "mythsText": "Anciens mythes nordiques, racontés et chantés. Une personne, une guitare et les chansons nées des histoires.",
     "foxText": "Contes et chansons du nord, racontés et chantés. Créé pour le festival de contes Alden Biesen, en Belgique.",
     "glennText": "Un concert-conte sur ce dont nous ne parlons pas. Raconté et chanté en anglais, d'environ une heure.",

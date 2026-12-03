@@ -1631,8 +1631,6 @@ html[data-theme="light"][data-home] .conc-main.hero-panel { max-width: 46rem; ma
 /* Book section (third on the home page), after the v4 mock-up */
 .bk-eyebrow { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.4rem; }
 .bk-eyebrow span { display: block; width: 2rem; height: 1px; background: #C8922A; }
-.bk-who { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none; padding: 0; margin: 1.6rem 0 0; }
-.bk-who li { border: 1px solid rgba(255,255,255,0.22); border-radius: 99px; padding: 0.55rem 1.1rem; font-size: 0.9rem; color: var(--color-ink-primary); }
 .bk-form { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: clamp(1.4rem, 3vw, 2.1rem); }
 .bk-title { font-size: 1.6rem; margin-bottom: 0.6rem; color: var(--color-ink-primary); }
 .bk-form label { display: block; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.7; margin: 1rem 0 0.4rem; }
@@ -1659,7 +1657,6 @@ button.conc-cover { appearance: none; border: 0; padding: 0; background: none; c
 .ts-book { text-align: center; }
 .ts-book .ts-lede { margin-left: auto; margin-right: auto; }
 .ts-book .bk-eyebrow { justify-content: center; }
-.ts-book .bk-who { justify-content: center; }
 .ts-book-inner { grid-template-columns: 1fr !important; max-width: 42rem; gap: 2rem; justify-items: stretch; }
 .ts-book .bk-form { text-align: left; }
 .conc-tag { text-align: center; }
@@ -1754,7 +1751,6 @@ html[data-home] .ts-wrap input:focus-visible, html[data-home] .ts-wrap select:fo
 html[data-home] .mail-form form input:focus-visible { outline: 2px solid #8A6A1F; outline-offset: 2px; border-color: #8A6A1F !important; }
 html[data-home] .bk-form select option { background: #FFFFFF; color: #1C1A17; }
 html[data-home] .bk-form label { opacity: 1; color: #3B362F; }
-html[data-home] .bk-who li { border-color: rgba(28,26,23,0.22); background: #FFFFFF; }
 html[data-home] .bk-eyebrow span { background: #8A6A1F; }
 html[data-home] .bk-err { color: #9A3412; }
 html[data-home] .bk-hint { opacity: 1; color: #5C554C; }
@@ -1933,7 +1929,6 @@ html[data-home] .shows-h2.home-title { font-size: var(--fit-size, clamp(1.3rem, 
 
 /* Six show cards: 3 x 2 desktop, 2 columns tablet, carousel on phones. Title and name are live text over the art. */
 .bk-shows .conc-fan { max-width: none; align-items: start; gap: clamp(1.1rem, 2.5vw, 2rem); row-gap: clamp(1.8rem, 4vw, 2.8rem); }
-@media (min-width: 641px) and (max-width: 900px) { .bk-shows .conc-fan { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .conc-cover { color: #FFFFFF; text-align: left; }
 .conc-ov { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 0.25rem; padding: 3.5rem 1.1rem 1rem; background: linear-gradient(to top, rgba(0,0,0,0.72), rgba(0,0,0,0.38) 55%, rgba(0,0,0,0)); }
 .conc-ov strong { font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(1.25rem, 2.1vw, 1.7rem); line-height: 1.1; }
@@ -2039,8 +2034,6 @@ html[data-home] .conc-main > .acc { max-width: var(--col-w); margin-left: auto; 
 html[data-home] .bk-shows { max-width: var(--col-w); margin-left: auto; margin-right: auto; }
 html[data-home] .ts-book-inner { max-width: var(--col-w); }
 html[data-home] .ts-book .ts-lede, html[data-home] .ts-book .ts-h2--sub { max-width: none; }
-html[data-home] .ts-book .bk-who { flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
-html[data-home] .ts-book .bk-who li { padding: 0.5rem 1rem; }
 html[data-home] .ts-book .bk-form { width: 100%; }
 html[data-theme][data-home] .mail-inner { max-width: calc(var(--col-w) + 2 * var(--content-pad)); }
 html[data-theme][data-home] .mail-inner > div { max-width: var(--col-w); }
@@ -2054,16 +2047,37 @@ html[data-theme][data-home] .mail-inner .body-copy { max-width: none; }
 .bk-form .ts-btn { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
 @media (min-width: 900px) {
   html[data-home] .bk-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; align-content: start; }
-  .bk-form > .bk-title, .bk-form > label[for=bk-when], .bk-form > #bk-when, .bk-form > label[for=bk-about], .bk-form > #bk-about, .bk-form > .bk-err, .bk-form > .ts-btn, .bk-form > .bk-hint { grid-column: 1 / -1; }
+  .bk-form > .bk-title, .bk-form > label[for=bk-about], .bk-form > #bk-about, .bk-form > .bk-err, .bk-form > .ts-btn, .bk-form > .bk-hint { grid-column: 1 / -1; }
   .bk-form > label[for=bk-name], .bk-form > #bk-name, .bk-form > label[for=bk-email], .bk-form > #bk-email { grid-column: 1; }
-  .bk-form > label[for=bk-org], .bk-form > #bk-org, .bk-form > label[for=bk-piece], .bk-form > #bk-piece { grid-column: 2; }
+  .bk-form > label[for=bk-org], .bk-form > #bk-org, .bk-form > label[for=bk-event], .bk-form > #bk-event, .bk-form > label[for=bk-when], .bk-form > #bk-when { grid-column: 2; }
+  .bk-form > label[for=bk-piece], .bk-form > #bk-piece { grid-column: 1; }
   .bk-form > label[for=bk-name], .bk-form > label[for=bk-org] { grid-row: 2; }
   .bk-form > #bk-name, .bk-form > #bk-org { grid-row: 3; }
-  .bk-form > label[for=bk-email], .bk-form > label[for=bk-piece] { grid-row: 4; }
-  .bk-form > #bk-email, .bk-form > #bk-piece { grid-row: 5; }
+  .bk-form > label[for=bk-email], .bk-form > label[for=bk-event] { grid-row: 4; }
+  .bk-form > label[for=bk-piece], .bk-form > label[for=bk-when] { grid-row: 6; }
+  .bk-form > #bk-piece, .bk-form > #bk-when { grid-row: 7; }
+  .bk-form > #bk-email, .bk-form > #bk-event { grid-row: 5; }
 }
 @media (max-width: 640px) { .bk-shows .conc-fan { padding-left: 0; scroll-padding-left: 0; } }
 
 /* c1 1796333659 */
 
 /* c2 1796333683 */
+
+/* Shows: first three cards, crisp cut, toggle below like the cover wall (no fade) */
+.sw-clip { overflow: hidden; transition: height 560ms cubic-bezier(.22,.8,.3,1); }
+.conc-window[data-open="true"] .sw-clip { overflow: visible; }
+.sw-inner { padding: 14px 0 0; margin-top: -14px; }
+@media (prefers-reduced-motion: reduce) { .sw-clip { transition: none; } }
+@media (max-width: 640px) {
+  .conc-window[data-open="false"] .conc-show:nth-child(n+4) { display: none; }
+  .sw-inner { padding-top: 0; margin-top: 0; }
+}
+
+/* s1 1796333829 */
+
+/* s2 1796333873 */
+
+/* s3 1796333891 */
+
+/* s4 1796333909 */

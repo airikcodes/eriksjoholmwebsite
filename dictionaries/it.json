@@ -361,6 +361,10 @@
   },
   "book": {
     "showsHeading": "Cosa ti fa sciogliere?",
+    "showsAll": "Tutte le esibizioni dal vivo",
+    "showsLess": "Mostra meno",
+    "eventLabel": "Che tipo di evento?",
+    "eventPh": "Scegli il tipo di evento",
     "mythsText": "Antichi miti nordici, raccontati e cantati. Una persona, una chitarra e le canzoni nate dalle storie.",
     "foxText": "Storie e canzoni dal nord, raccontate e cantate. Creato per il festival di narrazione Alden Biesen, in Belgio.",
     "glennText": "Un concerto di storie su ciò di cui non parliamo. Raccontato e cantato in inglese, della durata di circa un'ora.",

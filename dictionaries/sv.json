@@ -361,6 +361,10 @@
   },
   "book": {
     "showsHeading": "Vad får dig att smälta?",
+    "showsAll": "Alla liveframträdanden",
+    "showsLess": "Visa mindre",
+    "eventLabel": "Vilken typ av event?",
+    "eventPh": "Välj typ av event",
     "mythsText": "Gamla nordiska myter, berättade och sjungna. En person, en gitarr och sånger som växte fram ur berättelserna.",
     "foxText": "Sagor och sånger från norr, berättade och sjungna. Skapad för berättarfestivalen Alden Biesen i Belgien.",
     "glennText": "En berättarkonsert om det vi inte talar om. Berättad och sjungen på engelska, ungefär en timme lång.",

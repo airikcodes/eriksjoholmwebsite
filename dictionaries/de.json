@@ -361,6 +361,10 @@
   },
   "book": {
     "showsHeading": "Was bringt dich zum Schmelzen?",
+    "showsAll": "Alle Live-Auftritte",
+    "showsLess": "Weniger anzeigen",
+    "eventLabel": "Welche Art von Veranstaltung?",
+    "eventPh": "Veranstaltungsart wählen",
     "mythsText": "Alte nordische Mythen, neu erzählt und gesungen. Eine Person, eine Gitarre und die Lieder, die aus den Geschichten gewachsen sind.",
     "foxText": "Geschichten und Lieder aus dem Norden, erzählt und gesungen. Entstanden für das Erzählfestival Alden Biesen in Belgien.",
     "glennText": "Ein Erzählkonzert über die Dinge, über die wir nicht sprechen. Erzählt und gesungen auf Englisch, etwa eine Stunde lang.",

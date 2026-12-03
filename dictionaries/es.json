@@ -361,6 +361,10 @@
   },
   "book": {
     "showsHeading": "¿Qué te derrite?",
+    "showsAll": "Todas las actuaciones en directo",
+    "showsLess": "Mostrar menos",
+    "eventLabel": "¿Qué tipo de evento?",
+    "eventPh": "Elige el tipo de evento",
     "mythsText": "Antiguos mitos nórdicos, contados y cantados. Una persona, una guitarra y las canciones nacidas de las historias.",
     "foxText": "Cuentos y canciones del norte, contados y cantados. Creado para el festival de narración Alden Biesen, en Bélgica.",
     "glennText": "Un concierto de cuentos sobre lo que no decimos. Contado y cantado en inglés, de aproximadamente una hora.",

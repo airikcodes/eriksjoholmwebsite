@@ -361,6 +361,10 @@
   },
   "book": {
     "showsHeading": "Mikä saa sinut sulamaan?",
+    "showsAll": "Kaikki live-esitykset",
+    "showsLess": "Näytä vähemmän",
+    "eventLabel": "Millainen tapahtuma?",
+    "eventPh": "Valitse tapahtuman tyyppi",
     "mythsText": "Muinaisia pohjoismaisia myyttejä, kerrottuina ja laulettuina. Yksi ihminen, yksi kitara ja tarinoista kasvaneet laulut.",
     "foxText": "Tarinoita ja lauluja pohjoisesta, kerrottuina ja laulettuina. Tehty Alden Biesenin tarinankerrontafestivaalille Belgiassa.",
     "glennText": "Tarinakonsertti asioista, joista emme puhu. Kerrottu ja laulettu englanniksi, kestää noin tunnin.",
