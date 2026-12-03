@@ -451,7 +451,6 @@ interface SongConciergeProps {
   heading?:        string;
   timeSlots?:      TimeSlots;
   timeReplace?:    string;
-  placeholder?:    string;
   chipLatest?:     string;
   chipMostPlayed?: string;
   chipUnexpected?: string;
@@ -468,7 +467,6 @@ export default function SongConcierge({
   heading        = "What song can I play for you?",
   timeSlots,
   timeReplace    = "right now",
-  placeholder    = "Something quiet for late at night…",
   chipLatest     = "Latest Release",
   chipMostPlayed = "Most Played",
   chipUnexpected = "Unexpected",
@@ -483,6 +481,9 @@ export default function SongConcierge({
   const [activeChip, setActiveChip] = useState<string | null>(null);
   const [busy, setBusy]       = useState(false);
   const [notice, setNotice]   = useState("");
+  const [phIdx, setPhIdx]     = useState(0);
+  const [focused, setFocused] = useState(false);
+  const [reduced, setReduced] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
 
@@ -508,10 +509,38 @@ export default function SongConcierge({
     { label: chipUnexpected, id: "night" },
   ];
 
+  // The three modes live in the field itself: the placeholder cycles through their labels, and typing one of
+  // them (current locale or English) runs the same mode the buttons used to.
+  const labels = chips.map((c) => c.label);
+  const modeFor = (q: string) => {
+    const k = q.trim().toLowerCase();
+    const en = ["latest release", "most played", "unexpected"];
+    const i = chips.findIndex((c, n) => c.label.trim().toLowerCase() === k || en[n] === k);
+    return i >= 0 ? chips[i].id : null;
+  };
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setReduced(mq.matches);
+    const on = () => setReduced(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+
+  const cycling = !reduced && !focused && input === "";
+  useEffect(() => {
+    if (!cycling) return;
+    const t = setInterval(() => setPhIdx((i) => (i + 1) % 3), 3200);
+    return () => clearInterval(t);
+  }, [cycling]);
+
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     const q = input.trim();
     if (!q || busy) return;
+    const mode = modeFor(q);
+    if (mode) { handleChip(mode); return; }
     setActiveChip(null);
     setBusy(true);
     // Lyrics first (they carry the matching line), then genuine mood matches. The guessed
@@ -600,9 +629,14 @@ export default function SongConcierge({
             if (results.length > 0 && !activeChip) { setResults([]); setNotice(""); }
           }}
           className="concierge-input"
-          placeholder={placeholder}
+          aria-label={labels.join(" / ")}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
           style={{ width: "100%", padding: "1.1rem 3rem 1.1rem 1.25rem", fontSize: "0.95rem", letterSpacing: "0.02em", fontFamily: "var(--font-inter)" }}
         />
+        {input === "" && (
+          <span key={reduced || focused ? "still" : phIdx} className="concierge-ph" data-still={reduced || focused ? "true" : "false"} aria-hidden="true">{labels[reduced ? 0 : phIdx]}</span>
+        )}
         <button
           type="submit"
           aria-label="Send"
@@ -614,24 +648,6 @@ export default function SongConcierge({
           </svg>
         </button>
       </form>
-
-      {/* Chips — full width of the input box, three equal columns.
-          Margin set inline: a sitewide `* { margin: 0 }` reset in globals.css
-          sits outside Tailwind's layers and silently beats mt-* utilities. */}
-      <div style={{ marginTop: "3rem" }}>
-        <div className="flex gap-2">
-          {chips.map((chip) => (
-            <button
-              key={chip.id}
-              onClick={() => handleChip(chip.id)}
-              className={`concierge-chip flex-1${activeChip === chip.id ? " active" : ""}`}
-              style={{ fontFamily: "var(--font-inter)", fontSize: "clamp(0.62rem, 2.4vw, 0.72rem)", letterSpacing: "0.1em", textTransform: "uppercase", padding: "0.75rem 0.4rem", background: "rgba(var(--fg-rgb),0.03)", cursor: "pointer", textAlign: "center", lineHeight: 1.3 }}
-            >
-              {chip.label}
-            </button>
-          ))}
-        </div>
-      </div>
 
       {results.length > 0 && (
         <div ref={resultsRef} className="flex flex-col gap-3" style={{ marginTop: "2rem" }}>

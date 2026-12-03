@@ -1876,3 +1876,10 @@ html[data-home] .conc-main > .acc + div { max-width: 100% !important; padding-to
 
 
 
+
+/* Concierge: the three modes cycle through the field as a gentle placeholder (replaces the three buttons). */
+.concierge-ph { position: absolute; left: 1.5rem; top: 50%; transform: translateY(-50%); max-width: calc(100% - 5rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; font-family: var(--font-inter); font-size: 1.1rem; letter-spacing: 0.02em; color: #6B645A; animation: conc-ph 3200ms ease-in-out both; }
+.concierge-ph[data-still="true"] { animation: none; opacity: 1; }
+@keyframes conc-ph { 0% { opacity: 0; } 18% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .concierge-ph { animation: none; opacity: 1; } }
+
