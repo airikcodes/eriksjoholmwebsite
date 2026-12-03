@@ -42,6 +42,9 @@
       "body": "Ab und zu ein Brief: neue Songs, Konzerte und die Geschichten dahinter."
     }
   },
+  "reviews": {
+    "heading": "Im Raum gehört."
+  },
   "concierge": {
     "preamble": "",
     "heading": "Welches Lied versucht dich heute Abend zu erreichen?",

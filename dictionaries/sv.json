@@ -42,6 +42,9 @@
       "body": "Ett brev då och då: nya låtar, konserter och berättelserna bakom."
     }
   },
+  "reviews": {
+    "heading": "Sagt i rummet."
+  },
   "concierge": {
     "preamble": "",
     "heading": "Vilken låt försöker nå dig i kväll?",

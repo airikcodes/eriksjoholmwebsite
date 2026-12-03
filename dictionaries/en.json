@@ -42,6 +42,9 @@
       "body": "A letter now and then: new songs, concerts, and the stories behind them."
     }
   },
+  "reviews": {
+    "heading": "Heard in the room."
+  },
   "concierge": {
     "preamble": "",
     "heading": "What song is trying to reach you tonight?",

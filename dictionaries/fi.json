@@ -42,6 +42,9 @@
       "body": "Kirje silloin tällöin: uusia kappaleita, konsertteja ja niiden takana olevia tarinoita."
     }
   },
+  "reviews": {
+    "heading": "Kuultua huoneessa."
+  },
   "concierge": {
     "preamble": "",
     "heading": "Mikä laulu yrittää tavoittaa sinut tänä iltana?",

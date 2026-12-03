@@ -42,6 +42,9 @@
       "body": "Une lettre de temps en temps : nouvelles chansons, concerts et les histoires qui les entourent."
     }
   },
+  "reviews": {
+    "heading": "Entendu dans la salle."
+  },
   "concierge": {
     "preamble": "",
     "heading": "Quelle chanson essaie de vous rejoindre ce soir ?",

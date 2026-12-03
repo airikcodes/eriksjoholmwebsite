@@ -6,6 +6,7 @@ import HeroLanguages from "@/components/HeroLanguages";
 import HeroName from "@/components/HeroName";
 import HomePortal from "@/components/HomePortal";
 import ToldAndSung from "@/components/ToldAndSung";
+import Reviews from "@/components/Reviews";
 import { getLatestRelease } from "@/lib/latest-release";
 import RevealSection from "@/components/RevealSection";
 import BeehiivForm from "@/components/BeehiivForm";
@@ -96,6 +97,9 @@ export default async function Home({
         }
         book={t.book}
       />
+
+      {/* ── Section 4: reviews (real quotes only; hidden when there are none) ── */}
+      <Reviews heading={t.reviews.heading} />
 
       {/* ── Section 3: the mailing list — its own full-height section ─────── */}
       <section

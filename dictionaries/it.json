@@ -42,6 +42,9 @@
       "body": "Una lettera ogni tanto: nuove canzoni, concerti e le storie dietro."
     }
   },
+  "reviews": {
+    "heading": "Sentito in sala."
+  },
   "concierge": {
     "preamble": "",
     "heading": "Quale canzone sta cercando di raggiungerti stasera?",

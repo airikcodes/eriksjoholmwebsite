@@ -42,6 +42,9 @@
       "body": "Una carta de vez en cuando: canciones nuevas, conciertos y las historias detrás."
     }
   },
+  "reviews": {
+    "heading": "Oído en la sala."
+  },
   "concierge": {
     "preamble": "",
     "heading": "¿Qué canción intenta llegar a ti esta noche?",

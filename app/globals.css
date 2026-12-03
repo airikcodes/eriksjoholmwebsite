@@ -1654,3 +1654,30 @@ button.conc-cover { appearance: none; border: 0; padding: 0; background: none; c
 .bk-shows .conc-fan { max-width: none; }
 .ts-book .ts-h2--sub { font-size: clamp(1.7rem, 3.6vw, 2.6rem); }
 /* t */
+
+/* Centered homepage sections (Erik, 2026-12-03) */
+.ts-book { text-align: center; }
+.ts-book .ts-lede { margin-left: auto; margin-right: auto; }
+.ts-book .bk-eyebrow { justify-content: center; }
+.ts-book .bk-who { justify-content: center; }
+.ts-book-inner { grid-template-columns: 1fr !important; max-width: 42rem; gap: 2rem; justify-items: stretch; }
+.ts-book .bk-form { text-align: left; }
+.conc-tag { text-align: center; }
+.mail-inner { text-align: center; }
+.mail-inner .body-copy { margin-left: auto; margin-right: auto; }
+.mail-inner > div > div:first-child { justify-content: center; }
+.mail-form { margin-left: auto; margin-right: auto; }
+@media (min-width: 900px) {
+  .mail-scrim { background: radial-gradient(ellipse at center, rgba(var(--page-rgb),0.88) 0%, rgba(var(--page-rgb),0.7) 45%, rgba(var(--page-rgb),0.35) 100%), linear-gradient(to top, var(--page-solid) 0%, rgba(var(--page-rgb),0) 22%), linear-gradient(to bottom, var(--page-solid) 0%, rgba(var(--page-rgb),0) 18%); }
+}
+/* t2 */
+/* Reviews */
+.rv-section { text-align: center; }
+.rv-h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); margin-bottom: clamp(2rem, 5vw, 3.2rem); }
+.rv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.6rem, 4vw, 3rem); }
+.rv-fig { margin: 0; }
+.rv-quote { font-style: italic; font-weight: 400; font-size: clamp(1.3rem, 2.2vw, 1.65rem); line-height: 1.45; color: var(--color-ink-primary); margin: 0 0 1.1rem; }
+.rv-cap { font-size: 0.72rem; letter-spacing: 0.04em; color: var(--color-ink-body, inherit); }
+.rv-cap span { display: block; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 0.2rem; }
+@media (max-width: 760px) { .rv-grid { grid-template-columns: 1fr; gap: 2.4rem; } }
+/* t3 */
