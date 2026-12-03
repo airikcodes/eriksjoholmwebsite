@@ -53,6 +53,7 @@ export default async function Home({
         className="hero-section relative flex flex-col items-center justify-center"
         style={{ minHeight: "100svh", zIndex: 2, position: "relative", padding: "4rem clamp(1.25rem, 5vw, 1.5rem)" }}
       >
+        <div className="hero-paper" aria-hidden="true" />
         <div className="hero-copy">
           <p className="hero-kicker">Erik Sjöholm · storyteller &amp; songwriter</p>
           <HeroWriting />

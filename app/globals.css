@@ -1570,7 +1570,29 @@ html[data-home] .mail-section { min-height: 70svh !important; }
 .hw-c { display: inline-block; white-space: pre; clip-path: inset(-20% 100% -20% 0); animation: hwWipe 0.24s cubic-bezier(.3,.6,.4,1) forwards; }
 @keyframes hwWipe { to { clip-path: inset(-20% -12% -20% 0); } }
 @media (prefers-reduced-motion: reduce) { .hw-c { animation: none; clip-path: none; } }
-.hero-doors { opacity: 0; animation: hwFade 0.8s ease 1.2s forwards; }
+.hero-doors { opacity: 0; animation: hwFade 0.9s ease 5.4s forwards; }
 @keyframes hwFade { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hero-doors { opacity: 1; animation: none; } }
+
+
+/* Opening: cream paper, ink writes the sentence, then the paper lifts and the video emerges. */
+@property --r { syntax: "<length>"; inherits: false; initial-value: -14vmax; }
+.hero-paper {
+  position: absolute; inset: 0; z-index: 0; background: #FAF8F3; pointer-events: none; --r: -14vmax;
+  -webkit-mask-image: radial-gradient(circle at 66% 50%, transparent var(--r), #000 calc(var(--r) + 14vmax));
+          mask-image: radial-gradient(circle at 66% 50%, transparent var(--r), #000 calc(var(--r) + 14vmax));
+  animation: paperBloom 2.6s cubic-bezier(.55,0,.25,1) 4s forwards;
+}
+@keyframes paperBloom { to { --r: 150vmax; visibility: hidden; } }
+html[data-home] .hero-section .hero-writing { color: #17120D; text-shadow: none; animation: inkWhite 1.1s ease 5.1s forwards; }
+html[data-home] .hero-section .hero-writing .hw-em { animation: emGold 1.1s ease 5.1s forwards; color: #A8690F; }
+html[data-home] .hero-section .hero-kicker { color: #6B4A0E; animation: kickGold 1.1s ease 5.1s forwards; }
+@keyframes inkWhite { to { color: #fff; text-shadow: 0 1px 14px rgba(0,0,0,0.55); } }
+@keyframes emGold { to { color: #E8B54D; } }
+@keyframes kickGold { to { color: #E8B54D; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-paper { display: none; }
+  html[data-home] .hero-section .hero-writing { color: #fff; animation: none; text-shadow: 0 1px 14px rgba(0,0,0,0.55); }
+  html[data-home] .hero-section .hero-writing .hw-em, html[data-home] .hero-section .hero-kicker { color: #E8B54D; animation: none; }
+}
 

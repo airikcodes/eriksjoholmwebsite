@@ -13,7 +13,7 @@ const blocks: Block[] = [
 
 const PER_CHAR = 0.048; // seconds per letter
 const PAUSE = 0.55; // seconds between blocks
-const START = 0.5;
+const START = 0.9;
 
 export default function HeroWriting() {
   let t = START;
