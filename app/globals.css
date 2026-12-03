@@ -1034,7 +1034,7 @@ html[data-theme="light"][data-home] .hero-panel > div:first-child {
 }
 /* Bigger, calmer concierge type when it owns the screen. */
 html[data-theme="light"][data-home] .concierge-preamble { font-size: clamp(1.05rem, 2vw, 1.4rem) !important; }
-html[data-theme="light"][data-home] .concierge-heading  { font-size: clamp(2.1rem, 5.2vw, 3.9rem) !important; line-height: 1.12 !important; }
+html[data-theme="light"][data-home] .concierge-heading  { font-size: var(--ch-size, clamp(1.3rem, 3.4vw, 3rem)) !important; line-height: 1.12 !important; white-space: nowrap !important; }
 html[data-theme="light"][data-home] .concierge-tagline  { font-size: clamp(1.1rem, 2.4vw, 1.5rem) !important; }
 html[data-theme="light"][data-home] .concierge-input {
   font-size: 1.1rem !important;
@@ -1880,7 +1880,8 @@ html[data-home] .conc-main > div:first-child { padding-top: clamp(2rem, 6svh, 3.
 html[data-home] { --content-w: 1200px; --content-pad: clamp(1.25rem, 4vw, 2.5rem); }
 html[data-theme][data-home] .conc-main.hero-panel { max-width: none; width: 100%; margin: 0 auto; }
 /* question + search field stay centred at about two thirds of the content width */
-html[data-theme][data-home] .conc-main.hero-panel > div:first-child { max-width: min(100%, 50rem) !important; margin-left: auto; margin-right: auto; }
+html[data-theme][data-home] .conc-main.hero-panel > div:first-child { max-width: 100% !important; margin-left: auto; margin-right: auto; }
+.concierge-form, .concierge-results { max-width: 50rem; margin-left: auto; margin-right: auto; }
 .acc { width: 100%; }
 .acc-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.4rem 0.9rem; align-items: start; max-width: none; margin: 0; padding: 4px 0; }
 .acc-title, .acc-meta { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
@@ -1901,4 +1902,19 @@ html[data-home] .home-footer { padding-left: var(--content-pad); padding-right: 
   .acc-years { display: none; }
   .acc-yr { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
 }
+
+/* ── Every home section gets its own screen (2026-12-03, staging). No scroll-snap; sections grow when content is taller. ──
+   Content is centred in the visible area: top pad clears the header, bottom pad clears the fixed waterline band. */
+html[data-home] .ts-section, html[data-home] .rv-section {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding-top: clamp(4rem, 9svh, 6rem); padding-bottom: calc(var(--water-h, 140px) + 1.5rem);
+}
+html[data-home] .mail-section { min-height: 100vh; min-height: 100svh; }
+html[data-home] .mail-inner { padding-bottom: calc(var(--water-h, 140px) + 1.5rem); }
+
+.shows-cta { text-align: center; margin: clamp(1.8rem, 4.5svh, 3rem) 0 0; }
+.shows-cta-btn { justify-content: center; background: transparent; transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease; }
+.shows-cta-btn:hover { background: #8A6A1F; color: #FFFFFF; border-color: #8A6A1F; }
+.shows-cta-btn:focus-visible { outline: 2px solid #6E5316; outline-offset: 3px; }
 

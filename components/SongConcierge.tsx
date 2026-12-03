@@ -491,6 +491,7 @@ export default function SongConcierge({
   const [focused, setFocused] = useState(false);
   const [reduced, setReduced] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
 
   const [displayHeading, setDisplayHeading] = useState(heading);
@@ -508,6 +509,23 @@ export default function SongConcierge({
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (slot) setDisplayHeading(heading.replace(timeReplace, slot));
   }, [heading, timeSlots, timeReplace]);
+
+  // The question never wraps: the heading is nowrap and shrinks (px, via --ch-size) until it fits its container.
+  useEffect(() => {
+    const h = headingRef.current;
+    const box = h?.parentElement;
+    if (!h || !box) return;
+    const fit = () => {
+      h.style.removeProperty("--ch-size");
+      const avail = box.clientWidth, w = h.scrollWidth;
+      if (w > avail && avail > 0) h.style.setProperty("--ch-size", `${Math.max(14, parseFloat(getComputedStyle(h).fontSize) * (avail / w) * 0.99)}px`);
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(box);
+    document.fonts?.ready.then(fit);
+    return () => ro.disconnect();
+  }, [displayHeading]);
 
   const chips = [
     { label: chipLatest,     id: "latest" },
@@ -646,6 +664,7 @@ export default function SongConcierge({
         </p>
       )}
       <h2
+        ref={headingRef}
         className="concierge-heading font-[family-name:var(--font-cormorant)] font-light text-center"
         style={{ fontSize: "clamp(1.65rem, 3.8vw, 2rem)", lineHeight: 1.65, letterSpacing: "0.02em", marginBottom: "2rem" }}
       >
@@ -653,7 +672,7 @@ export default function SongConcierge({
       </h2>
 
       {/* Input */}
-      <form onSubmit={handleSubmit} className="relative">
+      <form onSubmit={handleSubmit} className="relative concierge-form">
         <input
           ref={inputRef}
           type="text"
@@ -686,7 +705,7 @@ export default function SongConcierge({
       </form>
 
       {results.length > 0 && (
-        <div ref={resultsRef} className="flex flex-col gap-3" style={{ marginTop: "2rem" }}>
+        <div ref={resultsRef} className="flex flex-col gap-3 concierge-results" style={{ marginTop: "2rem" }}>
           {notice && (
             <p style={{ fontFamily: "var(--font-inter)", fontSize: "0.85rem", color: "var(--color-ink-meta)", textAlign: "center", margin: "0 0 0.5rem" }}>{notice}</p>
           )}
