@@ -26,7 +26,7 @@ export default function ToldAndSung({ listen, quote, book }: { listen?: ReactNod
       {/* Section 3: the three shows (own screen) */}
       <section id="shows" aria-labelledby="shows-heading" className="ts-section ts-shows">
         <div className="ts-inner bk-shows">
-          <ShowWindow allLabel={book.showsAll} lessLabel={book.showsLess} quote={quote} texts={{ donkey: book.donkeyText, whistler: book.whistlerText, onlyyou: book.onlyYouText, freedombird: book.freedombirdText, luck: book.luckText, glenn: book.glennText }} />
+          <ShowWindow allLabel={book.showsAll} lessLabel={book.showsLess} quote={quote} texts={{ glenn: book.glennText, fox: book.foxText, myths: book.mythsText, donkey: book.donkeyText, whistler: book.whistlerText, onlyyou: book.onlyYouText, freedombird: book.freedombirdText, luck: book.luckText }} />
         </div>
       </section>
       {/* Section 4: Book (own screen). Picking a card above preselects it in the form. */}
