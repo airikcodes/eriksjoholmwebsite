@@ -1685,7 +1685,7 @@ button.conc-cover { appearance: none; border: 0; padding: 0; background: none; c
 /* ══════════════════════════════════════════════════════════════════════════
    VIDEO BEHIND EVERY SECTION (2026-12-03, staging)
    The fixed PersistentBackground video shows through all homepage sections.
-   A dark scrim (0.62) keeps text AA-legible; dark-theme tokens are forced on
+   A dark gradient scrim (0.70 to 0.85) keeps text AA-legible; dark-theme tokens are forced on
    these wrappers so light/night themes can't put dark ink on the dark scrim.
    ══════════════════════════════════════════════════════════════════════════ */
 html[data-home] .ts-wrap,
@@ -1706,17 +1706,27 @@ html[data-home] .home-footer {
   --ink-rgb:           241,234,223;
   color: #F1EADF;
 }
+/* Vertical black gradient over the video, darker with depth (Erik, 2026-12-03): ~0.70 at the top of the
+   concierge section, ~0.80 at the end of the booking section; reviews 0.80 to 0.82; mailing list 0.82 to 0.85;
+   footer 0.85. No blur, so the video's motion still shows faintly. Light text keeps AA contrast against all stops. */
 html[data-home] .ts-wrap,
 html[data-home] .library-wrap,
 html[data-theme][data-home] .mail-section,
 html[data-home] .home-footer {
-  background: rgba(10,8,6,0.62) !important;
-  -webkit-backdrop-filter: blur(2px);
-          backdrop-filter: blur(2px);
+  background: linear-gradient(to bottom, rgba(6,5,4,0.70) 0%, rgba(6,5,4,0.80) 100%) !important;
+  -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+}
+html[data-home] .ts-wrap:has(#reviews) {
+  background: linear-gradient(to bottom, rgba(6,5,4,0.80) 0%, rgba(6,5,4,0.82) 100%) !important;
+}
+html[data-theme][data-home] .mail-section,
+html[data-theme][data-tone][data-home] .mail-section {
+  background: linear-gradient(to bottom, rgba(6,5,4,0.82) 0%, rgba(6,5,4,0.85) 100%) !important;
 }
 /* one continuous scrim: sections inside .ts-wrap add no extra layer except the booking band */
 html[data-home] .ts-section--alt { background: transparent; }
-html[data-home] .ts-book { background: rgba(10,8,6,0.38); }
+html[data-home] .ts-book { background: rgba(6,5,4,0.06); }
 html[data-home] .ts-section, html[data-home] .ts-section h2, html[data-home] .ts-section h3,
 html[data-home] .mail-inner h2, html[data-home] .mail-inner .eyebrow-label {
   text-shadow: 0 1px 14px rgba(0,0,0,0.6);
@@ -1739,12 +1749,11 @@ html[data-home] .mail-form form input {
 /* reflection would double the page copy over the video: keep it off the homepage */
 html[data-home] .bg-mirror { display: none !important; }
 
-html[data-theme][data-tone][data-home] .mail-section,
 html[data-theme][data-tone][data-home] .home-footer,
 html[data-theme][data-home] .home-footer {
-  background: rgba(10,8,6,0.66) !important;
-  -webkit-backdrop-filter: blur(2px);
-          backdrop-filter: blur(2px);
+  background: rgba(6,5,4,0.85) !important;
+  -webkit-backdrop-filter: none;
+          backdrop-filter: none;
 }
 html[data-home] .rv-fig { background: transparent; border-color: transparent; }
 
