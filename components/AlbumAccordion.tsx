@@ -4,8 +4,8 @@ import { useState, useId, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { createPortal } from "react-dom";
 
-// The wall of cover art above the concierge. Collapsed: a fixed-height preview (first rows) fading into the page;
-// the fade zone at its foot is the (invisible) toggle that opens the whole wall; a sticky up-chevron pill closes it from anywhere in the wall.
+// The wall of cover art above the concierge. Collapsed: exactly two full rows (captions included) with a crisp bottom edge,
+// and the toggle button 2rem below; a sticky up-chevron pill (and the end button) closes the open wall from anywhere in it.
 // Data comes from lib/library.ts via the page (grouped by year like /works), nothing is duplicated here.
 
 export type AccEntry = { id: string; title: string; meta?: string; cover: string; href: string };
@@ -28,20 +28,19 @@ export default function AlbumAccordion({ label, allLabel, closeLabel, groups }: 
   const clipRef = useRef<HTMLDivElement>(null);
   const first = useRef(true);
 
+  const ROWS = 2;   // rows shown while collapsed
   const measure = useCallback(() => {
-    if (innerRef.current) {
-      setFull(innerRef.current.scrollHeight);
-      // Collapsed height: the whole first row of the grid plus a peek (about 40%) at the top of the second row.
-      const inner = innerRef.current;
-      const items = Array.from(inner.querySelectorAll<HTMLElement>("a.acc-item"));
-      const ir = inner.getBoundingClientRect();
-      const row1 = items[0]?.getBoundingClientRect().top;
-      const next = items.find((el) => el.getBoundingClientRect().top > (row1 ?? 0) + 4);
-      if (next) {
-        const c = next.querySelector<HTMLElement>(".acc-cover")!.getBoundingClientRect();
-        setPv(Math.round(c.top - ir.top + c.height * 0.4));
-      } else setPv(inner.scrollHeight);
-    }
+    const inner = innerRef.current;
+    if (!inner) return;
+    setFull(inner.scrollHeight);
+    // Collapsed height: the bottom of the second row (captions included); no partial row, no fade.
+    const items = Array.from(inner.querySelectorAll<HTMLElement>("a.acc-item"));
+    const ir = inner.getBoundingClientRect();
+    const tops = Array.from(new Set(items.map((el) => Math.round(el.getBoundingClientRect().top / 4))));   // 4px buckets = one value per row
+    if (tops.length <= ROWS) { setPv(null); return; }
+    const limit = tops.sort((x, y) => x - y)[ROWS] * 4 - 2;   // first top that belongs to row 3
+    const bottom = Math.max(...items.filter((el) => el.getBoundingClientRect().top < limit).map((el) => el.getBoundingClientRect().bottom));
+    setPv(Math.round(bottom - ir.top) + 6);
   }, []);
 
   useEffect(() => {
@@ -58,12 +57,12 @@ export default function AlbumAccordion({ label, allLabel, closeLabel, groups }: 
     const clip = clipRef.current;
     if (!clip) return;
     const links = Array.from(clip.querySelectorAll<HTMLAnchorElement>("a.acc-item"));
-    const row1 = links[0]?.getBoundingClientRect().top ?? 0;
+    const innerTop = innerRef.current?.getBoundingClientRect().top ?? 0;
     links.forEach((a) => {
-      const hidden = !open && a.getBoundingClientRect().top > row1 + 4;   // everything below the first row
+      const hidden = !open && pv !== null && a.getBoundingClientRect().top - innerTop > pv - 8;   // measured against the inner grid, so it is right even mid-animation   // everything below the two shown rows
       if (hidden) a.setAttribute("inert", ""); else a.removeAttribute("inert");
     });
-  }, [open]);
+  }, [open, pv]);
   useEffect(() => {
     syncInert();
     window.addEventListener("resize", syncInert);
@@ -104,7 +103,7 @@ export default function AlbumAccordion({ label, allLabel, closeLabel, groups }: 
   return (
     <div className="acc" data-open={open ? "true" : "false"} ref={rootRef}>
       <div id={panelId} className="acc-wall" role="region" aria-label={label}>
-        <div className="acc-clip" ref={clipRef} style={open ? (full ? { height: full } : undefined) : (pv ? { height: pv } : undefined)}>
+        <div className="acc-clip" ref={clipRef} style={open ? (full ? { height: full } : undefined) : (pv !== null ? { height: pv } : undefined)}>
           <div className="acc-inner" ref={innerRef}>
             <div className="acc-grid">
               {entries.map((e) => (
@@ -126,13 +125,15 @@ export default function AlbumAccordion({ label, allLabel, closeLabel, groups }: 
             </button>
           </div>
         )}
-        {!open && (
-          <button type="button" className="acc-fade" aria-label={allLabel} aria-expanded={false} aria-controls={panelId} onClick={() => setOpen(true)}>
-            <span className="acc-more">
-              {allLabel}
-              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </span>
-          </button>
+        {!open && pv !== null && (
+          <div className="acc-open-row">
+            <button type="button" className="acc-open" aria-expanded={false} aria-controls={panelId} onClick={() => setOpen(true)}>
+              <span className="acc-more">
+                {allLabel}
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </span>
+            </button>
+          </div>
         )}
       </div>
       {mounted && open && createPortal(

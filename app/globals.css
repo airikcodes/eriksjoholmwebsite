@@ -1794,14 +1794,7 @@ html[data-home] .home-footer { padding-bottom: calc(var(--water-h) + 1rem); }
 .acc-wall { position: relative; }
 .acc-clip { height: 340px; overflow: hidden; transition: height 560ms cubic-bezier(.22,.8,.3,1); }
 .acc[data-open="true"] .acc-clip { overflow: visible; }
-.acc-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; padding: 0 0 6px; border: 0; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; background: linear-gradient(to bottom, rgba(252,250,246,0) 0%, rgba(252,250,246,0.7) 45%, #FCFAF6 82%); }
 .acc-more { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 0.6rem; font-family: var(--font-inter); font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: #6E5316; transition: color 200ms ease, transform 200ms ease; }
-.acc-more svg { transition: transform 240ms ease; }
-.acc-fade:hover .acc-more, .acc-fade:focus-visible .acc-more { color: #1C1A17; }
-.acc-fade:hover .acc-more svg { transform: translateY(2px); }
-.acc-wall:has(.acc-fade:hover) .acc-cover { transform: translateY(-2px); }
-.acc-wall:has(.acc-fade:focus-visible) { outline: 2px solid var(--accent-ink); outline-offset: 6px; border-radius: 2px; }
-.acc-fade:focus-visible { outline: none; }
 /* Sticky close for the open wall: portalled to body, above the waterline band, below header/mute. */
 .acc-close { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 8px); z-index: 40; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 999px; background: #FFFFFF; color: #6E5316; border: 1px solid rgba(110,83,22,0.55); box-shadow: 0 6px 20px rgba(28,26,23,0.18); cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 240ms ease, transform 240ms ease, visibility 0s linear 240ms; }
 .acc-close[data-show="true"] { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
@@ -1983,19 +1976,6 @@ html[data-home][data-home][data-home] .ridge img { display: block; width: 100%; 
 /* Concierge section starts clearly below the ridge's solid foot */
 html[data-home] #listen.ts-section { padding-top: clamp(4.5rem, 8svh, 7rem); }
 
-/* Shows: collapsed first row + peek, toggle below */
-.sw-wall { position: relative; margin-top: -14px; }
-.sw-inner { padding-top: 14px; }
-.sw-clip { transition: height 560ms cubic-bezier(.22,.8,.3,1); }
-.conc-window[data-open="false"] .sw-clip[style] { overflow: hidden; }
-.sw-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 130px; pointer-events: none; background: linear-gradient(to bottom, rgba(252,250,246,0) 0%, rgba(252,250,246,0.75) 50%, #FCFAF6 92%); }
-.sw-toggle-row { display: flex; justify-content: center; margin-top: 1.5rem; }
-.sw-toggle { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 0.9rem; border: 0; background: transparent; cursor: pointer; font-family: var(--font-inter); font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: #6E5316; transition: color 200ms ease; }
-.sw-toggle:hover, .sw-toggle:focus-visible { color: #1C1A17; }
-.sw-toggle:focus-visible { outline: 2px solid #6E5316; outline-offset: 3px; border-radius: 2px; }
-.sw-toggle svg { transition: transform 240ms ease; }
-@media (prefers-reduced-motion: reduce) { .sw-clip { transition: none; } }
-@media (max-width: 640px) { .sw-wall { margin-top: 0; } .sw-inner { padding-top: 0; } }
 
 
 /* Ridge never touches the hero copy at rest: the hero grows by the part of the ridge that would otherwise reach the tagline (+4rem air); the copy stays where it was relative to the fold. Scrolling still lets the ridge rise over it. */
@@ -2023,8 +2003,6 @@ html[data-home] #listen.ts-section { padding-bottom: clamp(2.5rem, 6svh, 4rem); 
 @media (max-width: 1000px) { .acc-grid { gap: 2.25rem 1.1rem; } }
 @media (max-width: 640px)  { .acc-grid { gap: 1.9rem 0.8rem; } }
 /* collapsed toggle: the fade ends at the clip edge, the label sits 2rem below it */
-.acc[data-open="false"] .acc-wall { padding-bottom: 6.75rem; }
-.acc-fade { height: calc(150px + 6.75rem); padding: 0 0 2rem; background: linear-gradient(to bottom, rgba(252,250,246,0) 0, rgba(252,250,246,0.7) 70px, #FCFAF6 128px, #FCFAF6 100%); }
 
 /* sp 1796331830 */
 
@@ -2047,3 +2025,13 @@ html[data-home] .ts-shows { min-height: 0; padding-top: clamp(3rem, 7svh, 5rem);
 /* ice3 1796332999 */
 
 /* ice4 1796333052 */
+
+/* Cover wall: two full rows, crisp edge, toggle 2rem below (no fade); shows grid is always fully visible */
+.acc-open-row { display: flex; justify-content: center; padding-top: 2rem; }
+.acc-open { border: 0; background: transparent; padding: 0; cursor: pointer; }
+.acc-more svg { transition: transform 240ms ease; }
+.acc-open:hover .acc-more, .acc-open:focus-visible .acc-more { color: #1C1A17; }
+.acc-open:hover .acc-more svg { transform: translateY(2px); }
+.acc-open:focus-visible { outline: 2px solid #6E5316; outline-offset: 3px; border-radius: 2px; }
+
+/* nf 1796333231 */
