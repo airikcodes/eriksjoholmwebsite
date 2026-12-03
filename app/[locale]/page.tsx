@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SongsStories from "@/components/SongsStories";
@@ -114,6 +115,11 @@ export default async function Home({
         book={t.book}
       />
 
+
+      {/* Contact photo: sits directly above the closing mailing-list block */}
+      <div className="contact-photo">
+        <Image src="/images/contact/erik-clapping.webp" alt="Erik Sjøholm smiling and clapping, holding a classical guitar" width={1600} height={1195} sizes="(min-width: 1000px) 960px, 100vw" loading="lazy" />
+      </div>
 
       {/* ── Section 3: the mailing list — its own full-height section ─────── */}
       <section

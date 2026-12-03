@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import RevealSection from "@/components/RevealSection";
 import BookingForm, { type BookCopy } from "@/components/BookingForm";
 import IceVideo from "@/components/IceVideo";
+import FitH2 from "@/components/FitH2";
 
 // Home sections after the hero: 2 · the concierge (passed in as `listen`), 3 · Book.
 // Book mirrors the v4 mock-up (eyebrow, headline, lede, audience chips; enquiry form on the right).
@@ -20,8 +21,14 @@ export default function ToldAndSung({ listen, book }: { listen?: ReactNode; book
       {listen}
       {/* Section 4: Request. The full-bleed ice-floe band is its head (title + subtitle on the film); #book lands at the band's top. Picking a card above preselects it in the form. */}
       <section id="book" aria-labelledby="shows-heading" className="ts-section ts-book ts-book--band">
-        <IceVideo heading={book.showsHeading} subtitle={book.heading} />
+        <IceVideo />
         <div className="ts-inner ts-book-inner">
+          <RevealSection>
+            <div className="bk-head">
+              <FitH2 id="shows-heading" className="bk-h2 home-title font-[family-name:var(--font-cormorant)] font-light">{book.showsHeading}</FitH2>
+              <p className="bk-sub">{book.heading}</p>
+            </div>
+          </RevealSection>
           <RevealSection>
             <BookingForm c={book} />
           </RevealSection>

@@ -2005,9 +2005,6 @@ html[data-home] #listen.ts-section { padding-bottom: clamp(2.5rem, 6svh, 4rem); 
 /* ice2 1796332775 */
 
 /* Ice band carries the shows question as its title; the shows section starts straight at the cards */
-.ice-band .ice-scrim { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 62% 42% at 50% 50%, rgba(8,14,22,0.34) 0%, rgba(8,14,22,0.16) 55%, rgba(8,14,22,0) 100%); }
-.ice-band .ice-title { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 var(--content-pad, 1.25rem); text-align: center; }
-html[data-home] .ice-h2.home-title { margin: 0; white-space: nowrap; text-align: center; color: #FCFAF6; font-size: var(--fit-size, clamp(1.6rem, 4.6vw, 3.8rem)); text-shadow: 0 1px 20px rgba(0,0,0,0.38), 0 0 3px rgba(0,0,0,0.22); }
 html[data-home] .ts-shows { min-height: 0; padding-top: clamp(3rem, 7svh, 5rem); }
 
 /* ice3 1796332999 */
@@ -2104,8 +2101,6 @@ html[data-home] .concierge-heading { margin-bottom: 1.25rem !important; }
 /* ice-book: the band heads the request section */
 .ts-book--band { padding-top: 0 !important; }
 .ts-book--band .ts-book-inner { padding-top: clamp(2.5rem, 6svh, 4rem); }
-.ice-band .ice-titlebox { width: 100%; display: flex; flex-direction: column; align-items: center; gap: clamp(0.5rem, 1.6vw, 1rem); }
-html[data-home] .ice-sub { margin: 0; text-align: center; color: #FCFAF6; font-family: var(--font-cormorant), serif; font-weight: 400; letter-spacing: 0.04em; font-size: clamp(1.05rem, 2.4vw, 1.55rem); text-shadow: 0 1px 14px rgba(0,0,0,0.5), 0 0 3px rgba(0,0,0,0.3); }
 
 /* ice3 */
 .ts-book--band { padding-left: 0 !important; padding-right: 0 !important; padding-top: 0 !important; }
@@ -2117,7 +2112,6 @@ html[data-home] .ts-book--band .ts-book-inner { padding-left: var(--content-pad,
 html[data-home] .ts-book--band .ts-book-inner { max-width: calc(var(--col-w) + 2 * var(--content-pad, 1.25rem)); }
 /* ice7 1796335574 */
 
-html[data-home] .ice-sub { text-wrap: balance; max-width: 34rem; margin-inline: auto; }
 /* cs1 */
 
 /* one clean focus ring on the request/mail forms: gold border + 1px ring, no offset outline (no doubling) */
@@ -2153,3 +2147,25 @@ html[data-home] .ts-wrap .bk-form input { text-overflow: ellipsis; }
 .bk-titles .bk-title[data-on="false"] { visibility: hidden; }
 /* rq3 */
 /* rq4 1796336200 */
+
+/* title + subtitle now sit on the white page, directly above the request card */
+.bk-head { display: flex; flex-direction: column; align-items: center; gap: clamp(0.5rem, 1.6vw, 0.9rem); text-align: center; width: 100%; }
+html[data-home] .bk-h2.home-title { margin: 0; white-space: nowrap; text-align: center; color: var(--color-ink-primary); text-shadow: none; font-size: var(--fit-size, clamp(1.9rem, 5vw, 3.4rem)); line-height: 1.1; }
+html[data-home] .bk-sub { margin: 0; text-align: center; color: var(--color-ink-primary); opacity: 0.82; font-family: var(--font-cormorant), serif; font-weight: 400; letter-spacing: 0.04em; font-size: clamp(1.05rem, 2.4vw, 1.55rem); text-shadow: none; text-wrap: balance; }
+.ts-book--band .ts-book-inner { gap: clamp(1.6rem, 4vw, 2.4rem); }
+/* contact photo above the mailing list: pure-white background multiplied into the page paper, so no box edge shows */
+.contact-photo { position: relative; z-index: 1; width: 100%; max-width: calc(60rem + 2 * var(--content-pad, 1.25rem)); margin: 0 auto; padding: clamp(2rem, 6svh, 4rem) var(--content-pad, 1.25rem) 0; box-sizing: border-box; }
+.contact-photo img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+/* mv1 */
+/* mv2 1796336663 */
+
+.contact-photo { max-width: none !important; background: var(--page-solid, #FCFAF6); isolation: isolate; }
+.contact-photo img { max-width: 60rem; margin-left: auto; margin-right: auto; }
+/* mv3 */
+html[data-home] .contact-photo { background: #FCFAF6; }
+/* mv4 1796336785 */
+html[data-home] .contact-photo img { filter: none !important; }
+/* mv5 1796336833 */
+html[data-theme="light"][data-tone="night"][data-home] .contact-photo img { filter: none !important; }
+html[data-theme="light"][data-tone="night"][data-home] .contact-photo { background: #FCFAF6; }
+/* mv6 1796336871 */
