@@ -1766,8 +1766,42 @@ html[data-home] .conc-cover:hover, html[data-home] .conc-cover:focus-visible { b
 html[data-home] .conc-cover:focus-visible { box-shadow: 0 0 0 2px #8A6A1F, 0 16px 34px rgba(28,26,23,0.3); }
 html[data-home] .conc-tag { opacity: 1; }
 /* reflection: the video's own mirror, at the bottom edge of the hero only (no page-copy mirror, no fixed band) */
-html[data-home] .water, html[data-home] .water-mirror { display: none !important; }
-html[data-home] .bg-mirror { display: block; position: absolute; top: calc(100svh - var(--water-h)); bottom: auto; }
+/* THE WATERLINE (Erik, 2026-12-03): a fixed band at the bottom of the viewport on every scroll position. Opaque near-black
+   base (.water), the page-copy clone flipped on it (WaterReflection: whatever is just above the line, reflected, in the
+   hero that is the name and tagline), and the video's own reflection (canvas .bg-mirror) while the hero is at the line.
+   Sections are white, so the clone is re-inked light-on-dark and kept faint: calm dark water, legible but quiet. */
+html[data-home] { --water-h: clamp(120px, 20svh, 220px); --hero-gap: clamp(1.2rem, 4.5svh, 2.8rem); }
+html[data-home] .water { display: block !important; background: #0A0806 !important; z-index: 4; }
+html[data-home] .water-mirror {
+  display: block !important; opacity: 0.34; filter: blur(0.9px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.55) 45%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.55) 45%, transparent 100%);
+}
+html[data-home] .bg-mirror {
+  display: block; position: fixed; left: 0; right: 0; bottom: 0; top: auto; height: var(--water-h); width: 100%;
+  z-index: 5; background: none; mix-blend-mode: lighten;
+  filter: var(--bg-filter, brightness(0.85) contrast(0.92) saturate(1)) blur(1px);
+  -webkit-mask-image: none; mask-image: none;
+}
+.hero-copy-pos { position: absolute; left: 0; right: 0; bottom: calc(var(--water-h) + var(--hero-gap)); padding: 0 clamp(1.25rem, 5vw, 1.5rem); display: flex; justify-content: center; z-index: 1; }
+/* the clone: no white grounds, light ink on the dark base */
+html[data-home] .water-mirror .ts-wrap,
+html[data-home] .water-mirror .mail-section {
+  --color-ink-primary: #F1EADF; --color-ink-body: #D3CBC0; --color-ink-meta: #B8B0A6; --accent-ink: #E8B54D; --accent-ink-hover: #F2C766;
+  --page-solid: #0A0806; --page-rgb: 10,8,6; --hairline: rgba(255,255,255,0.18); --fg-rgb: 255,255,255; --ink-rgb: 241,234,223;
+  background: transparent !important; color: #F1EADF;
+}
+html[data-home] .water-mirror .concierge-preamble, html[data-home] .water-mirror .concierge-heading,
+html[data-home] .water-mirror .concierge-tagline, html[data-home] .water-mirror .concierge-or, html[data-home] .water-mirror .concierge-btn { color: #F1EADF !important; }
+html[data-home] .water-mirror .concierge-chip, html[data-home] .water-mirror .concierge-input,
+html[data-home] .water-mirror input, html[data-home] .water-mirror select, html[data-home] .water-mirror textarea {
+  background: rgba(255,255,255,0.06) !important; color: #F1EADF !important; border-color: rgba(255,255,255,0.25) !important;
+}
+html[data-home] .water-mirror .bk-form, html[data-home] .water-mirror .bk-who li { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.16); }
+html[data-home] .water-mirror .rv-fig, html[data-home] .water-mirror .acc-cover { box-shadow: none; }
+html[data-home] .water-mirror .ts-btn, html[data-home] .water-mirror .mail-form button { background: transparent !important; color: #E8B54D !important; border-color: #E8B54D !important; }
+html[data-home] .home-footer { padding-bottom: calc(var(--water-h) + 1rem); }
+@media (max-width: 640px) { html[data-home] { --water-h: clamp(100px, 16svh, 150px); --hero-gap: clamp(1rem, 3.5svh, 1.8rem); } }
 
 
 /* ── Album accordion under "All songs and albums" (2026-12-03, staging) ───────────────────────────── */
@@ -1836,5 +1870,16 @@ html[data-home] .mail-form button, html[data-home] .mail-form form button {
 html[data-home] .mail-form button:hover, html[data-home] .mail-form form button:hover { background: #8A6A1F !important; color: #FFFFFF !important; }
 html[data-home] .rv-cap span { font-weight: 600; font-size: 0.64rem; }
 html[data-home] .home-footer, html[data-home] .home-footer a, html[data-home] .home-footer p { color: #3B362F; }
+
+
+
+/* Hamburger below the hero: a soft white disc so it reads over content; hides while scrolling down on phones */
+.hamburger { transition: color 220ms ease, background 180ms ease, opacity 220ms ease, transform 220ms ease; }
+.hamburger[data-past="true"] { background: rgba(252,250,246,0.92); box-shadow: 0 0 0 1px rgba(28,26,23,0.12); }
+.hamburger[data-hidden="true"] { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+
+
+
+
 
 

@@ -71,10 +71,12 @@ export default async function Home({
         className="hero-section relative flex flex-col items-center justify-center"
         style={{ minHeight: "100svh", zIndex: 2, position: "relative", padding: "4rem clamp(1.25rem, 5vw, 1.5rem)" }}
       >
-        <div className="hero-copy hero-copy--center">
-          <HeroName />
-          <p className="hero-kicker hero-tagline">Storyteller &amp; songwriter</p>
-          <HeroLanguages />
+        <div className="hero-copy-pos">
+          <div className="hero-copy hero-copy--center">
+            <HeroName />
+            <p className="hero-kicker hero-tagline">Storyteller &amp; songwriter</p>
+            <HeroLanguages />
+          </div>
         </div>
         <HeroScrollCue label={t.heroCta.scroll} />
       </section>

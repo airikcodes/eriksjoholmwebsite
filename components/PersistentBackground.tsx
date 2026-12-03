@@ -298,7 +298,7 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
       const sx = -offX / sc, sw = vw / sc;
       const sh = bandPx / sc, sy = (vh - bandPx - offY) / sc;
       ctx.save();
-      ctx.globalAlpha = alpha;
+      ctx.globalAlpha = alpha * 0.6;   // the reflection is fainter than the video; the dark CSS base shows through
       ctx.translate(0, cv.height); ctx.scale(1, -1);                    // flip about the waterline
       ctx.drawImage(v, sx, Math.max(0, sy), sw, sh, 0, 0, cv.width, cv.height);
       ctx.restore();
@@ -307,8 +307,10 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
       raf = requestAnimationFrame(tick);
       if (t - last < 50 || document.hidden) return;
       last = t;
-      const fade = Math.max(0, 1 - window.scrollY / (window.innerHeight * 0.6));   // hero scrolls away -> mirror fades
-      cv.style.opacity = String(0.6 * fade);
+      // The band is fixed at the bottom of the viewport: it shows the video's reflection while the hero is at the
+      // bottom edge, then fades out and the page-copy reflection (WaterReflection) takes over.
+      const fade = Math.max(0, 1 - window.scrollY / (window.innerHeight * 0.6));
+      cv.style.opacity = String(fade);
       if (fade <= 0) return;
       const rect = cv.getBoundingClientRect();
       const w = 480, h = Math.max(24, Math.round(w * rect.height / Math.max(1, rect.width)));
@@ -318,6 +320,10 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
       const p = Math.min(1, (performance.now() - swapAt.current) / (FADE_S * 1000));
       if (fadeFrom.current && p < 1) { draw(fadeFrom.current, 1); draw(active, p); }
       else draw(active, 1);
+      // fade the reflection out towards the bottom of the band: erase progressively, revealing the dark base
+      const g = ctx.createLinearGradient(0, 0, 0, cv.height);
+      g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(0.45, "rgba(0,0,0,0.35)"); g.addColorStop(1, "rgba(0,0,0,1)");
+      ctx.save(); ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height); ctx.restore();
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
@@ -381,7 +387,7 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
       </div>
 
       {/* Water mirror of the video's lower edge — see the effect above; styled by .bg-mirror in globals.css */}
-      {videoReady && <canvas ref={mirrorRef} aria-hidden="true" className="bg-mirror" />}
+      <canvas ref={mirrorRef} aria-hidden="true" className="bg-mirror" />
 
       {/* Vignette — colour comes from globals.css so the light theme can swap it */}
       <div aria-hidden="true" className="bg-vignette" style={{

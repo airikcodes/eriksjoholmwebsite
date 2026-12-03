@@ -56,7 +56,8 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
   const [hoveredEntry, setHovered]  = useState<number | null>(null);
   const [menuHover, setMenuHover]   = useState(false);
   const [langOpen, setLangOpen]     = useState(false);
-  const [pastHero, setPastHero]     = useState(false);   // home only: the page has scrolled below the video hero (white sections)
+  const [pastHero, setPastHero]     = useState(false);
+  const [hideBtn, setHideBtn]       = useState(false);   // phones, past the hero: hide the hamburger while scrolling down so it never sits over fields   // home only: the page has scrolled below the video hero (white sections)
   const isHome = barePath(pathname) === '/';
   const [expanded, setExpanded]     = useState<Set<number>>(new Set<number>());
   const toggleRef     = useRef<HTMLButtonElement>(null);
@@ -66,10 +67,20 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
   // On the home page the hamburger sits over the dark video hero first, then over white sections: switch ink.
   useEffect(() => {
     if (!isHome) return;
+    let lastY = window.scrollY;
+    let acc = 0;   // scroll distance in the current direction (smooth scrolling reports small steps)
     const onScroll = () => {
-      const past = window.scrollY > window.innerHeight * 0.92;
+      const y = window.scrollY;
+      const past = y > window.innerHeight - 40;
       setPastHero(past);
-      document.documentElement.toggleAttribute('data-past-hero', past);   // lets CSS drop hero-only effects below the video
+      document.documentElement.toggleAttribute('data-past-hero', y > window.innerHeight * 0.92);   // lets CSS drop hero-only effects below the video
+      const narrow = window.innerWidth <= 640;
+      const dy = y - lastY;
+      acc = Math.sign(dy) === Math.sign(acc) ? acc + dy : dy;
+      if (!past || !narrow) setHideBtn(false);
+      else if (acc > 40) setHideBtn(true);
+      else if (acc < -20) setHideBtn(false);
+      lastY = y;
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -203,6 +214,8 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
           aria-expanded={open}
           aria-controls="nav-overlay"
           data-open={open ? 'true' : 'false'}
+          data-past={isHome && pastHero ? 'true' : 'false'}
+          data-hidden={hideBtn && !open ? 'true' : 'false'}
           style={{
             color: open ? 'rgba(var(--fg-rgb),0.92)' : isHome ? (pastHero ? '#1C1A17' : '#F1EADF') : 'var(--color-ink-primary)',
           }}
