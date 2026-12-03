@@ -2251,3 +2251,24 @@ html[data-home] .contact-photo ~ .mail-section { align-items: flex-start !import
 html[data-home] .contact-photo ~ .mail-section .mail-inner { padding-top: 0 !important; }
 /* duo 1796341237 */
 /* duo2 1796341267 */
+
+
+/* Live photo carousel (replaces the ice/performance video band): full bleed, native scroll-snap, arrows + dots, no autoplay */
+.live-carousel { position: relative; width: 100%; overflow: hidden; background: #FCFAF6; }
+.live-track { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.live-track::-webkit-scrollbar { display: none; }
+.live-slide { position: relative; flex: 0 0 100%; min-width: 0; scroll-snap-align: center; scroll-snap-stop: always; aspect-ratio: 4 / 3; }
+.live-slide img { object-fit: cover; object-position: 50% 35%; filter: none; }
+@media (min-width: 700px) { .live-slide { aspect-ratio: auto; height: min(44rem, 62.5vw); } }
+.live-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 3rem; height: 3rem; border-radius: 999px; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; color: #1C1A17; background: rgba(252,250,246,0.88); box-shadow: 0 1px 6px rgba(0,0,0,0.18); transition: background 160ms ease; z-index: 2; }
+.live-btn:hover { background: #FCFAF6; }
+.live-btn:focus-visible, .live-dot:focus-visible { outline: 2px solid #6E5316; outline-offset: 2px; }
+.live-btn--prev { left: clamp(0.5rem, 2vw, 1.5rem); }
+.live-btn--next { right: clamp(0.5rem, 2vw, 1.5rem); }
+.live-dots { position: absolute; left: 50%; bottom: 0.9rem; transform: translateX(-50%); display: flex; gap: 0; padding: 0.15rem 0.5rem; border-radius: 999px; background: rgba(252,250,246,0.82); z-index: 2; }
+.live-dot { width: 1.5rem; height: 1.5rem; border: 0; padding: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.live-dot::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: rgba(28,26,23,0.32); transition: background 160ms ease, transform 160ms ease; }
+.live-dot[aria-current="true"]::before { background: #1C1A17; transform: scale(1.25); }
+@media (prefers-reduced-motion: reduce) { .live-btn, .live-dot::before { transition: none; } }
+/* live1 1796341474 */
+/* live2 1796341499 */
