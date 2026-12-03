@@ -38,7 +38,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://eriksjoholm.com"),
-  title: "Erik Sjøholm",
+  title: "Erik Sjöholm",
   description:
     "Singer-songwriter and storyteller from Ostrobothnia, Finland, based in Luzern, Switzerland. Songs built from real moments, lived quietly and felt deeply.",
   openGraph: {
