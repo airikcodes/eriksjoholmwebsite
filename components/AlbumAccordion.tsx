@@ -13,10 +13,13 @@ export type AccGroup = { key: string; label: string; entries: AccEntry[] };
 
 export default function AlbumAccordion({ label, allLabel, closeLabel, groups }: { label: string; allLabel: string; closeLabel: string; groups: AccGroup[] }) {
   const [open, setOpen] = useState(false);
+  // One continuous grid, newest first; the year rides along as a small muted tail on the credit line.
+  const entries = groups.flatMap((g) => g.entries.map((e, i) => ({ ...e, year: /^\d{4}$/.test(g.label) ? g.label : "", firstOfYear: i === 0 })));
   const [full, setFull] = useState<number | null>(null);   // measured height of the whole wall
   const [pv, setPv] = useState<number | null>(null);       // height of the first row (the collapsed preview)
   const [inView, setInView] = useState(false);              // open wall is on screen -> show the sticky close
   const [mounted, setMounted] = useState(false);
+  const [years, setYears] = useState<{ year: string; top: number }[]>([]);   // vertical year labels, level with the first cover of each year
   const id = useId();
   const panelId = `${id}-panel`;
   const rootRef = useRef<HTMLDivElement>(null);
@@ -27,21 +30,24 @@ export default function AlbumAccordion({ label, allLabel, closeLabel, groups }: 
   const measure = useCallback(() => {
     if (innerRef.current) {
       setFull(innerRef.current.scrollHeight);
-      // Collapsed height: the whole first row plus a peek (about 40%) at the top of the next row's covers.
+      // Collapsed height: the whole first row of the grid plus a peek (about 40%) at the top of the second row.
       const inner = innerRef.current;
-      const g = inner.firstElementChild as HTMLElement | null;
-      const cover = inner.children[1]?.querySelector<HTMLElement>(".acc-cover");
-      if (cover) {
-        const r = cover.getBoundingClientRect(), ir = inner.getBoundingClientRect();
-        setPv(Math.round(r.top - ir.top + r.height * 0.4));
-      } else if (g) setPv(g.offsetHeight);
+      const items = Array.from(inner.querySelectorAll<HTMLElement>("a.acc-item"));
+      const ir = inner.getBoundingClientRect();
+      setYears(items.filter((el) => el.dataset.year && el.dataset.first === "1").map((el) => ({ year: el.dataset.year!, top: Math.round(el.getBoundingClientRect().top - ir.top) })));
+      const row1 = items[0]?.getBoundingClientRect().top;
+      const next = items.find((el) => el.getBoundingClientRect().top > (row1 ?? 0) + 4);
+      if (next) {
+        const c = next.querySelector<HTMLElement>(".acc-cover")!.getBoundingClientRect();
+        setPv(Math.round(c.top - ir.top + c.height * 0.4));
+      } else setPv(inner.scrollHeight);
     }
   }, []);
 
   useEffect(() => {
     measure();
     const ro = new ResizeObserver(measure);
-    if (innerRef.current) { ro.observe(innerRef.current); if (innerRef.current.firstElementChild) ro.observe(innerRef.current.firstElementChild); }
+    if (innerRef.current) { ro.observe(innerRef.current); }
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
     return () => ro.disconnect();
@@ -51,9 +57,10 @@ export default function AlbumAccordion({ label, allLabel, closeLabel, groups }: 
   const syncInert = useCallback(() => {
     const clip = clipRef.current;
     if (!clip) return;
-    const firstGroup = clip.querySelector(".acc-group");
-    clip.querySelectorAll<HTMLAnchorElement>("a.acc-item").forEach((a) => {
-      const hidden = !open && a.closest(".acc-group") !== firstGroup;
+    const links = Array.from(clip.querySelectorAll<HTMLAnchorElement>("a.acc-item"));
+    const row1 = links[0]?.getBoundingClientRect().top ?? 0;
+    links.forEach((a) => {
+      const hidden = !open && a.getBoundingClientRect().top > row1 + 4;   // everything below the first row
       if (hidden) a.setAttribute("inert", ""); else a.removeAttribute("inert");
     });
   }, [open]);
@@ -89,21 +96,22 @@ export default function AlbumAccordion({ label, allLabel, closeLabel, groups }: 
   return (
     <div className="acc" data-open={open ? "true" : "false"} ref={rootRef}>
       <div id={panelId} className="acc-wall" role="region" aria-label={label}>
+        <div className="acc-years" aria-hidden="true">
+          {years.filter((y) => open || y.top < 40).map((y) => (
+            <span key={y.year} className="acc-year" style={{ top: y.top }}>{y.year}</span>
+          ))}
+        </div>
         <div className="acc-clip" ref={clipRef} style={open ? (full ? { height: full } : undefined) : (pv ? { height: pv } : undefined)}>
           <div className="acc-inner" ref={innerRef}>
-            {groups.map((g) => (
-              <section key={g.key} className="acc-group" aria-label={g.label}>
-                <h3 className="acc-group-h font-[family-name:var(--font-cormorant)] font-light">{g.label}</h3>
-                <div className="acc-grid">
-                  {g.entries.map((e) => (
-                    <Link key={e.id} href={e.href} className="acc-item">
-                      <img src={e.cover} alt="" width={112} height={112} loading="lazy" className="acc-cover" />
-                      <span className="acc-title">{e.title}{e.meta ? <span className="acc-meta">{e.meta}</span> : null}</span>
-                    </Link>
-                  ))}
-                </div>
-              </section>
-            ))}
+            <div className="acc-grid">
+              {entries.map((e) => (
+                <Link key={e.id} href={e.href} className="acc-item" data-year={e.year} data-first={e.firstOfYear ? "1" : "0"}>
+                  <img src={e.cover} alt="" width={112} height={112} loading="lazy" className="acc-cover" />
+                  <span className="acc-title">{e.title}</span>
+                  {e.meta || e.year ? <span className="acc-meta">{e.meta}{e.year ? <span className="acc-yr">{e.meta ? " · " : ""}{e.year}</span> : null}</span> : null}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
         {!open && (

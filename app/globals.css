@@ -1882,11 +1882,23 @@ html[data-theme][data-home] .conc-main.hero-panel { max-width: none; width: 100%
 /* question + search field stay centred at about two thirds of the content width */
 html[data-theme][data-home] .conc-main.hero-panel > div:first-child { max-width: min(100%, 50rem) !important; margin-left: auto; margin-right: auto; }
 .acc { width: 100%; }
-.acc-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.1rem 0.9rem; max-width: none; margin: 0; padding: 4px 0; }
-.acc-item { flex: 0 0 calc((100% - 5 * 0.9rem) / 6); min-width: 0; }
-@media (max-width: 1000px) { .acc-item { flex-basis: calc((100% - 4 * 0.9rem) / 5); } }
-@media (max-width: 640px) { .acc-item { flex-basis: calc((100% - 2 * 0.9rem) / 3); } .acc-grid { gap: 1rem 0.9rem; } }
+.acc-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.4rem 0.9rem; align-items: start; max-width: none; margin: 0; padding: 4px 0; }
+.acc-title, .acc-meta { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.acc-item { min-width: 0; }
+@media (max-width: 1000px) { .acc-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .acc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 0.7rem; } }
+@media (max-width: 360px) { .acc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 html[data-home] .mail-inner { max-width: var(--content-w); padding-left: var(--content-pad); padding-right: var(--content-pad); }
 html[data-home] .mail-inner > div { max-width: 46rem; margin-left: auto; margin-right: auto; }
 html[data-home] .home-footer { padding-left: var(--content-pad); padding-right: var(--content-pad); }
+
+/* Year labels: small vertical serif in the side margin, level with the first cover of each year. Never in the grid. */
+.acc-years { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.acc-year { position: absolute; left: -2.1rem; writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-cormorant), serif; font-weight: 400; font-size: 0.95rem; letter-spacing: 0.22em; color: #8A7A55; white-space: nowrap; padding-top: 4px; }
+/* Year in the caption: read by screen readers always, shown only where the side label is hidden */
+.acc-yr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 640px) {
+  .acc-years { display: none; }
+  .acc-yr { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
+}
 
