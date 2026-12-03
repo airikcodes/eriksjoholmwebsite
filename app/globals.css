@@ -1942,4 +1942,12 @@ html[data-home] .mail-inner { padding-bottom: calc(var(--water-h, 140px) * 0.3 +
 html[data-home] .home-title { font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif !important; font-weight: 600 !important; font-synthesis: none; letter-spacing: 0 !important; line-height: 1.1 !important; color: #1C1A17; }
 html[data-home] .shows-h2.home-title { font-size: var(--fit-size, clamp(1.3rem, 3.4vw, 3rem)); }
 
+/* Six show cards: 3 x 2 desktop, 2 columns tablet, carousel on phones. Title and name are live text over the art. */
+.bk-shows .conc-fan { max-width: none; align-items: start; gap: clamp(1.1rem, 2.5vw, 2rem); row-gap: clamp(1.8rem, 4vw, 2.8rem); }
+@media (min-width: 641px) and (max-width: 900px) { .bk-shows .conc-fan { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.conc-cover { color: #FFFFFF; text-align: left; }
+.conc-ov { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 0.25rem; padding: 3.5rem 1.1rem 1rem; background: linear-gradient(to top, rgba(0,0,0,0.72), rgba(0,0,0,0.38) 55%, rgba(0,0,0,0)); }
+.conc-ov strong { font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(1.25rem, 2.1vw, 1.7rem); line-height: 1.1; }
+.conc-ov em { font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 0.95rem; opacity: 0.85; }
+.bk-shows .conc-tag { max-width: 38ch; min-height: 0; }
 
