@@ -59,7 +59,7 @@ export default async function Home({
   }));
   const flat = accGroups.flatMap((g) => g.entries);
   const preferred = ["for-att-do-maste-vi-leva", "stanna", "lycka"].map((slug) => flat.find((e) => e.href === `/works/${slug}`)).filter(Boolean) as AccEntry[];
-  const accRecent = [...preferred, ...flat.filter((e) => !preferred.includes(e))].slice(0, 6);
+  const accLatest = preferred[0] ?? flat[0];
 
   return (
     <>
@@ -89,7 +89,7 @@ export default async function Home({
           <section id="listen" aria-label="Listen" className="ts-section">
             <div className="ts-inner conc-split">
               <div className="conc-main hero-panel">
-              <AlbumAccordion label={t.releasedMusic.toggle} recent={accRecent} groups={accGroups} />
+              <AlbumAccordion label={t.releasedMusic.toggle} latest={accLatest} groups={accGroups} />
               <SongConcierge
           preamble={t.concierge.preamble}
           heading={t.concierge.heading}
