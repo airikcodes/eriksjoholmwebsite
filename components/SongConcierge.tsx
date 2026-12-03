@@ -455,7 +455,6 @@ interface SongConciergeProps {
   chipLatest?:     string;
   chipMostPlayed?: string;
   chipUnexpected?: string;
-  tagline?:        string;
   playPreview?:    string;
   closePreview?:   string;
   dismiss?:        string;
@@ -473,7 +472,6 @@ export default function SongConcierge({
   chipLatest     = "Latest Release",
   chipMostPlayed = "Most Played",
   chipUnexpected = "Unexpected",
-  tagline        = "",
   latest         = null,
   playPreview    = "Play preview",
   closePreview   = "Close preview",
@@ -586,19 +584,10 @@ export default function SongConcierge({
       )}
       <h2
         className="concierge-heading font-[family-name:var(--font-cormorant)] font-light text-center"
-        style={{ fontSize: "clamp(1.65rem, 3.8vw, 2rem)", lineHeight: 1.65, letterSpacing: "0.02em", marginBottom: tagline ? "0.9rem" : "2rem" }}
+        style={{ fontSize: "clamp(1.65rem, 3.8vw, 2rem)", lineHeight: 1.65, letterSpacing: "0.02em", marginBottom: "2rem" }}
       >
         {displayHeading}
       </h2>
-
-      {tagline && (
-        <p
-          className="concierge-tagline font-[family-name:var(--font-cormorant)] font-light text-center"
-          style={{ fontSize: "clamp(1rem, 2.4vw, 1.2rem)", fontStyle: "italic", letterSpacing: "0.02em", lineHeight: 1.5, marginBottom: "2rem" }}
-        >
-          {tagline}
-        </p>
-      )}
 
       {/* Input */}
       <form onSubmit={handleSubmit} className="relative">

@@ -78,7 +78,6 @@ export default async function Home({
           timeSlots={t.concierge.timeSlots}
           timeReplace={t.concierge.timeReplace}
           placeholder={t.concierge.placeholder}
-          tagline={t.concierge.tagline}
           latest={getLatestRelease()}
           playPreview={t.concierge.playPreview}
           closePreview={t.concierge.closePreview}
