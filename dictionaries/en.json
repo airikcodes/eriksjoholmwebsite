@@ -53,7 +53,7 @@
   },
   "concierge": {
     "preamble": "",
-    "heading": "Hey, what are you feeling tonight?",
+    "heading": "Hey, what are you in the mood for tonight?",
     "timeSlots": {
       "morning": "this morning",
       "afternoon": "this afternoon",

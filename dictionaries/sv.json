@@ -53,7 +53,7 @@
   },
   "concierge": {
     "preamble": "",
-    "heading": "Hej, vad känner du i kväll?",
+    "heading": "Hej, vad har du lust att höra i kväll?",
     "timeSlots": {
       "morning": "i förmiddag",
       "afternoon": "i eftermiddag",

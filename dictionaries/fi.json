@@ -53,7 +53,7 @@
   },
   "concierge": {
     "preamble": "",
-    "heading": "Hei, mitä tunnet tänä iltana?",
+    "heading": "Hei, mitä haluaisit kuulla tänä iltana?",
     "timeSlots": {
       "morning": "tänä aamuna",
       "afternoon": "tänä iltapäivänä",

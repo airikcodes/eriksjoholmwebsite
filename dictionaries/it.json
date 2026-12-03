@@ -53,7 +53,7 @@
   },
   "concierge": {
     "preamble": "",
-    "heading": "Ehi, cosa senti stasera?",
+    "heading": "Ehi, che cosa ti va stasera?",
     "timeSlots": {
       "morning": "stamattina",
       "afternoon": "oggi pomeriggio",
