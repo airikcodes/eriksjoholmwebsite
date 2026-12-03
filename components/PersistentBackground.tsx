@@ -134,11 +134,19 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
     const h = (e: MediaQueryListEvent) => setRM(e.matches);
     mq.addEventListener("change", h);
 
-    const conn    = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-    const isMobile = window.innerWidth < 768;
-    const isSlow   = conn?.saveData || ['slow-2g', '2g'].includes(conn?.effectiveType ?? '');
-
-    if (!isMobile && !isSlow) {
+    // Video starts on desktop + fast connection. Re-checked on resize (a window that was narrow at load
+    // and is widened later must still get the video) and retried on the first user gesture / tab focus
+    // (autoplay can be refused until then), so the page doesn't stay stuck on the stills.
+    const startVideo = () => {
+      if (videoEnabled.current) {
+        const a = slotA.current;
+        if (a && a.paused && a.src) a.play().catch(() => {});
+        return;
+      }
+      const conn    = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+      const isMobile = window.innerWidth < 768;
+      const isSlow   = conn?.saveData || ['slow-2g', '2g'].includes(conn?.effectiveType ?? '');
+      if (isMobile || isSlow) return;
       videoEnabled.current = true;
       const a = slotA.current;
       const b = slotB.current;
@@ -166,9 +174,19 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
         b.volume = volumeRef.current;
         b.load();
       }
-    }
+    };
+    startVideo();
+    const retry = () => startVideo();
+    window.addEventListener("resize", retry);
+    window.addEventListener("pointerdown", retry);
+    document.addEventListener("visibilitychange", retry);
 
-    return () => mq.removeEventListener("change", h);
+    return () => {
+      mq.removeEventListener("change", h);
+      window.removeEventListener("resize", retry);
+      window.removeEventListener("pointerdown", retry);
+      document.removeEventListener("visibilitychange", retry);
+    };
   }, []);
 
   // ── Video sequence ─────────────────────────────────────────────────────────
