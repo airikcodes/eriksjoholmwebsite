@@ -18,13 +18,15 @@ export default function ToldAndSung({ listen, book }: { listen?: ReactNode; book
       <section id="book" aria-labelledby="ts-shows-heading" className="ts-section ts-book">
         {/* One flowing section: the live shows (heading, intro, three cards), then the booking enquiry. Picking a card preselects it in the form. */}
         <div className="ts-inner bk-shows">
-          <RevealSection>
-            <h2 id="ts-shows-heading" className="ts-h2 font-[family-name:var(--font-cormorant)] font-light">
-              {book.showsHeading}
-            </h2>
-            <p className="body-copy ts-lede">{book.showsIntro}</p>
-          </RevealSection>
           <ShowWindow />
+          <div className="bk-shows-head">
+            <RevealSection>
+              <h2 id="ts-shows-heading" className="ts-h2 font-[family-name:var(--font-cormorant)] font-light">
+                {book.showsHeading}
+              </h2>
+              <p className="body-copy ts-lede">{book.showsIntro}</p>
+            </RevealSection>
+          </div>
         </div>
         <div className="ts-inner ts-book-inner">
           <div>
