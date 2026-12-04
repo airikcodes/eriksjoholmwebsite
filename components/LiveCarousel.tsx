@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { HOME_CAROUSEL_LOOK, HOME_CAROUSEL_TRANSITION } from "../lib/home-intro";
+import { HOME_CAROUSEL_LOOK, HOME_CAROUSEL_TRANSITION, HOME_CAROUSEL_ANALOG } from "../lib/home-intro";
 
 /* Photo carousel of live shows; replaces the performance-loop video band (components/IceVideo.tsx is kept, see ToldAndSung.tsx for the one-line switch back).
    Native scroll-snap track: swipe and trackpad work for free, the arrows and dots just scroll it. No autoplay.
@@ -112,7 +112,7 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
   };
 
   return (
-    <div className={`live-carousel${intro ? " live-carousel--story" : ""}${bars ? " live-carousel--bars" : ""}${projected ? " live-carousel--projected" : ""}`} role="region" aria-roledescription="carousel" aria-label={c.label} onKeyDown={onKey}>
+    <div className={`live-carousel${intro ? " live-carousel--story" : ""}${bars ? " live-carousel--bars" : ""}${projected ? " live-carousel--projected" : ""}${HOME_CAROUSEL_ANALOG ? " live-carousel--analog" : ""}`} role="region" aria-roledescription="carousel" aria-label={c.label} onKeyDown={onKey}>
       {projected && xf && <div key={xf.k} className="live-xfade" aria-hidden="true"><Image src={slides[xf.from].src} alt="" fill sizes="100vw" /></div>}
       {bars && (
         <div className="live-bars">
@@ -129,6 +129,7 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
           return (
             <div className={`live-slide${cap ? " live-slide--cap" : ""}`} key={p.src} role="group" aria-roledescription="slide" aria-label={label(i)}>
               <Image src={p.src} alt={p.alt} fill sizes="100vw" priority={i === 0} loading={i === 0 ? undefined : "lazy"} />
+              {HOME_CAROUSEL_ANALOG && <span className="live-analog" aria-hidden="true" />}
               {bars && i === cur && (
                 <>
                   {i > 0 && <button type="button" tabIndex={-1} className="live-zone live-zone--prev" aria-label={c.prev} onClick={() => goTo(cur - 1)} />}

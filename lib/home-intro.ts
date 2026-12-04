@@ -9,3 +9,5 @@ export const HOME_CAROUSEL_LOOK: "story-bars" | "classic" | "projected" = "proje
 // HOME_CAROUSEL_TRANSITION: what sits between the carousel photo and the cream "What experience..." section. "water" = mirrored, rippled reflection of the current slide fading to cream; "fade" = plain soft gradient to cream; "none" = hard edge.
 export const HOME_CAROUSEL_TRANSITION: "water" | "fade" | "none" = "fade";
 // "projected" = story bars + the photos look projected on a plaster wall (grain, edges and bottom dissolve into the cream, projector dissolve on slide change). No reflection band under it.
+// HOME_CAROUSEL_ANALOG: analog film feel on the carousel photos (static grain, lifted blacks, slightly warm and desaturated, gentle vignette). No animation, no SVG filters. Default off.
+export const HOME_CAROUSEL_ANALOG: boolean = false;
