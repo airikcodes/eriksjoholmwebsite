@@ -2609,3 +2609,8 @@ html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-slide-
 @media (prefers-reduced-motion: reduce) { .live-slide--textcover .live-photo { opacity: 1; transition: none; } }
 /* 1796417820 */
 /* 1796417858 */
+
+/* Paragliders arrival (Erik, 2026-12-04): fade + short drift, plays once when ~30% is on screen; hidden only after JS arms it */
+.gl-reveal.gl-armed { opacity: 0; transform: translate3d(-34px, 46px, 0); }
+.gl-reveal.gl-armed.gl-in { opacity: 1; transform: none; transition: opacity 1.9s cubic-bezier(0.22, 0.61, 0.36, 1), transform 2s cubic-bezier(0.22, 0.61, 0.36, 1); }
+@media (prefers-reduced-motion: reduce) { .gl-reveal.gl-armed, .gl-reveal.gl-armed.gl-in { opacity: 1; transform: none; transition: none; } }

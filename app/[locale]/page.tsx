@@ -1,3 +1,4 @@
+import GliderReveal from "@/components/GliderReveal";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -128,7 +129,7 @@ export default async function Home({
       {/* Contact photo: sits directly above the closing mailing-list block */}
       <div className="contact-photo contact-photo--duo">
         {/* Swap back: clapping = <Image src="/images/contact/erik-clapping.webp" alt="Erik Sjøholm smiling and clapping, holding a classical guitar" width={1600} height={1289} sizes="(min-width: 1000px) 960px, 100vw" loading="lazy" unoptimized /> (class contact-photo only); snow = <Image src="/images/contact/snow-figure-blend.webp" alt="A lone hiker on a snow field" width={2000} height={1464} sizes="(min-width: 1000px) 960px, 100vw" loading="lazy" /> (class contact-photo--snow); haze paraglider = <Image src="/images/contact/paraglider-sky-blend.webp" alt="A paraglider above the mountains" width={2000} height={1493} sizes="(min-width: 1000px) 960px, 100vw" loading="lazy" /> (class contact-photo--sky). Their CSS is still in globals.css. Single paraglider (transparent) = <Image src="/images/contact/paraglider-cut-web.webp" alt="A paraglider above the mountains" width={1100} height={1189} sizes="(min-width: 640px) 560px, 90vw" loading="lazy" unoptimized /> (class contact-photo--cut). Pair cut-out (transparent) = <Image src="/images/contact/paragliders-pair-web.webp" alt="Two paragliders above the mountains" width={1100} height={724} sizes="(min-width: 700px) 640px, 90vw" loading="lazy" unoptimized /> (class contact-photo--pair). Clouds photo with faded mask (previous version, commit 9b2791a) = <Image src="/images/contact/paragliders-clouds-two.jpg" alt="Paragliders in the clouds" width={1000} height={1500} sizes="(min-width: 640px) 373px, 90vw" loading="lazy" /> (class contact-photo--photo; five-paraglider variant: paragliders-clouds-five.jpg). Class for the current cut-out pair: contact-photo--duo. */}
-        <Image src={CONTACT_PHOTO.src} alt={CONTACT_PHOTO.alt} width={CONTACT_PHOTO.width} height={CONTACT_PHOTO.height} sizes="(min-width: 640px) 300px, 70vw" loading="lazy" unoptimized />
+        <GliderReveal><Image src={CONTACT_PHOTO.src} alt={CONTACT_PHOTO.alt} width={CONTACT_PHOTO.width} height={CONTACT_PHOTO.height} sizes="(min-width: 640px) 300px, 70vw" loading="lazy" unoptimized /></GliderReveal>
       </div>
 
       {/* ── Section 3: the mailing list — its own full-height section ─────── */}
