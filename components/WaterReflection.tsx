@@ -49,29 +49,44 @@ export default function WaterReflection() {
       const car = [...document.querySelectorAll<HTMLElement>(".live-carousel")].find((c) => !c.closest(".water"));
       const W = 22;
       // one layer per dark block: its colour with alpha = how much of that block is at this depth, limited to its own x-extent
-      const layer = (el: HTMLElement | null | undefined, c: number[], x?: [number, number]) => {
+      const layer = (el: HTMLElement | null | undefined, c: number[], x?: [number, number], k = 1) => {
         if (!el) return null;
         const r = el.getBoundingClientRect();
         const st: string[] = [];
         for (let d = 0; d <= bandH; d += 12) {
           const y = line - d;
           const cov = Math.max(0, Math.min(y + W, r.bottom) - Math.max(y - W, r.top)) / (2 * W);
-          st.push(`rgba(${c[0]},${c[1]},${c[2]},${cov.toFixed(3)}) ${d}px`);
+          st.push(`rgba(${c[0]},${c[1]},${c[2]},${(cov * k).toFixed(3)}) ${d}px`);
         }
         const g = `linear-gradient(to bottom, ${st.join(",")})`;
         return x ? `${g} ${Math.round(x[0])}px 0 / ${Math.round(x[1])}px 100% no-repeat` : g;
       };
       const cr = car?.getBoundingClientRect();
-      const layers = [layer(car, [22, 22, 22], cr ? [cr.left, cr.width] : undefined), layer(hero, [10, 8, 6])].filter(Boolean);
+      const layers = [layer(car, [22, 22, 22], cr ? [cr.left, cr.width] : undefined, 0.95), layer(hero, [10, 8, 6])].filter(Boolean);
+      // over the carousel the reflection is clipped to its exact left/right edges (straight, crisp: the ripple would otherwise wobble them)
+      const rip = mirror.parentElement;
+      if (rip) rip.style.clipPath = cr && cr.bottom > line - bandH && cr.top < line ? `inset(0 ${Math.max(0, Math.round(window.innerWidth - cr.right))}px 0 ${Math.max(0, Math.round(cr.left))}px)` : "";
       root.style.setProperty("--water-grad", [...layers, "rgb(252,250,246)"].join(","));
       root.style.setProperty("--wp", p.toFixed(3));
       root.style.setProperty("--water-bg", `rgb(${mix(10, 252)},${mix(8, 250)},${mix(6, 246)})`);
     };
     tone();
 
+    // The copy of the carousel must show the slide that is current NOW: mirror its classes (is-cur, is-seen) and scroll position.
+    const syncCarousel = () => {
+      const real = [...document.querySelectorAll<HTMLElement>(".live-carousel")].find((c) => !c.closest(".water"));
+      const copy = mirror.querySelector<HTMLElement>(".live-carousel");
+      if (!real || !copy) return;
+      copy.className = real.className;
+      const rs = real.querySelectorAll<HTMLElement>(".live-slide"), cs = copy.querySelectorAll<HTMLElement>(".live-slide");
+      rs.forEach((el, i) => { if (cs[i] && cs[i].className !== el.className) cs[i].className = el.className; });
+      const rt = real.querySelector<HTMLElement>(".live-track"), ct = copy.querySelector<HTMLElement>(".live-track");
+      if (rt && ct) ct.scrollLeft = rt.scrollLeft;
+    };
     const place = () => {
       raf = 0;
       tone();
+      syncCarousel();
       const h = band.offsetHeight;
       const t = window.scrollY + window.innerHeight - h - mainTop;    // mirror axis = top edge of the band
       mirror.style.transform = `translate3d(${mainLeft}px, ${t}px, 0) scaleY(-1)`;
@@ -98,6 +113,9 @@ export default function WaterReflection() {
         }
       });
       clone.querySelectorAll("[data-drop]").forEach((n) => n.remove());
+      clone.querySelectorAll<HTMLVideoElement>("video[poster]").forEach((v) => {   // reflect the poster still of a clip (no media in the copy)
+        const im = document.createElement("img"); im.src = v.getAttribute("poster") || ""; im.alt = ""; im.className = v.className; im.setAttribute("loading", "eager"); v.replaceWith(im);
+      });
       clone.querySelectorAll("video, canvas, iframe, audio, script, noscript").forEach((n) => n.remove());
       clone.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
       clone.querySelectorAll("[for]").forEach((n) => n.removeAttribute("for"));
@@ -114,6 +132,11 @@ export default function WaterReflection() {
 
     schedule();
     window.addEventListener("scroll", onScroll, { passive: true });
+    const realTrack = [...document.querySelectorAll<HTMLElement>(".live-track")].find((t) => !t.closest(".water"));
+    realTrack?.addEventListener("scroll", onScroll, { passive: true });
+    const realCar = realTrack?.closest(".live-carousel");
+    let mo2: MutationObserver | null = null;
+    if (realCar) { mo2 = new MutationObserver(onScroll); mo2.observe(realCar, { attributes: true, attributeFilter: ["class"], subtree: true }); }
     window.addEventListener("resize", schedule);
     const main = pageMain();
     if (main) {
@@ -125,7 +148,7 @@ export default function WaterReflection() {
     return () => {
       window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", schedule);
       window.clearTimeout(timer); if (raf) cancelAnimationFrame(raf);
-      mo?.disconnect(); ro?.disconnect();
+      mo?.disconnect(); ro?.disconnect(); realTrack?.removeEventListener("scroll", onScroll); mo2?.disconnect();
       document.documentElement.style.removeProperty("--wp"); document.documentElement.style.removeProperty("--water-bg"); document.documentElement.style.removeProperty("--water-grad");
     };
   }, [pathname]);
