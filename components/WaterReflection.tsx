@@ -47,6 +47,7 @@ export default function WaterReflection() {
   useEffect(() => {
     const band = bandRef.current, mirror = mirrorRef.current;
     if (!band || !mirror) return;
+    if (document.documentElement.hasAttribute("data-bottom")) return;   // BOTTOM_MODE "blur" (lib/bottom-mode.ts): no water, no clone, no canvas work at all
     // Water ripple (feDisplacementMap) on the mirror. Unreliable on HTML in Safari/iOS (WebKit): there the mirror keeps its plain soft blur.
     const ua = navigator.userAgent;
     const ios = /iP(hone|ad|od)/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);

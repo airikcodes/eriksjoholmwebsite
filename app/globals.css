@@ -1359,7 +1359,7 @@ html[data-theme="light"][data-tone="night"] .bg-solid { display: none !important
    The bottom of the viewport is water: an opaque band (paper colour) showing an upside-down, softened copy of the
    page just above it, fading with depth. The progressive blur (GradientBlur, z 5) still sits on top of it, so
    the reflection gets blurrier towards the very bottom, as the page did before. No line marks the surface. */
-html { --water-h: clamp(48px, 8svh, 95px); }   /* WATER_BAND_H: the fixed bottom band, halved on 2026-12-04 (was clamp(96px, 16svh, 190px)) */   /* svh (not vh): stays put while a phone's address bar collapses/expands mid-scroll */
+html { --water-h: clamp(96px, 16svh, 190px); }   /* WATER_BAND_H: the fixed bottom band (original height; the 2026-12-04 halving was undone) */   /* svh (not vh): stays put while a phone's address bar collapses/expands mid-scroll */
 .water {
   position: fixed; left: 0; right: 0; bottom: 0; height: var(--water-h);
   z-index: 4; pointer-events: none; overflow: hidden;
@@ -1763,7 +1763,7 @@ html[data-home] .conc-tag { opacity: 1; }
    base (.water), the page-copy clone flipped on it (WaterReflection: whatever is just above the line, reflected, in the
    hero that is the name and tagline), and the video's own reflection (canvas .bg-mirror) while the hero is at the line.
    Sections are white, so the clone is re-inked light-on-dark and kept faint: calm dark water, legible but quiet. */
-html[data-home] { --water-h: clamp(60px, 10svh, 110px); /* WATER_BAND_H on the home page, halved (was clamp(120px, 20svh, 220px)) */ --hero-gap: clamp(1.2rem, 4.5svh, 2.8rem); }
+html[data-home] { --water-h: clamp(120px, 20svh, 220px); /* WATER_BAND_H on the home page (original height) */ --hero-gap: clamp(1.2rem, 4.5svh, 2.8rem); }
 html[data-home] .water { display: block !important; background: var(--water-bg, #0A0806) !important; z-index: 4; box-shadow: inset 0 1px 0 rgba(60,52,42, calc(0.14 * var(--wp, 0))); }
 html[data-home] .water-mirror {
   display: block !important; opacity: 0.34; filter: blur(0.9px);
@@ -2741,3 +2741,11 @@ html[data-home] {
    so the ridge's sky below it is plain cream. ===== */
 html[data-home] .hero-section::before,
 html[data-home] .hero-section::after { bottom: auto; height: 100svh; }
+
+/* ===== Bottom of the home page: progressive blur instead of the water band (BOTTOM_MODE "blur", lib/bottom-mode.ts; components/BottomBlur.tsx) ===== */
+.bottom-blur { display: none; }
+html[data-bottom="blur"] .bottom-blur { display: block; position: fixed; left: 0; right: 0; bottom: 0; height: var(--blur-zone-h, 20svh); z-index: 5; pointer-events: none; }
+.bottom-blur-layer, .bottom-blur-wash { position: absolute; inset: 0; pointer-events: none; }
+html[data-bottom="blur"] .water, html[data-bottom="blur"] .bg-mirror, html[data-bottom="blur"] .gradient-blur, html[data-bottom="blur"] .sun-reflect { display: none !important; }   /* no band, no reflection, no mirror, no old blur */
+@media print { .bottom-blur { display: none !important; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .bottom-blur { display: none !important; } }   /* no backdrop-filter: the page simply stays sharp */

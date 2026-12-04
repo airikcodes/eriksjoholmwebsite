@@ -16,6 +16,7 @@
 // Exposes window.__applyTheme so ThemeController can re-run it on client-side
 // navigation and on a slow timer.
 import { SHOW_TONE_TOGGLE } from "./tone-flag";
+import { BOTTOM_MODE } from "./bottom-mode";
 
 export const THEME_SCRIPT = `(function(){
   var LOCK_DAY=${SHOW_TONE_TOGGLE ? "false" : "true"}; // lib/tone-flag.ts: when the toggle is off the site is always day
@@ -52,6 +53,7 @@ export const THEME_SCRIPT = `(function(){
     var sub=/^(sync)\\./.test(location.hostname);
     var home=!sub&&/^\\/([a-z]{2})?\\/?$/.test(location.pathname);
     if(home)d.setAttribute('data-home','');else d.removeAttribute('data-home');
+    if(home&&${BOTTOM_MODE === "blur" ? "true" : "false"})d.setAttribute('data-bottom','blur');else d.removeAttribute('data-bottom');   // lib/bottom-mode.ts
   }
   window.__applyTheme=apply;
   apply();

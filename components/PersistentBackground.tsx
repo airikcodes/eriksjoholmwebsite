@@ -285,6 +285,7 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
   // scrolled away. During a crossfade the outgoing clip is drawn underneath so the mirror fades like the video.
   useEffect(() => {
     if (!isHome || reducedMotion || !videoReady) return;
+    if (document.documentElement.hasAttribute("data-bottom")) return;   // BOTTOM_MODE "blur": no video mirror
     const cv = mirrorRef.current;
     const ctx = cv?.getContext("2d");
     if (!cv || !ctx) return;

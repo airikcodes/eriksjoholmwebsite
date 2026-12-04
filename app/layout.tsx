@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Inter } from "next/font/google";
 import { cookies, headers } from "next/headers";
 import PersistentBackground from "@/components/PersistentBackground";
 import GradientBlur from "@/components/GradientBlur";
+import BottomBlur from "@/components/BottomBlur";
 import SmoothScroll from "@/components/SmoothScroll";
 import ThemeController from "@/components/ThemeController";
 import SunOrb from "@/components/SunOrb";
@@ -97,6 +98,7 @@ export default async function RootLayout({
         {/* Sun/moon orb + hide toggle: off while SHOW_TONE_TOGGLE is false (lib/tone-flag.ts); set it to true to bring the sun back. */}
         {SHOW_TONE_TOGGLE && <SunOrb />}   {/* after the water so its reflection paints above the mirror */}
         <GradientBlur />
+        <BottomBlur />   {/* home page, BOTTOM_MODE "blur" (lib/bottom-mode.ts): the soft progressive blur that replaces the water band */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
