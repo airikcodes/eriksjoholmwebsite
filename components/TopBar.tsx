@@ -57,7 +57,6 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
   const router    = useRouter();
   const current   = getLocale(pathname);
   const folio     = pageNumber(pathname);
-  const homeLabel = HOME_LABELS[current] ?? HOME_LABELS.en;
   const homeHref  = current === DEFAULT_LOCALE ? '/' : `/${current}`;
 
   const [open, setOpen]             = useState(false);
@@ -141,7 +140,10 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
     }
   }, [langOpen]);
 
-  function close() {
+  // goHome: when the menu was opened on an inner page, closing it (X / Escape) lands on the home page.
+  // Link clicks and language switches pass false so they keep their own destination.
+  function close(goHome = !isHome) {
+    if (goHome) router.push(homeHref);
     setOpen(false);
     setHovered(null);
     setLangOpen(false);
@@ -177,11 +179,52 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
       next === DEFAULT_LOCALE ? base : `/${next}${base === '/' ? '' : base}`;
     document.cookie = `NEXT_LOCALE=${next}; path=/; max-age=${365 * 24 * 60 * 60}; SameSite=Lax`;
     if (target === pathname) { router.refresh(); } else { router.push(target); }
-    close();
+    close(false);
   }
 
   return (
     <>
+      {/* ── Home mark: inner pages only, upper left ─────────────────────── */}
+      {!isHome && (
+        <>
+          <style>{`
+            .topbar-mark { transition: color 220ms ease, opacity 220ms ease, border-color 220ms ease; }
+            .topbar-mark:hover, .topbar-mark:focus-visible { color: var(--accent-ink); border-color: var(--accent-ink); }
+            .topbar-mark:focus-visible { outline: 2px solid rgba(200,146,42,0.6); outline-offset: 4px; }
+          `}</style>
+          <Link
+            href={homeHref}
+            aria-label="Home"
+            title="Home"
+            className="topbar-mark font-[family-name:var(--font-cormorant)] font-normal"
+            tabIndex={open ? -1 : 0}
+            style={{
+              position:       'fixed',
+              top:            'max(1.5rem, calc(env(safe-area-inset-top, 0px) + 0.75rem))',
+              left:           'max(1.5rem, env(safe-area-inset-left, 0px))',
+              zIndex:         60,
+              width:          '44px',
+              height:         '44px',
+              display:        'inline-flex',
+              alignItems:     'center',
+              justifyContent: 'center',
+              paddingLeft:    '0.12em',
+              background:     'rgba(var(--page-rgb),0.94)',
+              border:         '1px solid rgba(var(--meta-rgb),0.35)',
+              borderRadius:   'var(--radius-s)',
+              fontSize:       '0.95rem',
+              letterSpacing:  '0.12em',
+              color:          'var(--color-ink-primary)',
+              textDecoration: 'none',
+              opacity:        open ? 0 : 1,
+              pointerEvents:  open ? 'none' : undefined,
+            }}
+          >
+            ES
+          </Link>
+        </>
+      )}
+
       {/* ── Toggle + folio ──────────────────────────────────────────────── */}
       <div style={{
         position:    'fixed',
@@ -192,20 +235,6 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
         alignItems:  'center',
         gap:         '1.25rem',
       }}>
-
-        {/* Home button: on every inner page, a clear way back to the main page */}
-        {!isHome && (
-          <Link
-            href={homeHref}
-            className="topbar-home"
-            aria-label={homeLabel}
-            data-hidden={hideBtn && !open ? 'true' : 'false'}
-            style={{ opacity: open ? 0 : undefined, pointerEvents: open ? 'none' : undefined }}
-            tabIndex={open ? -1 : 0}
-          >
-            {homeLabel}
-          </Link>
-        )}
 
         {/* Folio — page number in the index, e.g. "03 / 06". Hidden on
             the overlay is open and on pages outside the six nav entries. */}
@@ -231,7 +260,7 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
         <button
           ref={toggleRef}
           className="menu-toggle-btn hamburger"
-          onClick={toggleOverlay}
+          onClick={() => (open ? close() : toggleOverlay())}
           aria-label={open ? 'Close menu' : 'Menu'}
           aria-expanded={open}
           aria-controls="nav-overlay"
@@ -309,7 +338,7 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
                   <div style={{ display: 'flex', alignItems: 'stretch' }}>
                     <Link
                       href={item.href}
-                      onClick={close}
+                      onClick={() => close(false)}
                       tabIndex={open ? 0 : -1}
                       style={{
                         flex:           1,
@@ -415,7 +444,7 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
                         <Link
                           key={s.anchor}
                           href={`${item.href}#${s.anchor}`}
-                          onClick={close}
+                          onClick={() => close(false)}
                           tabIndex={open ? 0 : -1}
                           className="group"
                           style={{
