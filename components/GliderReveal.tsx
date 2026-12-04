@@ -24,7 +24,7 @@ export default function GliderReveal({ children }: { children: ReactNode }) {
     const host = ref.current, g = fly.current;
     if (!host || !g || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let pos = 0, raf = 0, last = 0, near = false;
-    const half = () => host.clientWidth / 2 + ((g.querySelector("img")?.clientWidth) ?? 300) / 2;       // centre to just outside the section edge
+    const half = () => host.clientWidth / 2 + ((g.querySelector("img, video")?.clientWidth) ?? 300) / 2;       // centre to just outside the section edge
     const draw = () => {
       const h = half(), span = h * 2;
       const x = h - (((pos % span) + span) % span);                     // pos = 0 -> fully off the right; decreasing; wraps -h -> +h
