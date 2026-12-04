@@ -18,12 +18,12 @@ import {
 } from '@/lib/library';
 
 export const metadata: Metadata = {
-  title: 'Artworks — Erik Sjøholm',
+  title: 'Songs & Stories — Erik Sjøholm',
   description:
     'Everything Erik Sjøholm has made, in one place — albums, EPs, singles, a storytelling concert, and the stories that go with them.',
   alternates: { canonical: 'https://eriksjoholm.com/works' },
   openGraph: {
-    title: 'Artworks — Erik Sjøholm',
+    title: 'Songs & Stories — Erik Sjøholm',
     description: 'Albums, EPs, singles, a storytelling concert and stories by Erik Sjøholm.',
     url: 'https://eriksjoholm.com/works',
     images: [{ url: '/images/portrait.jpg', width: 800, height: 800, alt: 'Erik Sjøholm' }],

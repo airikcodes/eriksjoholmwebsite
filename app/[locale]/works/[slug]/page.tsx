@@ -150,7 +150,7 @@ export default async function WorkPage({
 
           {/* ── Header ── */}
           <div style={{ paddingTop: '5.5rem', paddingBottom: '4rem' }}>
-            <BackNav href="/works" label="Artworks" />
+            <BackNav href="/works" label={t.nav.works} />
 
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '2rem', marginTop: '2rem', flexWrap: 'wrap' }}>
               {work.coverImage && (

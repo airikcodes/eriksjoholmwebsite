@@ -1,8 +1,8 @@
 {
   "nav": {
     "about": "Tietoja",
-    "works": "Teokset",
-    "live": "Live",
+    "works": "Laulut & Tarinat",
+    "live": "Kiertue",
     "notes": "Muistiinpanot",
     "shop": "Kauppa",
     "contact": "Yhteystiedot",
@@ -125,7 +125,7 @@
     }
   },
   "live": {
-    "eyebrow": "Live",
+    "eyebrow": "Kiertue",
     "title": "Konsertit",
     "upcoming": {
       "label": "Tulevat",

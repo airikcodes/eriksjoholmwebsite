@@ -1,8 +1,8 @@
 {
   "nav": {
     "about": "About",
-    "works": "Artworks",
-    "live": "Live",
+    "works": "Songs & Stories",
+    "live": "Tour",
     "notes": "Notes",
     "shop": "Shop",
     "contact": "Contact",
@@ -125,7 +125,7 @@
     }
   },
   "live": {
-    "eyebrow": "Live",
+    "eyebrow": "Tour",
     "title": "Shows",
     "upcoming": {
       "label": "Upcoming",

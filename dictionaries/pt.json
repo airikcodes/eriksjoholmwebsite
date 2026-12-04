@@ -1,8 +1,8 @@
 {
   "nav": {
     "about": "Sobre mim",
-    "works": "Obras",
-    "live": "Live",
+    "works": "Canções & Histórias",
+    "live": "Digressão",
     "notes": "Notas",
     "shop": "Loja",
     "contact": "Contato",
@@ -125,7 +125,7 @@
     }
   },
   "live": {
-    "eyebrow": "Ao vivo",
+    "eyebrow": "Digressão",
     "title": "Shows",
     "upcoming": {
       "label": "Próximos",

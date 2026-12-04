@@ -1,8 +1,8 @@
 {
   "nav": {
     "about": "Om mig",
-    "works": "Verk",
-    "live": "Live",
+    "works": "Sånger & Berättelser",
+    "live": "Turné",
     "notes": "Anteckningar",
     "shop": "Butik",
     "contact": "Kontakt",
@@ -125,7 +125,7 @@
     }
   },
   "live": {
-    "eyebrow": "Live",
+    "eyebrow": "Turné",
     "title": "Konserter",
     "upcoming": {
       "label": "Kommande",

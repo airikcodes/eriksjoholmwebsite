@@ -7,7 +7,7 @@ import { LOCALE_CODES as LOCALES, DEFAULT_LOCALE } from '@/lib/locales';
 
 const SUBTITLES: Record<string, string> = {
   '/about':        'the story so far',
-  '/works':        'songs and recordings',
+  '/works':        'songs, stories and recordings',
   '/live':         'shows and dates',
   '/notes':        'journal entries',
   '/shop':         'merch and prints',

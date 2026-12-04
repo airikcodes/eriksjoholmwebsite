@@ -1,8 +1,8 @@
 {
   "nav": {
     "about": "Über mich",
-    "works": "Werke",
-    "live": "Live",
+    "works": "Songs & Geschichten",
+    "live": "Tour",
     "notes": "Notizen",
     "shop": "Shop",
     "contact": "Kontakt",
@@ -125,7 +125,7 @@
     }
   },
   "live": {
-    "eyebrow": "Live",
+    "eyebrow": "Tour",
     "title": "Konzerte",
     "upcoming": {
       "label": "Bevorstehend",
