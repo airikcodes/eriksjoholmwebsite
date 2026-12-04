@@ -89,7 +89,7 @@ export default async function Home({
       {/* ── Told and sung: pieces, proof, booking (from the 2026-12-02 mock-up v4) ── */}
       <ToldAndSung
         introPlacement={HOME_INTRO_PLACEMENT}
-        carouselIntro={{ lines: t.homeIntro.story, links: t.homeIntro.links, href: locale === DEFAULT_LOCALE ? "/about" : `/${locale}/about`, hrefConcerts: locale === DEFAULT_LOCALE ? "/stories" : `/${locale}/stories`, slide: t.homeIntro.slide, cover: t.homeIntro.cover, coverMore: (t.homeIntro as { coverMore?: string }).coverMore }}
+        carouselIntro={{ lines: t.homeIntro.story, links: t.homeIntro.links, href: locale === DEFAULT_LOCALE ? "/about" : `/${locale}/about`, hrefConcerts: locale === DEFAULT_LOCALE ? "/stories" : `/${locale}/stories`, hrefContact: locale === DEFAULT_LOCALE ? "/contact" : `/${locale}/contact`, slide: t.homeIntro.slide, cover: t.homeIntro.cover, coverMore: (t.homeIntro as { coverMore?: string }).coverMore }}
         intro={<HomeIntro text={t.homeIntro[HOME_INTRO_VARIANT]} readMore={t.homeIntro.readMore} href={locale === DEFAULT_LOCALE ? "/about" : `/${locale}/about`} />}
         listen={
           <SongsStories

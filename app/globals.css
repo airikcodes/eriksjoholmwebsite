@@ -2577,7 +2577,7 @@ html[data-home] .water-mirror { opacity: 0.6; }
 /* Contained carousel (Erik, 2026-12-04): same width as the concierge column (--col-w), centred, fixed 16:9, text sized from the block width (cqw) */
 @media (min-width: 700px) {
   html[data-home] .live-carousel--bars:not(.live-carousel--projected) { width: min(100% - 2 * var(--content-pad, 1.25rem), var(--col-w)) !important; margin-left: auto !important; margin-right: auto !important; border-radius: 0 !important; overflow: hidden; container-type: inline-size; }
-  html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-slide { aspect-ratio: 16 / 9 !important; height: auto !important; max-height: 80svh !important; }
+  html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-slide { aspect-ratio: 4 / 3 !important; height: auto !important; max-height: 85svh !important; }
   html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-cap { padding: 0 12cqw 6cqw !important; }
   html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-slide--textcover .live-cap { padding: 0 12cqw !important; }
   html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-cap-text { font-size: clamp(1rem, 3cqw, 1.9rem) !important; max-width: 100% !important; }
@@ -2621,3 +2621,9 @@ html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-slide-
 /* last slide CTA is the email address itself: normal case, light tracking, same underline */
 .live-carousel--bars .live-more.live-more--mail { text-transform: none; letter-spacing: 0.05em; }
 /* 1796418509 */
+
+/* Larger contained carousel (70rem). Slide 2 video: faces above the caption (crop the bottom more than the top). */
+.live-photo .live-video { object-position: 50% 50%; }
+/* 1796418559 */
+/* 1796418581 */
+/* 1796418601 */
