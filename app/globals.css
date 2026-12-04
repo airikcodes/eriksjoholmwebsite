@@ -2719,6 +2719,7 @@ html[data-home] {
   @keyframes inUp { from { opacity: 0; transform: translateY(var(--in-rise)); filter: blur(var(--in-blur)); } to { opacity: 1; transform: none; filter: none; } }
   @keyframes inFade { from { opacity: 0; } to { opacity: 1; } }
   html[data-home] .bg-slideshow { animation: inBg var(--in-bg-ms) var(--in-ease) var(--in-bg-delay) both; }
+  html[data-home] .hero-section::before { animation: inFade var(--in-bg-ms) var(--in-ease) var(--in-bg-delay) both; }   /* the dark veil arrives together with the background, never alone over the cream */
   html[data-home] .ridge { animation: inFade var(--in-ridge-ms) var(--in-ease) var(--in-ridge-delay) both; }
   html[data-home] .hero-name { opacity: 0; animation: inUp var(--in-name-ms) var(--in-ease) var(--in-name-delay) both !important; }
   html[data-home] .hero-copy--center .hero-tagline, html[data-home] .hero-tagline { opacity: 0; animation: inUp var(--in-tag-ms) var(--in-ease) var(--in-tag-delay) both !important; }
@@ -2733,3 +2734,10 @@ html[data-home] {
 /* 1796421931 */
 /* 1796422151 */
 /* 1796422314 */
+
+/* ===== Hero veil fix (2026-12-04): the dark veil (::before) and the scroll-dim (::after) covered the WHOLE hero section, which is taller than the
+   background (100svh + the ridge's extra height). Over the cream below the background they drew a flat grey box behind the name and the ridge,
+   and on load the veil showed alone over the cream before the background faded in. They now cover exactly the background (100svh) only,
+   so the ridge's sky below it is plain cream. ===== */
+html[data-home] .hero-section::before,
+html[data-home] .hero-section::after { bottom: auto; height: 100svh; }
