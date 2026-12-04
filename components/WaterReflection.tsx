@@ -45,24 +45,25 @@ export default function WaterReflection() {
       // cream sections are, with soft edges. Painted as a vertical gradient (band top = the line, going down = further up the page),
       // so a mountain peak or section edge only changes the part of the water that actually reflects it. No hard theme switch.
       const line = window.innerHeight - bandH;
-      const segs: { a: number; b: number; c: number[] }[] = [];
-      const hero = document.querySelector<HTMLElement>(".hero-section");
-      if (hero) { const r = hero.getBoundingClientRect(); segs.push({ a: r.top, b: r.bottom, c: [10, 8, 6] }); }
+      const hero = [...document.querySelectorAll<HTMLElement>(".hero-section")].find((h) => !h.closest(".water"));
       const car = [...document.querySelectorAll<HTMLElement>(".live-carousel")].find((c) => !c.closest(".water"));
-      if (car) { const r = car.getBoundingClientRect(); segs.push({ a: r.top, b: r.bottom, c: [22, 22, 22] }); }
-      const cream = [252, 250, 246], W = 22, stops: string[] = [];
-      for (let d = 0; d <= bandH; d += 12) {
-        const y = line - d;   // source row reflected at depth d
-        let cr = 0, col = [0, 0, 0];
-        for (const sg of segs) {
-          const cov = Math.max(0, Math.min(y + W, sg.b) - Math.max(y - W, sg.a)) / (2 * W);
-          if (cov > 0) { cr += cov; col = col.map((v, k) => v + cov * sg.c[k]); }
+      const W = 22;
+      // one layer per dark block: its colour with alpha = how much of that block is at this depth, limited to its own x-extent
+      const layer = (el: HTMLElement | null | undefined, c: number[], x?: [number, number]) => {
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        const st: string[] = [];
+        for (let d = 0; d <= bandH; d += 12) {
+          const y = line - d;
+          const cov = Math.max(0, Math.min(y + W, r.bottom) - Math.max(y - W, r.top)) / (2 * W);
+          st.push(`rgba(${c[0]},${c[1]},${c[2]},${cov.toFixed(3)}) ${d}px`);
         }
-        cr = Math.min(1, cr);
-        const rgb = cream.map((v, k) => Math.round(v * (1 - cr) + col[k]));
-        stops.push(`rgb(${rgb[0]},${rgb[1]},${rgb[2]}) ${d}px`);
-      }
-      root.style.setProperty("--water-grad", `linear-gradient(to bottom, ${stops.join(",")})`);
+        const g = `linear-gradient(to bottom, ${st.join(",")})`;
+        return x ? `${g} ${Math.round(x[0])}px 0 / ${Math.round(x[1])}px 100% no-repeat` : g;
+      };
+      const cr = car?.getBoundingClientRect();
+      const layers = [layer(car, [22, 22, 22], cr ? [cr.left, cr.width] : undefined), layer(hero, [10, 8, 6])].filter(Boolean);
+      root.style.setProperty("--water-grad", [...layers, "rgb(252,250,246)"].join(","));
       root.style.setProperty("--wp", p.toFixed(3));
       root.style.setProperty("--water-bg", `rgb(${mix(10, 252)},${mix(8, 250)},${mix(6, 246)})`);
     };
