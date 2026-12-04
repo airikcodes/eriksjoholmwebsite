@@ -2527,7 +2527,7 @@ html[data-home] .ts-book--band .ts-book-inner { padding-top: 0 !important; }
 .live-carousel--bars:not(.live-carousel--projected) .live-slide::before { display: none; }
 .live-carousel--bars:not(.live-carousel--projected) .live-slide--cap::after { display: none; }
 .live-photo::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(0,0,0,0.4); pointer-events: none; }
-.live-carousel--bars:not(.live-carousel--projected) .live-cap { top: 0; bottom: 0; justify-content: center; padding: 0 clamp(3.75rem, 12vw, 10rem); opacity: 0; transition: opacity 0.35s ease; }
+.live-carousel--bars:not(.live-carousel--projected) .live-cap { top: 0; bottom: 0; justify-content: flex-end; padding: 0 clamp(3.75rem, 12vw, 10rem) clamp(3rem, 9svh, 6rem); opacity: 0; transition: opacity 0.35s ease; }
 .live-carousel--bars:not(.live-carousel--projected) .live-slide.is-cur .live-cap { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .live-carousel--bars:not(.live-carousel--projected) .live-cap { transition: none; } }
 .live-carousel--bars:not(.live-carousel--projected) .live-cap-text { max-width: 62rem; font-size: clamp(1.9rem, 2.8vw, 3.2rem); font-weight: 600; line-height: 1.22; }
@@ -2536,3 +2536,7 @@ html[data-home] .ts-book--band .ts-book-inner { padding-top: 0 !important; }
 /* 1796411985 */
 /* 1796412033 */
 /* 1796412098 */
+
+/* caption anchored bottom-centre; slides without a CTA reserve its height so the text sits at the same place on every slide */
+.live-carousel--bars:not(.live-carousel--projected) .live-cap:not(:has(.live-more, .live-cover))::after { content: ""; display: block; height: calc(44px + 0.8rem); }
+/* 1796412133 */
