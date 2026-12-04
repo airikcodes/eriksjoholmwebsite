@@ -2601,7 +2601,7 @@ html[data-home] .ts-book-inner .bkc { padding-top: 0 !important; }
 /* 1796417340 */
 
 /* (old blurred-photo cover removed; see ice cover below) */
-html .live-carousel--bars:not(.live-carousel--projected) .live-slide--textcover::after { content: ""; display: block !important; position: absolute; inset: 0; width: auto !important; height: auto !important; z-index: 1; pointer-events: none; background: rgba(0,0,0,0.36); }
+html .live-carousel--bars:not(.live-carousel--projected) .live-slide--textcover::after { content: ""; display: block !important; position: absolute; inset: 0; width: auto !important; height: auto !important; z-index: 1; pointer-events: none; background: rgba(0,0,0,var(--cover-scrim, 0.52)); }   /* COVER_SCRIM: flat, even darkening of the cover clip (was 0.36; Erik wants it moodier, 0.48-0.55) */
 html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-slide--textcover .live-cap { z-index: 2; }
 .live-carousel.is-seen .live-cap .live-cover.live-cover--text { animation-delay: 0.9s; }
 /* 1796417820 */
@@ -2654,6 +2654,10 @@ html[data-home] .contact-photo--duo { overflow-x: clip; }
 .live-carousel--story .live-slide { grid-area: 1 / 1; flex: none; min-width: 0; opacity: 0; visibility: hidden; z-index: 0; transition: none; scroll-snap-align: none; }
 .live-carousel--story .live-slide.is-leaving { opacity: 1; visibility: visible; z-index: 1; }   /* stays solid underneath while the new slide fades in over it: no dark dip, no video flash */
 .live-carousel--story .live-slide.is-cur { opacity: 1; visibility: visible; z-index: 2; transition: opacity var(--lc-xfade, 1300ms) var(--lc-ease, cubic-bezier(0.22,0.61,0.36,1)); }
+/* THE blank-picture bug (Erik's screen recording): .live-photo was a static, zero-height box and the photo/video fill it only through absolute children measured against the slide.
+   A transform on .live-photo (the 1.04 settle) makes it their containing block, so for the whole 2.2 s settle the picture was 0 px tall: only caption and scrim showed,
+   and the photo popped in when the transform ended. Giving .live-photo its own full-slide box fixes it. */
+.live-carousel--story .live-slide .live-photo { position: absolute; inset: 0; }
 /* slow settle of the incoming photo (1.04 to 1), no bounce */
 .live-carousel--story .live-slide .live-photo { transform: scale(var(--lc-settle, 1.04)); transition: none; }
 .live-carousel--story .live-slide.is-leaving .live-photo { transform: none; }
