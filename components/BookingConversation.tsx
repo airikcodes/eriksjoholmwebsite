@@ -98,7 +98,7 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
   const setCur = (v: string) => { if (live) setEvt(cur === v ? "" : v); else setOcc(cur === v ? "" : v); if (cur !== v) reveal(false); };
 
   return (
-    <div className="w-full max-w-lg mx-auto bkc" style={{ paddingTop: "clamp(1rem, 3vh, 2rem)", paddingBottom: "2rem" }}>
+    <div className="w-full mx-auto bkc" style={{ paddingTop: "clamp(1rem, 3vh, 2rem)", paddingBottom: "2rem" }}>
       <h2 id="shows-heading" className="concierge-heading has-sub home-title font-[family-name:var(--font-cormorant)] font-light text-center" style={{ fontSize: "clamp(1.65rem, 3.8vw, 2rem)", lineHeight: 1.65, letterSpacing: "0.02em", marginBottom: "2rem" }}>{heading}</h2>
       <p className="bk-sub concierge-sub bkc-sub">{NEW.sub}</p>
       <div className="ss-tabs" role="tablist" aria-label={r.tabsLabel} onKeyDown={onKey}>
@@ -146,7 +146,8 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
         </div>
       </form>
       <style>{`
-        @media (min-width:700px){.bkc-sub{white-space:nowrap;margin-left:calc((100% - min(56rem,92vw)) / 2) !important;margin-right:calc((100% - min(56rem,92vw)) / 2) !important}}
+        @media (min-width:700px){.bkc-sub{white-space:nowrap}}
+        .bkc-form{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;border-radius:0 !important}
         .bkc-big{position:relative}
         .bkc-ta{display:block;width:100%;min-height:8.5rem;resize:none;padding:1.15rem 3.4rem 1.15rem 1.35rem;font-size:1rem;line-height:1.55;letter-spacing:.02em;font-family:var(--font-inter);border-radius:1.4rem}
         .bkc-ta[hidden]{display:none}
