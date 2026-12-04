@@ -1,13 +1,23 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { LOCALE_CODES, DEFAULT_LOCALE } from '@/lib/locales';
+
 interface BackNavProps {
   href?: string;
   label?: string;
 }
 
 export default function BackNav({ href = '/', label = 'Erik Sjøholm' }: BackNavProps) {
+  const pathname = usePathname() || '/';
+  const seg = pathname.split('/')[1];
+  const loc = (LOCALE_CODES as readonly string[]).includes(seg) ? seg : DEFAULT_LOCALE;
+  const target = loc === DEFAULT_LOCALE ? href : `/${loc}${href === '/' ? '' : href}`;
   return (
     <div style={{ marginBottom: '3.5rem' }}>
-      <a
-        href={href}
+      <Link
+        href={target}
         className="back-nav hover:text-[color:var(--accent-ink)] transition-colors duration-200"
         style={{
           display: 'inline-flex',
@@ -32,7 +42,7 @@ export default function BackNav({ href = '/', label = 'Erik Sjøholm' }: BackNav
         >
           {label}
         </span>
-      </a>
+      </Link>
     </div>
   );
 }

@@ -2346,3 +2346,8 @@ html[data-home] .contact-photo ~ .mail-section .mail-inner { padding-top: 0 !imp
   button[aria-label="Open cart"], button[aria-label="Close cart"] { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 }
 /* 1796379078 */
+
+/* Visible keyboard focus on controls with enlarged hit areas */
+.topbar-home:focus-visible, .back-nav:focus-visible, .nav-sec-toggle:focus-visible, .concierge-btn:focus-visible, .lib-filter:focus-visible, .live-dot:focus-visible, button[aria-label="Open cart"]:focus-visible, button[aria-label="Close cart"]:focus-visible { outline: 2px solid #C8922A; outline-offset: 2px; }
+.concierge-btn:focus-visible::after { outline: none; }
+/* 1796379133 */
