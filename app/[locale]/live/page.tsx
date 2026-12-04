@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import NextPage from '@/components/NextPage';
-import BackNav from '@/components/BackNav';
 import KeepInTouch from '@/components/KeepInTouch';
 import { splitEvents, type LiveEvent } from '@/data/events';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
@@ -107,18 +106,7 @@ export default async function LivePage({
         <div style={{ maxWidth: '720px', margin: '0 auto', padding: '0 1.5rem' }}>
 
           {/* ── Hero ── */}
-          <div style={{ paddingTop: '5.5rem', paddingBottom: '5rem' }}>
-            <BackNav />
-            <p style={{
-              fontFamily:    'var(--font-inter)',
-              fontSize:      '0.7rem',
-              letterSpacing: '0.35em',
-              textTransform: 'uppercase',
-              color:         'var(--color-ink-meta)',
-              marginBottom:  '1.25rem',
-            }}>
-              {l.eyebrow}
-            </p>
+          <div style={{ paddingTop: '5.5rem', paddingBottom: '1rem' }}>
             <h1
               className="font-[family-name:var(--font-cormorant)] font-light hero-title"
               style={{
@@ -131,11 +119,10 @@ export default async function LivePage({
               {t.nav.live}
             </h1>
             <p className="hero-sub">{l.subtitle}</p>
-            <span className="block" style={{ width: '2rem', height: '1px', background: '#C8922A', marginTop: '2.5rem' }} />
           </div>
 
           {/* ── Upcoming ── */}
-          <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '5rem', paddingBottom: '5rem' }}>
+          <div style={{ paddingTop: '2rem', paddingBottom: '5rem' }}>
             <p style={{
               fontFamily:    'var(--font-inter)',
               fontSize:      '0.7rem',
@@ -184,7 +171,7 @@ export default async function LivePage({
                 )}
               </>
             ) : (
-              <ul style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', marginBottom: '3rem' }}>
+              <ul style={{ marginBottom: '3rem' }}>
                 {upcomingEvents.map((event) => (
                   <li
                     key={event.id}
@@ -274,58 +261,13 @@ export default async function LivePage({
 
           </div>
 
-          {/* ── Songs of the Seasons ── */}
-          <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '5rem', paddingBottom: '5rem' }}>
-            <p style={{
-              fontFamily:    'var(--font-inter)',
-              fontSize:      '0.7rem',
-              letterSpacing: '0.35em',
-              textTransform: 'uppercase',
-              color:         'var(--color-ink-meta)',
-              marginBottom:  '1.25rem',
-            }}>
-              {l.concertSeries.label}
-            </p>
-            <h2
-              className="font-[family-name:var(--font-cormorant)] font-light"
-              style={{
-                fontSize:     'clamp(2rem, 5vw, 3.5rem)',
-                color:        'var(--color-ink-primary)',
-                lineHeight:   1.05,
-                marginBottom: '2rem',
-              }}
-            >
-              Songs of<br />the Seasons
-            </h2>
-            <p style={{
-              fontFamily: 'var(--font-inter)',
-              fontSize:   '1rem',
-              color:      'var(--color-ink-body)',
-              lineHeight: 1.9,
-              maxWidth:   '50ch',
-              marginBottom: '2rem',
-            }}>
-              {l.concertSeries.desc1}
-            </p>
-            <p style={{
-              fontFamily: 'var(--font-inter)',
-              fontSize:   '1rem',
-              color:      'var(--color-ink-body)',
-              lineHeight: 1.9,
-              maxWidth:   '50ch',
-              marginBottom: '2.5rem',
-            }}>
-              {l.concertSeries.desc2}
-            </p>
-          </div>
-
           {/* ── Keep in touch ── */}
           <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
             <KeepInTouch variant="live" locale={locale} />
           </div>
 
           {/* ── Contact for shows ── */}
-          <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '5rem', paddingBottom: '9rem' }}>
+          <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '5rem', paddingBottom: '5rem' }}>
             <p style={{
               fontFamily:    'var(--font-inter)',
               fontSize:      '0.7rem',
@@ -390,19 +332,19 @@ export default async function LivePage({
 
           {/* ── Past shows: ONE list at the bottom — dated events first (newest first), then the undated festivals/stages ── */}
           {(pastDated.length + pastEvents.length) > 0 && (
-            <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
+            <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '1rem' }}>
               <p style={{
                 fontFamily: 'var(--font-inter)', fontSize: '0.7rem', letterSpacing: '0.35em', textTransform: 'uppercase',
                 color: 'var(--color-ink-meta)', marginBottom: '2rem',
               }}>
                 {STR_PAST_SHOWS}
               </p>
-              <ul style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)' }}>
-                {[...pastDated, ...pastEvents].map((event: LiveEvent) => (
+              <ul>
+                {[...pastDated, ...pastEvents].map((event: LiveEvent, i, arr) => (
                   <li
                     key={event.id}
                     className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-                    style={{ borderBottom: '1px solid rgba(var(--fg-rgb),0.07)', padding: '1.4rem 0', opacity: 0.72 }}
+                    style={{ borderBottom: i === arr.length - 1 ? 'none' : '1px solid rgba(var(--fg-rgb),0.07)', padding: '1.4rem 0', opacity: 0.72 }}
                   >
                     <div>
                       <p className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: 'clamp(1rem, 2.2vw, 1.15rem)', color: 'var(--color-ink-primary)', marginBottom: event.date ? '0.3rem' : 0 }}>
