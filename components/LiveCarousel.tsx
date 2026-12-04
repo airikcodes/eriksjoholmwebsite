@@ -128,7 +128,8 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
           const text = intro ? (p.cover ? intro.cover : intro.lines[i - 1]) : undefined;
           const cap = !!(intro && (text || p.place || p.link));
           return (
-            <div className={`live-slide${cap ? " live-slide--cap" : ""}`} key={`${p.src}-${i}`} role="group" aria-roledescription="slide" aria-label={label(i)}>
+            <div className={`live-slide${cap ? " live-slide--cap" : ""}${i === cur ? " is-cur" : ""}`} key={`${p.src}-${i}`} role="group" aria-roledescription="slide" aria-label={label(i)}>
+              <div className="live-photo">
               <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1500px) 1400px, 100vw" unoptimized priority={i === 0} loading={i === 0 ? undefined : "lazy"} style={p.pos ? { objectPosition: p.pos } : undefined} />
               {HOME_CAROUSEL_ANALOG && <span className="live-analog" aria-hidden="true" />}
               {bars && i === cur && (
@@ -138,6 +139,7 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
                   {i < n - 1 && <button type="button" tabIndex={-1} className="live-zone live-zone--next" aria-label={c.next} onClick={() => goTo(cur + 1)} />}
                 </>
               )}
+              </div>
               {cap && intro && (
                 <div className="live-cap">
                   {p.cover && text ? (

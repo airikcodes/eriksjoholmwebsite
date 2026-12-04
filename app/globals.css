@@ -2517,3 +2517,26 @@ html[data-home] .ts-book--band .ts-book-inner { padding-top: 0 !important; }
 /* 1796411542 */
 
 /* cover photo *//* 1796411564 */
+
+/* Caption below the photo (Erik, 2026-12-04): the photo window is clean, caption + CTA sit under it on the page background.
+   All slides stretch to the tallest caption of the current locale, so nothing jumps between slides. */
+.live-photo { position: absolute; inset: 0; }
+.live-carousel--bars:not(.live-carousel--projected) { container-type: inline-size; }
+.live-carousel--bars:not(.live-carousel--projected) .live-slide { display: flex; flex-direction: column; aspect-ratio: auto !important; height: auto !important; max-height: none !important; }
+.live-carousel--bars:not(.live-carousel--projected) .live-photo { position: relative; inset: auto; flex: none; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; }
+@media (min-width: 700px) { .live-carousel--bars:not(.live-carousel--projected) .live-photo { aspect-ratio: 3 / 2; max-height: 82svh; } }
+.live-carousel--bars:not(.live-carousel--projected) .live-slide--cap::after { display: none; }
+.live-carousel--bars:not(.live-carousel--projected) .live-cap { position: static; flex: 1 1 auto; justify-content: flex-start; padding: clamp(1.1rem, 3vw, 1.7rem) 0 0; opacity: 0; transition: opacity 0.35s ease; pointer-events: auto; }
+.live-carousel--bars:not(.live-carousel--projected) .live-slide.is-cur .live-cap { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .live-carousel--bars:not(.live-carousel--projected) .live-cap { transition: none; } }
+.live-carousel--bars:not(.live-carousel--projected) .live-cap-text { max-width: 36rem; font-size: clamp(1.15rem, 3.4vw, 1.6rem); color: var(--color-ink-primary); text-shadow: none; }
+.live-carousel--bars:not(.live-carousel--projected) .live-cap-place { color: var(--color-ink-meta); text-shadow: none; }
+.live-carousel--bars:not(.live-carousel--projected) .live-more { color: #6E5316; border-bottom-color: rgba(110,83,22,0.55); text-shadow: none; }
+.live-carousel--bars:not(.live-carousel--projected) .live-more:hover { color: #1C1A17; border-bottom-color: #1C1A17; }
+.live-carousel--bars:not(.live-carousel--projected) .live-more:focus-visible, .live-carousel--bars:not(.live-carousel--projected) .live-cover:focus-visible { outline-color: #6E5316; }
+.live-carousel--bars:not(.live-carousel--projected) .live-cap .live-cover { color: var(--color-ink-primary); }
+.live-carousel--bars:not(.live-carousel--projected) .live-cover svg { filter: none; }
+.live-carousel--bars:not(.live-carousel--projected) .live-btn { top: calc(125cqw / 2); }
+@media (min-width: 700px) { .live-carousel--bars:not(.live-carousel--projected) .live-btn { top: calc(min(66.667cqw, 82svh) / 2); } }
+/* 1796411776 */
+/* 1796411791 */
