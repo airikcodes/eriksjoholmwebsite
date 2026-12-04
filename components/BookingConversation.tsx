@@ -21,6 +21,9 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
   const r = c.req;
   const [tab, setTab] = useState<Tab>("live");
   const [open, setOpen] = useState(false);
+  const [armed, setArmed] = useState(false);   // JS-added: only then are the parts hidden for the scroll reveal (server HTML and no-JS stay visible)
+  const [shown, setShown] = useState(false);
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const [err, setErr] = useState(false);
   const [piece, setPiece] = useState(c.unsure);
   const [evt, setEvt] = useState("");
@@ -32,8 +35,20 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
   const live = tab === "live";
   const choose = (t: Tab, focus = false) => { setTab(t); setErr(false); if (focus) requestAnimationFrame(() => btns.current[t]?.focus()); };
 
+  /* Scroll reveal: heading, line, toggle, field and chips fade up in turn once the section nears the viewport (once). Opening on #live-performance / #custom-song,
+     a show-card pick or reduced motion shows everything at once. */
   useEffect(() => {
-    const on = (e: Event) => { const v = (e as CustomEvent<string>).detail; if (PIECES.includes(v)) { setPiece(v); setTab("live"); setOpen(true); } };
+    const el = rootRef.current;
+    const h = window.location.hash;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches || h === "#live-performance" || h === "#custom-song") { setShown(true); return; }
+    setArmed(true);
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setShown(true); io.disconnect(); } }, { threshold: 0.25 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const on = (e: Event) => { const v = (e as CustomEvent<string>).detail; if (PIECES.includes(v)) { setPiece(v); setTab("live"); setOpen(true); setShown(true); } };
     window.addEventListener(PICK_EVENT, on);
     return () => window.removeEventListener(PICK_EVENT, on);
   }, []);
@@ -41,6 +56,7 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
   useEffect(() => {
     const show = (t: Tab, focus: boolean) => {
       setTab(t);
+      setShown(true);
       requestAnimationFrame(() => {
         const el = document.getElementById("shows-heading");   // scroll to the heading so heading + toggle + field are all in view
         if (el) {
@@ -98,16 +114,16 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
   const setCur = (v: string) => { if (live) setEvt(cur === v ? "" : v); else setOcc(cur === v ? "" : v); if (cur !== v) reveal(false); };
 
   return (
-    <div className="w-full mx-auto bkc" style={{ paddingTop: "clamp(1rem, 3vh, 2rem)", paddingBottom: "2rem" }}>
-      <h2 id="shows-heading" className="concierge-heading has-sub home-title font-[family-name:var(--font-cormorant)] font-light text-center" style={{ fontSize: "clamp(1.65rem, 3.8vw, 2rem)", lineHeight: 1.65, letterSpacing: "0.02em", marginBottom: "2rem" }}>{heading}</h2>
-      <p className="bk-sub concierge-sub bkc-sub">{NEW.sub}</p>
-      <div className="ss-tabs" role="tablist" aria-label={r.tabsLabel} onKeyDown={onKey}>
+    <div ref={rootRef} className={`w-full mx-auto bkc${armed && !shown ? " bkc-hide" : ""}`} style={{ paddingTop: "clamp(4rem, 9svh, 6rem)", paddingBottom: "2rem" }}>
+      <h2 id="shows-heading" className="bkc-rv concierge-heading has-sub home-title font-[family-name:var(--font-cormorant)] font-light text-center" style={{ ["--i" as string]: 0, fontSize: "clamp(1.65rem, 3.8vw, 2rem)", lineHeight: 1.65, letterSpacing: "0.02em", marginBottom: "2rem" }}>{heading}</h2>
+      <p className="bk-sub concierge-sub bkc-sub bkc-rv" style={{ ["--i" as string]: 1 }}>{NEW.sub}</p>
+      <div className="ss-tabs bkc-rv" style={{ ["--i" as string]: 2 }} role="tablist" aria-label={r.tabsLabel} onKeyDown={onKey}>
         {(["live", "song"] as Tab[]).map((t) => (
           <button key={t} ref={(el) => { btns.current[t] = el; }} type="button" role="tab" id={`${uid}-${t}`} aria-selected={tab === t} tabIndex={tab === t ? 0 : -1} className="ss-tab" onClick={() => choose(t)}>{t === "live" ? r.tabLive : r.tabSong}</button>
         ))}
       </div>
       <form id="bk-form" className="relative concierge-form bkc-form" onSubmit={onSubmit} noValidate>
-        <div className="bkc-big">
+        <div className="bkc-big bkc-rv" style={{ ["--i" as string]: 3 }}>
           <textarea ref={bigRef} name="about" hidden={!live} className="concierge-input bkc-ta" rows={3} placeholder={NEW.phLive} aria-label={c.about} onInput={(e) => { if (e.currentTarget.value && !open) setOpen(true); }} />
           <textarea ref={bigSong} name="story" hidden={live} className="concierge-input bkc-ta" rows={3} placeholder={NEW.phSong} aria-label={r.story} onInput={(e) => { if (e.currentTarget.value && !open) setOpen(true); }} />
           {!open && (
@@ -116,7 +132,7 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
             </button>
           )}
         </div>
-        <div className="conc-quick" role="group" aria-label={live ? c.eventLabel : r.occasion}>
+        <div className="conc-quick bkc-rv" style={{ ["--i" as string]: 4 }} role="group" aria-label={live ? c.eventLabel : r.occasion}>
           {chips.map((x) => <button key={x} type="button" className="conc-quick-btn" aria-pressed={cur === x} onClick={() => setCur(x)}>{x}</button>)}
         </div>
         <div className="bkc-more" data-open={open} aria-hidden={!open}>
@@ -148,6 +164,8 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
       <style>{`
         @media (min-width:700px){.bkc-sub{white-space:nowrap}}
         .bkc-form{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;border-radius:0 !important}
+        .bkc-rv{transition:opacity 700ms ease,transform 700ms ease;transition-delay:calc(var(--i,0) * 120ms)}
+        .bkc-hide .bkc-rv{opacity:0;transform:translateY(16px);transition:none}
         .bkc-big{position:relative}
         .bkc-ta{display:block;width:100%;min-height:8.5rem;resize:none;padding:1.15rem 3.4rem 1.15rem 1.35rem;font-size:1rem;line-height:1.55;letter-spacing:.02em;font-family:var(--font-inter);border-radius:1.4rem}
         .bkc-ta[hidden]{display:none}
