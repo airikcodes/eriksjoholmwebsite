@@ -2683,3 +2683,21 @@ html[data-home] .reveal { transition: opacity var(--rv-ms, 1000ms) var(--rv-ease
 /* 1796420443 */
 
 /* 1796420494 */
+
+/* ===== water: carousel mode (WATER_MODE in components/WaterReflection.tsx; delete this block + set "viewport" to go back) ===== */
+html[data-water="carousel"] .live-carousel { margin-bottom: var(--cw-h, 96px) !important; }   /* room for the band; the request heading follows below it */
+html[data-water="carousel"] .water {
+  position: absolute !important; right: auto !important; bottom: auto !important; z-index: 3 !important;
+  height: var(--cw-h, 96px) !important; background: transparent !important; box-shadow: none !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.75) 35%, transparent 100%), linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.75) 35%, transparent 100%), linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;   /* soft fade at the bottom and both sides: no hard box */
+}
+html[data-water="carousel"] .water-mirror { opacity: 0.85 !important; -webkit-mask-image: none !important; mask-image: none !important; }
+html[data-water="carousel"] .bg-mirror, html[data-water="carousel"] .gradient-blur { display: none !important; }   /* no fixed bottom effects on the home page */
+
+/* 1796420976 */
+
+/* 1796421000 */
+
+/* 1796421017 */

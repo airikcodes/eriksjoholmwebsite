@@ -13,6 +13,13 @@ import { usePathname } from "next/navigation";
  */
 // The page's own <main> — never the copy inside the water band (it comes first in the DOM, so a plain
 // querySelector("main") would find the clone and clone the clone, which collapses to width 0).
+/* EXPERIMENT (Erik, 2026-12-04): where the water lives.
+   "carousel" = home page only: the reflection is a soft band directly under the story carousel (mirrors its current slide), part of the page layout,
+                and there is no fixed band at the bottom of the viewport. Other pages keep the viewport band.
+   "viewport" = the original fixed band at the bottom of the screen everywhere. Switch back by changing this one line. */
+export const WATER_MODE: "carousel" | "viewport" = "carousel";
+export const CAROUSEL_WATER_H = 96;   // px: height of the band under the carousel; the request heading simply moves down by this much (see globals.css "water: carousel mode")
+
 function pageMain(): HTMLElement | null {
   return ([...document.querySelectorAll("main")] as HTMLElement[]).find((m) => !m.closest(".water")) ?? null;
 }
@@ -30,6 +37,9 @@ export default function WaterReflection() {
     const ios = /iP(hone|ad|od)/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     const safari = /^((?!chrome|chromium|android|crios|fxios).)*safari/i.test(ua);
     band.classList.toggle("water--ripple", !ios && !safari);
+    const rootEl = document.documentElement;
+    const carouselMode = WATER_MODE === "carousel" && rootEl.hasAttribute("data-home");
+    if (carouselMode) { rootEl.setAttribute("data-water", "carousel"); rootEl.style.setProperty("--cw-h", `${CAROUSEL_WATER_H}px`); }
     let raf = 0, timer = 0, mainTop = 0, mainLeft = 0;
     let ro: ResizeObserver | null = null;
     let mo: MutationObserver | null = null;
@@ -37,7 +47,7 @@ export default function WaterReflection() {
     // Homepage: the band's base crossfades from the hero's near-black to the section white as the white sections reach it.
     const tone = () => {
       const root = document.documentElement;
-      if (!root.hasAttribute("data-home")) return;
+      if (carouselMode || !root.hasAttribute("data-home")) return;
       const bandH = band.offsetHeight || 1;
       const p = Math.min(1, Math.max(0, (window.scrollY - 0.25 * bandH) / (1.2 * bandH)));
       const mix = (a: number, b: number) => Math.round(a + (b - a) * p);
@@ -87,6 +97,19 @@ export default function WaterReflection() {
       raf = 0;
       tone();
       syncCarousel();
+      if (carouselMode) {   // the band sits in the page flow right under the carousel: same left/width, top = the carousel's bottom edge (page coordinates)
+        const car = [...document.querySelectorAll<HTMLElement>(".live-carousel")].find((c) => !c.closest(".water"));
+        if (!car) { band.style.display = "none"; return; }
+        const cr = car.getBoundingClientRect();
+        const op = band.offsetParent as HTMLElement | null;
+        let ox = -window.scrollX, oy = -window.scrollY;
+        if ((op && op !== document.body && op !== document.documentElement) || getComputedStyle(document.body).position !== "static") { const r = (op ?? document.body).getBoundingClientRect(); ox = r.left; oy = r.top; }
+        band.style.display = "";
+        band.style.left = `${Math.round(cr.left - ox)}px`; band.style.top = `${Math.round(cr.bottom - oy)}px`; band.style.width = `${Math.round(cr.width)}px`;
+        const rip = mirror.parentElement; if (rip) rip.style.clipPath = "";
+        mirror.style.transform = `translate3d(${mainLeft - (cr.left + window.scrollX)}px, ${cr.bottom + window.scrollY - mainTop}px, 0) scaleY(-1)`;   // mirror axis = the carousel's bottom edge
+        return;
+      }
       const h = band.offsetHeight;
       const t = window.scrollY + window.innerHeight - h - mainTop;    // mirror axis = top edge of the band
       mirror.style.transform = `translate3d(${mainLeft}px, ${t}px, 0) scaleY(-1)`;
@@ -149,6 +172,7 @@ export default function WaterReflection() {
       window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", schedule);
       window.clearTimeout(timer); if (raf) cancelAnimationFrame(raf);
       mo?.disconnect(); ro?.disconnect(); realTrack?.removeEventListener("scroll", onScroll); mo2?.disconnect();
+      if (carouselMode) { rootEl.removeAttribute("data-water"); rootEl.style.removeProperty("--cw-h"); band.removeAttribute("style"); }
       document.documentElement.style.removeProperty("--wp"); document.documentElement.style.removeProperty("--water-bg"); document.documentElement.style.removeProperty("--water-grad");
     };
   }, [pathname]);
