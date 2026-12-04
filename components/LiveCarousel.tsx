@@ -30,11 +30,11 @@ const PHOTOS = [
    place = small proper-noun caption from the alt texts (not translated).
    link  = optional small link under the sentence: show / song scroll to the request form and pick that tab, sync opens the sync site, about opens /about. */
 type LinkKind = "show" | "song" | "sync" | "about" | "concerts" | "story" | "storyFull";
-type Slide = { src: string; alt: string; place?: string; link?: LinkKind; pos?: string; cover?: boolean };   // pos = CSS object-position (keeps faces in the 4:5 phone crop)
+type Slide = { src: string; alt: string; place?: string; link?: LinkKind; pos?: string; cover?: boolean; video?: string; poster?: string };   // pos = CSS object-position (keeps faces in the 4:5 phone crop)
 const byFile = (f: string) => PHOTOS.find((p) => p.src.includes(f))!;
 const STORY: Slide[] = [
   { src: "", alt: "", cover: true },   // text-only cover (Erik, 2026-12-04): the question on rgb(22,22,22), no photo is loaded; /images/live/00-cover.jpg is now unused
-  { ...byFile("02-amsterdam-spotlight"), link: "storyFull" },                                                  // from Finland, living in Lucerne
+  { ...byFile("02-amsterdam-spotlight"), link: "storyFull", video: "/videos/first-gig.mp4", poster: "/images/live/first-gig-poster.jpg" },                                                  // from Finland, living in Lucerne
   { ...byFile("06-oerol") },                                                 // songs that don't rush
   { ...byFile("01-amsterdam-storytelling"), place: "Amsterdam Storytelling Festival", link: "concerts" },      // storytelling shows
   { ...byFile("03-arbogast-festival"), pos: "92% 35%" },                         // performed across Europe
@@ -50,6 +50,18 @@ function jump(e: React.MouseEvent, hash: string) {
   e.preventDefault();
   if (window.location.hash === hash) window.dispatchEvent(new Event("hashchange"));
   else window.location.hash = hash;
+}
+
+/* Old home-video clip as a slide background: poster until it plays; plays from 0 only while its slide is the current one, paused otherwise; reduced motion = poster only. */
+function SlideVideo({ src, poster, active }: { src: string; poster?: string; active: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (active) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause();
+  }, [active]);
+  return <video ref={ref} className="live-video" src={src} poster={poster} muted loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1} />;
 }
 
 export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?: LiveCarouselIntro }) {
@@ -149,7 +161,8 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
           return (
             <div className={`live-slide${p.cover && !p.src ? " live-slide--textcover" : ""}${cap ? " live-slide--cap" : ""}${i === cur ? " is-cur" : ""}`} key={`${p.src}-${i}`} role="group" aria-roledescription="slide" aria-label={label(i)}>
               <div className="live-photo">
-              {p.src && <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1500px) 1400px, 100vw" unoptimized priority={i === 0} loading={i === 0 ? undefined : "lazy"} style={p.pos ? { objectPosition: p.pos } : undefined} />}
+              {p.video && <SlideVideo src={p.video} poster={p.poster} active={i === cur} />}
+              {p.src && !p.video && <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1500px) 1400px, 100vw" unoptimized priority={i === 0} loading={i === 0 ? undefined : "lazy"} style={p.pos ? { objectPosition: p.pos } : undefined} />}
               {HOME_CAROUSEL_ANALOG && p.src && <span className="live-analog" aria-hidden="true" />}
               {bars && i === cur && (
                 <>
