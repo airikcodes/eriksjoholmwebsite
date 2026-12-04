@@ -3,4 +3,4 @@
 //  HOME_INTRO_PLACEMENT: "top" = above "Which path shall we take?"; "booking" = above the live-photo carousel / booking section.
 // Texts live in dictionaries/*.json under "homeIntro" (non-English locales are unapproved translations).
 export const HOME_INTRO_VARIANT: "a" | "b" = "a";
-export const HOME_INTRO_PLACEMENT: "top" | "booking" = "top";
+export const HOME_INTRO_PLACEMENT: "top" | "booking" = "booking";
