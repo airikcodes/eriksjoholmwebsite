@@ -2307,3 +2307,6 @@ html[data-home] .contact-photo ~ .mail-section .mail-inner { padding-top: 0 !imp
 .topbar-home--overlay { min-height: 40px; }
 @media (max-width: 480px) { .topbar-home { padding: 0 0.7rem; letter-spacing: 0.16em; } }
 /* 1796378362 */
+/* 1796378450 */
+
+#nav-overlay button[aria-label^="Language"] { min-height: 44px; min-width: 44px; }
