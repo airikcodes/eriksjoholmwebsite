@@ -10,9 +10,9 @@ const TO = "erik@eriksjoholm.com";
 const PIECES = ["GLENN", "The Donkey's Jaw", "Freedombird", "Fox Fire", "Myths Unplugged", "The Whistler of Dreams", "Only You", "A Touch of Luck"];
 const PICK_EVENT = "book:pick";
 const NEW = {
-  sub: "Tell me what you have in mind.",
-  phLive: "Tell me about the occasion…",
-  phSong: "Tell me about the song idea…",
+  sub: "Tell me about your passion project, the occasion or the song idea.",
+  phLive: "Tell me about your passion project or the occasion…",
+  phSong: "Tell me about the song idea, or who it’s for…",
   step2: "Just a few details, so I can reply properly.",
   next: "Continue",
 };
@@ -100,7 +100,7 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
   return (
     <div className="w-full max-w-lg mx-auto bkc" style={{ paddingTop: "clamp(1rem, 3vh, 2rem)", paddingBottom: "2rem" }}>
       <h2 id="shows-heading" className="concierge-heading has-sub home-title font-[family-name:var(--font-cormorant)] font-light text-center" style={{ fontSize: "clamp(1.65rem, 3.8vw, 2rem)", lineHeight: 1.65, letterSpacing: "0.02em", marginBottom: "2rem" }}>{heading}</h2>
-      <p className="bk-sub concierge-sub">{NEW.sub}</p>
+      <p className="bk-sub concierge-sub bkc-sub">{NEW.sub}</p>
       <div className="ss-tabs" role="tablist" aria-label={r.tabsLabel} onKeyDown={onKey}>
         {(["live", "song"] as Tab[]).map((t) => (
           <button key={t} ref={(el) => { btns.current[t] = el; }} type="button" role="tab" id={`${uid}-${t}`} aria-selected={tab === t} tabIndex={tab === t ? 0 : -1} className="ss-tab" onClick={() => choose(t)}>{t === "live" ? r.tabLive : r.tabSong}</button>
@@ -146,6 +146,7 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
         </div>
       </form>
       <style>{`
+        @media (min-width:700px){.bkc-sub{white-space:nowrap;margin-left:calc((100% - min(56rem,92vw)) / 2) !important;margin-right:calc((100% - min(56rem,92vw)) / 2) !important}}
         .bkc-big{position:relative}
         .bkc-ta{display:block;width:100%;min-height:8.5rem;resize:none;padding:1.15rem 3.4rem 1.15rem 1.35rem;font-size:1rem;line-height:1.55;letter-spacing:.02em;font-family:var(--font-inter);border-radius:1.4rem}
         .bkc-ta[hidden]{display:none}
