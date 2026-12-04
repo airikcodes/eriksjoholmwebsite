@@ -10,5 +10,5 @@ export default async function LibraryRedirect({
 }) {
   const { locale } = await params;
   const { type }   = await searchParams;
-  redirect(`/${locale}/works${type ? `?type=${encodeURIComponent(type)}` : ''}`);
+  redirect(`/${locale}/songs${type ? `?type=${encodeURIComponent(type)}` : ''}`);
 }

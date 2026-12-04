@@ -1,7 +1,7 @@
 {
   "nav": {
     "about": "Om mig",
-    "works": "Sånger & Berättelser",
+    "songs": "Sånger", "stories": "Berättelser",
     "live": "Turné",
     "notes": "Anteckningar",
     "shop": "Butik",
@@ -451,5 +451,21 @@
     "hint": "Öppnar ditt e-postprogram med meddelandet färdigt.",
     "subject": "Bokningsförfrågan",
     "error": "Fyll i namn och e-post."
+  },
+  "showPage": {
+    "theShow": "Föreställningen",
+    "trailer": "Trailer",
+    "audiences": "Publiken",
+    "onTour": "På turné",
+    "rider": "Rider",
+    "book": "Boka",
+    "bookShow": "Boka {title}",
+    "watchTrailer": "Se trailern",
+    "format": "Format",
+    "duration": "Längd",
+    "language": "Språk",
+    "stage": "Scen",
+    "lighting": "Ljus",
+    "sound": "Ljud"
   }
 }

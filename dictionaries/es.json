@@ -1,7 +1,7 @@
 {
   "nav": {
     "about": "Sobre mí",
-    "works": "Canciones & Historias",
+    "songs": "Canciones", "stories": "Historias",
     "live": "Gira",
     "notes": "Notas",
     "shop": "Tienda",
@@ -451,5 +451,21 @@
     "hint": "Abre tu programa de correo con el mensaje listo.",
     "subject": "Consulta de reserva",
     "error": "Indica tu nombre y tu correo."
+  },
+  "showPage": {
+    "theShow": "El espectáculo",
+    "trailer": "Tráiler",
+    "audiences": "Público",
+    "onTour": "De gira",
+    "rider": "Rider",
+    "book": "Reservar",
+    "bookShow": "Reservar {title}",
+    "watchTrailer": "Ver el tráiler",
+    "format": "Formato",
+    "duration": "Duración",
+    "language": "Idioma",
+    "stage": "Escenario",
+    "lighting": "Iluminación",
+    "sound": "Sonido"
   }
 }

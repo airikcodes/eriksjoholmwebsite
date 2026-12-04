@@ -1,7 +1,7 @@
 {
   "nav": {
     "about": "Chi sono",
-    "works": "Canzoni & Storie",
+    "songs": "Canzoni", "stories": "Storie",
     "live": "Tour",
     "notes": "Note",
     "shop": "Negozio",
@@ -451,5 +451,21 @@
     "hint": "Apre il tuo programma di posta con il messaggio pronto.",
     "subject": "Richiesta di prenotazione",
     "error": "Inserisci nome ed e-mail."
+  },
+  "showPage": {
+    "theShow": "Lo spettacolo",
+    "trailer": "Trailer",
+    "audiences": "Pubblico",
+    "onTour": "In tour",
+    "rider": "Rider",
+    "book": "Prenota",
+    "bookShow": "Prenota {title}",
+    "watchTrailer": "Guarda il trailer",
+    "format": "Formato",
+    "duration": "Durata",
+    "language": "Lingua",
+    "stage": "Palco",
+    "lighting": "Luci",
+    "sound": "Audio"
   }
 }

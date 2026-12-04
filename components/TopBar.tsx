@@ -7,7 +7,8 @@ import { LOCALE_CODES as LOCALES, DEFAULT_LOCALE } from '@/lib/locales';
 
 const SUBTITLES: Record<string, string> = {
   '/about':        'the story so far',
-  '/works':        'songs, stories and recordings',
+  '/songs':        'the song catalog',
+  '/stories':      'storytelling concerts',
   '/live':         'shows and dates',
   '/notes':        'journal entries',
   '/shop':         'merch and prints',
@@ -16,7 +17,7 @@ const SUBTITLES: Record<string, string> = {
 };
 
 // Ordered list of nav paths — defines the 01-07 folio numbering
-const NAV_PATHS = ['/about', '/works', '/live', '/notes', '/shop', '/contact'];
+const NAV_PATHS = ['/about', '/songs', '/stories', '/live', '/notes', '/shop', '/contact'];
 
 function getLocale(pathname: string): string {
   for (const l of LOCALES) {
@@ -37,6 +38,7 @@ function barePath(pathname: string): string {
 // Return 1-based index into NAV_PATHS, or null for homepage / unlisted pages
 function pageNumber(pathname: string): number | null {
   const bare = barePath(pathname);
+  if (bare === '/works' || bare.startsWith('/works/')) return NAV_PATHS.indexOf('/songs') + 1;   // release pages sit under Songs
   for (let i = 0; i < NAV_PATHS.length; i++) {
     if (bare === NAV_PATHS[i] || bare.startsWith(`${NAV_PATHS[i]}/`)) return i + 1;
   }

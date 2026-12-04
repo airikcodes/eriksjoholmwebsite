@@ -1,7 +1,7 @@
 {
   "nav": {
     "about": "About",
-    "works": "Songs & Stories",
+    "songs": "Songs", "stories": "Stories",
     "live": "Tour",
     "notes": "Notes",
     "shop": "Shop",
@@ -451,5 +451,21 @@
     "hint": "Opens your email app with the message ready.",
     "subject": "Booking enquiry",
     "error": "Please add your name and email."
+  },
+  "showPage": {
+    "theShow": "The show",
+    "trailer": "Trailer",
+    "audiences": "Audiences",
+    "onTour": "On tour",
+    "rider": "Rider",
+    "book": "Book",
+    "bookShow": "Book {title}",
+    "watchTrailer": "Watch the trailer",
+    "format": "Format",
+    "duration": "Duration",
+    "language": "Language",
+    "stage": "Stage",
+    "lighting": "Lighting",
+    "sound": "Sound"
   }
 }

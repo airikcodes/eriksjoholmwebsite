@@ -1,7 +1,7 @@
 {
   "nav": {
     "about": "Tietoja",
-    "works": "Laulut & Tarinat",
+    "songs": "Laulut", "stories": "Tarinat",
     "live": "Kiertue",
     "notes": "Muistiinpanot",
     "shop": "Kauppa",
@@ -451,5 +451,21 @@
     "hint": "Avaa sähköpostiohjelmasi valmiin viestin kanssa.",
     "subject": "Varaustiedustelu",
     "error": "Lisää nimi ja sähköposti."
+  },
+  "showPage": {
+    "theShow": "Esitys",
+    "trailer": "Traileri",
+    "audiences": "Yleisö",
+    "onTour": "Kiertueella",
+    "rider": "Raideri",
+    "book": "Varaa",
+    "bookShow": "Varaa {title}",
+    "watchTrailer": "Katso traileri",
+    "format": "Muoto",
+    "duration": "Kesto",
+    "language": "Kieli",
+    "stage": "Lava",
+    "lighting": "Valaistus",
+    "sound": "Ääni"
   }
 }

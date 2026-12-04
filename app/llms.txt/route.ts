@@ -51,7 +51,7 @@ Erik writes and records original songs, mostly in Swedish and English, and perfo
 
 ${releases}
 
-Full catalogue, individual songs, lyrics and credits: ${base}/works
+Full catalogue, individual songs, lyrics and credits: ${base}/songs
 
 ## Notes
 
@@ -60,6 +60,7 @@ ${noteLines}
 ## Site
 
 - [About](${base}/about): who Erik is and how he works
+- [Stories](${base}/stories): storytelling concerts
 - [Live](${base}/live): upcoming shows and dates
 - [Shop](${base}/shop): merch and prints
 - [Contact](${base}/contact): get in touch

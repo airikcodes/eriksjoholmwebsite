@@ -297,7 +297,7 @@ export default async function About({
                   </p>
                   <div className="space-y-4">
                     <Link
-                      href="/works"
+                      href="/songs"
                       className="block hover:text-[color:var(--color-ink-primary)] transition-colors duration-200"
                       style={{ fontFamily: "var(--font-inter)", fontSize: "0.9rem", color: "var(--color-ink-body)", letterSpacing: "0.03em", padding: "0.25rem 0" }}
                     >

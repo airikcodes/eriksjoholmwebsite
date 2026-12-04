@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 // The three shows Erik focuses on, as cards at the top of the Book section.
@@ -48,12 +49,12 @@ export const BOOK_PICK_EVENT = "book:pick";
 
 export type ShowTexts = { glenn: string; fox: string; myths: string; donkey: string; whistler: string; onlyyou: string; freedombird: string; luck: string };
 
-export default function ShowWindow({ texts, quote, allLabel, lessLabel, order = null, status = null }: { texts: ShowTexts; quote?: { quote: string; name: string; place: string }; allLabel: string; lessLabel: string; order?: readonly string[] | null; status?: ReactNode }) {
+export default function ShowWindow({ texts, quote, allLabel, lessLabel, order = null, status = null, pickHref, startOpen = false, showHrefs }: { texts: ShowTexts; quote?: { quote: string; name: string; place: string }; allLabel: string; lessLabel: string; pickHref?: string; startOpen?: boolean; showHrefs?: Record<string, string>; order?: readonly string[] | null; status?: ReactNode }) {
   const list = order ? order.map((id) => shows.find((x) => x.id === id)).filter((x): x is (typeof shows)[number] => !!x) : [...shows];
   const orderKey = list.map((x) => x.id).join(",");
   // Collapsed: the first three shows (one row), cut crisply; the toggle sits 2rem below. Phones (carousel) simply hide the rest.
   const SHOWN = 3;
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(startOpen);
   const [full, setFull] = useState<number | null>(null);
   const [pv, setPv] = useState<number | null>(null);   // collapsed height; null = no clip (phones)
   const asideRef = useRef<HTMLElement>(null);
@@ -103,6 +104,7 @@ export default function ShowWindow({ texts, quote, allLabel, lessLabel, order = 
   }
 
   function pick(title: string) {
+    if (pickHref) { window.location.assign(pickHref); return; }   // standalone Stories page: go to the request form on the home page
     window.dispatchEvent(new CustomEvent(BOOK_PICK_EVENT, { detail: title }));
     const form = document.getElementById("bk-form");
     form?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -117,10 +119,17 @@ export default function ShowWindow({ texts, quote, allLabel, lessLabel, order = 
       <div className="conc-fan">
         {list.map((s) => (
           <article key={s.id} className="conc-show" aria-label={s.title}>
+            {showHrefs?.[s.id] ? (
+              <Link href={showHrefs[s.id]} className={`conc-cover conc-cover--${s.id}`} aria-label={s.title} title={s.title}>
+                <Image src={s.src} alt="" width={800} height={1192} sizes="(min-width: 1240px) 380px, (min-width: 901px) 30vw, (min-width: 641px) 45vw, 62vw" />
+                {!s.baked && <span className="conc-ov" aria-hidden="true"><strong>{s.title}</strong><em>Erik Sjöholm</em></span>}
+              </Link>
+            ) : (
             <button type="button" onClick={() => pick(s.title)} className={`conc-cover conc-cover--${s.id}`} aria-label={s.title} title={s.title}>
               <Image src={s.src} alt="" width={800} height={1192} sizes="(min-width: 1240px) 380px, (min-width: 901px) 30vw, (min-width: 641px) 45vw, 62vw" />
               {!s.baked && <span className="conc-ov" aria-hidden="true"><strong>{s.title}</strong><em>Erik Sjöholm</em></span>}
             </button>
+            )}
             <p className="conc-tag">{texts[s.id]}</p>
             {s.id === "glenn" && quote ? (
               <figure className="conc-quote">

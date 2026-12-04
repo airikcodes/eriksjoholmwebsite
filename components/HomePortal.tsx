@@ -68,7 +68,7 @@ export default function HomePortal({
         <Item external href={STORYTELLER_URL} kicker={t.kinds.live} title={t.titles.concert} src="/images/home/storytelling-concert.jpg" position="50% 50%" />
       </div>
       <div className="home-lib-links">
-        <Link href="/works" className="home-lib-more">{t.door.cta}</Link>
+        <Link href="/songs" className="home-lib-more">{t.door.cta}</Link>
         <Link href="/notes" className="home-lib-more">{t.titles.stories}</Link>
       </div>
     </div>

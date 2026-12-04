@@ -1,7 +1,7 @@
 {
   "nav": {
     "about": "À propos",
-    "works": "Chansons & Histoires",
+    "songs": "Chansons", "stories": "Histoires",
     "live": "Tournée",
     "notes": "Notes",
     "shop": "Boutique",
@@ -451,5 +451,21 @@
     "hint": "Ouvre votre messagerie avec le message prêt.",
     "subject": "Demande de réservation",
     "error": "Merci d'indiquer votre nom et votre e-mail."
+  },
+  "showPage": {
+    "theShow": "Le spectacle",
+    "trailer": "Bande-annonce",
+    "audiences": "Public",
+    "onTour": "En tournée",
+    "rider": "Rider",
+    "book": "Réserver",
+    "bookShow": "Réserver {title}",
+    "watchTrailer": "Voir la bande-annonce",
+    "format": "Format",
+    "duration": "Durée",
+    "language": "Langue",
+    "stage": "Scène",
+    "lighting": "Éclairage",
+    "sound": "Son"
   }
 }

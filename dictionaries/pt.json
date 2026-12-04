@@ -1,7 +1,7 @@
 {
   "nav": {
     "about": "Sobre mim",
-    "works": "Canções & Histórias",
+    "songs": "Canções", "stories": "Histórias",
     "live": "Digressão",
     "notes": "Notas",
     "shop": "Loja",
@@ -451,5 +451,21 @@
     "hint": "Abre o seu programa de e-mail com a mensagem pronta.",
     "subject": "Pedido de reserva",
     "error": "Indique o nome e o e-mail."
+  },
+  "showPage": {
+    "theShow": "O espetáculo",
+    "trailer": "Trailer",
+    "audiences": "Público",
+    "onTour": "Em digressão",
+    "rider": "Rider",
+    "book": "Reservar",
+    "bookShow": "Reservar {title}",
+    "watchTrailer": "Ver o trailer",
+    "format": "Formato",
+    "duration": "Duração",
+    "language": "Idioma",
+    "stage": "Palco",
+    "lighting": "Iluminação",
+    "sound": "Som"
   }
 }

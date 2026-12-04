@@ -34,18 +34,15 @@ const nextConfig: NextConfig = {
       { source: "/listen/for-att-do-maste-vi-leva",            destination: "/works/for-att-do-maste-vi-leva",             permanent: false },
 
       // ── Pre-existing short-links ──────────────────────────────────────────
-      { source: "/work",                                       destination: "/works",                                     permanent: true },
+      { source: "/work",                                       destination: "/songs",                                     permanent: true },
       { source: "/resonators",                                 destination: "https://eriksjoholm-newsletter.beehiiv.com", permanent: true },
-      { source: "/:locale(de|es|sv|fi|it|fr|pt)/work",        destination: "/:locale/works",                             permanent: true },
+      { source: "/:locale(de|es|sv|fi|it|fr|pt)/work",        destination: "/:locale/songs",                             permanent: true },
       { source: "/:locale(de|es|sv|fi|it|fr|pt)/resonators",  destination: "https://eriksjoholm-newsletter.beehiiv.com", permanent: true },
 
       // ── Album rename: next-album → langs-med-vagen-album ─────────────────
       { source: '/works/next-album-collaboration-with-emil-nordstrom', destination: '/works/langs-med-vagen-album', permanent: true },
       { source: '/:locale(en|de|es|sv|fi|it|fr|pt)/works/next-album-collaboration-with-emil-nordstrom', destination: '/:locale/works/langs-med-vagen-album', permanent: true },
-
-      // ── Songs → Works (information architecture rename) ───────────────────
-      { source: "/songs",                                           destination: "/works",          permanent: true },
-      { source: "/:locale(en|de|es|sv|fi|it|fr|pt)/songs",        destination: "/:locale/works",  permanent: true },
+      // (the old /songs -> /works rename was reversed 2026-12-04: /songs and /stories are real pages; /works redirects to /songs)
 
       // ── WordPress migration (eriksjoholm.com → eriksjoholm.com) ──────────
       // Generated 2026-07-01 from WordPress.2026-06-30.xml

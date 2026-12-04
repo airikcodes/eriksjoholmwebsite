@@ -22,13 +22,14 @@ export default async function LocaleLayout({
   const navItems = [
     { label: t.nav.about,   href: '/about'   },
     {
-      label: t.nav.works,
-      href:  '/works',
+      label: t.nav.songs,
+      href:  '/songs',
       sections: [
         { label: 'Sync Licensing', anchor: 'sync'          },
         { label: 'Songs For You',  anchor: 'songs-for-you' },
       ],
     },
+    { label: t.nav.stories, href: '/stories' },
     { label: t.nav.live,    href: '/live'    },
     { label: t.nav.notes,   href: '/notes'   },
     { label: t.nav.shop,    href: '/shop'    },
