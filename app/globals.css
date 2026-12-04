@@ -2627,3 +2627,5 @@ html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-slide-
 /* 1796418559 */
 /* 1796418581 */
 /* 1796418601 */
+.gl-glide { will-change: transform; transform-origin: 50% 50%; }
+/* 1796418810 */
