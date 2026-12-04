@@ -63,9 +63,19 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
   useEffect(() => {
     const el = root.current;
     if (!el || seen) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0.4 });
-    io.observe(el);
-    return () => io.disconnect();
+    // Watch the cover text itself (not the whole block): the fade starts only once the words are really on screen,
+    // a little above the bottom edge, so it is never spent while the text is still below the fold.
+    let io: IntersectionObserver | null = null, raf = 0;
+    let tries = 0;
+    const start = () => {
+      const found = el.querySelector<HTMLElement>(".live-cover--text");
+      if (!found && tries++ < 30) { raf = window.setTimeout(start, 100) as unknown as number; return; }   // slides not rendered yet: wait, never fall back early
+      const target = found ?? el;
+      io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io?.disconnect(); } }, { threshold: target === el ? 0.4 : 0.9, rootMargin: target === el ? "0px" : "0px 0px -25% 0px" });
+      io.observe(target);
+    };
+    raf = requestAnimationFrame(() => { raf = requestAnimationFrame(start); });   // after the slides have rendered
+    return () => { cancelAnimationFrame(raf); window.clearTimeout(raf); io?.disconnect(); };
   }, [seen]);
   const [cur, setCur] = useState(0);
   const water = HOME_CAROUSEL_TRANSITION === "water" && !projected;   // the projected look dissolves into the wall itself: no reflection band under it
