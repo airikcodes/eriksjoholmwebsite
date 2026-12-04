@@ -2673,12 +2673,8 @@ html .live-carousel--story.live-carousel--bars:not(.live-carousel--projected) .l
 
 /* 1796420306 */
 
-/* ===== Home scroll reveals (components/ScrollReveal.tsx; timings are constants there) ===== */
-.scr { opacity: 0; transform: translateY(var(--rv-y, 14px)); }
-.scr.scr-in { opacity: 1; transform: none; transition: opacity var(--rv-ms, 1000ms) var(--rv-ease, cubic-bezier(0.22,0.61,0.36,1)) var(--rv-d, 0ms), transform var(--rv-ms, 1000ms) var(--rv-ease, cubic-bezier(0.22,0.61,0.36,1)) var(--rv-d, 0ms); }
-.water-mirror .scr { opacity: 1 !important; transform: none !important; transition: none !important; }   /* the reflection is cloned before things fade in: always show the content, no flicker or double */
+/* Home scroll reveals: see components/ScrollReveal.tsx (scroll-linked, inline styles) */
 html[data-home] .reveal { transition: opacity var(--rv-ms, 1000ms) var(--rv-ease, cubic-bezier(0.22,0.61,0.36,1)), transform var(--rv-ms, 1000ms) var(--rv-ease, cubic-bezier(0.22,0.61,0.36,1)); }
-@media (prefers-reduced-motion: reduce) { .scr { opacity: 1; transform: none; } }
 
 /* 1796420443 */
 
@@ -2705,3 +2701,29 @@ html[data-water="carousel"] .bg-mirror, html[data-water="carousel"] .gradient-bl
 /* 1796421247 */
 
 /* 1796421434 */
+
+/* ===== Home intro (Erik, 2026-12-04): the page unfolds top to bottom on load. Pure CSS (no JS, no flash: everything starts hidden), reduced motion = visible at once.
+   Order and timing (ms after load; the same graceful ease everywhere). Tune the --in-* values; they are the named constants of this block. ===== */
+html[data-home] {
+  --in-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --in-bg-delay: 0ms;      --in-bg-ms: 1700ms;         /* the hero background (mountains / video) fades in from the cream page colour, with a very slow settle */
+  --in-bg-settle: 1.03;
+  --in-ridge-delay: 250ms; --in-ridge-ms: 1500ms;      /* the mountain ridge under the hero */
+  --in-name-delay: 1000ms; --in-name-ms: 1300ms;       /* ERIK SJØHOLM */
+  --in-tag-delay: 1350ms;  --in-tag-ms: 1300ms;        /* storyteller & songwriter, 350 ms after the name */
+  --in-ui-delay: 2000ms;   --in-ui-ms: 1000ms;         /* menu, language, sound button: last and soft */
+  --in-rise: 12px; --in-blur: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes inBg { from { opacity: 0; transform: scale(var(--in-bg-settle)); } to { opacity: 1; transform: none; } }
+  @keyframes inUp { from { opacity: 0; transform: translateY(var(--in-rise)); filter: blur(var(--in-blur)); } to { opacity: 1; transform: none; filter: none; } }
+  @keyframes inFade { from { opacity: 0; } to { opacity: 1; } }
+  html[data-home] .bg-slideshow { animation: inBg var(--in-bg-ms) var(--in-ease) var(--in-bg-delay) both; }
+  html[data-home] .ridge { animation: inFade var(--in-ridge-ms) var(--in-ease) var(--in-ridge-delay) both; }
+  html[data-home] .hero-name { opacity: 0; animation: inUp var(--in-name-ms) var(--in-ease) var(--in-name-delay) both !important; }
+  html[data-home] .hero-copy--center .hero-tagline, html[data-home] .hero-tagline { opacity: 0; animation: inUp var(--in-tag-ms) var(--in-ease) var(--in-tag-delay) both !important; }
+  html[data-home] body > div:has(> .menu-toggle-btn), html[data-home] .hero-lang-corner, html[data-home] body > div:has(> button[aria-label*="ackground video"]) { animation: inFade var(--in-ui-ms) var(--in-ease) var(--in-ui-delay) both; }
+}
+.water-mirror .scr { opacity: 1 !important; transform: none !important; filter: none !important; }
+
+/* 1796421465 */

@@ -1,95 +1,104 @@
 "use client";
 
 import { useEffect } from "react";
-import { waterLinePx } from "@/lib/water-line";
 
-/* Home page scroll reveals (Erik, 2026-12-04): content fades in (plus a few px of upward drift) once it is ABOVE the water reflection line,
-   never while it is still inside the water band. One-time per element, mild stagger for elements that arrive together.
-   Mount once; it finds its targets by selector, so no markup has to change. JS adds the hidden state (server HTML and no-JS stay visible);
-   reduced motion does nothing at all. Anything already above the line on load, or scrolled past (deep link, reload mid-page, anchor jump), shows at once. */
-export const REVEAL_MS = 1000;        // fade + rise duration
-export const REVEAL_RISE_PX = 14;     // upward drift
-export const STAGGER_MS = 70;         // step between elements arriving together
-export const STAGGER_CAP = 5;         // at most this many steps (so the last one waits STAGGER_MS * STAGGER_CAP)
-export const REVEAL_EASE = "cubic-bezier(0.22, 0.61, 0.36, 1)";   // same graceful ease as the carousel
+/* Home page scroll reveals (Erik, 2026-12-04): content materialises out of the cream page colour as it travels up through a soft zone along the bottom of the viewport.
+   Scroll-linked: an element is invisible while its top edge is below ZONE_START and fully there at ZONE_END (fractions of the viewport height, from the top),
+   with a subtle rise and blur-to-sharp tied to the same progress. The shown value follows the scroll position through short time-based damping (TAU_S), so a
+   trackpad burst never looks jittery. Once revealed an element stays revealed (scrolling back up never hides it again).
+   Mount once; targets are found by selector. JS adds the hidden state (server HTML / no-JS stay visible); reduced motion does nothing.
+   Items already above the zone on load, scrolled past, inside an anchor target (deep link, hash jump) or shown by a tab switch appear at once or ease in from where they are. */
+export const ZONE_START = 0.98;       // element top at this fraction of the viewport height (from the top): still invisible
+export const ZONE_END = 0.74;         // element top at this fraction: fully opaque (a zone of about the bottom 24% of the screen)
+export const RISE_PX = 12;            // upward drift while it appears
+export const BLUR_PX = 4;             // blur-to-sharp while it appears
+export const TAU_S = 0.28;            // damping time constant of the shown value (bigger = more inertia)
+export const STAGGER = 0.03;          // progress lag per sibling in the same row (about 7 px of scroll each)
+export const STAGGER_CAP = 5;         // at most this many steps
 
-/* Not here on purpose: hero, the story carousel (its own transitions), the water mirror, the paragliders (GliderReveal), nav, sound button,
-   the ridge, the request section (BookingConversation has its own staggered reveal) and the mailing list (RevealSection; both now also wait for the water line). */
+/* Not here on purpose: hero (own intro), the story carousel, the water band under it, the paragliders (GliderReveal), nav, sound button, the ridge,
+   the request section (BookingConversation reveals itself) and the mailing list (RevealSection). */
 const TARGETS = [
   "#listen .concierge-heading", "#listen .concierge-sub", "#listen .ss-tabs", "#listen .concierge-form", "#listen .conc-quick",
   "#listen .acc-grid > *", "#listen .acc-open-row",
   "#listen .bk-shows > *", "#listen .conc-window",
 ].join(",");
 
+type Item = { el: HTMLElement; target: number; cur: number; bias: number };
+
 export default function ScrollReveal() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const root = document.documentElement;
-    root.style.setProperty("--rv-ms", `${REVEAL_MS}ms`);
-    root.style.setProperty("--rv-y", `${REVEAL_RISE_PX}px`);
-    root.style.setProperty("--rv-ease", REVEAL_EASE);
-
-    const pending = new Set<HTMLElement>();
-    let raf = 0;
-    const done = (el: HTMLElement, delay: number) => window.setTimeout(() => { el.classList.remove("scr", "scr-in", "scr-now"); el.style.removeProperty("--rv-d"); }, REVEAL_MS + delay + 150);
-
-    const check = () => {
-      raf = 0;
-      if (!pending.size) return;
-      const line = window.innerHeight - waterLinePx();
-      const batch: { el: HTMLElement; past: boolean }[] = [];
-      pending.forEach((el) => {
-        if (!el.isConnected) { pending.delete(el); return; }
-        const r = el.getBoundingClientRect();
-        if (r.width === 0 && r.height === 0) return;           // inside a hidden tab panel: wait until it is shown
-        if (r.top < line) batch.push({ el, past: r.bottom < 0 });   // above the water line (or already scrolled past)
-      });
-      batch.sort((a, b) => (a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
-      batch.forEach(({ el, past }, i) => {
-        pending.delete(el);
-        if (past) { el.classList.remove("scr"); return; }   // scrolled past before it was ever seen: no animation
-        const delay = Math.min(i, STAGGER_CAP) * STAGGER_MS;
-        el.style.setProperty("--rv-d", `${delay}ms`);
-        el.classList.add("scr-in");
-        done(el, delay);
-      });
+    const items: Item[] = [];
+    let raf = 0, last = 0, idleUntil = 0;
+    const clear = (el: HTMLElement) => { el.classList.remove("scr"); el.style.removeProperty("opacity"); el.style.removeProperty("transform"); el.style.removeProperty("filter"); };
+    const paint = (it: Item) => {
+      const e = 1 - Math.pow(1 - it.cur, 3);                 // ease-out of the shown value: soft arrival
+      it.el.style.opacity = String(e);
+      it.el.style.transform = `translate3d(0, ${((1 - e) * RISE_PX).toFixed(2)}px, 0)`;
+      it.el.style.filter = e < 0.995 ? `blur(${((1 - e) * BLUR_PX).toFixed(2)}px)` : "";
     };
-    const schedule = () => { if (!raf) raf = requestAnimationFrame(check); };
-    const later = () => { schedule(); window.setTimeout(schedule, 120); window.setTimeout(schedule, 450); };
+    const frame = (now: number) => {
+      raf = 0;
+      const dt = Math.min(0.05, last ? (now - last) / 1000 : 1 / 60);
+      last = now;
+      const vh = window.innerHeight, a = 1 - Math.exp(-dt / TAU_S);
+      let busy = false;
+      for (let i = items.length - 1; i >= 0; i--) {
+        const it = items[i], el = it.el;
+        if (!el.isConnected) { items.splice(i, 1); continue; }
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) continue;                          // hidden tab panel: wait
+        const raw = (ZONE_START * vh - r.top) / ((ZONE_START - ZONE_END) * vh) - it.bias;
+        const p = r.bottom < 0 ? 1 : Math.max(0, Math.min(1, raw));            // scrolled past: fully there
+        if (p > it.target) it.target = p;                                       // never goes back
+        if (it.cur < it.target) { it.cur += (it.target - it.cur) * a; if (it.target - it.cur < 0.002) it.cur = it.target; paint(it); busy = true; }
+        if (it.cur >= 0.999 && it.target >= 1) { clear(el); items.splice(i, 1); }
+      }
+      if (busy || now < idleUntil) raf = requestAnimationFrame(frame); else last = 0;
+    };
+    const wake = () => { idleUntil = performance.now() + 400; if (!raf) raf = requestAnimationFrame(frame); };
 
-    const hashTarget = () => {   // anchor jump: reveal the target and everything inside it at once
+    const reveal = (match: (el: HTMLElement) => boolean) => {    // anchor jump: show at once
+      for (let i = items.length - 1; i >= 0; i--) if (match(items[i].el)) { clear(items[i].el); items.splice(i, 1); }
+    };
+    const hashTarget = () => {
       const id = decodeURIComponent(window.location.hash.slice(1));
       const t = id ? document.getElementById(id) : null;
-      if (!t) return;
-      pending.forEach((el) => { if (t === el || t.contains(el) || el.contains(t)) { pending.delete(el); el.classList.remove("scr", "scr-in"); } });
+      if (t) reveal((el) => t === el || t.contains(el) || el.contains(t));
     };
 
     const init = () => {
-      const line = window.innerHeight - waterLinePx();
+      const vh = window.innerHeight;
+      const rows = new Map<number, number>();                                  // top (rounded) -> siblings counted so far
       document.querySelectorAll<HTMLElement>(TARGETS).forEach((el) => {
         if (el.closest(".water, .live-carousel, .hero-section, [data-no-reveal]")) return;
         const cs = getComputedStyle(el);
-        if (cs.transform !== "none" || cs.animationName !== "none" || +cs.opacity !== 1) return;   // already animated by its own code: leave it alone
+        if (cs.transform !== "none" || cs.animationName !== "none" || +cs.opacity !== 1) return;   // has its own motion: leave it alone
         const r = el.getBoundingClientRect();
-        if (r.width > 0 && r.top < line) return;               // already above the line on load: visible at once
+        if (r.width > 0 && r.top < ZONE_END * vh) return;                      // already above the zone on load: visible at once
+        const key = Math.round(r.top / 10);
+        const n = rows.get(key) ?? 0; rows.set(key, n + 1);
+        const it: Item = { el, target: 0, cur: 0, bias: Math.min(n, STAGGER_CAP) * STAGGER };
         el.classList.add("scr");
-        pending.add(el);
+        el.style.opacity = "0"; el.style.transform = `translate3d(0, ${RISE_PX}px, 0)`; el.style.filter = `blur(${BLUR_PX}px)`;
+        items.push(it);
       });
       hashTarget();
-      later();
+      wake();
     };
     const t0 = window.setTimeout(init, 60);   // after hydration and the first layout
 
-    const onHash = () => { hashTarget(); later(); };
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
+    const onHash = () => { hashTarget(); wake(); };
+    window.addEventListener("scroll", wake, { passive: true });
+    window.addEventListener("resize", wake);
     window.addEventListener("hashchange", onHash);
-    document.addEventListener("click", later, true);   // a tab switch or an accordion opening can bring hidden items into view without a scroll
+    document.addEventListener("click", wake, true);   // tab switch / accordion open can bring hidden items into view without a scroll
     return () => {
       window.clearTimeout(t0); cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule);
-      window.removeEventListener("hashchange", onHash); document.removeEventListener("click", later, true);
-      pending.forEach((el) => el.classList.remove("scr", "scr-in", "scr-now"));
+      window.removeEventListener("scroll", wake); window.removeEventListener("resize", wake);
+      window.removeEventListener("hashchange", onHash); document.removeEventListener("click", wake, true);
+      items.forEach((it) => clear(it.el));
     };
   }, []);
   return null;
