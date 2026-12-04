@@ -2310,3 +2310,39 @@ html[data-home] .contact-photo ~ .mail-section .mail-inner { padding-top: 0 !imp
 /* 1796378450 */
 
 #nav-overlay button[aria-label^="Language"] { min-height: 44px; min-width: 44px; }
+
+
+/* Touch targets: at least 44x44 hit area on touch / phone widths, visuals unchanged */
+@media (pointer: coarse), (max-width: 480px) {
+  .nav-sec-toggle { position: relative; }
+  .nav-sec-toggle::after,
+  .concierge-btn::after { content: ""; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+  .live-dot { width: 2.75rem; height: 2.75rem; }
+  .live-dots { padding: 0.15rem 0.5rem; max-width: calc(100% - 1rem); }
+  .topbar-home--overlay { min-height: 44px; }
+  .back-nav { min-height: 44px; }
+  #nav-overlay button[aria-label^="Language"] { min-height: 44px; min-width: 44px; }
+}
+/* 1796378981 */
+
+@media (pointer: coarse), (max-width: 480px) {
+  .lib-filter { min-height: 44px; display: inline-flex; align-items: center; }
+  a.block { display: flex; align-items: center; min-height: 44px; }
+}
+/* 1796378999 */
+
+@media (pointer: coarse), (max-width: 480px) {
+  a[class*="hover:border-[#C8922A]"] { display: inline-flex; align-items: center; min-height: 44px; }
+}
+/* 1796379020 */
+
+/* Hamburger on inner pages: same light pill as the Home button, readable on any banner */
+.hamburger[data-inner="true"] { background: rgba(var(--page-rgb),0.94); border: 1px solid rgba(var(--meta-rgb),0.35); border-radius: var(--radius-s); }
+.hamburger[data-inner="true"]:hover { background: rgb(var(--page-rgb)); }
+.hamburger[data-inner="true"] .hb-line { left: 10px; }
+/* 1796379039 */
+
+@media (pointer: coarse), (max-width: 480px) {
+  button[aria-label="Open cart"], button[aria-label="Close cart"] { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+}
+/* 1796379078 */

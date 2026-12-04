@@ -8,7 +8,7 @@ export default function BackNav({ href = '/', label = 'Erik Sjøholm' }: BackNav
     <div style={{ marginBottom: '3.5rem' }}>
       <a
         href={href}
-        className="hover:text-[color:var(--accent-ink)] transition-colors duration-200"
+        className="back-nav hover:text-[color:var(--accent-ink)] transition-colors duration-200"
         style={{
           display: 'inline-flex',
           alignItems: 'center',

@@ -235,7 +235,8 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
           aria-label={open ? 'Close menu' : 'Menu'}
           aria-expanded={open}
           aria-controls="nav-overlay"
-          data-open={open ? 'true' : 'false'}
+          data-open={open ? "true" : "false"}
+          data-inner={isHome ? "false" : "true"}
           data-past={isHome && pastHero ? 'true' : 'false'}
           data-hidden={hideBtn && !open ? 'true' : 'false'}
           style={{
@@ -375,6 +376,7 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
                         tabIndex={open ? 0 : -1}
                         aria-expanded={isExp}
                         aria-controls={`nav-secs-${i}`}
+                        className="nav-sec-toggle"
                         aria-label={`${isExp ? 'Hide' : 'Show'} sections for ${item.label}`}
                         style={{
                           background:  'none',
