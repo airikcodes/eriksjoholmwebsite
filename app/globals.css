@@ -2672,3 +2672,14 @@ html .live-carousel--story.live-carousel--bars:not(.live-carousel--projected) .l
 }
 
 /* 1796420306 */
+
+/* ===== Home scroll reveals (components/ScrollReveal.tsx; timings are constants there) ===== */
+.scr { opacity: 0; transform: translateY(var(--rv-y, 14px)); }
+.scr.scr-in { opacity: 1; transform: none; transition: opacity var(--rv-ms, 1000ms) var(--rv-ease, cubic-bezier(0.22,0.61,0.36,1)) var(--rv-d, 0ms), transform var(--rv-ms, 1000ms) var(--rv-ease, cubic-bezier(0.22,0.61,0.36,1)) var(--rv-d, 0ms); }
+.water-mirror .scr { opacity: 1 !important; transform: none !important; transition: none !important; }   /* the reflection is cloned before things fade in: always show the content, no flicker or double */
+html[data-home] .reveal { transition: opacity var(--rv-ms, 1000ms) var(--rv-ease, cubic-bezier(0.22,0.61,0.36,1)), transform var(--rv-ms, 1000ms) var(--rv-ease, cubic-bezier(0.22,0.61,0.36,1)); }
+@media (prefers-reduced-motion: reduce) { .scr { opacity: 1; transform: none; } }
+
+/* 1796420443 */
+
+/* 1796420494 */

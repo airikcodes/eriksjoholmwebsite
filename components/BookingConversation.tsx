@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import type { BookCopy } from "@/components/BookingForm";
+import { waterMargin } from "@/lib/water-line";
 
 /* PREVIEW (not on staging): the request section in the concierge style: big serif heading, one light line, the same pill toggle,
    ONE large rounded field with a send arrow, chips under it; name / email / details slide in as a second step.
@@ -45,7 +46,7 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
     const h = window.location.hash;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches || h === "#live-performance" || h === "#custom-song") { setShown(true); return; }
     setArmed(true);
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setShown(true); io.disconnect(); } }, { threshold: 0.25 });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setShown(true); io.disconnect(); } }, { threshold: 0.25, rootMargin: waterMargin() });
     io.observe(el);
     return () => io.disconnect();
   }, []);

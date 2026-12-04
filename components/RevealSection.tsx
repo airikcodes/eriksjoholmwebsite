@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, ReactNode } from "react";
+import { waterMargin } from "@/lib/water-line";
 
 export default function RevealSection({
   children,
@@ -21,7 +22,7 @@ export default function RevealSection({
           observer.disconnect();
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.15, rootMargin: waterMargin() }
     );
     observer.observe(el);
     return () => observer.disconnect();

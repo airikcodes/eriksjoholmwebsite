@@ -15,6 +15,7 @@ import { type AccEntry, type AccGroup } from "@/components/AlbumAccordion";
 import { buildLibrary, groupEntries } from "@/lib/library";
 import { getLatestRelease } from "@/lib/latest-release";
 import RevealSection from "@/components/RevealSection";
+import ScrollReveal from "@/components/ScrollReveal";
 import BeehiivForm from "@/components/BeehiivForm";
 import { getNotes } from "@/lib/notes";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
@@ -194,6 +195,7 @@ export default async function Home({
           </a>
         </div>
       </footer>
+      <ScrollReveal />
     </main>
     </>
   );
