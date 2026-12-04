@@ -31,7 +31,6 @@ export default function ToldAndSung({ listen, book, intro, introPlacement = "top
           <RevealSection>
             <div className="bk-head">
               <FitH2 id="shows-heading" className="bk-h2 home-title font-[family-name:var(--font-cormorant)] font-light">{book.showsHeading}</FitH2>
-              <p className="bk-sub">{book.heading}</p>
             </div>
           </RevealSection>
           <RevealSection>
