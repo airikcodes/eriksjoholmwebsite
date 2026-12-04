@@ -2585,3 +2585,7 @@ html[data-home] .water-mirror { opacity: 0.6; }
   html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-more { font-size: clamp(0.62rem, 1.5cqw, 0.8rem); }
 }
 /* 1796417098 */
+/* Photo-slide scrim (Erik, 2026-12-04): dark gradient from the bottom behind the text block, faces stay visible */
+html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-slide--cap:not(.live-slide--textcover)::before { content: ""; display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 62%; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.5) 35%, rgba(0,0,0,0) 100%); }
+html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-slide:not(.live-slide--textcover) .live-cap { z-index: 2; text-shadow: 0 1px 10px rgba(0,0,0,0.45); }
+/* 1796417190 */
