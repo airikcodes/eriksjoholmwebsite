@@ -17,8 +17,8 @@ export default function ToldAndSung({ listen, book, intro, introPlacement = "top
   );
   return (
     <>
-    {HOME_CAROUSEL_AFTER_HERO && <div className="home-carousel">{carousel}</div>}
-    <div className="ts-wrap">
+    {HOME_CAROUSEL_AFTER_HERO && <div className="home-carousel" data-section-theme="dark">{carousel}</div>}
+    <div className="ts-wrap" data-section-theme="light">
       {/* Mountain ridge: sky cut out, so the hero shows through and the peaks form the edge; its foot fades into the page paper. Decorative. */}
       <div className="ridge" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}

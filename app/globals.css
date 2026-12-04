@@ -2545,7 +2545,7 @@ html[data-home] .ts-book--band .ts-book-inner { padding-top: 0 !important; }
 
 /* Carousel right after the hero (HOME_CAROUSEL_AFTER_HERO): sits above the ridge; a transparent gap below it lets the mountain edge rise over the page background as it did over the hero */
 html[data-home]:has(.home-carousel) { --ridge-extra: 0px; }
-.home-carousel { position: relative; z-index: 2; isolation: isolate; background: rgb(22,22,22); padding: clamp(4rem, 10svh, 8rem) 0 calc(var(--ridge-cover) + 6svh); }
+.home-carousel { position: relative; z-index: 2; isolation: isolate; background: #000; padding: clamp(4rem, 10svh, 8rem) 0 calc(var(--ridge-cover) + 6svh); }
 .home-carousel .live-carousel--bars:not(.live-carousel--projected) { margin-top: 0; margin-bottom: 0; }
 /* 1796412403 */
 /* 1796412421 */
@@ -2558,3 +2558,6 @@ html[data-home]:has(.home-carousel) { --ridge-extra: 0px; }
 html[data-home] { --ridge-cover: calc(var(--ridge-h) * 0.92); }
 /* 1796412835 */
 /* 1796412866 */
+
+/* water theme *//* 1796412973 */
+/* 1796413007 */
