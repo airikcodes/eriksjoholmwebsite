@@ -2648,3 +2648,27 @@ html[data-home] .contact-photo--duo { overflow-x: clip; }
 /* 1796420133 */
 
 /* 1796420188 */
+
+/* ===== Story carousel: slow crossfade (timings = constants at the top of components/LiveCarousel.tsx, passed in as --lc-* vars) ===== */
+.live-carousel--story .live-track { display: grid; overflow: hidden; scroll-snap-type: none; touch-action: pan-y; position: relative; }
+.live-carousel--story .live-slide { grid-area: 1 / 1; flex: none; min-width: 0; opacity: 0; visibility: hidden; z-index: 0; transition: none; scroll-snap-align: none; }
+.live-carousel--story .live-slide.is-leaving { opacity: 1; visibility: visible; z-index: 1; }   /* stays solid underneath while the new slide fades in over it: no dark dip, no video flash */
+.live-carousel--story .live-slide.is-cur { opacity: 1; visibility: visible; z-index: 2; transition: opacity var(--lc-xfade, 1300ms) var(--lc-ease, cubic-bezier(0.22,0.61,0.36,1)); }
+/* slow settle of the incoming photo (1.04 to 1), no bounce */
+.live-carousel--story .live-slide .live-photo { transform: scale(var(--lc-settle, 1.04)); transition: none; }
+.live-carousel--story .live-slide.is-leaving .live-photo { transform: none; }
+.live-carousel--story .live-slide.is-cur .live-photo { transform: none; transition: transform var(--lc-settle-ms, 2200ms) var(--lc-ease, cubic-bezier(0.22,0.61,0.36,1)); }
+/* caption: leaves first and softer, arrives a beat after the image with a few px of upward drift */
+html .live-carousel--story.live-carousel--bars:not(.live-carousel--projected) .live-slide .live-cap { opacity: 0; transform: translateY(var(--lc-drift, 8px)); transition: opacity var(--lc-cap-out, 300ms) ease-in, transform var(--lc-cap-out, 300ms) ease-in; }
+html .live-carousel--story.live-carousel--bars:not(.live-carousel--projected) .live-slide.is-cur .live-cap { opacity: 1; transform: none; transition: opacity var(--lc-cap, 750ms) var(--lc-ease, cubic-bezier(0.22,0.61,0.36,1)) var(--lc-cap-delay, 350ms), transform var(--lc-cap, 750ms) var(--lc-ease, cubic-bezier(0.22,0.61,0.36,1)) var(--lc-cap-delay, 350ms); }
+/* progress bars fill smoothly with the same easing */
+.live-carousel--story .live-bar::before { transition: none; }
+.live-carousel--story .live-bar.is-on::before { background: rgba(255,255,255,0.35); }
+.live-carousel--story .live-bar::after { content: ""; position: absolute; left: 0; right: 0; top: 0.8rem; height: 3px; border-radius: 2px; background: #fff; transform: scaleX(0); transform-origin: left center; transition: transform var(--lc-bar, 900ms) var(--lc-ease, cubic-bezier(0.22,0.61,0.36,1)); }
+.live-carousel--story .live-bar.is-on::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  .live-carousel--story .live-slide .live-photo, .live-carousel--story .live-slide.is-cur .live-photo { transform: none; transition: none; }
+  html .live-carousel--story.live-carousel--bars:not(.live-carousel--projected) .live-slide .live-cap, html .live-carousel--story.live-carousel--bars:not(.live-carousel--projected) .live-slide.is-cur .live-cap { transform: none; }
+}
+
+/* 1796420306 */

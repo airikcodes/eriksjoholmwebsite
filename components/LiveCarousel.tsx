@@ -9,6 +9,20 @@ import { HOME_CAROUSEL_LOOK, HOME_CAROUSEL_TRANSITION, HOME_CAROUSEL_ANALOG } fr
    Native scroll-snap track: swipe and trackpad work for free, the arrows and dots just scroll it. No autoplay.
    Photos are 1600x1200 (4:3); the slide is taller than the old video band so faces and guitars are cropped as little as possible. */
 
+/* TRANSITION TUNING (Erik: slow, gentle, premium). All timings in one place; they reach the CSS as --lc-* custom properties on the carousel root. */
+export const XFADE_MS = 1300;             // image crossfade: the new slide fades in over the old one (the old one stays solid underneath, so there is never a dark dip)
+export const EASE = "cubic-bezier(0.22, 0.61, 0.36, 1)";   // ease-out: soft start, long gentle landing
+export const SETTLE_SCALE = 1.04;         // the incoming photo starts this much larger and settles to 1
+export const SETTLE_MS = 2200;            // length of that slow settle (longer than the fade, no bounce)
+export const CAP_DELAY_MS = 350;          // caption arrives this long after the image starts to appear
+export const CAP_MS = 750;                // caption fade + drift
+export const CAP_DRIFT_PX = 8;            // caption rises this many px while it fades in
+export const CAP_OUT_MS = 300;            // caption leaves first and softer than the image
+export const BAR_MS = 900;                // progress bar fill
+export const SWIPE_PX = 45;               // drag distance that counts as a swipe
+export const WHEEL_COOLDOWN_MS = 500;     // extra rest after a trackpad flick before the next one counts
+export const REDUCED_MS = 250;            // reduced motion: short plain crossfade
+
 export type LiveCarouselCopy = { label: string; prev: string; next: string; dot: string };
 /* Optional story mode (home "in-carousel" placement): the About sentences ride on the photos, like one Instagram post.
    lines = one sentence per slide (homeIntro.story, 8 lines); links = labels of the small links; href = locale-aware /about. */
@@ -30,10 +44,10 @@ const PHOTOS = [
    place = small proper-noun caption from the alt texts (not translated).
    link  = optional small link under the sentence: show / song scroll to the request form and pick that tab, sync opens the sync site, about opens /about. */
 type LinkKind = "show" | "song" | "sync" | "about" | "concerts" | "story" | "storyFull" | "contact";
-type Slide = { src: string; alt: string; place?: string; link?: LinkKind; pos?: string; cover?: boolean; video?: string; poster?: string };   // pos = CSS object-position (keeps faces in the 4:5 phone crop)
+type Slide = { src: string; alt: string; place?: string; link?: LinkKind; pos?: string; cover?: boolean; video?: string; poster?: string; always?: boolean };   // always = video plays continuously from load (cover); pos = CSS object-position (keeps faces in the 4:5 phone crop)
 const byFile = (f: string) => PHOTOS.find((p) => p.src.includes(f))!;
 const STORY: Slide[] = [
-  { src: "", alt: "", cover: true, video: "/videos/pearl-cover.mp4", poster: "/videos/pearl-cover-poster.jpg" },   // text-only cover (Erik, 2026-12-04): the question on rgb(22,22,22), no photo is loaded; /images/live/00-cover.jpg is now unused
+  { src: "", alt: "", cover: true, video: "/videos/pearl-cover.mp4", poster: "/videos/pearl-cover-poster.jpg", always: true },   // text-only cover (Erik, 2026-12-04): the question on rgb(22,22,22), no photo is loaded; /images/live/00-cover.jpg is now unused
   { ...byFile("02-amsterdam-spotlight"), link: "storyFull", video: "/videos/first-gig.mp4", poster: "/images/live/first-gig-poster.jpg" },                                                  // from Finland, living in Lucerne
   { ...byFile("06-oerol") },                                                 // songs that don't rush
   { ...byFile("01-amsterdam-storytelling"), place: "Amsterdam Storytelling Festival", link: "concerts" },      // storytelling shows
@@ -52,22 +66,25 @@ function jump(e: React.MouseEvent, hash: string) {
   else window.location.hash = hash;
 }
 
-/* Old home-video clip as a slide background: poster until it plays; plays from 0 only while its slide is the current one, paused otherwise; reduced motion = poster only. */
-function SlideVideo({ src, poster, active }: { src: string; poster?: string; active: boolean }) {
+/* Clip as a slide background: poster until it plays. always = the cover clip runs continuously from page load (muted loop autoplay),
+   also behind the crossfade when coming back to it; otherwise (slide 2) it plays from 0 only while its slide is current or still fading out.
+   Reduced motion = poster only. */
+function SlideVideo({ src, poster, active, always }: { src: string; poster?: string; active: boolean; always?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.autoplay = false; v.pause(); try { v.currentTime = 0; } catch {} return; }
+    if (always) { v.play().catch(() => {}); return; }
     if (active) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause();
-  }, [active]);
-  return <video ref={ref} className="live-video" src={src} poster={poster} muted loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1} />;
+  }, [active, always]);
+  return <video ref={ref} className="live-video" src={src} poster={poster} muted loop playsInline autoPlay={always} preload={always ? "auto" : "metadata"} aria-hidden="true" tabIndex={-1} />;
 }
 
 export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?: LiveCarouselIntro }) {
   const bars = HOME_CAROUSEL_LOOK !== "classic";
   const projected = HOME_CAROUSEL_LOOK === "projected";
-  const [xf, setXf] = useState<{ from: number; k: number } | null>(null);   // projected look: plain crossfade (old photo fades out over the new one)
+  const [xf] = useState<{ from: number; k: number } | null>(null);   // projected look: plain crossfade (old photo fades out over the new one)
   const slides: Slide[] = intro ? STORY : PHOTOS;
   const track = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -110,33 +127,52 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
   const n = slides.length;
   const label = (i: number) => (intro?.slide ?? c.dot).replace("{n}", String(i + 1)).replace("{total}", String(n));
 
-  const goTo = useCallback((i: number) => {
-    const el = track.current;
-    if (!el) return;
-    const j = HOME_CAROUSEL_LOOK !== "classic" ? Math.max(0, Math.min(n - 1, i)) : (i + n) % n;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const left = j * el.clientWidth;
-    if (projected && !reduce) {   // plain soft crossfade: the previous photo fades out over the instantly swapped new slide (no flash, no bloom)
-      const from = Math.round(el.scrollLeft / (el.clientWidth || 1));
-      if (from !== j) setXf((x) => ({ from, k: (x?.k ?? 0) + 1 }));
-    }
-    el.scrollTo({ left, behavior: reduce || projected ? "auto" : "smooth" });
-  }, [n]);
-
+  const [leaving, setLeaving] = useState<number | null>(null);   // the slide that is fading out underneath the new one
+  const [reduce, setReduce] = useState(false);
+  const curRef = useRef(0), lockUntil = useRef(0), pending = useRef<number | null>(null), timer = useRef(0), reduceRef = useRef(false);
+  const goRef = useRef<(i: number) => void>(() => {});
   useEffect(() => {
-    const el = track.current;
-    if (!el) return;
-    let raf = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const w = el.clientWidth || 1;
-        setCur(Math.max(0, Math.min(n - 1, Math.round(el.scrollLeft / w))));
-      });
-    };
-    el.addEventListener("scroll", onScroll, { passive: true });
-    return () => { el.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
-  }, [n]);
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const set = () => { reduceRef.current = mq.matches; setReduce(mq.matches); };
+    set(); mq.addEventListener("change", set);
+    return () => mq.removeEventListener("change", set);
+  }, []);
+  /* One move at a time: a click, key or swipe during a fade is remembered (the latest wins) and played right after, so there are no half-states. */
+  goRef.current = (i: number) => {
+    const j = Math.max(0, Math.min(n - 1, i));
+    const now = performance.now();
+    if (now < lockUntil.current) { pending.current = j; return; }
+    const from = curRef.current;
+    if (j === from) return;
+    curRef.current = j; setCur(j); setLeaving(from);
+    const dur = reduceRef.current ? REDUCED_MS : XFADE_MS;
+    lockUntil.current = now + dur;
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => {
+      setLeaving(null);
+      const p = pending.current; pending.current = null;
+      if (p !== null && p !== curRef.current) goRef.current(p);
+    }, dur);
+  };
+  const goTo = useCallback((i: number) => goRef.current(i), []);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  /* Swipe / drag (weighted: a decisive horizontal drag moves one slide, with the same slow fade) and trackpad flicks. */
+  const drag = useRef<{ x: number; y: number } | null>(null), swiped = useRef(false), wheelUntil = useRef(0);
+  const onDown = (e: React.PointerEvent) => { if (e.button === 0 || e.pointerType !== "mouse") drag.current = { x: e.clientX, y: e.clientY }; swiped.current = false; };
+  const onUp = (e: React.PointerEvent) => {
+    const d = drag.current; drag.current = null;
+    if (!d) return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    if (Math.abs(dx) > SWIPE_PX && Math.abs(dx) > Math.abs(dy) * 1.4) { swiped.current = true; goTo(curRef.current + (dx < 0 ? 1 : -1)); }
+  };
+  const onWheel = (e: React.WheelEvent) => {
+    if (Math.abs(e.deltaX) < 24 || Math.abs(e.deltaX) < Math.abs(e.deltaY) * 1.5) return;
+    const now = performance.now();
+    if (now < wheelUntil.current) return;
+    wheelUntil.current = now + XFADE_MS + WHEEL_COOLDOWN_MS;
+    goTo(curRef.current + (e.deltaX > 0 ? 1 : -1));
+  };
 
   const onKey = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowLeft") { e.preventDefault(); goTo(cur - 1); }
@@ -144,7 +180,7 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
   };
 
   return (
-    <div ref={root} className={`live-carousel${seen ? " is-seen" : ""}${intro ? " live-carousel--story" : ""}${bars ? " live-carousel--bars" : ""}${projected ? " live-carousel--projected" : ""}${HOME_CAROUSEL_ANALOG ? " live-carousel--analog" : ""}`} role="region" aria-roledescription="carousel" aria-label={c.label} onKeyDown={onKey}>
+    <div ref={root} className={`live-carousel${seen ? " is-seen" : ""}${intro ? " live-carousel--story" : ""}${bars ? " live-carousel--bars" : ""}${projected ? " live-carousel--projected" : ""}${HOME_CAROUSEL_ANALOG ? " live-carousel--analog" : ""}`} role="region" aria-roledescription="carousel" aria-label={c.label} onKeyDown={onKey} onWheel={onWheel} style={{ ["--lc-xfade" as string]: `${reduce ? REDUCED_MS : XFADE_MS}ms`, ["--lc-ease" as string]: EASE, ["--lc-settle" as string]: reduce ? "1" : String(SETTLE_SCALE), ["--lc-settle-ms" as string]: `${SETTLE_MS}ms`, ["--lc-cap-delay" as string]: `${CAP_DELAY_MS}ms`, ["--lc-cap" as string]: `${reduce ? REDUCED_MS : CAP_MS}ms`, ["--lc-drift" as string]: reduce ? "0px" : `${CAP_DRIFT_PX}px`, ["--lc-cap-out" as string]: `${CAP_OUT_MS}ms`, ["--lc-bar" as string]: `${reduce ? REDUCED_MS : BAR_MS}ms` }}>
       {projected && xf && <div key={xf.k} className="live-xfade" aria-hidden="true"><Image src={slides[xf.from].src} alt="" fill sizes="100vw" /></div>}
       {bars && (
         <div className="live-bars">
@@ -154,14 +190,14 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
         </div>
       )}
       {bars && <div className="sr-only" aria-live="polite" aria-atomic="true">{label(cur)}</div>}
-      <div className="live-track" ref={track}>
+      <div className="live-track" ref={track} onPointerDown={onDown} onPointerUp={onUp} onClickCapture={(e) => { if (swiped.current) { e.preventDefault(); e.stopPropagation(); swiped.current = false; } }}>
         {slides.map((p, i) => {
           const text = intro ? (p.cover ? intro.cover : intro.lines[i - 1]) : undefined;
           const cap = !!(intro && (text || p.place || p.link));
           return (
-            <div className={`live-slide${p.cover && !p.src ? " live-slide--textcover" : ""}${cap ? " live-slide--cap" : ""}${i === cur ? " is-cur" : ""}`} key={`${p.src}-${i}`} role="group" aria-roledescription="slide" aria-label={label(i)}>
+            <div className={`live-slide${p.cover && !p.src ? " live-slide--textcover" : ""}${cap ? " live-slide--cap" : ""}${i === cur ? " is-cur" : ""}${i === leaving ? " is-leaving" : ""}`} key={`${p.src}-${i}`} role="group" aria-roledescription="slide" aria-label={label(i)}>
               <div className="live-photo">
-              {p.video && <SlideVideo src={p.video} poster={p.poster} active={i === cur} />}
+              {p.video && <SlideVideo src={p.video} poster={p.poster} active={i === cur || i === leaving} always={p.always} />}
               {p.src && !p.video && <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1500px) 1400px, 100vw" unoptimized priority={i === 0} loading={i === 0 ? undefined : "lazy"} style={p.pos ? { objectPosition: p.pos } : undefined} />}
               {HOME_CAROUSEL_ANALOG && p.src && <span className="live-analog" aria-hidden="true" />}
               {bars && i === cur && (
