@@ -91,6 +91,40 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
     return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); document.documentElement.removeAttribute('data-past-hero'); };
   }, [isHome]);
 
+  // Line colour follows what is really under the button (no blend modes: they are unreliable across browsers/stacking contexts).
+  // Every 150 ms and on scroll/resize: look at the element at the button's centre and walk up to the first opaque background. Photos, video and canvas count as "light ink";
+  // plain surfaces use their luminance. "light" lines also get a thin dark halo (CSS .hamburger[data-ink="light"]) so mid-tone areas still read.
+  const [ink, setInk] = useState<'light' | 'dark'>('light');
+  useEffect(() => {
+    let raf = 0;
+    const lum = (c: string) => { const m = c.match(/[\d.]+/g); if (!m) return null; const [r, g, b, a = '1'] = m.map(Number); if (+a < 0.5) return null; return (0.299 * r + 0.587 * g + 0.114 * b) / 255; };
+    const sample = () => {
+      raf = 0;
+      const btn = toggleRef.current; if (!btn) return;
+      const r = btn.getBoundingClientRect();
+      const prev = btn.style.pointerEvents; btn.style.pointerEvents = 'none';
+      const stack = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      btn.style.pointerEvents = prev;
+      let verdict: 'light' | 'dark' | null = null;
+      for (const el of stack) {
+        if (el === btn || btn.parentElement?.contains(el)) continue;
+        const tag = el.tagName;
+        if (tag === 'IMG' || tag === 'VIDEO' || tag === 'CANVAS' || tag === 'SVG') { verdict = 'light'; break; }
+        const cs = getComputedStyle(el);
+        if (cs.backgroundImage !== 'none') { verdict = 'light'; break; }
+        const l = lum(cs.backgroundColor);
+        if (l !== null) { verdict = l < 0.62 ? 'light' : 'dark'; break; }
+      }
+      setInk(verdict ?? 'dark');
+    };
+    const req = () => { if (!raf) raf = requestAnimationFrame(sample); };
+    req();
+    const id = window.setInterval(req, 150);
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req);
+    return () => { window.clearInterval(id); window.removeEventListener('scroll', req); window.removeEventListener('resize', req); if (raf) cancelAnimationFrame(raf); };
+  }, [pathname]);
+
   // Close on Escape; trap Tab focus inside the overlay
   useEffect(() => {
     if (!open) return;
@@ -186,8 +220,6 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
         top:         'max(1.5rem, calc(env(safe-area-inset-top, 0px) + 0.75rem))',
         right:       'max(1.5rem, env(safe-area-inset-right, 0px))',
         zIndex:      60,
-        // white lines + difference blend: they read dark over cream and light over dark photos/video, on every page. Off while the menu is open (X sits on the overlay).
-        mixBlendMode: open ? 'normal' : 'difference',
         display:     'flex',
         alignItems:  'center',
         gap:         '1.25rem',
@@ -222,11 +254,12 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
           aria-expanded={open}
           aria-controls="nav-overlay"
           data-open={open ? "true" : "false"}
+          data-ink={open ? "dark" : ink}
           data-inner={isHome ? "false" : "true"}
           data-past={isHome && pastHero ? 'true' : 'false'}
           data-hidden={hideBtn && !open ? 'true' : 'false'}
           style={{
-            color: open ? 'rgba(var(--fg-rgb),0.92)' : '#FFFFFF',
+            color: open ? 'rgba(var(--fg-rgb),0.92)' : (ink === 'light' ? '#FFFFFF' : '#1C1A17'),
           }}
         >
           <span className="hb-line hb-1" aria-hidden="true" />

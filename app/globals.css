@@ -2766,3 +2766,5 @@ html[data-bottom="blur"] .water, html[data-bottom="blur"] .bg-mirror, html[data-
 /* Paraglider hovers centred above the mailing list (GliderReveal / GliderVideo): no horizontal travel */
 .gl-reveal { display: flex; justify-content: center; }
 .gl-fly { display: block; }
+.hamburger[data-ink="light"] .hb-line { box-shadow: 0 0 2px rgba(0,0,0,0.55), 0 0 6px rgba(0,0,0,0.35); }   /* thin dark halo: light lines stay readable over mid-tone photo areas */
+.hamburger[data-ink="light"][data-open="false"] .hb-line, .hamburger[data-ink="dark"] .hb-line { transition: transform 260ms ease, opacity 200ms ease, background-color 200ms ease; }
