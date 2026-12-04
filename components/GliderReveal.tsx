@@ -2,63 +2,88 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 /**
- * Paragliders photo, two motions on two nested elements so they never fight:
- *  - outer .gl-reveal: one-time fade + drift-in (JS-armed, so no flash) once ~30% is on screen;
- *  - inner .gl-glide: scroll-linked float. progress p = how far the photo's centre is from the viewport centre
- *    (-1..1, 0 when centred = the resting look). Moving along the flight line (up-right as you scroll down),
- *    a hair of rotation and scale, eased with a lerp so it keeps drifting a moment after you stop.
- *    Only runs while the photo is near the viewport. Reduced motion: no scroll motion and no reveal motion.
+ * Paragliders photo (both gliders in ONE cut-out, moved as a single unit so no wing can ever be clipped).
+ * They only ever fly FORWARD, right to left, whichever way you scroll:
+ *  - travel D starts at 0 = fully off the right edge when the section first approaches the viewport, then grows with the
+ *    absolute scroll movement, so on a normal scroll to the section they have flown in and sit near the centre-right;
+ *    keep scrolling and they cross to the left, leave, and re-enter from the right (seamless wrap, faded across the edges);
+ *  - one rAF loop owns the position: a target accumulates |scroll delta|, the shown position eases toward it with
+ *    time-based damping (1 - exp(-dt/tau)) and a speed cap, so wheel notches / trackpad bursts become one continuous glide
+ *    that drifts on after you stop and settles softly. A very slow idle drift keeps them alive while the section is in view;
+ *  - slight bob and banking tilt follow the eased position. transform + opacity only.
+ * Only runs while the photo is near the viewport. Reduced motion: no movement, the picture just sits centred.
  */
-const TRAVEL_X = 34;      // px at p = ±1 (total travel about 2x this, horizontally)
-const TRAVEL_Y = 30;      // px at p = ±1 (vertical)
-const ROTATE = 1.4;       // deg at p = ±1
-const SCALE = 0.018;      // extra scale at the edges (exactly 1 when centred)
-const SMOOTH = 0.09;      // lerp factor per frame (smaller = floatier)
+const IDLE_PX_S = 8;        // idle drift to the left while the section is in view (px per second)
+const TAU_S = 0.45;         // damping time constant in seconds (bigger = floatier, longer glide-out)
+const MAX_SPEED = 420;      // px/s cap on the shown speed: a fast scroll can never make it jump
+const MAX_STEP = 400;       // px of scroll counted per event (ignores jumps like anchor links)
+const REST_X = 0.25;        // where a normal scroll leaves them: this fraction of the half-width right of centre
+const BOB_PX = 6;           // vertical bob amplitude
+const BOB_PERIOD = 600;     // flight px per bob cycle
+const TILT_DEG = 1.1;       // banking tilt amplitude
+const FADE_PX = 200;        // fade distance at both wrap edges
+const NEAR_PX = 250;        // the section counts as approaching this far below the viewport
 
 export default function GliderReveal({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
-  const glide = useRef<HTMLDivElement>(null);
+  const fly = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const r = el.getBoundingClientRect();
-    if (r.top < window.innerHeight * 0.7 && r.bottom > 0) return;   // already in view on load: no reveal
-    el.classList.add("gl-armed");
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { el.classList.add("gl-in"); io.disconnect(); }
-    }, { threshold: 0.3 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const host = ref.current, g = glide.current;
+    const host = ref.current, g = fly.current;
     if (!host || !g || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let cur = 0, raf = 0, near = false;
-    const target = () => {
-      const b = host.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const p = ((b.top + b.height / 2) - vh / 2) / (vh / 2 + b.height / 2);
-      return Math.max(-1, Math.min(1, p));
+    let target = 0, pos = 0, lastY = window.scrollY, raf = 0, last = 0, near = false, init = false, speed = 0.45;
+    const dbg = window as unknown as { __glLog?: number[][] };
+    const half = () => host.clientWidth / 2 + ((g.querySelector("img")?.clientWidth) ?? 300) / 2;       // centre to just outside the section edge
+    const draw = () => {
+      const h = half(), span = h * 2;
+      const x = h - (((pos % span) + span) % span);                     // D = 0 -> fully off the right; decreasing; wraps -h -> +h
+      const k = Math.max(0, Math.min(1, (h - Math.abs(x)) / FADE_PX));  // 0 at the wrap points / off-screen
+      const ph = pos / BOB_PERIOD * Math.PI * 2;
+      g.style.transform = `translate3d(${x}px, ${Math.sin(ph) * BOB_PX}px, 0) rotate(${Math.cos(ph) * TILT_DEG}deg)`;
+      g.style.opacity = String(k * k * (3 - 2 * k));
+      if (dbg.__glLog) dbg.__glLog.push([performance.now(), x, pos]);
     };
-    const tick = () => {
+    draw();   // armed: off the right edge, invisible (the section is still far below, so there is no visible flash)
+    const frame = (now: number) => {
       raf = 0;
-      const t = target();
-      cur += (t - cur) * SMOOTH;
-      const done = Math.abs(t - cur) < 0.0004;
-      if (done) cur = t;
-      const s = 1 + SCALE * Math.abs(cur);
-      g.style.transform = `translate3d(${(-cur * TRAVEL_X).toFixed(2)}px, ${(cur * TRAVEL_Y).toFixed(2)}px, 0) rotate(${(-cur * ROTATE).toFixed(3)}deg) scale(${s.toFixed(4)})`;
-      if (!done && near) raf = requestAnimationFrame(tick);
+      const dt = Math.min(0.05, last ? (now - last) / 1000 : 1 / 60);
+      last = now;
+      let step = (target - pos) * (1 - Math.exp(-dt / TAU_S));
+      step = Math.max(0, Math.min(step, MAX_SPEED * dt));
+      pos += step + IDLE_PX_S * dt;                                      // idle drift is added on top, not eased
+      if (target < pos) target = pos;                                    // idle flight counts as flown
+      draw();
+      if (near) raf = requestAnimationFrame(frame); else last = 0;
     };
-    const kick = () => { if (near && !raf) raf = requestAnimationFrame(tick); };
-    const io = new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) kick(); }, { rootMargin: "250px 0px" });
+    const wake = () => { if (near && !raf) raf = requestAnimationFrame(frame); };
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (near && init) target += Math.min(Math.abs(y - lastY), MAX_STEP) * speed;   // direction does not matter
+      lastY = y;
+      wake();
+    };
+    const io = new IntersectionObserver(([e]) => {
+      near = e.isIntersecting;
+      if (near && !init) {
+        init = true;
+        // map: from "section approaching" to "section centred" the pair flies from the right edge to REST_X
+        const vh = window.innerHeight, b = host.getBoundingClientRect();
+        const run = vh / 2 + b.height / 2 + NEAR_PX;                     // scroll distance from approach to centred
+        speed = Math.max(0.2, (half() * (1 - REST_X)) / run);
+        const done = Math.max(0, vh + NEAR_PX - b.top);                  // already scrolled into the approach (e.g. after a reload)
+        target = pos = Math.min(done, run * 1.6) * speed;
+        lastY = window.scrollY;
+      }
+      wake();
+    }, { rootMargin: `${NEAR_PX}px 0px` });
     io.observe(host);
-    window.addEventListener("scroll", kick, { passive: true });
-    window.addEventListener("resize", kick);
-    return () => { io.disconnect(); window.removeEventListener("scroll", kick); window.removeEventListener("resize", kick); if (raf) cancelAnimationFrame(raf); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); if (raf) cancelAnimationFrame(raf); };
   }, []);
 
-  return <div ref={ref} className="gl-reveal"><div ref={glide} className="gl-glide">{children}</div></div>;
+  return (
+    <div ref={ref} className="gl-reveal">
+      <div ref={fly} className="gl-fly">{children}</div>
+    </div>
+  );
 }

@@ -2601,7 +2601,7 @@ html[data-home] .ts-book-inner .bkc { padding-top: 0 !important; }
 /* 1796417340 */
 
 /* (old blurred-photo cover removed; see ice cover below) */
-html .live-carousel--bars:not(.live-carousel--projected) .live-slide--textcover::after { content: ""; display: block !important; position: absolute; inset: 0; width: auto !important; height: auto !important; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 60% 38% at 50% 50%, rgba(0,0,0,0.58), rgba(0,0,0,0) 100%), rgba(0,0,0,0.28); }
+html .live-carousel--bars:not(.live-carousel--projected) .live-slide--textcover::after { content: ""; display: block !important; position: absolute; inset: 0; width: auto !important; height: auto !important; z-index: 1; pointer-events: none; background: rgba(0,0,0,0.3); }
 html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-slide--textcover .live-cap { z-index: 2; }
 .live-carousel.is-seen .live-cap .live-cover.live-cover--text { animation-delay: 0.9s; }
 /* 1796417820 */
@@ -2632,3 +2632,13 @@ html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-slide-
 /* 1796418990 */
 /* 1796419023 */
 /* 1796419048 */
+
+/* Ice cover: flat, even darkening only (no patch); legibility from a soft text-shadow */
+html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-slide--textcover .live-cap { text-shadow: 0 1px 18px rgba(0,0,0,0.45); }
+/* Paragliders: two layers (upper / lower glider) that fly right to left; section clips so wrap-around never scrolls the page sideways */
+.gl-fly { will-change: transform, opacity; transform-origin: 50% 50%; }
+html[data-home] .contact-photo--duo { overflow-x: clip; }
+/* 1796419136 */
+.gl-reveal { position: relative; }
+/* 1796419260 */
+/* 1796419299 */
