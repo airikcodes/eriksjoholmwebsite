@@ -2513,3 +2513,10 @@ html[data-home] .contact-photo ~ .mail-section .mail-inner { padding-top: 0 !imp
 @media (prefers-reduced-motion: reduce) { .bk-collapse, .bk-collapse[data-open="true"] { transition: none; } }
 /* 1796411377 */
 /* 1796411410 */
+
+/* Cover slide: "Read my story" + thin arrow, advances to the next slide (no link) */
+.live-carousel--bars .live-cap .live-cover { pointer-events: auto; position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 0.7rem; padding: 0.5rem 0.4rem; min-height: 44px; background: none; border: 0; cursor: pointer; color: #FCFAF6; font: inherit; }
+.live-cover svg { flex: none; width: clamp(1.4rem, 3.4vw, 2rem); height: auto; filter: drop-shadow(0 1px 8px rgba(0,0,0,0.6)); }
+.live-cover:focus-visible { outline: 2px solid #FCFAF6; outline-offset: 4px; }
+/* 1796411470 */
+/* 1796411494 */

@@ -12,7 +12,7 @@ import { HOME_CAROUSEL_LOOK, HOME_CAROUSEL_TRANSITION, HOME_CAROUSEL_ANALOG } fr
 export type LiveCarouselCopy = { label: string; prev: string; next: string; dot: string };
 /* Optional story mode (home "in-carousel" placement): the About sentences ride on the photos, like one Instagram post.
    lines = one sentence per slide (homeIntro.story, 8 lines); links = labels of the small links; href = locale-aware /about. */
-export type LiveCarouselIntro = { lines: string[]; links: { show: string; song: string; sync: string; about: string; concerts: string; story: string; storyFull: string }; href: string; hrefConcerts: string; slide: string };
+export type LiveCarouselIntro = { lines: string[]; links: { show: string; song: string; sync: string; about: string; concerts: string; story: string; storyFull: string }; href: string; hrefConcerts: string; cover: string; slide: string };
 
 const PHOTOS = [
   { src: "/images/live/01-amsterdam-storytelling.jpg", alt: "Erik performing live on stage" },
@@ -30,10 +30,11 @@ const PHOTOS = [
    place = small proper-noun caption from the alt texts (not translated).
    link  = optional small link under the sentence: show / song scroll to the request form and pick that tab, sync opens the sync site, about opens /about. */
 type LinkKind = "show" | "song" | "sync" | "about" | "concerts" | "story" | "storyFull";
-type Slide = { src: string; alt: string; place?: string; link?: LinkKind; pos?: string };   // pos = CSS object-position (keeps faces in the 4:5 phone crop)
+type Slide = { src: string; alt: string; place?: string; link?: LinkKind; pos?: string; cover?: boolean };   // pos = CSS object-position (keeps faces in the 4:5 phone crop)
 const byFile = (f: string) => PHOTOS.find((p) => p.src.includes(f))!;
 const STORY: Slide[] = [
-  { ...byFile("02-amsterdam-spotlight"), link: "story" },                                                  // from Finland, living in Lucerne
+  { ...byFile("02-amsterdam-spotlight"), alt: "", cover: true },                              // cover: "Read my story" + arrow, same photo as the next slide
+  { ...byFile("02-amsterdam-spotlight") },                                                  // from Finland, living in Lucerne
   { ...byFile("06-oerol"), link: "storyFull" },                                                 // songs that don't rush
   { ...byFile("01-amsterdam-storytelling"), place: "Amsterdam Storytelling Festival", link: "concerts" },      // storytelling shows
   { ...byFile("03-arbogast-festival"), pos: "92% 35%" },                         // performed across Europe
@@ -117,28 +118,34 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
       {bars && (
         <div className="live-bars">
           {slides.map((p, i) => (
-            <button type="button" key={p.src} className={`live-bar${i <= cur ? " is-on" : ""}`} aria-label={label(i)} aria-current={i === cur ? "true" : undefined} onClick={() => goTo(i)} />
+            <button type="button" key={`${p.src}-${i}`} className={`live-bar${i <= cur ? " is-on" : ""}`} aria-label={label(i)} aria-current={i === cur ? "true" : undefined} onClick={() => goTo(i)} />
           ))}
         </div>
       )}
       {bars && <div className="sr-only" aria-live="polite" aria-atomic="true">{label(cur)}</div>}
       <div className="live-track" ref={track}>
         {slides.map((p, i) => {
-          const text = intro ? intro.lines[i] : undefined;
+          const text = intro ? (p.cover ? intro.cover : intro.lines[i - 1]) : undefined;
           const cap = !!(intro && (text || p.place || p.link));
           return (
-            <div className={`live-slide${cap ? " live-slide--cap" : ""}`} key={p.src} role="group" aria-roledescription="slide" aria-label={label(i)}>
+            <div className={`live-slide${cap ? " live-slide--cap" : ""}`} key={`${p.src}-${i}`} role="group" aria-roledescription="slide" aria-label={label(i)}>
               <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1500px) 1400px, 100vw" unoptimized priority={i === 0} loading={i === 0 ? undefined : "lazy"} style={p.pos ? { objectPosition: p.pos } : undefined} />
               {HOME_CAROUSEL_ANALOG && <span className="live-analog" aria-hidden="true" />}
               {bars && i === cur && (
                 <>
                   {i > 0 && <button type="button" tabIndex={-1} className="live-zone live-zone--prev" aria-label={c.prev} onClick={() => goTo(cur - 1)} />}
+                  {i === 0 && p.cover && <button type="button" tabIndex={-1} className="live-zone live-zone--prev" aria-label={c.next} onClick={() => goTo(1)} />}
                   {i < n - 1 && <button type="button" tabIndex={-1} className="live-zone live-zone--next" aria-label={c.next} onClick={() => goTo(cur + 1)} />}
                 </>
               )}
               {cap && intro && (
                 <div className="live-cap">
-                  {text && <p className="live-cap-text">{text}</p>}
+                  {p.cover && text ? (
+                    <button type="button" className="live-cover" onClick={() => goTo(1)}>
+                      <span className="live-cap-text">{text}</span>
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M14 7l5 5-5 5" /></svg>
+                    </button>
+                  ) : text && <p className="live-cap-text">{text}</p>}
                   {p.place && <p className="live-cap-place">{p.place}</p>}
                   {(p.link === "about" || p.link === "story" || p.link === "storyFull") && <Link href={intro.href} className="live-more">{intro.links[p.link]}</Link>}
                   {p.link === "concerts" && <Link href={intro.hrefConcerts} className="live-more">{intro.links.concerts}</Link>}
@@ -159,7 +166,7 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
       </button>
       {!bars && <div className="live-dots">
         {slides.map((p, i) => (
-          <button type="button" key={p.src} className="live-dot" aria-label={label(i)} aria-current={i === cur ? "true" : undefined} onClick={() => goTo(i)} />
+          <button type="button" key={`${p.src}-${i}`} className="live-dot" aria-label={label(i)} aria-current={i === cur ? "true" : undefined} onClick={() => goTo(i)} />
         ))}
       </div>}
       {water && (
