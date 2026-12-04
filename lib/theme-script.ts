@@ -15,7 +15,10 @@
 //
 // Exposes window.__applyTheme so ThemeController can re-run it on client-side
 // navigation and on a slow timer.
+import { SHOW_TONE_TOGGLE } from "./tone-flag";
+
 export const THEME_SCRIPT = `(function(){
+  var LOCK_DAY=${SHOW_TONE_TOGGLE ? "false" : "true"}; // lib/tone-flag.ts: when the toggle is off the site is always day
   var d=document.documentElement;
   var KEY='theme-preview';
   var DEFAULT='auto'; // day = bright, night = dark (sun by day, moon by night). ?theme=light|dark pins one.
@@ -33,6 +36,7 @@ export const THEME_SCRIPT = `(function(){
   function apply(){
     var u=fromUrl(); if(u)put(u);
     var mode=u&&u!=='reset'?u:(u==='reset'?DEFAULT:(get()||DEFAULT));
+    if(LOCK_DAY){mode='light';try{localStorage.removeItem(KEY)}catch(e){}}   // day only: ignore ?theme=, the clock and any saved choice
     // The design is always the bright one; night only changes the tone (paper + ink), never the layout.
     var theme='light', tone='day', wash=0.62;
     if(mode==='dark'){tone='night'}

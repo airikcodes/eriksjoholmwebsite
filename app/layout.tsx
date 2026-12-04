@@ -6,6 +6,7 @@ import GradientBlur from "@/components/GradientBlur";
 import SmoothScroll from "@/components/SmoothScroll";
 import ThemeController from "@/components/ThemeController";
 import SunOrb from "@/components/SunOrb";
+import { SHOW_TONE_TOGGLE } from "@/lib/tone-flag";
 import WaterReflection from "@/components/WaterReflection";
 import ConsentPixel from "@/components/ConsentPixel";
 import { Analytics } from "@vercel/analytics/next";
@@ -93,7 +94,8 @@ export default async function RootLayout({
         <SmoothScroll />
         <PersistentBackground host={host} />
         <WaterReflection />
-        <SunOrb />   {/* after the water so its reflection paints above the mirror */}
+        {/* Sun/moon orb + hide toggle: off while SHOW_TONE_TOGGLE is false (lib/tone-flag.ts); set it to true to bring the sun back. */}
+        {SHOW_TONE_TOGGLE && <SunOrb />}   {/* after the water so its reflection paints above the mirror */}
         <GradientBlur />
         <script
           type="application/ld+json"
