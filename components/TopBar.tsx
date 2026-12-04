@@ -460,22 +460,12 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
           {/* ── Footer row ────────────────────────────────────────────────── */}
           <div style={{
             display:        'flex',
-            justifyContent: 'space-between',
+            justifyContent: 'flex-end',
             alignItems:     'center',
             flexWrap:       'wrap',
             gap:            '0.75rem 1.5rem',
             paddingTop:     '1.5rem',
           }}>
-            {/* Home: back to the main page */}
-            <Link
-              href={homeHref}
-              onClick={close}
-              tabIndex={open ? 0 : -1}
-              className="topbar-home topbar-home--overlay"
-            >
-              {homeLabel}
-            </Link>
-
             {/* Compact locale switcher — shows current language; expands to all on click */}
             {langOpen ? (
               <div
