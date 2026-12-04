@@ -41,6 +41,28 @@ export default function WaterReflection() {
       const bandH = band.offsetHeight || 1;
       const p = Math.min(1, Math.max(0, (window.scrollY - 0.25 * bandH) / (1.2 * bandH)));
       const mix = (a: number, b: number) => Math.round(a + (b - a) * p);
+      // Base surface = what is really above the line, continuously: dark where the hero / carousel photo is, cream where the
+      // cream sections are, with soft edges. Painted as a vertical gradient (band top = the line, going down = further up the page),
+      // so a mountain peak or section edge only changes the part of the water that actually reflects it. No hard theme switch.
+      const line = window.innerHeight - bandH;
+      const segs: { a: number; b: number; c: number[] }[] = [];
+      const hero = document.querySelector<HTMLElement>(".hero-section");
+      if (hero) { const r = hero.getBoundingClientRect(); segs.push({ a: r.top, b: r.bottom, c: [10, 8, 6] }); }
+      const car = [...document.querySelectorAll<HTMLElement>(".live-carousel")].find((c) => !c.closest(".water"));
+      if (car) { const r = car.getBoundingClientRect(); segs.push({ a: r.top, b: r.bottom, c: [22, 22, 22] }); }
+      const cream = [252, 250, 246], W = 22, stops: string[] = [];
+      for (let d = 0; d <= bandH; d += 12) {
+        const y = line - d;   // source row reflected at depth d
+        let cr = 0, col = [0, 0, 0];
+        for (const sg of segs) {
+          const cov = Math.max(0, Math.min(y + W, sg.b) - Math.max(y - W, sg.a)) / (2 * W);
+          if (cov > 0) { cr += cov; col = col.map((v, k) => v + cov * sg.c[k]); }
+        }
+        cr = Math.min(1, cr);
+        const rgb = cream.map((v, k) => Math.round(v * (1 - cr) + col[k]));
+        stops.push(`rgb(${rgb[0]},${rgb[1]},${rgb[2]}) ${d}px`);
+      }
+      root.style.setProperty("--water-grad", `linear-gradient(to bottom, ${stops.join(",")})`);
       root.style.setProperty("--wp", p.toFixed(3));
       root.style.setProperty("--water-bg", `rgb(${mix(10, 252)},${mix(8, 250)},${mix(6, 246)})`);
     };
@@ -103,7 +125,7 @@ export default function WaterReflection() {
       window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", schedule);
       window.clearTimeout(timer); if (raf) cancelAnimationFrame(raf);
       mo?.disconnect(); ro?.disconnect();
-      document.documentElement.style.removeProperty("--wp"); document.documentElement.style.removeProperty("--water-bg");
+      document.documentElement.style.removeProperty("--wp"); document.documentElement.style.removeProperty("--water-bg"); document.documentElement.style.removeProperty("--water-grad");
     };
   }, [pathname]);
 

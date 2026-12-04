@@ -2484,7 +2484,7 @@ html[data-home] .contact-photo ~ .mail-section .mail-inner { padding-top: 0 !imp
 /* 1796406115 */
 
 /* Window look (story-bars): the carousel is an inset, centred window on the normal page background (no frame, wall or glow). Natural 3:2 photo on desktop, 4:5 on phones. Crisp edges. */
-.live-carousel--bars:not(.live-carousel--projected) { width: 100%; margin: clamp(1.5rem, 4vw, 3rem) 0 clamp(5rem, 9vw, 8rem); border-radius: 0; background: transparent; }   /* same edges as the request card below (.ts-book-inner: --col-w, --content-pad) */
+.live-carousel--bars:not(.live-carousel--projected) { width: 100%; margin: clamp(1.5rem, 4vw, 3rem) 0 clamp(2.5rem, 4.5vw, 4rem); border-radius: 0; background: transparent; }   /* same edges as the request card below (.ts-book-inner: --col-w, --content-pad) */
 
 @media (min-width: 700px) { .live-carousel--bars:not(.live-carousel--projected) .live-slide { aspect-ratio: 3 / 2; height: auto; max-height: 82svh; } }
 .live-carousel--bars:not(.live-carousel--projected) .live-fade { display: none; }
@@ -2567,4 +2567,9 @@ html .live-carousel--bars:not(.live-carousel--projected) .live-cap .live-cover--
 /* 1796416370053746000 */
 
 /* Request section starts below the fold while the carousel is in view (Erik, 2026-12-04): extra top padding instead of a bigger carousel */
-@media (min-width: 700px) { html[data-home] .ts-book--band .ts-book-inner { padding-top: clamp(8rem, 20svh, 14rem) !important; } }
+@media (min-width: 700px) { html[data-home] .ts-book--band .ts-book-inner { padding-top: clamp(4rem, 9svh, 7rem) !important; } }
+
+/* Waterline over the dark carousel (Erik, 2026-12-04): base is rgb(22,22,22) there (set by WaterReflection), eased in/out; the mirror carries no ghost arrows or bars */
+html[data-home] .water { background: var(--water-grad, var(--water-bg, #0A0806)) !important; }
+html[data-home] .water-mirror { opacity: 0.6; }
+.water-mirror .live-btn, .water-mirror .live-bars, .water-mirror .live-zone, .water-mirror .live-dots { display: none !important; }
