@@ -128,7 +128,7 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
           const cap = !!(intro && (text || p.place || p.link));
           return (
             <div className={`live-slide${cap ? " live-slide--cap" : ""}`} key={p.src} role="group" aria-roledescription="slide" aria-label={label(i)}>
-              <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1500px) 1400px, 100vw" priority={i === 0} loading={i === 0 ? undefined : "lazy"} style={p.pos ? { objectPosition: p.pos } : undefined} />
+              <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1500px) 1400px, 100vw" unoptimized priority={i === 0} loading={i === 0 ? undefined : "lazy"} style={p.pos ? { objectPosition: p.pos } : undefined} />
               {HOME_CAROUSEL_ANALOG && <span className="live-analog" aria-hidden="true" />}
               {bars && i === cur && (
                 <>

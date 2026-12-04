@@ -2474,12 +2474,10 @@ html[data-home] .contact-photo ~ .mail-section .mail-inner { padding-top: 0 !imp
 /* 1796401807 */
 /* 1796401861 */
 
-/* Analog film feel (HOME_CAROUSEL_ANALOG, lib/home-intro.ts). All static: a CSS colour filter on the photo, plus one overlay per slide (lifted blacks, gentle vignette, grain from a tiny SVG image tile rendered once).
-   The overlay sits under the caption (z 1 < .live-cap z 2), so text stays clean. No animation, no flicker, no live SVG filters. */
-.live-carousel--analog .live-slide img, .live-carousel--analog .live-xfade img { filter: saturate(0.92) contrast(0.96) brightness(1.02); }
-.live-analog { position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(ellipse 112% 106% at 50% 42%, rgba(8,8,8,0) 54%, rgba(8,8,8,0.36) 100%), linear-gradient(rgba(60,60,62,0.1), rgba(60,60,62,0.1)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  background-size: auto, auto, 180px 180px; }
+/* Look "E" (HOME_CAROUSEL_ANALOG, lib/home-intro.ts): the raw photos plus softened blacks only. A neutral lift (rgb 22,22,22, lighten blend) and saturation 0.97.
+   No grain, no vignette, no halation, no sepia or warm tint, no blur. Static. The lift sits under the caption (z 1 < .live-cap z 2). */
+.live-carousel--analog .live-slide img, .live-carousel--analog .live-xfade img { filter: saturate(0.97); }
+.live-analog { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgb(22,22,22); mix-blend-mode: lighten; }
 /* 1796402201 */
 /* 1796405941 */
 /* 1796405957 */
@@ -2496,3 +2494,5 @@ html[data-home] .contact-photo ~ .mail-section .mail-inner { padding-top: 0 !imp
 /* 1796406574 */
 /* 1796406997 */
 /* 1796407057 */
+/* 1796408331 */
+/* 1796408413 */
