@@ -11,6 +11,3 @@ export const HOME_CAROUSEL_TRANSITION: "water" | "fade" | "none" = "fade";
 // "projected" = story bars + the photos look projected on a plaster wall (grain, edges and bottom dissolve into the cream, projector dissolve on slide change). No reflection band under it.
 // HOME_CAROUSEL_ANALOG: look "E" on the carousel photos: raw photos plus softened blacks (neutral lift) and saturation 0.97. No grain, vignette, halation or tint. Default on.
 export const HOME_CAROUSEL_ANALOG: boolean = true;
-
-// HOME_CAROUSEL_AFTER_HERO: true = the photo carousel sits right after the hero, before the mountain / "Which path shall we take?" section (Erik, 2026-12-04); false = back inside the request section above the form.
-export const HOME_CAROUSEL_AFTER_HERO = true;

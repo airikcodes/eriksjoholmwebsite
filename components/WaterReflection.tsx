@@ -34,45 +34,15 @@ export default function WaterReflection() {
     let ro: ResizeObserver | null = null;
     let mo: MutationObserver | null = null;
 
-    // Homepage: the water base follows the theme of the section at the bottom edge of the viewport
-    // (data-section-theme="dark" | "light"; no attribute = light). Dark = pure black #000 (the carousel section), light = the page cream.
-    // The change cross-fades over ~400ms (instant with reduced motion). --wp (0 dark .. 1 light) also drives the waterline.
-    let pCur = -1, tTarget = 1, toneRaf = 0, lastT = 0;
-    const DARK = [0, 0, 0], LIGHT = [252, 250, 246];
-    const apply = (p: number) => {
-      const root = document.documentElement;
-      const mix = (i: number) => Math.round(DARK[i] + (LIGHT[i] - DARK[i]) * p);
-      root.style.setProperty("--wp", p.toFixed(3));
-      root.style.setProperty("--water-bg", `rgb(${mix(0)},${mix(1)},${mix(2)})`);
-    };
-    const darkAtBottom = () => {
-      const y = window.innerHeight - 2;
-      const secs = ([...document.querySelectorAll('[data-section-theme="dark"]')] as HTMLElement[]).filter((e) => !e.closest(".water"));
-      for (const el of secs) {
-        const r = el.getBoundingClientRect();
-        let bottom = r.bottom;
-        if (el.classList.contains("home-carousel")) {   // the mountain rises into the carousel's black room: dark until its snow takes over (ridge mid-height)
-          const rg = ([...document.querySelectorAll(".ridge")] as HTMLElement[]).find((e) => !e.closest(".water"));
-          if (rg) { const rr = rg.getBoundingClientRect(); bottom = rr.top + rr.height * 0.5; }
-        }
-        if (r.top <= y && y < bottom) return true;
-      }
-      return false;
-    };
+    // Homepage: the band's base crossfades from the hero's near-black to the section white as the white sections reach it.
     const tone = () => {
-      if (!document.documentElement.hasAttribute("data-home")) return;
-      tTarget = darkAtBottom() ? 0 : 1;
-      if (pCur < 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { pCur = tTarget; apply(pCur); return; }
-      if (pCur === tTarget || toneRaf) return;
-      lastT = performance.now();
-      const step = (now: number) => {
-        const dt = now - lastT; lastT = now;
-        const d = tTarget - pCur, mv = dt / 400;
-        pCur = Math.abs(d) <= mv ? tTarget : pCur + Math.sign(d) * mv;
-        apply(pCur);
-        toneRaf = pCur === tTarget ? 0 : requestAnimationFrame(step);
-      };
-      toneRaf = requestAnimationFrame(step);
+      const root = document.documentElement;
+      if (!root.hasAttribute("data-home")) return;
+      const bandH = band.offsetHeight || 1;
+      const p = Math.min(1, Math.max(0, (window.scrollY - 0.25 * bandH) / (1.2 * bandH)));
+      const mix = (a: number, b: number) => Math.round(a + (b - a) * p);
+      root.style.setProperty("--wp", p.toFixed(3));
+      root.style.setProperty("--water-bg", `rgb(${mix(10, 252)},${mix(8, 250)},${mix(6, 246)})`);
     };
     tone();
 
@@ -131,7 +101,7 @@ export default function WaterReflection() {
     }
     return () => {
       window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", schedule);
-      window.clearTimeout(timer); if (raf) cancelAnimationFrame(raf); if (toneRaf) cancelAnimationFrame(toneRaf);
+      window.clearTimeout(timer); if (raf) cancelAnimationFrame(raf);
       mo?.disconnect(); ro?.disconnect();
       document.documentElement.style.removeProperty("--wp"); document.documentElement.style.removeProperty("--water-bg");
     };
