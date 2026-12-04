@@ -25,6 +25,11 @@ export default function WaterReflection() {
   useEffect(() => {
     const band = bandRef.current, mirror = mirrorRef.current;
     if (!band || !mirror) return;
+    // Water ripple (feDisplacementMap) on the mirror. Unreliable on HTML in Safari/iOS (WebKit): there the mirror keeps its plain soft blur.
+    const ua = navigator.userAgent;
+    const ios = /iP(hone|ad|od)/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const safari = /^((?!chrome|chromium|android|crios|fxios).)*safari/i.test(ua);
+    band.classList.toggle("water--ripple", !ios && !safari);
     let raf = 0, timer = 0, mainTop = 0, mainLeft = 0;
     let ro: ResizeObserver | null = null;
     let mo: MutationObserver | null = null;
@@ -105,7 +110,15 @@ export default function WaterReflection() {
   return (
     <>
       <div ref={bandRef} className="water" aria-hidden="true">
-        <div ref={mirrorRef} className="water-mirror" />
+        <div className="water-ripple">
+          <div ref={mirrorRef} className="water-mirror" />
+        </div>
+        <svg width="0" height="0" focusable="false" style={{ position: "absolute" }} aria-hidden="true">
+          <filter id="water-ripple" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.005 0.085" numOctaves="1" seed="7" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </svg>
       </div>
     </>
   );

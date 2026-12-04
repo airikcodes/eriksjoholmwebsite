@@ -2437,3 +2437,10 @@ html[data-home] .contact-photo ~ .mail-section .mail-inner { padding-top: 0 !imp
 @keyframes live-sheen { from { transform: translateY(0); } to { transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) { .live-reflect-sheen { animation: none; } .live-reflect-layer { animation: none; } }
 /* 1796400800 */
+
+/* Water ripple on the page-copy mirror (the filter sits on this small band-sized wrapper, never on the tall clone's own box; overscan at the top hides displaced edges). Safari/iOS: class not set, plain blur. */
+.water-ripple { position: absolute; left: 0; right: 0; top: -12px; bottom: 0; pointer-events: none; }
+.water-ripple .water-mirror { top: 12px; }
+.water--ripple .water-ripple { filter: url(#water-ripple); }
+/* 1796400986 */
+/* 1796401008 */
