@@ -2548,8 +2548,8 @@ html[data-home] .ts-book--band .ts-book-inner { padding-top: 0 !important; }
 .live-slide--textcover .live-photo::before { display: none; }
 .live-carousel--bars:not(.live-carousel--projected) .live-slide--textcover .live-cap { justify-content: center; padding: 0 clamp(3.75rem, 12vw, 10rem); }
 .live-carousel--bars .live-cap .live-cover.live-cover--text { display: block; position: relative; padding: 0; min-height: 0; text-align: center; opacity: 0; }
-html .live-carousel--bars:not(.live-carousel--projected) .live-cap .live-cover--text .live-cap-text { font-size: clamp(2.4rem, 4.8vw, 5.6rem); line-height: 1.1; font-weight: 600; text-wrap: balance; max-width: 16em; margin-left: auto; margin-right: auto; }
-.live-cover-more { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: clamp(1.1rem, 2.4vw, 2rem); white-space: nowrap; font: 500 0.8rem/1 var(--font-inter), system-ui, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(252,250,246,0.74); padding-bottom: 0.35rem; border-bottom: 1px solid rgba(252,250,246,0.4); transition: color 0.2s ease, border-color 0.2s ease; }
+html .live-carousel--bars:not(.live-carousel--projected) .live-cap .live-cover--text .live-cap-text { font-size: clamp(2.2rem, 3.6vw, 4.6rem); line-height: 1.1; font-weight: 600; text-wrap: balance; max-width: 16em; margin-left: auto; margin-right: auto; }
+.live-cover-more { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: clamp(1rem, 1.8vw, 1.6rem); white-space: nowrap; font: 500 clamp(0.8rem, 1.05vw, 1.1rem)/1 var(--font-inter), system-ui, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(252,250,246,0.74); padding-bottom: 0.35rem; border-bottom: 1px solid rgba(252,250,246,0.4); transition: color 0.2s ease, border-color 0.2s ease; }
 .live-cover--text:hover .live-cover-more, .live-cover--text:focus-visible .live-cover-more { color: #FCFAF6; border-color: #FCFAF6; }
 @keyframes lcFade { from { opacity: 0; } to { opacity: 1; } }
 .live-carousel.is-seen .live-cap .live-cover.live-cover--text { animation: lcFade 3.6s ease-out 0.25s both; }
@@ -2562,3 +2562,4 @@ html .live-carousel--bars:not(.live-carousel--projected) .live-cap .live-cover--
 @media (min-width: 700px) { html .live-carousel--bars:not(.live-carousel--projected) .live-cap .live-cover--text .live-cap-text { white-space: nowrap; max-width: none; } }
 /* 1796415303009785000 */
 /* 1796415455080569000 */
+/* 1796415834231427000 */
