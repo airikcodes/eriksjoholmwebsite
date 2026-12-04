@@ -272,52 +272,7 @@ export default async function LivePage({
               </ul>
             )}
 
-            <KeepInTouch variant="live" locale={locale} />
           </div>
-
-          {/* ── Past shows (dated events whose day has passed; newest first, quieter, no ticket button) ── */}
-          {pastDated.length > 0 && (
-            <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
-              <p style={{
-                fontFamily: 'var(--font-inter)', fontSize: '0.7rem', letterSpacing: '0.35em', textTransform: 'uppercase',
-                color: 'var(--color-ink-meta)', marginBottom: '2rem',
-              }}>
-                {STR_PAST_SHOWS}
-              </p>
-              <ul style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)' }}>
-                {pastDated.map((event: LiveEvent) => (
-                  <li
-                    key={event.id}
-                    className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-                    style={{ borderBottom: '1px solid rgba(var(--fg-rgb),0.07)', padding: '1.4rem 0', opacity: 0.72 }}
-                  >
-                    <div>
-                      {event.title && (
-                        <p className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: 'clamp(1rem, 2.2vw, 1.15rem)', color: 'var(--color-ink-primary)', marginBottom: '0.3rem' }}>
-                          {event.title}
-                        </p>
-                      )}
-                      <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.72rem', color: 'var(--color-ink-body)', letterSpacing: '0.08em' }}>
-                        {event.venue ? `${event.venue} · ` : ''}{event.city}, {event.country}
-                      </p>
-                    </div>
-                    <div className="mt-2 sm:mt-0 sm:text-right flex-shrink-0">
-                      <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.62rem', color: 'var(--color-ink-meta)', letterSpacing: '0.08em', marginBottom: event.eventUrl ? '0.5rem' : 0 }}>
-                        {formatDate(event.date as string)}
-                      </p>
-                      {event.eventUrl && (
-                        <a href={event.eventUrl} target="_blank" rel="noopener noreferrer"
-                          style={{ fontFamily: 'var(--font-inter)', fontSize: '0.66rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--color-ink-meta)', borderBottom: '1px solid rgba(var(--meta-rgb),0.3)', paddingBottom: '2px' }}
-                          className="hover:text-[color:var(--accent-ink)] hover:border-[#C8922A] transition-colors duration-200">
-                          Festival page
-                        </a>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
 
           {/* ── Songs of the Seasons ── */}
           <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '5rem', paddingBottom: '5rem' }}>
@@ -364,47 +319,10 @@ export default async function LivePage({
             </p>
           </div>
 
-          {/* ── Past stages ── */}
-          {pastEvents.length > 0 && (
-            <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '5rem', paddingBottom: '5rem' }}>
-              <p style={{
-                fontFamily:    'var(--font-inter)',
-                fontSize:      '0.7rem',
-                letterSpacing: '0.35em',
-                textTransform: 'uppercase',
-                color:         'var(--color-ink-meta)',
-                marginBottom:  '0',
-              }}>
-                {l.pastStages}
-              </p>
-              <ul style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', marginTop: '1.25rem' }}>
-                {pastEvents.map((event) => (
-                  <li
-                    key={event.id}
-                    className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-                    style={{ borderBottom: '1px solid rgba(var(--fg-rgb),0.07)', padding: '1.6rem 0' }}
-                  >
-                    <p
-                      className="font-[family-name:var(--font-cormorant)] font-light"
-                      style={{ fontSize: 'clamp(1rem, 2.2vw, 1.2rem)', color: 'var(--color-ink-primary)' }}
-                    >
-                      {event.venue ?? event.title ?? event.city}
-                    </p>
-                    <p style={{
-                      fontFamily:    'var(--font-inter)',
-                      fontSize:      '0.72rem',
-                      color:         'var(--color-ink-body)',
-                      letterSpacing: '0.08em',
-                      flexShrink:    0,
-                      marginTop:     '0.3rem',
-                    }}>
-                      {event.city}, {event.country}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          {/* ── Keep in touch ── */}
+          <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
+            <KeepInTouch variant="live" locale={locale} />
+          </div>
 
           {/* ── Contact for shows ── */}
           <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '5rem', paddingBottom: '9rem' }}>
@@ -469,6 +387,50 @@ export default async function LivePage({
               </Link>
             </div>
           </div>
+
+          {/* ── Past shows: ONE list at the bottom — dated events first (newest first), then the undated festivals/stages ── */}
+          {(pastDated.length + pastEvents.length) > 0 && (
+            <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
+              <p style={{
+                fontFamily: 'var(--font-inter)', fontSize: '0.7rem', letterSpacing: '0.35em', textTransform: 'uppercase',
+                color: 'var(--color-ink-meta)', marginBottom: '2rem',
+              }}>
+                {STR_PAST_SHOWS}
+              </p>
+              <ul style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)' }}>
+                {[...pastDated, ...pastEvents].map((event: LiveEvent) => (
+                  <li
+                    key={event.id}
+                    className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+                    style={{ borderBottom: '1px solid rgba(var(--fg-rgb),0.07)', padding: '1.4rem 0', opacity: 0.72 }}
+                  >
+                    <div>
+                      <p className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: 'clamp(1rem, 2.2vw, 1.15rem)', color: 'var(--color-ink-primary)', marginBottom: event.date ? '0.3rem' : 0 }}>
+                        {event.date ? (event.title ?? event.venue ?? event.city) : (event.venue ?? event.title ?? event.city)}
+                      </p>
+                      {event.date && (
+                        <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.72rem', color: 'var(--color-ink-body)', letterSpacing: '0.08em' }}>
+                          {event.title && event.venue ? `${event.venue} · ` : ''}{event.city}, {event.country}
+                        </p>
+                      )}
+                    </div>
+                    <div className="mt-2 sm:mt-0 sm:text-right flex-shrink-0">
+                      <p style={{ fontFamily: 'var(--font-inter)', fontSize: event.date ? '0.62rem' : '0.72rem', color: event.date ? 'var(--color-ink-meta)' : 'var(--color-ink-body)', letterSpacing: '0.08em', marginBottom: event.date && event.eventUrl ? '0.5rem' : 0 }}>
+                        {event.date ? formatDate(event.date) : `${event.city}, ${event.country}`}
+                      </p>
+                      {event.date && event.eventUrl && (
+                        <a href={event.eventUrl} target="_blank" rel="noopener noreferrer"
+                          style={{ fontFamily: 'var(--font-inter)', fontSize: '0.66rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--color-ink-meta)', borderBottom: '1px solid rgba(var(--meta-rgb),0.3)', paddingBottom: '2px' }}
+                          className="hover:text-[color:var(--accent-ink)] hover:border-[#C8922A] transition-colors duration-200">
+                          Festival page
+                        </a>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <NextPage current="live" locale={locale} nav={t.nav} />
 
