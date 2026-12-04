@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { HOME_CAROUSEL_LOOK } from "../lib/home-intro";
+import { HOME_CAROUSEL_LOOK, HOME_CAROUSEL_TRANSITION } from "../lib/home-intro";
 
 /* Photo carousel of live shows; replaces the performance-loop video band (components/IceVideo.tsx is kept, see ToldAndSung.tsx for the one-line switch back).
    Native scroll-snap track: swipe and trackpad work for free, the arrows and dots just scroll it. No autoplay.
@@ -56,6 +56,23 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
   const slides: Slide[] = intro ? STORY : PHOTOS;
   const track = useRef<HTMLDivElement>(null);
   const [cur, setCur] = useState(0);
+  const water = HOME_CAROUSEL_TRANSITION === "water";
+  /* Water reflection: at most two layers (previous + current) are mounted so only the visible photo is requested; the older one is dropped after the crossfade. */
+  const [layers, setLayers] = useState<number[]>([0]);
+  const [ripple, setRipple] = useState(false);
+  useEffect(() => {
+    if (!water) return;
+    setLayers((l) => (l[l.length - 1] === cur ? l : [l[l.length - 1], cur]));
+    const t = setTimeout(() => setLayers((l) => l.slice(-1)), 800);
+    return () => clearTimeout(t);
+  }, [cur, water]);
+  /* feDisplacementMap on HTML content is unreliable in Safari/iOS (WebKit): there the reflection stays a plain mirrored, softly blurred fade. */
+  useEffect(() => {
+    const ua = navigator.userAgent;
+    const ios = /iP(hone|ad|od)/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const safari = /^((?!chrome|chromium|android|crios|fxios).)*safari/i.test(ua);
+    setRipple(!ios && !safari);
+  }, []);
   const n = slides.length;
   const label = (i: number) => (intro?.slide ?? c.dot).replace("{n}", String(i + 1)).replace("{total}", String(n));
 
@@ -135,6 +152,27 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
           <button type="button" key={p.src} className="live-dot" aria-label={label(i)} aria-current={i === cur ? "true" : undefined} onClick={() => goTo(i)} />
         ))}
       </div>}
+      {water && (
+        <div className={`live-reflect${ripple ? " live-reflect--ripple" : ""}`} aria-hidden="true">
+          <div className="live-reflect-clip">
+            {layers.map((i) => (
+              <div className="live-reflect-layer" key={i}>
+                <Image src={slides[i].src} alt="" fill sizes="100vw" />
+              </div>
+            ))}
+          </div>
+          <span className="live-reflect-sheen" />
+          {ripple && (
+            <svg width="0" height="0" focusable="false" style={{ position: "absolute" }}>
+              <filter id="live-ripple" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency="0.004 0.07" numOctaves="1" seed="4" result="n" />
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" />
+              </filter>
+            </svg>
+          )}
+        </div>
+      )}
+      {HOME_CAROUSEL_TRANSITION === "fade" && <div className="live-fade" aria-hidden="true" />}
     </div>
   );
 }

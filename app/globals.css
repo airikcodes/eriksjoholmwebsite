@@ -2417,3 +2417,23 @@ html[data-home] .contact-photo ~ .mail-section .mail-inner { padding-top: 0 !imp
 .live-carousel .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 /* 1796400493 */
 /* 1796400524 */
+
+/* Carousel transition (HOME_CAROUSEL_TRANSITION, lib/home-intro.ts). Reserved height, so no layout shift; decorative and never takes pointer events. */
+.live-reflect, .live-fade { --live-cream: var(--page-solid, #FCFAF6); position: relative; display: block; width: 100%; height: clamp(5.5rem, 14vh, 8rem); overflow: hidden; pointer-events: none; background: var(--live-cream); }
+@media (min-width: 700px) { .live-reflect, .live-fade { height: clamp(8rem, 22vh, 15rem); } }
+.live-fade { background: linear-gradient(to bottom, rgba(12,10,8,0.55) 0%, rgba(12,10,8,0.18) 40%, var(--live-cream) 100%); }
+.live-reflect-clip { position: absolute; inset: 0; overflow: hidden; }
+.live-reflect--ripple .live-reflect-clip { filter: url(#live-ripple); }
+.live-reflect:not(.live-reflect--ripple) .live-reflect-clip { filter: blur(2.5px); }
+/* Each layer is a slide-sized box (same aspect and crop as .live-slide), flipped, so its top band is the mirrored bottom of the photo. Overscan hides displacement edges. */
+.live-reflect-layer { position: absolute; top: -6px; left: -14px; right: -14px; aspect-ratio: 4 / 3; transform: scaleY(-1); transform-origin: 50% 50%; opacity: 0.62; animation: live-reflect-in 700ms ease both; }
+.live-carousel--story .live-reflect-layer { aspect-ratio: 4 / 5; }
+@media (min-width: 700px) { .live-reflect-layer, .live-carousel--story .live-reflect-layer { aspect-ratio: auto; height: min(44rem, 62.5vw); } }
+.live-reflect-layer img { object-fit: cover; object-position: 50% 35%; }
+@keyframes live-reflect-in { from { opacity: 0; } to { opacity: 0.62; } }
+/* Fade to cream + slow drifting sheen (composited transform only, outside the filtered element). */
+.live-reflect::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, color-mix(in srgb, var(--live-cream) 25%, transparent) 0%, color-mix(in srgb, var(--live-cream) 70%, transparent) 55%, var(--live-cream) 100%); }
+.live-reflect-sheen { position: absolute; left: 0; right: 0; top: -40%; height: 180%; z-index: 1; background: repeating-linear-gradient(to bottom, rgba(255,255,255,0) 0, rgba(255,255,255,0.07) 6px, rgba(255,255,255,0) 14px); animation: live-sheen 14s linear infinite; will-change: transform; }
+@keyframes live-sheen { from { transform: translateY(0); } to { transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { .live-reflect-sheen { animation: none; } .live-reflect-layer { animation: none; } }
+/* 1796400800 */
