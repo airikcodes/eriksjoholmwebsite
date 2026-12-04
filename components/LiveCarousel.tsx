@@ -12,7 +12,7 @@ import { HOME_CAROUSEL_LOOK, HOME_CAROUSEL_TRANSITION, HOME_CAROUSEL_ANALOG } fr
 export type LiveCarouselCopy = { label: string; prev: string; next: string; dot: string };
 /* Optional story mode (home "in-carousel" placement): the About sentences ride on the photos, like one Instagram post.
    lines = one sentence per slide (homeIntro.story, 8 lines); links = labels of the small links; href = locale-aware /about. */
-export type LiveCarouselIntro = { lines: string[]; links: { show: string; song: string; sync: string; about: string }; href: string; slide: string };
+export type LiveCarouselIntro = { lines: string[]; links: { show: string; song: string; sync: string; about: string; concerts: string }; href: string; hrefConcerts: string; slide: string };
 
 const PHOTOS = [
   { src: "/images/live/01-amsterdam-storytelling.jpg", alt: "Erik performing live on stage" },
@@ -29,20 +29,20 @@ const PHOTOS = [
    Reorder freely: move an entry and its line together.
    place = small proper-noun caption from the alt texts (not translated).
    link  = optional small link under the sentence: show / song scroll to the request form and pick that tab, sync opens the sync site, about opens /about. */
-type LinkKind = "show" | "song" | "sync" | "about";
+type LinkKind = "show" | "song" | "sync" | "about" | "concerts";
 type Slide = { src: string; alt: string; place?: string; link?: LinkKind; pos?: string };   // pos = CSS object-position (keeps faces in the 4:5 phone crop)
 const byFile = (f: string) => PHOTOS.find((p) => p.src.includes(f))!;
 const STORY: Slide[] = [
-  { ...byFile("02-amsterdam-spotlight") },                                                  // from Finland, living in Lucerne
-  { ...byFile("06-oerol") },                                                 // songs that don't rush
-  { ...byFile("01-amsterdam-storytelling"), place: "Amsterdam Storytelling Festival" },      // storytelling shows
+  { ...byFile("02-amsterdam-spotlight"), link: "about" },                                                  // from Finland, living in Lucerne
+  { ...byFile("06-oerol"), link: "about" },                                                 // songs that don't rush
+  { ...byFile("01-amsterdam-storytelling"), place: "Amsterdam Storytelling Festival", link: "concerts" },      // storytelling shows
   { ...byFile("03-arbogast-festival"), pos: "92% 35%" },                         // performed across Europe
   { ...byFile("05-mezrab-stage"), link: "show" },                                            // a show in your room
   { ...byFile("07-tackork-lakeside"), pos: "92% 35%", link: "song" },                                        // custom song
   { ...byFile("04-mezrab-band"), pos: "30% 35%", link: "sync" },                                             // sync licensing
   { ...byFile("08-wasa-teater-band"), link: "about" },                 // tell me what you have in mind
 ];
-const HREF: Record<LinkKind, string> = { show: "#live-performance", song: "#custom-song", sync: "https://sync.eriksjoholm.com", about: "" };
+const HREF: Record<LinkKind, string> = { show: "#live-performance", song: "#custom-song", sync: "https://sync.eriksjoholm.com", about: "", concerts: "" };
 
 /* #live-performance / #custom-song: BookingForm listens to hashchange (picks the tab, scrolls to the form). Re-clicking the same hash re-fires it. */
 function jump(e: React.MouseEvent, hash: string) {
@@ -141,7 +141,8 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
                   {text && <p className="live-cap-text">{text}</p>}
                   {p.place && <p className="live-cap-place">{p.place}</p>}
                   {p.link === "about" && <Link href={intro.href} className="live-more">{intro.links.about}</Link>}
-                  {p.link && p.link !== "about" && (
+                  {p.link === "concerts" && <Link href={intro.hrefConcerts} className="live-more">{intro.links.concerts}</Link>}
+                  {p.link && p.link !== "about" && p.link !== "concerts" && (
                     <a href={HREF[p.link]} className="live-more" onClick={p.link === "sync" ? undefined : (e) => jump(e, HREF[p.link!])}>{intro.links[p.link]}</a>
                   )}
                 </div>
