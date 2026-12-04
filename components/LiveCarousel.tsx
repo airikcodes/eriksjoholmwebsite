@@ -34,8 +34,8 @@ type Slide = { src: string; alt: string; place?: string; link?: LinkKind; pos?: 
 const byFile = (f: string) => PHOTOS.find((p) => p.src.includes(f))!;
 const STORY: Slide[] = [
   { src: "/images/live/00-cover.jpg", alt: "Erik performing live on stage", pos: "44% 50%", cover: true },   // cover: "Read my story" + arrow; own photo (TASF 2021 opening night, tile 14)
-  { ...byFile("02-amsterdam-spotlight") },                                                  // from Finland, living in Lucerne
-  { ...byFile("06-oerol"), link: "storyFull" },                                                 // songs that don't rush
+  { ...byFile("02-amsterdam-spotlight"), link: "storyFull" },                                                  // from Finland, living in Lucerne
+  { ...byFile("06-oerol") },                                                 // songs that don't rush
   { ...byFile("01-amsterdam-storytelling"), place: "Amsterdam Storytelling Festival", link: "concerts" },      // storytelling shows
   { ...byFile("03-arbogast-festival"), pos: "92% 35%" },                         // performed across Europe
   { ...byFile("05-mezrab-stage"), link: "show" },                                            // a show in your room
