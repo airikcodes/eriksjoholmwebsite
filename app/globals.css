@@ -2784,3 +2784,7 @@ html[data-bottom="blur"] .water, html[data-bottom="blur"] .bg-mirror, html[data-
 .hamburger, .hamburger:hover, .hamburger[data-past="true"], .hamburger[data-inner="true"], .hamburger[data-inner="true"]:hover, .hamburger[data-open="true"] { background: none !important; border: 0 !important; box-shadow: none !important; }
 .hamburger:focus, .hamburger:focus-visible, html[data-home] .hamburger:focus-visible { outline: none !important; }
 .hamburger:focus-visible .hb-line { height: 2.5px; }   /* keyboard focus without a circle: the lines simply get a little heavier */
+
+/* Paraglider hovers centred above the mailing list (GliderReveal / GliderVideo): no horizontal travel */
+.gl-reveal { display: flex; justify-content: center; }
+.gl-fly { display: block; }

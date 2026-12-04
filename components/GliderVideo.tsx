@@ -9,6 +9,7 @@ const SIZE = "min(70vw, 290px)";   // square frame; the canopy fills ~90% of it,
 const NEAR_PX = 250;
 
 export default function GliderVideo() {
+  const [ratio, setRatio] = useState("1 / 1");   // the file's natural aspect (read once loaded), so a different loop can be dropped in without code changes
   const [still, setStill] = useState(true);   // static poster until we know the video is safe (no flash of a black/opaque frame)
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
@@ -27,9 +28,9 @@ export default function GliderVideo() {
     document.addEventListener("visibilitychange", vis);
     return () => { io.disconnect(); document.removeEventListener("visibilitychange", vis); };
   }, [still]);
-  const style = { width: SIZE, height: "auto", aspectRatio: "1 / 1", display: "block", background: "transparent" } as const;
+  const style = { width: SIZE, height: "auto", aspectRatio: ratio, display: "block", margin: "0 auto", background: "transparent" } as const;
   return still
     // eslint-disable-next-line @next/next/no-img-element
-    ? <img src={POSTER} alt="Erik paragliding" width={480} height={480} style={style} loading="lazy" decoding="async" />
-    : <video ref={ref} src={SRC} poster={POSTER} muted loop playsInline preload="auto" aria-label="Erik paragliding" style={style} />;
+    ? <img src={POSTER} alt="Erik paragliding" width={480} height={480} style={style} loading="lazy" decoding="async" onLoad={(e) => { const i = e.currentTarget; if (i.naturalWidth) setRatio(`${i.naturalWidth} / ${i.naturalHeight}`); }} />
+    : <video ref={ref} src={SRC} poster={POSTER} muted loop playsInline preload="auto" onLoadedMetadata={(e) => { const v = e.currentTarget; if (v.videoWidth) setRatio(`${v.videoWidth} / ${v.videoHeight}`); }} aria-label="Erik paragliding" style={style} />;
 }

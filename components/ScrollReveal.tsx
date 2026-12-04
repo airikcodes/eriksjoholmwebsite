@@ -19,11 +19,12 @@ export const TAU_S = 0.28;            // damping time constant of the shown valu
 export const STAGGER = 0.03;          // progress lag per sibling in the same row (about 7 px of scroll each), the same in both directions
 export const STAGGER_CAP = 5;         // at most this many steps
 
-/* Not here on purpose: hero (own intro), the story carousel, the water band under it, the paragliders (GliderReveal), nav, sound button, the ridge, the footer. */
+/* Not here on purpose: hero (own intro), the story carousel, the water band under it, nav, sound button, the ridge, the footer. */
 const TARGETS = [
   "#listen .concierge-heading", "#listen .concierge-sub", "#listen .ss-tabs", "#listen .concierge-form", "#listen .conc-quick", "#listen .bkc-big",
   "#listen .acc-grid > *", "#listen .acc-open-row",
   "#listen .bk-shows > *", "#listen .conc-window",
+  ".contact-photo--duo .gl-reveal",   // the hovering paraglider above the mailing list
   ".mail-inner > div > *",
 ].join(",");
 
