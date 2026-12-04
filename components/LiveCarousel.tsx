@@ -33,13 +33,13 @@ type Slide = { src: string; alt: string; place?: string; link?: LinkKind };
 const byFile = (f: string) => PHOTOS.find((p) => p.src.includes(f))!;
 const STORY: Slide[] = [
   { ...byFile("02-amsterdam-spotlight") },                                                  // from Finland, living in Lucerne
-  { ...byFile("06-oerol"), place: "Oerol" },                                                 // songs that don't rush
+  { ...byFile("06-oerol") },                                                 // songs that don't rush
   { ...byFile("01-amsterdam-storytelling"), place: "Amsterdam Storytelling Festival" },      // storytelling shows
-  { ...byFile("03-arbogast-festival"), place: "Arbogast Festival" },                         // performed across Europe
+  { ...byFile("03-arbogast-festival") },                         // performed across Europe
   { ...byFile("05-mezrab-stage"), link: "show" },                                            // a show in your room
   { ...byFile("07-tackork-lakeside"), link: "song" },                                        // custom song
   { ...byFile("04-mezrab-band"), link: "sync" },                                             // sync licensing
-  { ...byFile("08-wasa-teater-band"), place: "Wasa Teater", link: "about" },                 // tell me what you have in mind
+  { ...byFile("08-wasa-teater-band"), link: "about" },                 // tell me what you have in mind
 ];
 const HREF: Record<LinkKind, string> = { show: "#live-performance", song: "#custom-song", sync: "https://sync.eriksjoholm.com", about: "" };
 

@@ -474,14 +474,14 @@
     "readMore": "Lue lisää",
     "slide": "Dia {n} / {total}",
     "story": [
-      "Olen laulaja-lauluntekijä Suomesta, nykyään Luzernissa Sveitsissä.",
-      "Kirjoitan lauluja, joilla ei ole kiire: musiikkia todellisista hetkistä, hiljaa eletyistä ja syvästi koetuista.",
-      "Kirjoitan ja kerron tarinaesityksiä, joissa laulut ja puhutut tarinat kudotaan yhteen.",
-      "Olen esittänyt niitä festivaaleilla ja teattereissa eri puolilla Eurooppaa.",
-      "Haluatko esityksen omaan tilaasi tai lavallesi? Ota yhteyttä.",
-      "Onko sinulla laulun ideaa tai lahja jollekulle? Kirjoitan tilauslauluja.",
-      "Katalogini on avoinna synkronointilisensoinnille. Haluatko kappaleen elokuvaasi? Ota yhteyttä.",
-      "Kerro, mitä sinulla on mielessä."
+      "Hei, olen Erik. Olen kotoisin Suomesta ja asun nykyään Luzernissa.",
+      "Mitä siis teen? Kirjoitan lauluja, joilla ei ole kiire, tehtyinä todellisista hetkistä.",
+      "Joskus laulu ei kuitenkaan riitä, joten kerron myös sen taustalla olevan tarinan.",
+      "Yhdistä laulut ja tarinat, ja syntyy esitys. Olen vienyt omani festivaaleille ja teattereihin eri puolilla Eurooppaa.",
+      "Onko olemassa tilaa, johon sinun tarinasi kuuluu? Viedään esitys sinne.",
+      "Vai onko sinulla oma tarina, laulu, jonka haluaisit antaa jollekulle? Kirjoitan sen sinulle.",
+      "Osa lauluistani odottaa jo, jos elokuvasi etsii sellaista.",
+      "Mikä se sitten onkin, kerro, mitä sinulla on mielessä."
     ],
     "links": {
       "show": "Pyydä esitys",
