@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import NextPage from '@/components/NextPage';
 import BackNav from '@/components/BackNav';
 import NoteCard from '@/components/NoteCard';
 import KeepInTouch from '@/components/KeepInTouch';
@@ -123,6 +124,8 @@ export default async function NotesIndex({
           }}>
             <KeepInTouch variant="notes" locale={locale} />
           </div>
+
+          <NextPage current="notes" locale={locale} nav={t.nav} />
 
         </div>
       </div>

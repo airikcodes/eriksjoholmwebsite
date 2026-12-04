@@ -2768,3 +2768,27 @@ html[data-bottom="blur"] .water, html[data-bottom="blur"] .bg-mirror, html[data-
 .gl-fly { display: block; }
 .hamburger[data-ink="light"] .hb-line { box-shadow: 0 0 2px rgba(0,0,0,0.55), 0 0 6px rgba(0,0,0,0.35); }   /* thin dark halo: light lines stay readable over mid-tone photo areas */
 .hamburger[data-ink="light"][data-open="false"] .hb-line, .hamburger[data-ink="dark"] .hb-line { transition: transform 260ms ease, opacity 200ms ease, background-color 200ms ease; }
+
+/* Inner-page hero titles all start at the same left edge (the Stories one: 1100px column), whatever width the page's own column is */
+html[data-theme="light"] .hero-title, html[data-theme="light"] .hero-sub { left: max(1.5rem, calc((100vw - 1100px) / 2 + 1.5rem)); }
+/* About: the big name mark + subtitle sit centred above the bottom-left page title, white on the photo */
+html[data-theme="light"] .about-mark {
+  position: absolute; left: 0; right: 0; top: calc(var(--banner-h) - var(--water-h) - 15rem); transform: translateY(-100%);
+  text-align: center; color: #fff; text-shadow: 0 2px 28px rgba(0,0,0,0.35); margin: 0; pointer-events: none;
+}
+html[data-theme="light"] .about-mark p { color: rgba(255,255,255,0.94) !important; font-size: clamp(0.75rem, 1.2vw, 0.9rem) !important; }
+
+
+/* "Next" block at the bottom of inner pages (components/NextPage.tsx) */
+.next-page-wrap { padding: 0 0 calc(var(--water-h, 8rem) + 6rem); margin-top: -4rem; }   /* clear of the fixed bottom band at the end of the page */
+.next-page { display: block; text-decoration: none; color: var(--color-ink-primary); padding-top: 3rem; }
+.next-page-label { display: block; font-family: var(--font-inter); font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--color-ink-meta); margin-bottom: 1rem; }
+.next-page-row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.next-page-name { font-weight: 300; font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1; letter-spacing: 0.01em; transition: transform 0.5s cubic-bezier(0.22,0.61,0.36,1), color 0.3s ease; }
+.next-page-arrow { flex: none; color: var(--color-ink-meta); transition: transform 0.5s cubic-bezier(0.22,0.61,0.36,1), color 0.3s ease; }
+.next-page-line { display: block; height: 1px; margin-top: 1.5rem; background: rgba(var(--fg-rgb),0.18); transform-origin: left center; transition: background 0.3s ease, transform 0.6s cubic-bezier(0.22,0.61,0.36,1); }
+.next-page:hover .next-page-name, .next-page:focus-visible .next-page-name { transform: translateX(6px); color: var(--accent-ink); }
+.next-page:hover .next-page-arrow, .next-page:focus-visible .next-page-arrow { transform: translateX(10px); color: var(--accent-ink); }
+.next-page:hover .next-page-line, .next-page:focus-visible .next-page-line { background: #C8922A; }
+.next-page:focus-visible { outline: 2px solid rgba(200,146,42,0.6); outline-offset: 8px; }
+@media (prefers-reduced-motion: reduce) { .next-page-name, .next-page-arrow, .next-page-line { transition: none; } .next-page:hover .next-page-name, .next-page:hover .next-page-arrow { transform: none; } }

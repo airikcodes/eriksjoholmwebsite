@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
+import NextPage from '@/components/NextPage';
 import BackNav from '@/components/BackNav';
 import KeepInTouch from '@/components/KeepInTouch';
 import CustomSongPlayer from '@/components/CustomSongPlayer';
@@ -279,6 +280,7 @@ export default async function SongsPage({
         <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '5rem', paddingBottom: '9rem' }}>
           <KeepInTouch variant="works" locale={locale} />
         </div>
+        <NextPage current="songs" locale={locale} nav={t.nav} />
       </div>
       </div>
     </main>

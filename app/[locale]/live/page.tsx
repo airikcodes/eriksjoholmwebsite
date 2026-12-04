@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import NextPage from '@/components/NextPage';
 import BackNav from '@/components/BackNav';
 import KeepInTouch from '@/components/KeepInTouch';
 import { splitEvents, type LiveEvent } from '@/data/events';
@@ -127,7 +128,7 @@ export default async function LivePage({
                 lineHeight:   0.95,
               }}
             >
-              {l.title}
+              {t.nav.live}
             </h1>
             <p className="hero-sub">{l.subtitle}</p>
             <span className="block" style={{ width: '2rem', height: '1px', background: '#C8922A', marginTop: '2.5rem' }} />
@@ -468,6 +469,8 @@ export default async function LivePage({
               </Link>
             </div>
           </div>
+
+          <NextPage current="live" locale={locale} nav={t.nav} />
 
         </div>
       </div>

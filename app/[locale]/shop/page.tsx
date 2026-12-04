@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import NextPage from '@/components/NextPage';
 import BackNav from '@/components/BackNav';
 import ProductCard from '@/components/ProductCard';
 import { getProducts } from '@/lib/fourthwall';
-import { hasLocale } from '@/lib/dictionaries';
+import { getDictionary, hasLocale } from '@/lib/dictionaries';
 
 export const revalidate = 3600;
 
@@ -27,6 +28,7 @@ export default async function ShopPage({
 }) {
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
+  const t = await getDictionary(locale);
 
   const products = await getProducts();
   const available = products.filter((p) => p.state.type === 'AVAILABLE');
@@ -73,9 +75,9 @@ export default async function ShopPage({
                 marginBottom: '1.5rem',
               }}
             >
-              Carry something of it.
+              {t.nav.shop}
             </h1>
-            <p className="hero-sub">Merch and prints</p>
+            <p className="hero-sub">Carry something of it. Merch and prints.</p>
           </div>
 
           {/* ── Product grid ── */}
@@ -100,6 +102,8 @@ export default async function ShopPage({
               </div>
             )}
           </div>
+
+          <NextPage current="shop" locale={locale} nav={t.nav} />
 
         </div>
       </div>

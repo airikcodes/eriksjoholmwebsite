@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import NextPage from '@/components/NextPage';
 import BackNav from "@/components/BackNav";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
 
@@ -81,9 +82,9 @@ export default async function Contact({
                 lineHeight: 0.95,
               }}
             >
-              {c.title}
+              {t.nav.contact}
             </h1>
-            <p className="hero-sub">{c.subtitle}</p>
+            <p className="hero-sub">{c.title} {c.subtitle}</p>
             <span className="block" style={{ width: "2rem", height: "1px", background: "#C8922A", marginTop: "2.5rem" }} />
           </div>
 
@@ -298,6 +299,8 @@ export default async function Contact({
               ))}
             </div>
           </div>
+
+          <NextPage current="contact" locale={locale} nav={t.nav} />
 
         </div>
       </div>

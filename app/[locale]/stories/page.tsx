@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import NextPage from '@/components/NextPage';
 import BackNav from '@/components/BackNav';
 import KeepInTouch from '@/components/KeepInTouch';
 import ShowWindow from '@/components/ShowWindow';
@@ -86,6 +87,7 @@ export default async function StoriesPage({ params }: { params: Promise<{ locale
           <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '5rem', paddingBottom: '9rem' }}>
             <KeepInTouch variant="works" locale={locale} />
           </div>
+          <NextPage current="stories" locale={locale} nav={t.nav} />
         </div>
       </div>
     </main>
