@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import RevealSection from "@/components/RevealSection";
-import BookingForm, { type BookCopy } from "@/components/BookingForm";
+import { type BookCopy } from "@/components/BookingForm";
+import BookingConversation from "@/components/BookingConversation";   // concierge-style request section (Erik, 2026-12-04); the old boxed card is components/BookingForm.tsx (swap back to revert)
 import IceVideo from "@/components/IceVideo"; // kept for the revert below
 import LiveCarousel, { type LiveCarouselIntro } from "@/components/LiveCarousel";
 
@@ -29,7 +30,7 @@ export default function ToldAndSung({ listen, book, intro, introPlacement = "top
         {introPlacement === "below-carousel" && intro}
         <div className="ts-inner ts-book-inner">
           <RevealSection>
-            <BookingForm c={book} heading={book.showsHeading} />
+            <BookingConversation c={book} heading={book.showsHeading} />
           </RevealSection>
         </div>
       </section>

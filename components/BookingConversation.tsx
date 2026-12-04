@@ -1,0 +1,162 @@
+"use client";
+import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import type { BookCopy } from "@/components/BookingForm";
+
+/* PREVIEW (not on staging): the request section in the concierge style: big serif heading, one light line, the same pill toggle,
+   ONE large rounded field with a send arrow, chips under it; name / email / details slide in as a second step.
+   Same mailto behaviour and #live-performance / #custom-song hash behaviour as BookingForm. English-only new strings: see translation_todo.md. */
+type Tab = "live" | "song";
+const TO = "erik@eriksjoholm.com";
+const PIECES = ["GLENN", "The Donkey's Jaw", "Freedombird", "Fox Fire", "Myths Unplugged", "The Whistler of Dreams", "Only You", "A Touch of Luck"];
+const PICK_EVENT = "book:pick";
+const NEW = {
+  sub: "Tell me what you have in mind.",
+  phLive: "Tell me about the occasion…",
+  phSong: "Tell me about the song idea…",
+  step2: "Just a few details, so I can reply properly.",
+  next: "Continue",
+};
+
+export default function BookingConversation({ c, heading }: { c: BookCopy; heading: string }) {
+  const r = c.req;
+  const [tab, setTab] = useState<Tab>("live");
+  const [open, setOpen] = useState(false);
+  const [err, setErr] = useState(false);
+  const [piece, setPiece] = useState(c.unsure);
+  const [evt, setEvt] = useState("");
+  const [occ, setOcc] = useState("");
+  const uid = useId();
+  const btns = useRef<Record<Tab, HTMLButtonElement | null>>({ live: null, song: null });
+  const bigRef = useRef<HTMLTextAreaElement | null>(null);
+  const bigSong = useRef<HTMLTextAreaElement | null>(null);
+  const live = tab === "live";
+  const choose = (t: Tab, focus = false) => { setTab(t); setErr(false); if (focus) requestAnimationFrame(() => btns.current[t]?.focus()); };
+
+  useEffect(() => {
+    const on = (e: Event) => { const v = (e as CustomEvent<string>).detail; if (PIECES.includes(v)) { setPiece(v); setTab("live"); setOpen(true); } };
+    window.addEventListener(PICK_EVENT, on);
+    return () => window.removeEventListener(PICK_EVENT, on);
+  }, []);
+
+  useEffect(() => {
+    const show = (t: Tab, focus: boolean) => {
+      setTab(t);
+      requestAnimationFrame(() => {
+        const el = document.getElementById("shows-heading");   // scroll to the heading so heading + toggle + field are all in view
+        if (el) {
+          const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          const lenis = (window as unknown as { __lenis?: { scrollTo: (t: HTMLElement, o?: object) => void } }).__lenis;
+          if (lenis && !calm) lenis.scrollTo(el, { duration: 1.0, offset: -40 }); else el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+        }
+        if (focus) requestAnimationFrame(() => (t === "song" ? bigSong.current : bigRef.current)?.focus({ preventScroll: true }));
+      });
+    };
+    const fromHash = (focus: boolean) => {
+      const h = window.location.hash;
+      if (h !== "#custom-song" && h !== "#live-performance") return;
+      show(h === "#custom-song" ? "song" : "live", focus);
+    };
+    const onHash = () => fromHash(true);
+    fromHash(false);
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  function onKey(e: KeyboardEvent<HTMLDivElement>) {
+    let n: Tab | null = null;
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "ArrowDown") n = tab === "live" ? "song" : "live";
+    else if (e.key === "Home") n = "live"; else if (e.key === "End") n = "song";
+    if (n) { e.preventDefault(); choose(n, true); }
+  }
+
+  const reveal = (focusName = false) => {
+    setOpen(true);
+    if (focusName) setTimeout(() => (document.getElementById(live ? "bk-name" : "bk-s-name") as HTMLElement | null)?.focus({ preventScroll: false }), 380);
+  };
+
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!open) { reveal(true); return; }
+    const f = new FormData(e.currentTarget);
+    const get = (k: string) => String(f.get(k) ?? "").trim();
+    let subject: string; let body: string;
+    if (live) {
+      if (!get("name") || !get("email")) { setErr(true); return; }
+      subject = `${c.subject}: ${get("name")}`;
+      body = [`${r.typeHead}: ${r.tabLive}`, "", `${c.name}: ${get("name")}`, `${c.org}: ${get("org")}`, `${c.email}: ${get("email")}`, evt ? `${c.eventLabel} ${evt}` : "", `${c.piece} ${get("piece")}`, `${c.when} ${get("when")}`, "", `${c.about}`, get("about")].join("\n");
+    } else {
+      if (!get("s_name") || !get("s_email")) { setErr(true); return; }
+      subject = `${r.songSubject}: ${get("s_name")}`;
+      body = [`${r.typeHead}: ${r.tabSong}`, "", `${c.name}: ${get("s_name")}`, `${c.email}: ${get("s_email")}`, `${r.occasion} ${occ}`, `${r.forWhom} ${get("forWhom")}`, `${r.lang} ${get("lang")}`, `${r.needBy} ${get("needBy")}`, "", `${r.story}`, get("story"), "", `${r.extra}`, get("extra")].join("\n");
+    }
+    setErr(false);
+    window.location.href = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  const chips = live ? c.chips : r.occasions;
+  const cur = live ? evt : occ;
+  const setCur = (v: string) => { if (live) setEvt(cur === v ? "" : v); else setOcc(cur === v ? "" : v); if (cur !== v) reveal(false); };
+
+  return (
+    <div className="w-full max-w-lg mx-auto bkc" style={{ paddingTop: "clamp(1rem, 3vh, 2rem)", paddingBottom: "2rem" }}>
+      <h2 id="shows-heading" className="concierge-heading has-sub home-title font-[family-name:var(--font-cormorant)] font-light text-center" style={{ fontSize: "clamp(1.65rem, 3.8vw, 2rem)", lineHeight: 1.65, letterSpacing: "0.02em", marginBottom: "2rem" }}>{heading}</h2>
+      <p className="bk-sub concierge-sub">{NEW.sub}</p>
+      <div className="ss-tabs" role="tablist" aria-label={r.tabsLabel} onKeyDown={onKey}>
+        {(["live", "song"] as Tab[]).map((t) => (
+          <button key={t} ref={(el) => { btns.current[t] = el; }} type="button" role="tab" id={`${uid}-${t}`} aria-selected={tab === t} tabIndex={tab === t ? 0 : -1} className="ss-tab" onClick={() => choose(t)}>{t === "live" ? r.tabLive : r.tabSong}</button>
+        ))}
+      </div>
+      <form id="bk-form" className="relative concierge-form bkc-form" onSubmit={onSubmit} noValidate>
+        <div className="bkc-big">
+          <textarea ref={bigRef} name="about" hidden={!live} className="concierge-input bkc-ta" rows={3} placeholder={NEW.phLive} aria-label={c.about} onInput={(e) => { if (e.currentTarget.value && !open) setOpen(true); }} />
+          <textarea ref={bigSong} name="story" hidden={live} className="concierge-input bkc-ta" rows={3} placeholder={NEW.phSong} aria-label={r.story} onInput={(e) => { if (e.currentTarget.value && !open) setOpen(true); }} />
+          {!open && (
+            <button type="button" aria-label={NEW.next} className="concierge-btn absolute right-4 bottom-4" onClick={() => reveal(true)}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg>
+            </button>
+          )}
+        </div>
+        <div className="conc-quick" role="group" aria-label={live ? c.eventLabel : r.occasion}>
+          {chips.map((x) => <button key={x} type="button" className="conc-quick-btn" aria-pressed={cur === x} onClick={() => setCur(x)}>{x}</button>)}
+        </div>
+        <div className="bkc-more" data-open={open} aria-hidden={!open}>
+          <div className="bkc-more-in bk-form bkc-details" inert={!open}>
+            <p className="bk-sub bkc-step">{NEW.step2}</p>
+            <div className="bk-grid bkc-grid" hidden={!live}>
+              <div className="bk-f"><label htmlFor="bk-name">{c.name}</label><input id="bk-name" name="name" autoComplete="name" placeholder={c.namePh} required /></div>
+              <div className="bk-f"><label htmlFor="bk-email">{c.email}</label><input id="bk-email" name="email" type="email" autoComplete="email" placeholder={c.emailPh} required /></div>
+              <div className="bk-f"><label htmlFor="bk-org">{c.org}</label><input id="bk-org" name="org" autoComplete="organization" placeholder={c.orgPh} /></div>
+              <div className="bk-f"><label htmlFor="bk-when">{c.when}</label><input id="bk-when" name="when" placeholder={c.whenPh} /></div>
+              <div className="bk-f bk-f--full"><label htmlFor="bk-piece">{c.piece}</label>
+                <select id="bk-piece" name="piece" value={piece} onChange={(e) => setPiece(e.target.value)}><option>{c.unsure}</option>{PIECES.map((p) => <option key={p}>{p}</option>)}</select></div>
+            </div>
+            <div className="bk-grid bkc-grid" hidden={live}>
+              <div className="bk-f"><label htmlFor="bk-s-name">{c.name}</label><input id="bk-s-name" name="s_name" autoComplete="name" placeholder={c.namePh} required /></div>
+              <div className="bk-f"><label htmlFor="bk-s-email">{c.email}</label><input id="bk-s-email" name="s_email" type="email" autoComplete="email" placeholder={c.emailPh} required /></div>
+              <div className="bk-f"><label htmlFor="bk-for">{r.forWhom}</label><input id="bk-for" name="forWhom" placeholder={r.forWhomPh} /></div>
+              <div className="bk-f"><label htmlFor="bk-need">{r.needBy}</label><input id="bk-need" name="needBy" placeholder={r.needByPh} /></div>
+              <div className="bk-f"><label htmlFor="bk-lang">{r.lang}</label>
+                <select id="bk-lang" name="lang" defaultValue=""><option value="">{r.langPh}</option>{[...r.langs, r.langOther].map((x) => <option key={x}>{x}</option>)}</select></div>
+              <div className="bk-f"><label htmlFor="bk-extra">{r.extra}</label><input id="bk-extra" name="extra" placeholder={r.extraPh} /></div>
+            </div>
+            {err && <p className="bk-err" role="alert">{c.error}</p>}
+            <button type="submit" className="ts-btn ts-btn--solid">{c.submit}</button>
+            <p className="bk-hint">{c.hint}</p>
+          </div>
+        </div>
+      </form>
+      <style>{`
+        .bkc-big{position:relative}
+        .bkc-ta{display:block;width:100%;min-height:8.5rem;resize:none;padding:1.15rem 3.4rem 1.15rem 1.35rem;font-size:1rem;line-height:1.55;letter-spacing:.02em;font-family:var(--font-inter);border-radius:1.4rem}
+        .bkc-ta[hidden]{display:none}
+        .bkc-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows 520ms ease,opacity 420ms ease 80ms;max-width:50rem;margin:0 auto}
+        .bkc-more[data-open=true]{grid-template-rows:1fr;opacity:1}
+        .bkc-more-in{overflow:hidden;min-height:0;padding-top:0}.bkc-details{background:none !important;border:0 !important;border-radius:0 !important;padding-left:0 !important;padding-right:0 !important;padding-bottom:0 !important}
+        .bkc-more[data-open=true] .bkc-more-in{padding-top:1.75rem}
+        .bkc-step{margin:0 0 1.25rem !important;font-size:clamp(1rem,2vw,1.2rem) !important}
+        .bkc-grid[hidden]{display:none}
+        @media (prefers-reduced-motion:reduce){.bkc-more{transition:none}}
+      `}</style>
+    </div>
+  );
+}
