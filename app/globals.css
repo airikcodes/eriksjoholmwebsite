@@ -2484,7 +2484,7 @@ html[data-home] .contact-photo ~ .mail-section .mail-inner { padding-top: 0 !imp
 /* 1796406115 */
 
 /* Window look (story-bars): the carousel is an inset, centred window on the normal page background (no frame, wall or glow). Natural 3:2 photo on desktop, 4:5 on phones. Crisp edges. */
-.live-carousel--bars:not(.live-carousel--projected) { width: 100%; margin: clamp(1.5rem, 4vw, 3rem) 0 clamp(2.5rem, 4.5vw, 4rem); border-radius: 0; background: transparent; }   /* same edges as the request card below (.ts-book-inner: --col-w, --content-pad) */
+.live-carousel--bars:not(.live-carousel--projected) { width: 100%; margin: clamp(1.5rem, 4vw, 3rem) 0 0; border-radius: 0; background: transparent; }   /* same edges as the request card below (.ts-book-inner: --col-w, --content-pad) */
 
 @media (min-width: 700px) { .live-carousel--bars:not(.live-carousel--projected) .live-slide { aspect-ratio: 3 / 2; height: auto; max-height: 82svh; } }
 .live-carousel--bars:not(.live-carousel--projected) .live-fade { display: none; }
@@ -2567,7 +2567,7 @@ html .live-carousel--bars:not(.live-carousel--projected) .live-cap .live-cover--
 /* 1796416370053746000 */
 
 /* Request section starts below the fold while the carousel is in view (Erik, 2026-12-04): extra top padding instead of a bigger carousel */
-@media (min-width: 700px) { html[data-home] .ts-book--band .ts-book-inner { padding-top: clamp(4rem, 9svh, 7rem) !important; } }
+@media (min-width: 700px) { html[data-home] .ts-book--band .ts-book-inner { padding-top: clamp(3rem, 5vw, 5rem) !important; } }
 
 /* Waterline over the dark carousel (Erik, 2026-12-04): base is rgb(22,22,22) there (set by WaterReflection), eased in/out; the mirror carries no ghost arrows or bars */
 html[data-home] .water { background: var(--water-grad, var(--water-bg, #0A0806)) !important; }
@@ -2589,3 +2589,7 @@ html[data-home] .water-mirror { opacity: 0.6; }
 html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-slide--cap:not(.live-slide--textcover)::before { content: ""; display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 62%; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.5) 35%, rgba(0,0,0,0) 100%); }
 html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-slide:not(.live-slide--textcover) .live-cap { z-index: 2; text-shadow: 0 1px 10px rgba(0,0,0,0.45); }
 /* 1796417190 */
+/* 1796417257 */
+/* carousel and request form sit together: the form column adds no top padding of its own (the section supplies the 3-5rem) */
+html[data-home] .ts-book-inner .bkc { padding-top: 0 !important; }
+/* 1796417280 */
