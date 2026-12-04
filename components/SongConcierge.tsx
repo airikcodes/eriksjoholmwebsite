@@ -447,7 +447,7 @@ interface TimeSlots {
 }
 
 export interface SongConciergeProps {
-  mode?:           "songs" | "stories";
+  mode?:           "songs" | "stories" | "concerts";
   tabs?:           ReactNode;   // segmented toggle, rendered under the heading
   storyPrompt?:    string;      // greeting typed in the field in stories mode
   storyChips?:     { id: string; label: string }[];
@@ -701,7 +701,7 @@ export default function SongConcierge({
       {tabs}
 
       {/* Input */}
-      <form onSubmit={handleSubmit} className="relative concierge-form">
+      <form onSubmit={handleSubmit} className="relative concierge-form" hidden={mode === "concerts"}>
         <input
           ref={inputRef}
           type="text"
@@ -732,7 +732,7 @@ export default function SongConcierge({
           </svg>
         </button>
       </form>
-      <div className="conc-quick" role="group" aria-label={labels.slice(0, 3).join(" / ")}>
+      <div className="conc-quick" hidden={mode === "concerts"} role="group" aria-label={labels.slice(0, 3).join(" / ")}>
         {chips.map((c) => (
           <button key={c.id} type="button" className="conc-quick-btn" aria-pressed={(mode === "stories" ? activeStoryChip : activeChip) === c.id} onClick={() => (mode === "stories" ? onStoryChip?.(c.id) : handleChip(c.id))}>{c.label}</button>
         ))}

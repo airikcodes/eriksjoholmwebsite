@@ -11,11 +11,11 @@ import { SHOW_PAGE_SLUGS } from '@/data/shows';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
 
 export const metadata: Metadata = {
-  title: 'Stories — Erik Sjøholm',
+  title: 'Storytelling — Erik Sjøholm',
   description: 'Storytelling concerts and shows by Erik Sjøholm.',
   alternates: { canonical: 'https://eriksjoholm.com/stories' },
   openGraph: {
-    title: 'Stories — Erik Sjøholm',
+    title: 'Storytelling — Erik Sjøholm',
     description: 'Storytelling concerts and shows by Erik Sjøholm.',
     url: 'https://eriksjoholm.com/stories',
     images: [{ url: '/images/portrait.jpg', width: 800, height: 800, alt: 'Erik Sjøholm' }],

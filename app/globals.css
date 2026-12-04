@@ -2782,3 +2782,7 @@ html[data-theme="light"] .hero-title, html[data-theme="light"] .hero-sub { left:
 .next-page:focus-visible { outline: 2px solid rgba(200,146,42,0.6); outline-offset: 8px; }
 @media (prefers-reduced-motion: reduce) { .next-page-name, .next-page-line { transition: none; } .next-page:hover .next-page-name { transform: none; } }
 
+
+/* Concerts tab on the landing concierge: a single link to the Concerts page */
+.ss-go { text-align: center; padding: 1.5rem 0; }
+.concierge-form[hidden], .conc-quick[hidden] { display: none !important; }

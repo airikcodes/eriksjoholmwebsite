@@ -1,8 +1,8 @@
 {
   "nav": {
     "about": "About",
-    "songs": "Songs", "stories": "Stories",
-    "live": "Tour",
+    "songs": "Songs", "stories": "Storytelling",
+    "live": "Concerts",
     "notes": "Notes",
     "shop": "Shop",
     "contact": "Contact",
@@ -56,8 +56,8 @@
     "title": "Which path shall we take?",
     "subtitle": "Discover my songs and stories.",
     "tabSongs": "Songs",
-    "tabStories": "Stories",
-    "tabsLabel": "Songs or stories",
+    "tabStories": "Storytelling",
+    "tabsLabel": "Songs, storytelling or concerts",
     "storyPrompt": "Hey, what story are you in the mood for tonight?",
     "storyChips": {"surprise": "Surprise me", "english": "In English", "families": "For families"},
     "storyNoMatch": "No exact match, here are all the stories.",

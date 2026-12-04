@@ -2,9 +2,9 @@ import Link from "next/link";
 import RevealSection from "@/components/RevealSection";
 import { DEFAULT_LOCALE } from "@/lib/locales";
 
-/* "Next" block at the bottom of every inner page: follows the menu order (About, Songs, Stories, Tour, Notes, Shop, Contact) and the last page loops back to About.
+/* "Next" block at the bottom of every inner page: follows the chain Songs, Storytelling, Concerts, then About, Notes, Shop, Contact, and the last page loops back to Songs.
    Whole block is one link; label uses existing nav strings plus the single new word "Next" (English for now, see Claude outputs/translation_todo.md). */
-const ORDER = ["about", "songs", "stories", "live", "notes", "shop", "contact"] as const;
+const ORDER = ["songs", "stories", "live", "about", "notes", "shop", "contact"] as const;
 export type NextKey = (typeof ORDER)[number];
 const NEXT_LABEL = "Next";
 

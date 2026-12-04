@@ -1,18 +1,20 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import Link from "next/link";
 import SongConcierge, { type SongConciergeProps } from "./SongConcierge";
 import AlbumAccordion, { type AccGroup } from "./AlbumAccordion";
 import ShowWindow, { ALL_SHOW_IDS, SHOW_TAGS, matchShows, type ShowTexts } from "./ShowWindow";
 
-/* One section, two modes. The concierge (heading, tabs, typed field, chips) is shared and follows the active tab:
+/* One section, three tabs (Songs, Storytelling, Concerts; Concerts is a link to its page). The concierge (heading, tabs, typed field, chips) is shared and follows the active tab:
    Songs  -> song search + cover wall;  Stories -> client-side match over the shows + the show cards.
    Both panels stay mounted (state such as open/closed is kept); the inactive one is hidden. */
 
-type Tab = "songs" | "stories";
+type Tab = "songs" | "stories" | "concerts";
+const TABS: Tab[] = ["songs", "stories", "concerts"];
 
 export type SongsStoriesLabels = {
-  tabSongs: string; tabStories: string; tabsLabel: string;
+  tabSongs: string; tabStories: string; tabConcerts: string; concertsHref: string; tabsLabel: string;
   storyPrompt: string; storyChips: { surprise: string; english: string; families: string };
   storyNoMatch: string; storyShowAll: string;
 };
@@ -28,8 +30,11 @@ export default function SongsStories({ concierge, acc, shows, labels }: {
   const [noMatch, setNoMatch] = useState(false);
   const [chip, setChip] = useState<string | null>(null);
   const uid = useId();
-  const ids = { tSongs: `${uid}-t-songs`, tStories: `${uid}-t-stories`, pSongs: `${uid}-p-songs`, pStories: `${uid}-p-stories` };
-  const btnRefs = useRef<Record<Tab, HTMLButtonElement | null>>({ songs: null, stories: null });
+  const ids = {
+    t: { songs: `${uid}-t-songs`, stories: `${uid}-t-stories`, concerts: `${uid}-t-concerts` },
+    p: { songs: `${uid}-p-songs`, stories: `${uid}-p-stories`, concerts: `${uid}-p-concerts` },
+  };
+  const btnRefs = useRef<Record<Tab, HTMLButtonElement | null>>({ songs: null, stories: null, concerts: null });
 
   const resetStories = useCallback(() => { setOrder(null); setNoMatch(false); setChip(null); }, []);
   const choose = useCallback((t: Tab, focus = false) => {
@@ -42,7 +47,7 @@ export default function SongsStories({ concierge, acc, shows, labels }: {
   useEffect(() => {
     const apply = () => {
       const h = window.location.hash;
-      const t: Tab | null = h === "#stories" || h === "#shows" ? "stories" : h === "#songs" || h === "#listen" ? "songs" : null;
+      const t: Tab | null = h === "#stories" || h === "#shows" ? "stories" : h === "#concerts" ? "concerts" : h === "#songs" || h === "#listen" ? "songs" : null;
       if (!t) return;
       setTab(t);
       requestAnimationFrame(() => {
@@ -58,32 +63,31 @@ export default function SongsStories({ concierge, acc, shows, labels }: {
   }, []);
 
   function onKey(e: KeyboardEvent<HTMLDivElement>) {
-    const order2: Tab[] = ["songs", "stories"];
-    const i = order2.indexOf(tab);
+    const i = TABS.indexOf(tab);
     let n: Tab | null = null;
-    if (e.key === "ArrowRight" || e.key === "ArrowDown") n = order2[(i + 1) % 2];
-    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = order2[(i + 1) % 2];
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") n = TABS[(i + 1) % TABS.length];
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = TABS[(i + TABS.length - 1) % TABS.length];
     else if (e.key === "Home") n = "songs";
-    else if (e.key === "End") n = "stories";
+    else if (e.key === "End") n = "concerts";
     if (n) { e.preventDefault(); choose(n, true); }
   }
 
   const tabs = (
     <div className="ss-tabs" role="tablist" aria-label={labels.tabsLabel} onKeyDown={onKey}>
-      {(["songs", "stories"] as Tab[]).map((t) => (
+      {TABS.map((t) => (
         <button
           key={t}
           ref={(el) => { btnRefs.current[t] = el; }}
           type="button"
           role="tab"
-          id={t === "songs" ? ids.tSongs : ids.tStories}
+          id={ids.t[t]}
           aria-selected={tab === t}
-          aria-controls={t === "songs" ? ids.pSongs : ids.pStories}
+          aria-controls={ids.p[t]}
           tabIndex={tab === t ? 0 : -1}
           className="ss-tab"
           onClick={() => choose(t)}
         >
-          {t === "songs" ? labels.tabSongs : labels.tabStories}
+          {t === "songs" ? labels.tabSongs : t === "stories" ? labels.tabStories : labels.tabConcerts}
         </button>
       ))}
     </div>
@@ -130,13 +134,16 @@ export default function SongsStories({ concierge, acc, shows, labels }: {
             onStoryChip={onStoryChip}
           />
           <div className="ss-panels">
-            <div role="tabpanel" id={ids.pSongs} aria-labelledby={ids.tSongs} hidden={tab !== "songs"} className="ss-panel">
+            <div role="tabpanel" id={ids.p.songs} aria-labelledby={ids.t.songs} hidden={tab !== "songs"} className="ss-panel">
               <AlbumAccordion label={acc.label} allLabel={acc.allLabel} closeLabel={acc.closeLabel} groups={acc.groups} />
             </div>
-            <div role="tabpanel" id={ids.pStories} aria-labelledby={ids.tStories} hidden={tab !== "stories"} className="ss-panel">
+            <div role="tabpanel" id={ids.p.stories} aria-labelledby={ids.t.stories} hidden={tab !== "stories"} className="ss-panel">
               <div className="bk-shows">
                 <ShowWindow texts={shows.texts} quote={shows.quote} allLabel={shows.allLabel} lessLabel={shows.lessLabel} order={order} status={status} />
               </div>
+            </div>
+            <div role="tabpanel" id={ids.p.concerts} aria-labelledby={ids.t.concerts} hidden={tab !== "concerts"} className="ss-panel">
+              <div className="ss-go"><Link href={labels.concertsHref} className="ss-reset">{labels.tabConcerts}</Link></div>
             </div>
           </div>
         </div>
