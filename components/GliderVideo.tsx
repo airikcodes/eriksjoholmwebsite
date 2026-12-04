@@ -32,5 +32,5 @@ export default function GliderVideo() {
   return still
     // eslint-disable-next-line @next/next/no-img-element
     ? <img src={POSTER} alt="Erik paragliding" width={480} height={480} style={style} loading="lazy" decoding="async" onLoad={(e) => { const i = e.currentTarget; if (i.naturalWidth) setRatio(`${i.naturalWidth} / ${i.naturalHeight}`); }} />
-    : <video ref={ref} src={SRC} poster={POSTER} muted loop playsInline preload="auto" onLoadedMetadata={(e) => { const v = e.currentTarget; if (v.videoWidth) setRatio(`${v.videoWidth} / ${v.videoHeight}`); }} aria-label="Erik paragliding" style={style} />;
+    : <video ref={ref} src={SRC} poster={POSTER} muted loop playsInline preload="metadata" onLoadedMetadata={(e) => { const v = e.currentTarget; if (v.videoWidth) setRatio(`${v.videoWidth} / ${v.videoHeight}`); }} aria-label="Erik paragliding" style={style} />;
 }
