@@ -17,7 +17,7 @@ import { usePathname } from "next/navigation";
    "carousel" = home page only: the reflection is a soft band directly under the story carousel (mirrors its current slide), part of the page layout,
                 and there is no fixed band at the bottom of the viewport. Other pages keep the viewport band.
    "viewport" = the original fixed band at the bottom of the screen everywhere. Switch back by changing this one line. */
-export const WATER_MODE: "carousel" | "viewport" = "carousel";
+export const WATER_MODE: "carousel" | "viewport" = "viewport";
 export const CAROUSEL_WATER_H = 150;   // px: height of the reflection; it fades out before the request heading
 export const CAROUSEL_WATER_GAP = 96;   // px: the carousel margin the band starts in (the heading only moves down by this much)
 /* Live reflection (carousel mode): the bottom rows of the current slide (video frame or photo) are drawn flipped into a small canvas, and a slow
