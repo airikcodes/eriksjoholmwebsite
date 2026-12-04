@@ -54,7 +54,7 @@ function jump(e: React.MouseEvent, hash: string) {
 export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?: LiveCarouselIntro }) {
   const bars = HOME_CAROUSEL_LOOK !== "classic";
   const projected = HOME_CAROUSEL_LOOK === "projected";
-  const [dis, setDis] = useState(0);   // projected look: counts programmatic slide changes (restarts the dissolve overlay)
+  const [xf, setXf] = useState<{ from: number; k: number } | null>(null);   // projected look: plain crossfade (old photo fades out over the new one)
   const slides: Slide[] = intro ? STORY : PHOTOS;
   const track = useRef<HTMLDivElement>(null);
   const [cur, setCur] = useState(0);
@@ -84,10 +84,9 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
     const j = HOME_CAROUSEL_LOOK !== "classic" ? Math.max(0, Math.min(n - 1, i)) : (i + n) % n;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const left = j * el.clientWidth;
-    if (projected && !reduce) {   // projector dissolve: the wall-light blooms, the photo swaps at the peak, then settles
-      setDis((d) => d + 1);
-      window.setTimeout(() => el.scrollTo({ left, behavior: "auto" }), 170);
-      return;
+    if (projected && !reduce) {   // plain soft crossfade: the previous photo fades out over the instantly swapped new slide (no flash, no bloom)
+      const from = Math.round(el.scrollLeft / (el.clientWidth || 1));
+      if (from !== j) setXf((x) => ({ from, k: (x?.k ?? 0) + 1 }));
     }
     el.scrollTo({ left, behavior: reduce || projected ? "auto" : "smooth" });
   }, [n]);
@@ -114,7 +113,7 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
 
   return (
     <div className={`live-carousel${intro ? " live-carousel--story" : ""}${bars ? " live-carousel--bars" : ""}${projected ? " live-carousel--projected" : ""}`} role="region" aria-roledescription="carousel" aria-label={c.label} onKeyDown={onKey}>
-      {projected && dis > 0 && <div key={dis} className="live-dissolve" aria-hidden="true" />}
+      {projected && xf && <div key={xf.k} className="live-xfade" aria-hidden="true"><Image src={slides[xf.from].src} alt="" fill sizes="100vw" /></div>}
       {bars && (
         <div className="live-bars">
           {slides.map((p, i) => (

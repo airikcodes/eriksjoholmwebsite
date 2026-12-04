@@ -2461,11 +2461,15 @@ html[data-home] .contact-photo ~ .mail-section .mail-inner { padding-top: 0 !imp
 .live-carousel--projected .live-bars { top: calc(var(--pj-t) + 0.2rem); left: calc(var(--pj-x) + 0.75rem); right: calc(var(--pj-x) + 0.75rem); }
 .live-carousel--projected .live-btn--prev { left: calc(var(--pj-x) + 0.25rem); }
 .live-carousel--projected .live-btn--next { right: calc(var(--pj-x) + 0.25rem); }
-/* Dissolve: a warm wall-light veil rises and falls over the picture (opacity only), the photo swaps at the peak. Programmatic changes only (bars, arrows, half-tap, keys); swipes stay native. */
-.live-dissolve { position: absolute; left: var(--pj-x, 0); right: var(--pj-x, 0); top: var(--pj-t, 0); bottom: var(--pj-b, 0); z-index: 2; pointer-events: none; background: radial-gradient(ellipse 70% 80% at 48% 40%, rgba(255,246,226,0.95), rgba(252,250,246,0.96)); opacity: 0; animation: live-dissolve 520ms ease-in-out both; }
-@keyframes live-dissolve { 0% { opacity: 0; } 34% { opacity: 0.82; } 52% { opacity: 0.82; } 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .live-dissolve { display: none; } }
+/* Crossfade: the previous photo (a copy, decorative) fades out over the instantly swapped new slide. Plain opacity, no flash or bloom. Programmatic changes only; swipes stay native. */
+.live-xfade { position: absolute; left: var(--pj-x, 0); right: var(--pj-x, 0); top: var(--pj-t, 0); height: calc(100% - var(--pj-t, 0px) - var(--pj-b, 0px)); z-index: 2; pointer-events: none; overflow: hidden; opacity: 0; animation: live-xfade 500ms ease-out both; }
+.live-xfade img { object-fit: cover; object-position: 50% 35%; }
+@keyframes live-xfade { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .live-xfade { display: none; } }
 /* 1796401265 */
 /* 1796401282 */
 /* 1796401656 */
 /* 1796401672 */
+/* 1796401781 */
+/* 1796401807 */
+/* 1796401861 */
