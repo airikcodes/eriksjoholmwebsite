@@ -467,5 +467,11 @@
     "stage": "Palco",
     "lighting": "Iluminação",
     "sound": "Som"
+  },
+  "homeIntro": {
+    "a": "Sou cantautor e contador de histórias da Ostrobótnia, a costa sueco-falante da Finlândia. Escrevo canções que não têm pressa — música feita de momentos reais, vividos em silêncio e sentidos com profundidade. Canções e narração falada, tecidas em conjunto.",
+    "b": "Como cantautor e contador de histórias, atuei por toda a Europa, do Arbogast Festival, na Suécia, ao Amsterdam Storytelling Festival. O meu formato de concerto GLENN entrelaça canções originais com narração falada: cada canção merece o seu lugar na sala antes de ser tocada.",
+    "readMore": "Saber mais",
+    "_status": "unapproved translation (Erik has not reviewed)"
   }
 }

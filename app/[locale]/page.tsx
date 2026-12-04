@@ -6,6 +6,9 @@ import HeroLanguages from "@/components/HeroLanguages";
 import HeroName from "@/components/HeroName";
 import HomePortal from "@/components/HomePortal";
 import ToldAndSung from "@/components/ToldAndSung";
+import HomeIntro from "@/components/HomeIntro";
+import { HOME_INTRO_VARIANT, HOME_INTRO_PLACEMENT } from "@/lib/home-intro";
+import { DEFAULT_LOCALE } from "@/lib/locales";
 import { FEATURED_QUOTE } from "@/components/Reviews";
 import { type AccEntry, type AccGroup } from "@/components/AlbumAccordion";
 import { buildLibrary, groupEntries } from "@/lib/library";
@@ -84,6 +87,8 @@ export default async function Home({
 
       {/* ── Told and sung: pieces, proof, booking (from the 2026-12-02 mock-up v4) ── */}
       <ToldAndSung
+        introPlacement={HOME_INTRO_PLACEMENT}
+        intro={<HomeIntro text={t.homeIntro[HOME_INTRO_VARIANT]} readMore={t.homeIntro.readMore} href={locale === DEFAULT_LOCALE ? "/about" : `/${locale}/about`} />}
         listen={
           <SongsStories
             concierge={{

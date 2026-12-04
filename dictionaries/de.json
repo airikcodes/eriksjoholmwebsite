@@ -467,5 +467,11 @@
     "stage": "Bühne",
     "lighting": "Licht",
     "sound": "Ton"
+  },
+  "homeIntro": {
+    "a": "Ich bin Singer-Songwriter und Geschichtenerzähler aus Österbotten, der schwedischsprachigen Küste Finnlands. Ich schreibe Lieder, die sich nicht hetzen — Musik aus echten Momenten, still gelebt und tief gefühlt. Lieder und gesprochene Erzählung, miteinander verwoben.",
+    "b": "Als Singer-Songwriter und Geschichtenerzähler bin ich in ganz Europa aufgetreten, vom Arbogast Festival in Schweden bis zum Amsterdam Storytelling Festival. Mein Konzertformat GLENN verwebt eigene Lieder mit erzähltem Wort: Jedes Lied verdient sich seinen Platz im Raum, bevor es gespielt wird.",
+    "readMore": "Mehr erfahren",
+    "_status": "unapproved translation (Erik has not reviewed)"
   }
 }

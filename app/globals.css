@@ -2351,3 +2351,15 @@ html[data-home] .contact-photo ~ .mail-section .mail-inner { padding-top: 0 !imp
 .topbar-home:focus-visible, .back-nav:focus-visible, .nav-sec-toggle:focus-visible, .concierge-btn:focus-visible, .lib-filter:focus-visible, .live-dot:focus-visible, button[aria-label="Open cart"]:focus-visible, button[aria-label="Close cart"]:focus-visible { outline: 2px solid #C8922A; outline-offset: 2px; }
 .concierge-btn:focus-visible::after { outline: none; }
 /* 1796379133 */
+
+
+/* Home intro teaser */
+.home-intro { position: relative; z-index: 2; text-align: center; padding: clamp(4rem, 10vw, 6.5rem) var(--content-pad, 1.25rem) 0; margin-bottom: calc(-1 * clamp(1.25rem, 3.5vw, 2.5rem)); }
+.home-intro-text { max-width: 34rem; margin: 0 auto; font-family: var(--font-cormorant), serif; font-weight: 400; letter-spacing: 0.03em; line-height: 1.75; font-size: clamp(1.1rem, 2.4vw, 1.35rem); color: var(--color-ink-primary); opacity: 0.85; text-wrap: balance; }
+.home-intro-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.9rem; font-family: var(--font-inter); font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-ink-primary); border-bottom: 1px solid rgba(var(--meta-rgb), 0.35); transition: color 150ms ease, border-color 150ms ease; }
+.home-intro-more:hover, .home-intro-more:focus-visible { color: var(--accent-ink); border-color: var(--accent-ink); }
+.home-intro--booking { margin-bottom: 0; padding: clamp(1rem, 3vw, 2rem) var(--content-pad, 1.25rem) clamp(2.5rem, 6vw, 4rem); background: var(--page-solid); }
+/* 1796379443 */
+/* 1796379460 */
+/* 1796379487 */
+/* 1796379512 */

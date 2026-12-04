@@ -1,0 +1,6 @@
+// Home page intro teaser (Erik, 2026-12-04). Flip these two constants to compare.
+//  HOME_INTRO_VARIANT:   "a" = general "who I am"; "b" = more live / performance.
+//  HOME_INTRO_PLACEMENT: "top" = above "Which path shall we take?"; "booking" = above the live-photo carousel / booking section.
+// Texts live in dictionaries/*.json under "homeIntro" (non-English locales are unapproved translations).
+export const HOME_INTRO_VARIANT: "a" | "b" = "a";
+export const HOME_INTRO_PLACEMENT: "top" | "booking" = "top";

@@ -467,5 +467,11 @@
     "stage": "Scène",
     "lighting": "Éclairage",
     "sound": "Son"
+  },
+  "homeIntro": {
+    "a": "Je suis auteur-compositeur-interprète et conteur, originaire d’Ostrobotnie, la côte finlandaise de langue suédoise. J’écris des chansons qui ne se pressent pas — une musique bâtie sur des moments vrais, vécus en silence et ressentis profondément. Des chansons et du récit parlé, tissés ensemble.",
+    "b": "Auteur-compositeur-interprète et conteur, je me suis produit dans toute l’Europe, de l’Arbogast Festival en Suède à l’Amsterdam Storytelling Festival. Mon format de concert GLENN tisse des chansons originales avec du récit parlé : chaque chanson mérite sa place dans la salle avant d’être jouée.",
+    "readMore": "En savoir plus",
+    "_status": "unapproved translation (Erik has not reviewed)"
   }
 }

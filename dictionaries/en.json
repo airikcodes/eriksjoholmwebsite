@@ -467,5 +467,10 @@
     "stage": "Stage",
     "lighting": "Lighting",
     "sound": "Sound"
+  },
+  "homeIntro": {
+    "a": "I’m a singer-songwriter and storyteller from Ostrobothnia, the Swedish-speaking coast of Finland. I write songs that don’t rush — music built from real moments, lived quietly and felt deeply. Songs and spoken narrative, woven together.",
+    "b": "Singer-songwriter and storyteller, I’ve performed across Europe, from the Arbogast Festival in Sweden to the Amsterdam Storytelling Festival. My concert format GLENN weaves original songs with spoken narrative: every song earns its place in the room before it’s played.",
+    "readMore": "Read more"
   }
 }
