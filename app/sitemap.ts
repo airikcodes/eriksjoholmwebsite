@@ -19,7 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/shop`,        lastModified: now, changeFrequency: "weekly",  priority: 0.7 },
   ];
 
-  const showEntries: MetadataRoute.Sitemap = SHOW_PAGES.map((s) => ({ url: `${base}/stories/${s.slug}`, lastModified: now, changeFrequency: "monthly", priority: 0.8 }));
+  const showEntries: MetadataRoute.Sitemap = SHOW_PAGES.filter((s) => !s.placeholder).map((s) => ({ url: `${base}/stories/${s.slug}`, lastModified: now, changeFrequency: "monthly", priority: 0.8 }));
 
   const workEntries: MetadataRoute.Sitemap = [...works, ...albums].map((w) => ({
     url:            `${base}/works/${w.slug}`,

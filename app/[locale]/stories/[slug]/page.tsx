@@ -2,22 +2,26 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import BackNav from '@/components/BackNav';
-import { getShowPage } from '@/data/shows';
+import { getShowPage, localizeShow } from '@/data/shows';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
 
 type Params = { locale: string; slug: string };
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const { slug } = await params;
-  const show = getShowPage(slug);
-  if (!show) return {};
+  const { slug, locale } = await params;
+  const base = getShowPage(slug);
+  if (!base) return {};
+  const show = localizeShow(base, locale);
   const title = `${show.title} \u2014 Erik Sj\u00f8holm`;
   const url = `https://eriksjoholm.com/stories/${show.slug}`;
+  const description = show.tagline && show.kind ? `${show.title}: ${show.tagline}. ${show.kind}.` : `${show.title} \u2014 Erik Sj\u00f8holm`;
   return {
     title,
-    description: `${show.title}: ${show.tagline}. ${show.kind}.`,
+    description,
     alternates: { canonical: url },
-    openGraph: { title, description: show.intro, url, images: [{ url: show.heroImage, width: 1600, height: 1200, alt: show.heroAlt }], type: 'website' },
+    // placeholder shows stay out of search until their text is real (remove `placeholder` in data/shows.ts)
+    ...(show.placeholder ? { robots: { index: false, follow: false } } : {}),
+    openGraph: { title, description, url, images: [{ url: show.heroImage, alt: show.heroAlt }], type: 'website' },
   };
 }
 
@@ -35,13 +39,18 @@ const SECTION: React.CSSProperties = { borderTop: '1px solid rgba(var(--fg-rgb),
 export default async function ShowPageRoute({ params }: { params: Promise<Params> }) {
   const { locale, slug } = await params;
   if (!hasLocale(locale)) notFound();
-  const show = getShowPage(slug);
-  if (!show) notFound();
+  const base = getShowPage(slug);
+  if (!base) notFound();
+  const show = localizeShow(base, locale);
   const t = await getDictionary(locale);
   const sp = t.showPage;
   const riderLabel: Record<string, string> = { format: sp.format, duration: sp.duration, language: sp.language, stage: sp.stage, lighting: sp.lighting, sound: sp.sound };
   const mailto = `mailto:${show.bookingEmail}?subject=${encodeURIComponent(show.bookingSubject)}`;
   const bookLabel = sp.bookShow.replace('{title}', show.title);
+  const caption = show.captionKey ? (t.book as unknown as Record<string, string>)[show.captionKey] : undefined;
+  let n = 0;
+  const num = () => String(++n).padStart(2, '0');
+  const hasTour = !!show.tourText || show.venues.length > 0 || show.photos.length > 0;
 
   const head = (n: string, label: string, id: string) => (
     <>
@@ -74,11 +83,11 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
             >
               {show.title}
             </h1>
-            <p className="body-copy hero-sub" style={{ maxWidth: '52ch', marginBottom: '1.75rem' }}>{show.tagline}</p>
+            {show.tagline && <p className="body-copy hero-sub" style={{ maxWidth: '52ch', marginBottom: '1.75rem' }}>{show.tagline}</p>}
             <span className="block" style={{ width: '2rem', height: '1px', background: '#C8922A', marginBottom: '1.75rem' }} />
-            <p style={{ ...EYEBROW, marginBottom: '1rem' }}>{show.kind}</p>
-            <p style={{ ...BODY, fontSize: '1.05rem' }}>{show.intro}</p>
-            <p style={{ ...EYEBROW, letterSpacing: '0.16em', marginBottom: '1.75rem' }}>{show.facts}</p>
+            {show.kind && <p style={{ ...EYEBROW, marginBottom: '1rem' }}>{show.kind}</p>}
+            {show.intro && <p style={{ ...BODY, fontSize: '1.05rem' }}>{show.intro}</p>}
+            {show.facts && <p style={{ ...EYEBROW, letterSpacing: '0.16em', marginBottom: '1.75rem' }}>{show.facts}</p>}
             <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
               <a href="#booking" className="show-cta">{bookLabel}</a>
               {show.trailerYoutubeId && (
@@ -88,14 +97,14 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
           </header>
 
           <section aria-labelledby="show" style={SECTION}>
-            {head('01', sp.theShow, 'show')}
-            <p className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: 'clamp(1.4rem, 3.2vw, 1.9rem)', lineHeight: 1.3, color: 'var(--color-ink-primary)', maxWidth: '36ch', margin: '0 0 1.8rem' }}>{show.lead}</p>
+            {head(num(), sp.theShow, 'show')}
+            <p className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: 'clamp(1.4rem, 3.2vw, 1.9rem)', lineHeight: 1.3, color: 'var(--color-ink-primary)', maxWidth: '36ch', margin: '0 0 1.8rem' }}>{show.lead ?? caption}</p>
             {show.about.map((p) => <p key={p} style={BODY}>{p}</p>)}
           </section>
 
           {show.trailerYoutubeId && (
             <section aria-labelledby="watch" style={SECTION}>
-              {head('02', sp.trailer, 'watch')}
+              {head(num(), sp.trailer, 'watch')}
               <div style={{ position: 'relative', width: '100%', paddingBottom: '56.25%', borderRadius: '3px', overflow: 'hidden', background: '#000' }}>
                 <iframe
                   src={`https://www.youtube-nocookie.com/embed/${show.trailerYoutubeId}`}
@@ -109,8 +118,9 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
             </section>
           )}
 
+          {show.quotes.length > 0 && (
           <section aria-labelledby="praise" style={SECTION}>
-            {head('03', sp.audiences, 'praise')}
+            {head(num(), sp.audiences, 'praise')}
             <div style={{ display: 'grid', gap: '2.2rem' }}>
               {show.quotes.map((q) => (
                 <figure key={q.name} style={{ margin: 0 }}>
@@ -123,21 +133,27 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
             </div>
           </section>
 
+          )}
+
+          {hasTour && (
           <section aria-labelledby="tour" style={SECTION}>
-            {head('04', sp.onTour, 'tour')}
-            <p style={BODY}>{show.tourText}</p>
-            <ul style={{ listStyle: 'none', margin: '1.6rem 0 2.4rem', padding: 0, display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1.4rem', fontFamily: 'var(--font-inter)', fontSize: '0.85rem', color: 'var(--color-ink-body)' }}>
+            {head(num(), sp.onTour, 'tour')}
+            {show.tourText && <p style={BODY}>{show.tourText}</p>}
+            {show.venues.length > 0 && <ul style={{ listStyle: 'none', margin: '1.6rem 0 2.4rem', padding: 0, display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1.4rem', fontFamily: 'var(--font-inter)', fontSize: '0.85rem', color: 'var(--color-ink-body)' }}>
               {show.venues.map((v) => <li key={v}>{v}</li>)}
-            </ul>
-            <div className="show-photos">
+            </ul>}
+            {show.photos.length > 0 && <div className="show-photos">
               {show.photos.map((p) => (
                 <Image key={p.src} src={p.src} alt={p.alt} width={1600} height={1200} sizes="(min-width: 900px) 280px, 90vw" loading="lazy" />
               ))}
-            </div>
+            </div>}
           </section>
 
+          )}
+
+          {show.rider.length > 0 && (
           <section aria-labelledby="rider" style={SECTION}>
-            {head('05', sp.rider, 'rider')}
+            {head(num(), sp.rider, 'rider')}
             <dl className="show-rider">
               {show.rider.map((r) => (
                 <div key={r.label}>
@@ -146,12 +162,13 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
                 </div>
               ))}
             </dl>
-            <p style={{ ...BODY, marginTop: '1.6rem' }}>{show.riderNote}</p>
+            {show.riderNote && <p style={{ ...BODY, marginTop: '1.6rem' }}>{show.riderNote}</p>}
           </section>
+          )}
 
           <section aria-labelledby="booking" style={{ ...SECTION, paddingBottom: '9rem' }}>
-            {head('06', sp.book, 'booking')}
-            <p className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: 'clamp(1.4rem, 3.2vw, 1.9rem)', lineHeight: 1.3, margin: '0 0 1rem' }}>{show.bookingHeading}</p>
+            {head(num(), sp.book, 'booking')}
+            {show.bookingHeading && <p className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: 'clamp(1.4rem, 3.2vw, 1.9rem)', lineHeight: 1.3, margin: '0 0 1rem' }}>{show.bookingHeading}</p>}
             <p style={BODY}>{show.bookingText}</p>
             <p style={{ margin: '1.8rem 0 0', display: 'flex', gap: '1.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
               <a href={mailto} className="show-cta">{bookLabel}</a>
