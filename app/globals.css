@@ -2586,10 +2586,16 @@ html[data-home] .water-mirror { opacity: 0.6; }
 }
 /* 1796417098 */
 /* Photo-slide scrim (Erik, 2026-12-04): dark gradient from the bottom behind the text block, faces stay visible */
-html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-slide--cap:not(.live-slide--textcover)::before { content: ""; display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 62%; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.5) 35%, rgba(0,0,0,0) 100%); }
+/* scrim now lives on the caption block itself (see below), not on the slide */
 html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-slide:not(.live-slide--textcover) .live-cap { z-index: 2; text-shadow: 0 1px 10px rgba(0,0,0,0.45); }
 /* 1796417190 */
 /* 1796417257 */
 /* carousel and request form sit together: the form column adds no top padding of its own (the section supplies the 3-5rem) */
 html[data-home] .ts-book-inner .bkc { padding-top: 0 !important; }
 /* 1796417280 */
+
+/* Scrim tied to the caption block: the caption box hugs its text + CTA, bottom-anchored to the carousel; its own gradient fades out above the text (no band, no fixed % of the slide) */
+@media (min-width: 700px) {
+  html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-slide:not(.live-slide--textcover) .live-cap { top: auto !important; padding-top: 12cqw !important; background: linear-gradient(to top, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.18) 80%, rgba(0,0,0,0) 100%); }
+}
+/* 1796417340 */
