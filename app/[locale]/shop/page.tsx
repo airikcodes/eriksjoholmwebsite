@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import NextPage from '@/components/NextPage';
-import BackNav from '@/components/BackNav';
 import ProductCard from '@/components/ProductCard';
 import { getProducts } from '@/lib/fourthwall';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
@@ -53,18 +52,7 @@ export default async function ShopPage({
         <div style={{ maxWidth: '900px', margin: '0 auto', padding: '0 1.5rem' }}>
 
           {/* ── Hero ── */}
-          <div style={{ paddingTop: '5.5rem', paddingBottom: '4rem' }}>
-            <BackNav />
-            <p style={{
-              fontFamily: 'var(--font-inter)',
-              fontSize: '0.7rem',
-              letterSpacing: '0.35em',
-              textTransform: 'uppercase',
-              color: 'var(--color-ink-meta)',
-              marginBottom: '1.25rem',
-            }}>
-              Shop
-            </p>
+          <div style={{ paddingTop: '5.5rem', paddingBottom: '1rem' }}>
             <h1
               className="font-[family-name:var(--font-cormorant)] font-light hero-title"
               style={{
@@ -81,7 +69,7 @@ export default async function ShopPage({
           </div>
 
           {/* ── Product grid ── */}
-          <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '3rem', paddingBottom: '9rem' }}>
+          <div style={{ paddingTop: '2rem', paddingBottom: '9rem' }}>
             {available.length === 0 ? (
               <p style={{
                 fontFamily: 'var(--font-inter)',

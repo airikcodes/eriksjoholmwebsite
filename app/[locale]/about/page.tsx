@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import NextPage from '@/components/NextPage';
-import BackNav from "@/components/BackNav";
 import RevealSection from "@/components/RevealSection";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
 
@@ -63,13 +62,10 @@ export default async function About({
       <div className="relative" style={{ zIndex: 1 }}>
         <div style={{ maxWidth: "720px", margin: "0 auto", padding: "0 1.5rem" }}>
 
-          {/* ── Back navigation ── */}
-          <div style={{ paddingTop: "5.5rem" }}>
-            <BackNav />
-          </div>
+          <div style={{ paddingTop: "5.5rem" }} />
 
           {/* ── Portrait & name ── */}
-          <div className="flex flex-col items-center text-center" style={{ paddingBottom: "5rem" }}>
+          <div className="flex flex-col items-center text-center" style={{ paddingBottom: "2rem" }}>
             <div style={{
               width: "clamp(120px, 28vw, 160px)",
               height: "clamp(120px, 28vw, 160px)",
@@ -99,7 +95,7 @@ export default async function About({
 
           {/* ── Bio ── */}
           <RevealSection>
-            <div style={{ borderTop: "1px solid rgba(var(--fg-rgb),0.07)", paddingTop: "5rem", paddingBottom: "5rem" }}>
+            <div style={{ paddingTop: "1.5rem", paddingBottom: "5rem" }}>
 
               <p
                 className="font-[family-name:var(--font-cormorant)] font-light leading-relaxed"
@@ -108,9 +104,7 @@ export default async function About({
                 {a.bio1}
               </p>
 
-              <span className="block" style={{ width: "2rem", height: "1px", background: "#C8922A", margin: "3rem 0" }} />
-
-              <div className="space-y-8">
+              <div className="space-y-8" style={{ marginTop: "2.5rem" }}>
                 <p style={{
                   fontFamily: "var(--font-inter)",
                   fontSize: "1rem",

@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import NextPage from '@/components/NextPage';
-import BackNav from '@/components/BackNav';
 import KeepInTouch from '@/components/KeepInTouch';
 import CustomSongPlayer from '@/components/CustomSongPlayer';
 import { featuredCustomSongs, CUSTOM_SONGS_PLAYLIST_URL } from '@/data/customSongs';
@@ -111,8 +110,7 @@ export default async function SongsPage({
       <div style={{ maxWidth: '900px', margin: '0 auto', padding: '0 1.5rem' }}>
 
         {/* ── Header ── */}
-        <header style={{ paddingTop: '5.5rem', paddingBottom: '3rem' }}>
-          <BackNav />
+        <header style={{ paddingTop: '5.5rem', paddingBottom: '2rem' }}>
           <h1
             className="font-[family-name:var(--font-cormorant)] font-light hero-title"
             style={{
@@ -125,7 +123,6 @@ export default async function SongsPage({
           >
             {t.nav.songs}
           </h1>
-          <span className="block" style={{ width: '2rem', height: '1px', background: '#C8922A', marginBottom: '2rem' }} />
 
           <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', marginBottom: '2.25rem' }}>
             <a
@@ -206,12 +203,10 @@ export default async function SongsPage({
       borderBottom:'1px solid rgba(var(--fg-rgb),0.05)',
     }}>
       {/* Separator label */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', padding: '0 1.5rem', paddingTop: '4rem' }}>
-        <span style={{ flex: 1, height: '1px', background: 'rgba(var(--fg-rgb),0.05)' }} />
+      <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', padding: '0 1.5rem', paddingTop: '4rem', justifyContent: 'center' }}>
         <span style={{ fontFamily: 'var(--font-inter)', fontSize: '0.4rem', letterSpacing: '0.4em', textTransform: 'uppercase', color: 'var(--color-ink-meta)', whiteSpace: 'nowrap' }}>
           For professionals
         </span>
-        <span style={{ flex: 1, height: '1px', background: 'rgba(var(--fg-rgb),0.05)' }} />
       </div>
 
       {/* Two-column service cards */}
@@ -277,7 +272,7 @@ export default async function SongsPage({
 
 
       <div style={{ maxWidth: '900px', margin: '0 auto', padding: '0 1.5rem' }}>
-        <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '5rem', paddingBottom: '9rem' }}>
+        <div style={{ paddingTop: '5rem', paddingBottom: '9rem' }}>
           <KeepInTouch variant="works" locale={locale} />
         </div>
         <NextPage current="songs" locale={locale} nav={t.nav} />

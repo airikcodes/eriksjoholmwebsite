@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import NextPage from '@/components/NextPage';
-import BackNav from '@/components/BackNav';
 import NoteCard from '@/components/NoteCard';
 import KeepInTouch from '@/components/KeepInTouch';
 import { getNotes } from '@/lib/notes';
@@ -61,18 +60,7 @@ export default async function NotesIndex({
         <div style={{ maxWidth: '680px', margin: '0 auto', padding: '0 1.5rem' }}>
 
           {/* ── Hero ── */}
-          <div style={{ paddingTop: '5.5rem', paddingBottom: '3.5rem' }}>
-            <BackNav />
-            <p style={{
-              fontFamily:    'var(--font-inter)',
-              fontSize:      '0.7rem',
-              letterSpacing: '0.35em',
-              textTransform: 'uppercase',
-              color:         'var(--color-ink-meta)',
-              marginBottom:  '1.25rem',
-            }}>
-              {n.eyebrow}
-            </p>
+          <div style={{ paddingTop: '5.5rem', paddingBottom: '1.5rem' }}>
             <h1
               className="font-[family-name:var(--font-cormorant)] font-light hero-title"
               style={{
@@ -97,7 +85,7 @@ export default async function NotesIndex({
           </div>
 
           {/* ── Note list ── */}
-          <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)' }}>
+          <div>
             {notes.length === 0 ? (
               <p style={{
                 fontFamily: 'var(--font-inter)',

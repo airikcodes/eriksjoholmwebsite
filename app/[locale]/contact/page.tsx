@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import NextPage from '@/components/NextPage';
-import BackNav from "@/components/BackNav";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
 
 export const metadata: Metadata = {
@@ -71,8 +70,7 @@ export default async function Contact({
         <div style={{ maxWidth: "720px", margin: "0 auto", padding: "0 1.5rem" }}>
 
           {/* ── Hero ── */}
-          <div style={{ paddingTop: "5.5rem", paddingBottom: "4rem" }}>
-            <BackNav />
+          <div style={{ paddingTop: "5.5rem", paddingBottom: "1rem" }}>
             <h1
               className="font-[family-name:var(--font-cormorant)] font-light hero-title"
               style={{
@@ -85,11 +83,10 @@ export default async function Contact({
               {t.nav.contact}
             </h1>
             <p className="hero-sub">{c.title} {c.subtitle}</p>
-            <span className="block" style={{ width: "2rem", height: "1px", background: "#C8922A", marginTop: "2.5rem" }} />
           </div>
 
           {/* ── Write directly ── */}
-          <div style={{ borderTop: "1px solid rgba(var(--fg-rgb),0.07)", paddingTop: "5rem", paddingBottom: "5rem" }}>
+          <div style={{ paddingTop: "2rem", paddingBottom: "5rem" }}>
 
             <p style={{
               fontFamily: "var(--font-inter)",
@@ -126,12 +123,12 @@ export default async function Contact({
               {c.whatThisIsAbout}
             </p>
             <ul style={{ borderTop: "1px solid rgba(var(--fg-rgb),0.07)", marginTop: "1.25rem" }}>
-              {c.topics.map((topic) => (
+              {c.topics.map((topic, i) => (
                 <li
                   key={topic.title}
                   className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
                   style={{
-                    borderBottom: "1px solid rgba(var(--fg-rgb),0.07)",
+                    borderBottom: i === c.topics.length - 1 ? "none" : "1px solid rgba(var(--fg-rgb),0.07)",   /* the section divider below closes the list */
                     padding: "1.75rem 0",
                   }}
                 >

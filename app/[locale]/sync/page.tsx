@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import BackNav from "@/components/BackNav";
 import SyncCatalog from "@/components/SyncCatalog";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
 
@@ -56,18 +55,7 @@ export default async function Sync({
         <div style={{ maxWidth: "720px", margin: "0 auto", padding: "0 1.5rem" }}>
 
           {/* ── Hero ── */}
-          <div style={{ paddingTop: "5.5rem", paddingBottom: "5rem" }}>
-            <BackNav />
-            <p style={{
-              fontFamily: "var(--font-inter)",
-              fontSize: "0.7rem",
-              letterSpacing: "0.35em",
-              textTransform: "uppercase",
-              color: "var(--color-ink-meta)",
-              marginBottom: "1.25rem",
-            }}>
-              {s.eyebrow}
-            </p>
+          <div style={{ paddingTop: "5.5rem", paddingBottom: "3rem" }}>
             <h1
               className="font-[family-name:var(--font-cormorant)] font-light hero-title"
               style={{
@@ -79,7 +67,6 @@ export default async function Sync({
             >
               {s.title}
             </h1>
-            <span className="block" style={{ width: "2rem", height: "1px", background: "#C8922A", margin: "2.5rem 0" }} />
             <p className="hero-sub" style={{
               fontFamily: "var(--font-inter)",
               fontSize: "1rem",
