@@ -2745,7 +2745,7 @@ html[data-home] .hero-section::after { bottom: auto; height: 100svh; }
 /* ===== Bottom of the home page: progressive blur instead of the water band (BOTTOM_MODE "blur", lib/bottom-mode.ts; components/BottomBlur.tsx) ===== */
 .bottom-blur { display: none; }
 html[data-bottom="blur"] .bottom-blur { display: block; position: fixed; left: 0; right: 0; bottom: 0; height: var(--blur-zone-h, 20svh); z-index: 5; pointer-events: none; }
-.bottom-blur-layer, .bottom-blur-wash { position: absolute; inset: 0; pointer-events: none; }
+.bottom-blur-layer, .bottom-blur-wash { position: absolute; inset: 0; pointer-events: none; opacity: var(--bb, 0); }   /* --bb set by BottomBlur from scroll: 0 over the hero */
 html[data-bottom="blur"] .water, html[data-bottom="blur"] .bg-mirror, html[data-bottom="blur"] .gradient-blur, html[data-bottom="blur"] .sun-reflect { display: none !important; }   /* no band, no reflection, no mirror, no old blur */
 @media print { .bottom-blur { display: none !important; } }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .bottom-blur { display: none !important; } }   /* no backdrop-filter: the page simply stays sharp */

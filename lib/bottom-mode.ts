@@ -12,3 +12,7 @@ export const LAYERS = 8;              // stacked backdrop-filter layers: more = 
 export const BLUR_CURVE = 1.5;        // > 1 keeps the upper part of the zone gentle and builds up towards the bottom (eased)
 export const BLUR_RAMP = 1.6;         // each layer fades in over this many "steps" of the zone, so there are no visible steps or lines
 export const BLUR_WASH_A = 0;         // optional very faint cream wash at the very bottom (0 = none; try 0.12)
+/* Strength of the blur follows the hero (Erik: the mountain must be SHARP while the hero is in view). Fractions of the hero section's height scrolled away:
+   0 strength up to BLUR_START, full strength from BLUR_FULL, smoothstep in between. Scrolling back up brings the sharp mountain back. */
+export const BLUR_START = 0.55;
+export const BLUR_FULL = 1.05;
