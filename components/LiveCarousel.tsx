@@ -52,11 +52,13 @@ function jump(e: React.MouseEvent, hash: string) {
 }
 
 export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?: LiveCarouselIntro }) {
-  const bars = HOME_CAROUSEL_LOOK === "story-bars";
+  const bars = HOME_CAROUSEL_LOOK !== "classic";
+  const projected = HOME_CAROUSEL_LOOK === "projected";
+  const [dis, setDis] = useState(0);   // projected look: counts programmatic slide changes (restarts the dissolve overlay)
   const slides: Slide[] = intro ? STORY : PHOTOS;
   const track = useRef<HTMLDivElement>(null);
   const [cur, setCur] = useState(0);
-  const water = HOME_CAROUSEL_TRANSITION === "water";
+  const water = HOME_CAROUSEL_TRANSITION === "water" && !projected;   // the projected look dissolves into the wall itself: no reflection band under it
   /* Water reflection: at most two layers (previous + current) are mounted so only the visible photo is requested; the older one is dropped after the crossfade. */
   const [layers, setLayers] = useState<number[]>([0]);
   const [ripple, setRipple] = useState(false);
@@ -79,9 +81,15 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
   const goTo = useCallback((i: number) => {
     const el = track.current;
     if (!el) return;
-    const j = HOME_CAROUSEL_LOOK === "story-bars" ? Math.max(0, Math.min(n - 1, i)) : (i + n) % n;
+    const j = HOME_CAROUSEL_LOOK !== "classic" ? Math.max(0, Math.min(n - 1, i)) : (i + n) % n;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollTo({ left: j * el.clientWidth, behavior: reduce ? "auto" : "smooth" });
+    const left = j * el.clientWidth;
+    if (projected && !reduce) {   // projector dissolve: the wall-light blooms, the photo swaps at the peak, then settles
+      setDis((d) => d + 1);
+      window.setTimeout(() => el.scrollTo({ left, behavior: "auto" }), 170);
+      return;
+    }
+    el.scrollTo({ left, behavior: reduce || projected ? "auto" : "smooth" });
   }, [n]);
 
   useEffect(() => {
@@ -105,7 +113,8 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
   };
 
   return (
-    <div className={`live-carousel${intro ? " live-carousel--story" : ""}${bars ? " live-carousel--bars" : ""}`} role="region" aria-roledescription="carousel" aria-label={c.label} onKeyDown={onKey}>
+    <div className={`live-carousel${intro ? " live-carousel--story" : ""}${bars ? " live-carousel--bars" : ""}${projected ? " live-carousel--projected" : ""}`} role="region" aria-roledescription="carousel" aria-label={c.label} onKeyDown={onKey}>
+      {projected && dis > 0 && <div key={dis} className="live-dissolve" aria-hidden="true" />}
       {bars && (
         <div className="live-bars">
           {slides.map((p, i) => (
@@ -172,7 +181,7 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
           )}
         </div>
       )}
-      {HOME_CAROUSEL_TRANSITION === "fade" && <div className="live-fade" aria-hidden="true" />}
+      {HOME_CAROUSEL_TRANSITION === "fade" && !projected && <div className="live-fade" aria-hidden="true" />}
     </div>
   );
 }

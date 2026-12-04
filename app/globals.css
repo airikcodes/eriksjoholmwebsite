@@ -2444,3 +2444,25 @@ html[data-home] .contact-photo ~ .mail-section .mail-inner { padding-top: 0 !imp
 .water--ripple .water-ripple { filter: url(#water-ripple); }
 /* 1796400986 */
 /* 1796401008 */
+
+/* Projected look (HOME_CAROUSEL_LOOK = "projected"): photos projected on a plaster wall. Scoped; builds on the story-bars rules above.
+   Grain is a tiny static SVG image tile (rendered once, never animated). The photo dissolves into the wall with masks (sides, bottom, uneven falloff); no filters on the photos. */
+.live-carousel--projected { background: var(--page-solid, #FCFAF6); isolation: isolate; }
+.live-carousel--projected::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .31 0 0 0 0 .25 .22 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 220px 220px; opacity: 0.55; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent); }
+.live-carousel--projected .live-track { position: relative; z-index: 1; }
+.live-carousel--projected .live-slide {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3.4rem), transparent 100%), linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%), radial-gradient(ellipse 88% 96% at 47% 38%, #000 52%, rgba(0,0,0,0.8) 100%);
+  -webkit-mask-composite: source-in, source-in;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 3.4rem), transparent 100%), linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%), radial-gradient(ellipse 88% 96% at 47% 38%, #000 52%, rgba(0,0,0,0.8) 100%);
+  mask-composite: intersect;
+}
+@media (min-width: 700px) { .live-carousel--projected .live-slide { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 4.6rem), transparent 100%), linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%), radial-gradient(ellipse 88% 96% at 47% 38%, #000 52%, rgba(0,0,0,0.78) 100%); mask-image: linear-gradient(to bottom, #000 calc(100% - 4.6rem), transparent 100%), linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%), radial-gradient(ellipse 88% 96% at 47% 38%, #000 52%, rgba(0,0,0,0.78) 100%); } }
+/* Wall texture shows through the photo: multiply on pointer/large screens only, and only where supported (never on phones: stays light). */
+@media (min-width: 700px) and (hover: hover) { @supports (mix-blend-mode: multiply) { .live-carousel--projected .live-slide img { mix-blend-mode: multiply; } } }
+.live-carousel--projected .live-bars { left: clamp(1rem, 9%, 7rem); right: clamp(1rem, 9%, 7rem); }
+/* Dissolve: a warm wall-light veil rises and falls over the photo (opacity only), the photo swaps at the peak. Programmatic changes only (bars, arrows, half-tap, keys); swipes stay native. */
+.live-dissolve { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(ellipse 70% 80% at 48% 40%, rgba(255,246,226,0.95), rgba(252,250,246,0.96)); opacity: 0; animation: live-dissolve 520ms ease-in-out both; }
+@keyframes live-dissolve { 0% { opacity: 0; } 34% { opacity: 0.82; } 52% { opacity: 0.82; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .live-dissolve { display: none; } }
+/* 1796401265 */
+/* 1796401282 */
