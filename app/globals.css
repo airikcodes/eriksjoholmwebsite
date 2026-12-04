@@ -2484,7 +2484,7 @@ html[data-home] .contact-photo ~ .mail-section .mail-inner { padding-top: 0 !imp
 /* 1796406115 */
 
 /* Window look (story-bars): the carousel is an inset, centred window on the normal page background (no frame, wall or glow). Natural 3:2 photo on desktop, 4:5 on phones. Crisp edges. */
-.live-carousel--bars:not(.live-carousel--projected) { width: 100%; margin: clamp(1.5rem, 4vw, 3rem) 0 0; border-radius: 0; background: transparent; }   /* same edges as the request card below (.ts-book-inner: --col-w, --content-pad) */
+.live-carousel--bars:not(.live-carousel--projected) { width: 100%; margin: clamp(1.5rem, 4vw, 3rem) 0 clamp(5rem, 9vw, 8rem); border-radius: 0; background: transparent; }   /* same edges as the request card below (.ts-book-inner: --col-w, --content-pad) */
 
 @media (min-width: 700px) { .live-carousel--bars:not(.live-carousel--projected) .live-slide { aspect-ratio: 3 / 2; height: auto; max-height: 82svh; } }
 .live-carousel--bars:not(.live-carousel--projected) .live-fade { display: none; }
@@ -2523,7 +2523,7 @@ html[data-home] .ts-book--band .ts-book-inner { padding-top: 0 !important; }
 
 /* Full-bleed carousel (Erik, 2026-12-04): edge to edge, ~90vh on desktop, caption centred on the photo in white.
    Photos get a uniform dark layer (40%) under the look-E lift, so the white text reads on any photo. */
-@media (min-width: 700px) { .live-carousel--bars:not(.live-carousel--projected) .live-slide { aspect-ratio: auto !important; height: max(100svh, 560px) !important; max-height: none !important; } }
+@media (min-width: 700px) { .live-carousel--bars:not(.live-carousel--projected) .live-slide { aspect-ratio: auto !important; height: min(90svh, 56vw) !important; max-height: none !important; } }
 .live-carousel--bars:not(.live-carousel--projected) .live-slide::before { display: none; }
 .live-carousel--bars:not(.live-carousel--projected) .live-slide--cap::after { display: none; }
 .live-photo::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(0,0,0,0.4); pointer-events: none; }
@@ -2565,3 +2565,6 @@ html .live-carousel--bars:not(.live-carousel--projected) .live-cap .live-cover--
 /* 1796415834231427000 */
 /* 1796416336104410000 */
 /* 1796416370053746000 */
+
+/* Request section starts below the fold while the carousel is in view (Erik, 2026-12-04): extra top padding instead of a bigger carousel */
+@media (min-width: 700px) { html[data-home] .ts-book--band .ts-book-inner { padding-top: clamp(8rem, 20svh, 14rem) !important; } }
