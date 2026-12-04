@@ -14,7 +14,6 @@ import { FEATURED_QUOTE } from "@/components/Reviews";
 import { type AccEntry, type AccGroup } from "@/components/AlbumAccordion";
 import { buildLibrary, groupEntries } from "@/lib/library";
 import { getLatestRelease } from "@/lib/latest-release";
-import RevealSection from "@/components/RevealSection";
 import ScrollReveal from "@/components/ScrollReveal";
 import BeehiivForm from "@/components/BeehiivForm";
 import { getNotes } from "@/lib/notes";
@@ -142,7 +141,7 @@ export default async function Home({
         <div className="mail-bg" aria-hidden="true" />
         <div className="mail-scrim" aria-hidden="true" />
         <div className="mail-inner">
-          <RevealSection>
+          <div>
             <div style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "1.6rem" }}>
               <span className="block" style={{ width: "2rem", height: "1px", background: "#C8922A" }} />
               <p className="eyebrow-label" style={{ color: "var(--accent-ink)" }}>{t.home.newsletter.eyebrow}</p>
@@ -170,7 +169,7 @@ export default async function Home({
                 errorMsg={t.form.error}
               />
             </div>
-          </RevealSection>
+          </div>
         </div>
       </section>
 

@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import type { BookCopy } from "@/components/BookingForm";
-import { waterMargin } from "@/lib/water-line";
 
 /* PREVIEW (not on staging): the request section in the concierge style: big serif heading, one light line, the same pill toggle,
    ONE large rounded field with a send arrow, chips under it; name / email / details slide in as a second step.
@@ -24,8 +23,6 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
   const r = c.req;
   const [tab, setTab] = useState<Tab>("live");
   const [open, setOpen] = useState(false);
-  const [armed, setArmed] = useState(false);   // JS-added: only then are the parts hidden for the scroll reveal (server HTML and no-JS stay visible)
-  const [shown, setShown] = useState(false);
   const rootRef = useRef<HTMLDivElement | null>(null);
   const dismissed = useRef(false);   // the person closed step 2: typing alone does not reopen it (a chip, the arrow or a show pick does)
   const [err, setErr] = useState(false);
@@ -39,20 +36,10 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
   const live = tab === "live";
   const choose = (t: Tab, focus = false) => { setTab(t); setErr(false); if (focus) requestAnimationFrame(() => btns.current[t]?.focus()); };
 
-  /* Scroll reveal: heading, line, toggle, field and chips fade up in turn once the section nears the viewport (once). Opening on #live-performance / #custom-song,
-     a show-card pick or reduced motion shows everything at once. */
-  useEffect(() => {
-    const el = rootRef.current;
-    const h = window.location.hash;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches || h === "#live-performance" || h === "#custom-song") { setShown(true); return; }
-    setArmed(true);
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setShown(true); io.disconnect(); } }, { threshold: 0.25, rootMargin: waterMargin() });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+  /* Scroll reveal: handled by components/ScrollReveal.tsx (two-way, scroll-linked), the same as the rest of the page. */
 
   useEffect(() => {
-    const on = (e: Event) => { const v = (e as CustomEvent<string>).detail; if (PIECES.includes(v)) { setPiece(v); setTab("live"); dismissed.current = false; setOpen(true); setShown(true); } };
+    const on = (e: Event) => { const v = (e as CustomEvent<string>).detail; if (PIECES.includes(v)) { setPiece(v); setTab("live"); dismissed.current = false; setOpen(true); } };
     window.addEventListener(PICK_EVENT, on);
     return () => window.removeEventListener(PICK_EVENT, on);
   }, []);
@@ -60,7 +47,7 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
   useEffect(() => {
     const show = (t: Tab, focus: boolean) => {
       setTab(t);
-      setShown(true);
+     
       requestAnimationFrame(() => {
         const el = document.getElementById("shows-heading");   // scroll to the heading so heading + toggle + field are all in view
         if (el) {
@@ -124,7 +111,7 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
   const setCur = (v: string) => { if (live) setEvt(cur === v ? "" : v); else setOcc(cur === v ? "" : v); if (cur !== v) reveal(false); };
 
   return (
-    <div ref={rootRef} className={`w-full mx-auto bkc${armed && !shown ? " bkc-hide" : ""}`} style={{ paddingTop: "clamp(4rem, 9svh, 6rem)", paddingBottom: "2rem" }}>
+    <div ref={rootRef} className={`w-full mx-auto bkc`} style={{ paddingTop: "clamp(4rem, 9svh, 6rem)", paddingBottom: "2rem" }}>
       <h2 id="shows-heading" className="bkc-rv concierge-heading has-sub home-title font-[family-name:var(--font-cormorant)] font-light text-center" style={{ ["--i" as string]: 0, fontSize: "clamp(1.65rem, 3.8vw, 2rem)", lineHeight: 1.65, letterSpacing: "0.02em", marginBottom: "2rem" }}>{heading}</h2>
       <p className="bk-sub concierge-sub bkc-sub bkc-rv" style={{ ["--i" as string]: 1 }}>{NEW.sub}</p>
       <div className="ss-tabs bkc-rv" style={{ ["--i" as string]: 2 }} role="tablist" aria-label={r.tabsLabel} onKeyDown={onKey}>
@@ -177,8 +164,6 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
       <style>{`
         @media (min-width:700px){.bkc-sub{white-space:nowrap}}
         .bkc-form{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;border-radius:0 !important}
-        .bkc-rv{transition:opacity 700ms ease,transform 700ms ease;transition-delay:calc(var(--i,0) * 120ms)}
-        .bkc-hide .bkc-rv{opacity:0;transform:translateY(16px);transition:none}
         .bkc-chips8{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
         .bkc-chips8 .conc-quick-btn{width:100%;padding:0 .6rem;white-space:nowrap}
         .bkc-stephead{position:relative}
