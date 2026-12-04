@@ -2484,3 +2484,12 @@ html[data-home] .contact-photo ~ .mail-section .mail-inner { padding-top: 0 !imp
 /* 1796405941 */
 /* 1796405957 */
 /* 1796406115 */
+
+/* Window look (story-bars): the carousel is an inset, centred window on the normal page background (no frame, wall or glow). Natural 3:2 photo on desktop, 4:5 on phones. Crisp edges. */
+.live-carousel--bars:not(.live-carousel--projected) { width: min(calc(100% - 8%), 1400px); margin: 0.6rem auto 1.4rem; border-radius: 2px; background: transparent; }
+@media (max-width: 699px) { .live-carousel--bars:not(.live-carousel--projected) { width: calc(100% - 2.4%); } }
+@media (min-width: 700px) { .live-carousel--bars:not(.live-carousel--projected) .live-slide { aspect-ratio: 3 / 2; height: auto; max-height: 82svh; } }
+.live-carousel--bars:not(.live-carousel--projected) .live-fade { display: none; }
+/* 1796406259 */
+/* 1796406272 */
+/* 1796406330 */

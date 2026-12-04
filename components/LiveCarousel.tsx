@@ -30,16 +30,16 @@ const PHOTOS = [
    place = small proper-noun caption from the alt texts (not translated).
    link  = optional small link under the sentence: show / song scroll to the request form and pick that tab, sync opens the sync site, about opens /about. */
 type LinkKind = "show" | "song" | "sync" | "about";
-type Slide = { src: string; alt: string; place?: string; link?: LinkKind };
+type Slide = { src: string; alt: string; place?: string; link?: LinkKind; pos?: string };   // pos = CSS object-position (keeps faces in the 4:5 phone crop)
 const byFile = (f: string) => PHOTOS.find((p) => p.src.includes(f))!;
 const STORY: Slide[] = [
   { ...byFile("02-amsterdam-spotlight") },                                                  // from Finland, living in Lucerne
   { ...byFile("06-oerol") },                                                 // songs that don't rush
   { ...byFile("01-amsterdam-storytelling"), place: "Amsterdam Storytelling Festival" },      // storytelling shows
-  { ...byFile("03-arbogast-festival") },                         // performed across Europe
+  { ...byFile("03-arbogast-festival"), pos: "92% 35%" },                         // performed across Europe
   { ...byFile("05-mezrab-stage"), link: "show" },                                            // a show in your room
-  { ...byFile("07-tackork-lakeside"), link: "song" },                                        // custom song
-  { ...byFile("04-mezrab-band"), link: "sync" },                                             // sync licensing
+  { ...byFile("07-tackork-lakeside"), pos: "92% 35%", link: "song" },                                        // custom song
+  { ...byFile("04-mezrab-band"), pos: "30% 35%", link: "sync" },                                             // sync licensing
   { ...byFile("08-wasa-teater-band"), link: "about" },                 // tell me what you have in mind
 ];
 const HREF: Record<LinkKind, string> = { show: "#live-performance", song: "#custom-song", sync: "https://sync.eriksjoholm.com", about: "" };
@@ -128,7 +128,7 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
           const cap = !!(intro && (text || p.place || p.link));
           return (
             <div className={`live-slide${cap ? " live-slide--cap" : ""}`} key={p.src} role="group" aria-roledescription="slide" aria-label={label(i)}>
-              <Image src={p.src} alt={p.alt} fill sizes="100vw" priority={i === 0} loading={i === 0 ? undefined : "lazy"} />
+              <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1500px) 1400px, 100vw" priority={i === 0} loading={i === 0 ? undefined : "lazy"} style={p.pos ? { objectPosition: p.pos } : undefined} />
               {HOME_CAROUSEL_ANALOG && <span className="live-analog" aria-hidden="true" />}
               {bars && i === cur && (
                 <>
