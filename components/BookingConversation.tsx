@@ -10,8 +10,8 @@ const TO = "erik@eriksjoholm.com";
 const PIECES = ["GLENN", "The Donkey's Jaw", "Freedombird", "Fox Fire", "Myths Unplugged", "The Whistler of Dreams", "Only You", "A Touch of Luck"];
 const PICK_EVENT = "book:pick";
 const NEW = {
-  sub: "Tell me about your passion project, the occasion or the song idea.",
-  phLive: "Tell me about your passion project or the occasion…",
+  sub: "A show, a song or a collaboration. Tell me what you have in mind.",
+  phLive: "Tell me about the occasion or your idea…",
   phSong: "Tell me about the song idea, or who it’s for…",
   step2: "Just a few details, so I can reply properly.",
   next: "Continue",
