@@ -16,6 +16,7 @@ const NEW = {
   step2: "Just a few details, so I can reply properly.",
   next: "Continue",
   other: "Something else",
+  hide: "Hide details",
 };
 
 export default function BookingConversation({ c, heading }: { c: BookCopy; heading: string }) {
@@ -25,6 +26,7 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
   const [armed, setArmed] = useState(false);   // JS-added: only then are the parts hidden for the scroll reveal (server HTML and no-JS stay visible)
   const [shown, setShown] = useState(false);
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const dismissed = useRef(false);   // the person closed step 2: typing alone does not reopen it (a chip, the arrow or a show pick does)
   const [err, setErr] = useState(false);
   const [piece, setPiece] = useState(c.unsure);
   const [evt, setEvt] = useState("");
@@ -49,7 +51,7 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
   }, []);
 
   useEffect(() => {
-    const on = (e: Event) => { const v = (e as CustomEvent<string>).detail; if (PIECES.includes(v)) { setPiece(v); setTab("live"); setOpen(true); setShown(true); } };
+    const on = (e: Event) => { const v = (e as CustomEvent<string>).detail; if (PIECES.includes(v)) { setPiece(v); setTab("live"); dismissed.current = false; setOpen(true); setShown(true); } };
     window.addEventListener(PICK_EVENT, on);
     return () => window.removeEventListener(PICK_EVENT, on);
   }, []);
@@ -86,7 +88,13 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
     if (n) { e.preventDefault(); choose(n, true); }
   }
 
+  const closeDetails = () => {
+    dismissed.current = true;
+    setOpen(false);
+    requestAnimationFrame(() => (live ? bigRef.current : bigSong.current)?.focus({ preventScroll: true }));
+  };
   const reveal = (focusName = false) => {
+    dismissed.current = false;
     setOpen(true);
     if (focusName) setTimeout(() => (document.getElementById(live ? "bk-name" : "bk-s-name") as HTMLElement | null)?.focus({ preventScroll: false }), 380);
   };
@@ -125,10 +133,10 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
       </div>
       <form id="bk-form" className="relative concierge-form bkc-form" onSubmit={onSubmit} noValidate>
         <div className="bkc-big bkc-rv" style={{ ["--i" as string]: 3 }}>
-          <textarea ref={bigRef} name="about" hidden={!live} className="concierge-input bkc-ta" rows={3} placeholder={NEW.phLive} aria-label={c.about} onInput={(e) => { if (e.currentTarget.value && !open) setOpen(true); }} />
-          <textarea ref={bigSong} name="story" hidden={live} className="concierge-input bkc-ta" rows={3} placeholder={NEW.phSong} aria-label={r.story} onInput={(e) => { if (e.currentTarget.value && !open) setOpen(true); }} />
+          <textarea ref={bigRef} name="about" hidden={!live} className="concierge-input bkc-ta" rows={3} placeholder={NEW.phLive} aria-label={c.about} onInput={(e) => { if (e.currentTarget.value && !open && !dismissed.current) setOpen(true); }} />
+          <textarea ref={bigSong} name="story" hidden={live} className="concierge-input bkc-ta" rows={3} placeholder={NEW.phSong} aria-label={r.story} onInput={(e) => { if (e.currentTarget.value && !open && !dismissed.current) setOpen(true); }} />
           {!open && (
-            <button type="button" aria-label={NEW.next} className="concierge-btn absolute right-4 bottom-4" onClick={() => reveal(true)}>
+            <button type="button" aria-label={NEW.next} aria-expanded={open} aria-controls={`${uid}-more`} className="concierge-btn absolute right-4 bottom-4" onClick={() => reveal(true)}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg>
             </button>
           )}
@@ -137,8 +145,11 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
           {chips.map((x) => <button key={x} type="button" className="conc-quick-btn" aria-pressed={cur === x} onClick={() => setCur(x)}>{x}</button>)}
         </div>
         <div className="bkc-more" data-open={open} aria-hidden={!open}>
-          <div className="bkc-more-in bk-form bkc-details" inert={!open}>
-            <p className="bk-sub bkc-step">{NEW.step2}</p>
+          <div id={`${uid}-more`} className="bkc-more-in bk-form bkc-details" inert={!open} onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); closeDetails(); } }}>
+            <div className="bkc-stephead">
+              <p className="bk-sub bkc-step">{NEW.step2}</p>
+              <button type="button" className="bkc-close" aria-expanded={open} aria-controls={`${uid}-more`} onClick={closeDetails}>{NEW.hide}</button>
+            </div>
             <div className="bk-grid bkc-grid" hidden={!live}>
               <div className="bk-f"><label htmlFor="bk-name">{c.name}</label><input id="bk-name" name="name" autoComplete="name" placeholder={c.namePh} required /></div>
               <div className="bk-f"><label htmlFor="bk-email">{c.email}</label><input id="bk-email" name="email" type="email" autoComplete="email" placeholder={c.emailPh} required /></div>
@@ -169,12 +180,16 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
         .bkc-hide .bkc-rv{opacity:0;transform:translateY(16px);transition:none}
         .bkc-chips8{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
         .bkc-chips8 .conc-quick-btn{width:100%;padding:0 .6rem;white-space:nowrap}
+        .bkc-stephead{position:relative}
+        .bkc-close{position:absolute;right:0;top:50%;transform:translateY(-50%);background:none;border:0;padding:.5rem .25rem;min-height:44px;cursor:pointer;font-family:var(--font-inter);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#6E5316;transition:color 180ms ease}
+        .bkc-close:hover{color:#1C1A17;text-decoration:underline;text-underline-offset:4px}
+        .bkc-close:focus-visible{outline:2px solid #6E5316;outline-offset:3px}
         .bkc-big{position:relative}
         .bkc-ta{display:block;width:100%;min-height:8.5rem;resize:none;padding:1.15rem 3.4rem 1.15rem 1.35rem;font-size:1rem;line-height:1.55;letter-spacing:.02em;font-family:var(--font-inter);border-radius:1.4rem}
         .bkc-ta[hidden]{display:none}
         .bkc-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows 520ms ease,opacity 420ms ease 80ms;max-width:50rem;margin:0 auto}
         .bkc-more[data-open=true]{grid-template-rows:1fr;opacity:1}
-        .bkc-more-in{overflow:hidden;min-height:0;padding-top:0}.bkc-details{background:none !important;border:0 !important;border-radius:0 !important;padding-left:0 !important;padding-right:0 !important;padding-bottom:0 !important}
+        .bkc-more-in{overflow:hidden;min-height:0;padding-top:0}.bkc-details{background:none !important;box-shadow:none !important;outline:0 !important;border:0 !important;border-radius:0 !important;padding-left:0 !important;padding-right:0 !important;padding-bottom:0 !important}
         .bkc-more[data-open=true] .bkc-more-in{padding-top:1.75rem}
         .bkc-step{margin:0 0 1.25rem !important;font-size:clamp(1rem,2vw,1.2rem) !important}
         .bkc-grid[hidden]{display:none}
