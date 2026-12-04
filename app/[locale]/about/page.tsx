@@ -1,4 +1,3 @@
-import Wordmark from "@/components/Wordmark";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -96,21 +95,6 @@ export default async function About({
             >
               {t.nav.about}
             </h1>
-            {/* The big ERIK SJØHOLM mark and subtitle: kept, lifted above the title so they never collide (see .about-mark in globals.css) */}
-            <div className="about-mark" aria-label="Erik Sjøholm">
-              <div style={{ fontFamily: "var(--font-cormorant)", fontWeight: 300, fontSize: "clamp(2.6rem, 7vw, 5.5rem)", letterSpacing: "0.04em", lineHeight: 1.05 }}>
-                <Wordmark height="0.62em" />
-              </div>
-              <p style={{
-                fontFamily: "var(--font-inter)",
-                fontSize: "0.7rem",
-                letterSpacing: "0.35em",
-                textTransform: "uppercase",
-                marginTop: "1.25rem",
-              }}>
-                {a.subtitle}
-              </p>
-            </div>
           </div>
 
           {/* ── Bio ── */}

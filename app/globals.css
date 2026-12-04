@@ -2771,14 +2771,6 @@ html[data-bottom="blur"] .water, html[data-bottom="blur"] .bg-mirror, html[data-
 
 /* Inner-page hero titles all start at the same left edge (the Stories one: 1100px column), whatever width the page's own column is */
 html[data-theme="light"] .hero-title, html[data-theme="light"] .hero-sub { left: max(1.5rem, calc((100vw - 1100px) / 2 + 1.5rem)); }
-/* About: the big name mark + subtitle sit centred above the bottom-left page title, white on the photo */
-html[data-theme="light"] .about-mark {
-  position: absolute; left: 0; right: 0; top: calc(var(--banner-h) - var(--water-h) - 15rem); transform: translateY(-100%);
-  text-align: center; color: #fff; text-shadow: 0 2px 28px rgba(0,0,0,0.35); margin: 0; pointer-events: none;
-}
-html[data-theme="light"] .about-mark p { color: rgba(255,255,255,0.94) !important; font-size: clamp(0.75rem, 1.2vw, 0.9rem) !important; }
-
-
 /* "Next" block at the bottom of inner pages (components/NextPage.tsx) */
 .next-page-wrap { padding: 0 0 calc(var(--water-h, 8rem) + 6rem); margin-top: -4rem; }   /* clear of the fixed bottom band at the end of the page */
 .next-page { display: block; text-decoration: none; color: var(--color-ink-primary); padding-top: 3rem; }
