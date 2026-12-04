@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { preload } from "react-dom";
 import Link from "next/link";
 import { HOME_CAROUSEL_LOOK, HOME_CAROUSEL_TRANSITION, HOME_CAROUSEL_ANALOG } from "../lib/home-intro";
 
@@ -29,14 +30,14 @@ export type LiveCarouselCopy = { label: string; prev: string; next: string; dot:
 export type LiveCarouselIntro = { lines: string[]; links: { show: string; song: string; sync: string; about: string; concerts: string; story: string; storyFull: string; contact?: string }; href: string; hrefContact: string; hrefConcerts: string; cover: string; coverMore?: string; slide: string };
 
 const PHOTOS = [
-  { src: "/images/live/01-amsterdam-storytelling.jpg", alt: "Erik performing live on stage" },
-  { src: "/images/live/02-amsterdam-spotlight.jpg", alt: "Erik performing live on stage" },
-  { src: "/images/live/03-arbogast-festival.jpg", alt: "Erik performing live on stage" },
-  { src: "/images/live/04-mezrab-band.jpg", alt: "Erik performing live on stage" },
-  { src: "/images/live/05-mezrab-stage.jpg", alt: "Erik performing live on stage" },
-  { src: "/images/live/06-oerol.jpg", alt: "Erik performing live on stage" },
-  { src: "/images/live/07-tackork-lakeside.jpg", alt: "Erik performing live on stage" },
-  { src: "/images/live/08-wasa-teater-band.jpg", alt: "Erik performing live on stage" },
+  { src: "/images/live/web/01-amsterdam-storytelling.jpg", alt: "Erik performing live on stage" },
+  { src: "/images/live/web/02-amsterdam-spotlight.jpg", alt: "Erik performing live on stage" },
+  { src: "/images/live/web/03-arbogast-festival.jpg", alt: "Erik performing live on stage" },
+  { src: "/images/live/web/04-mezrab-band.jpg", alt: "Erik performing live on stage" },
+  { src: "/images/live/web/05-mezrab-stage.jpg", alt: "Erik performing live on stage" },
+  { src: "/images/live/web/06-oerol.jpg", alt: "Erik performing live on stage" },
+  { src: "/images/live/web/07-tackork-lakeside.jpg", alt: "Erik performing live on stage" },
+  { src: "/images/live/web/08-wasa-teater-band.jpg", alt: "Erik performing live on stage" },
 ];
 
 /* STORY: order of the slides in story mode; slide i shows intro.lines[i] (dictionary homeIntro.story, 8 lines, same order).
@@ -66,19 +67,34 @@ function jump(e: React.MouseEvent, hash: string) {
   else window.location.hash = hash;
 }
 
+/* LOADING (Erik: "first the text, then the gradient, then the image"): a slide is never shown half-built.
+   Photos are 1600 px web versions in /images/live/web (originals untouched). After the cover has its poster, every slide's media is fetched and
+   decoded in the background, the next and previous slide first. A move only starts once the target is decoded (the current slide is held a
+   moment if not), so the caption and scrim, which live inside the slide, can only ever arrive together with or after the picture. */
+export const READY_TIMEOUT_MS = 6000;       // never hold a move longer than this, even if a file is slow or missing
+const decoded = new Map<string, Promise<void>>();   // one decode per URL for the whole page (also safe under React strict-mode double effects)
+const decodeUrl = (url: string) => {
+  let pr = decoded.get(url);
+  if (!pr) {
+    pr = new Promise<void>((res) => { const im = new window.Image(); im.decoding = "async"; im.onerror = () => res(); im.src = url; const to = window.setTimeout(res, 3000); (im.decode ? im.decode() : Promise.resolve()).then(() => { window.clearTimeout(to); res(); }, () => { window.clearTimeout(to); res(); }); });
+    decoded.set(url, pr);
+  }
+  return pr;
+};
+
 /* Clip as a slide background: poster until it plays. always = the cover clip runs continuously from page load (muted loop autoplay),
    also behind the crossfade when coming back to it; otherwise (slide 2) it plays from 0 only while its slide is current or still fading out.
    Reduced motion = poster only. */
-function SlideVideo({ src, poster, active, always }: { src: string; poster?: string; active: boolean; always?: boolean }) {
+function SlideVideo({ src, poster, active, always, warm }: { src: string; poster?: string; active: boolean; always?: boolean; warm?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.autoplay = false; v.pause(); try { v.currentTime = 0; } catch {} return; }
     if (always) { v.play().catch(() => {}); return; }
-    if (active) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause();
+    if (active) { if (v.currentTime > 0.2) v.currentTime = 0; v.play().catch(() => {}); } else { v.pause(); if (v.currentTime > 0.2) { try { v.currentTime = 0; } catch {} } }   // rewound while fully hidden, so it starts from its first frame with no seek in sight
   }, [active, always]);
-  return <video ref={ref} className="live-video" src={src} poster={poster} muted loop playsInline autoPlay={always} preload={always ? "auto" : "metadata"} aria-hidden="true" tabIndex={-1} />;
+  return <video ref={ref} className="live-video" src={src} poster={poster} muted loop playsInline autoPlay={always} preload={always || warm ? "auto" : "metadata"} aria-hidden="true" tabIndex={-1} />;
 }
 
 export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?: LiveCarouselIntro }) {
@@ -88,10 +104,54 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
   const slides: Slide[] = intro ? STORY : PHOTOS;
   const track = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLDivElement>(null);
+  if (slides[0]?.poster) preload(slides[0].poster, { as: "image", fetchPriority: "high" });   // the cover poster is requested with the HTML, so the first paint already has a picture
+  const [coverReady, setCoverReady] = useState(false);   // the cover poster is decoded: only then does the cover text begin its fade
+  const [warm, setWarm] = useState(false);               // the cover is settled: the rest of the slides may load now
+  const readyP = useRef(new Map<number, Promise<void>>()), readyDone = useRef(new Set<number>());
+  /* readyOf(i): resolves when slide i can be shown whole: photo (or video poster) fetched and decoded, in the real <img> too. Cached per slide. */
+  const readyOf = useCallback((i: number) => {
+    let pr = readyP.current.get(i);
+    if (pr) return pr;
+    const s = slides[i];
+    const work = (async () => {
+      const jobs: Promise<void>[] = [];
+      if (s.src && !s.video) jobs.push(decodeUrl(s.src));
+      if (s.poster) jobs.push(decodeUrl(s.poster));
+      const el = track.current?.children[i]?.querySelector<HTMLImageElement>(".live-photo img");
+      if (el) { el.loading = "eager"; jobs.push(el.decode().then(() => {}, () => {})); }
+      await Promise.all(jobs);
+    })();
+    pr = Promise.race([work, new Promise<void>((r) => window.setTimeout(r, READY_TIMEOUT_MS))]).then(() => { readyDone.current.add(i); });
+    readyP.current.set(i, pr);
+    return pr;
+  }, [slides]);
+  const [cur, setCur] = useState(0);
+  /* Cover first: its poster is decoded, then (after the cover clip can play, or 2.5 s at most) the other slides are fetched in the background. */
+  useEffect(() => {
+    let dead = false;
+    const cover = slides[0];
+    const poster = cover.poster ? decodeUrl(cover.poster) : Promise.resolve();
+    poster.then(() => { if (dead) return; readyDone.current.add(0); setCoverReady(true); });
+    const v = track.current?.querySelector<HTMLVideoElement>("video.live-video");
+    const go = () => { if (!dead) setWarm(true); };
+    const t = window.setTimeout(go, 2500);
+    const onPlay = () => { window.clearTimeout(t); window.setTimeout(go, 150); };
+    if (v && v.readyState >= 3) onPlay(); else v?.addEventListener("canplay", onPlay, { once: true });
+    return () => { dead = true; window.clearTimeout(t); v?.removeEventListener("canplay", onPlay); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  /* Background warm-up, nearest first: next, previous, then the rest by distance. Restarts when the current slide changes. */
+  useEffect(() => {
+    if (!warm) return;
+    let dead = false;
+    const order = slides.map((_, i) => i).filter((i) => i !== cur).sort((a, b) => Math.abs(a - cur - 0.4) - Math.abs(b - cur - 0.4));
+    (async () => { for (const i of order) { if (dead) return; await readyOf(i); } })();
+    return () => { dead = true; };
+  }, [warm, cur, readyOf, slides]);
   const [seen, setSeen] = useState(false);   // starts the slow fade-in of the text cover once the carousel is on screen
   useEffect(() => {
     const el = root.current;
-    if (!el || seen) return;
+    if (!el || seen || !coverReady) return;
     // Watch the cover text itself (not the whole block): the fade starts only once the words are really on screen,
     // a little above the bottom edge, so it is never spent while the text is still below the fold.
     let io: IntersectionObserver | null = null, raf = 0;
@@ -105,8 +165,7 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
     };
     raf = requestAnimationFrame(() => { raf = requestAnimationFrame(start); });   // after the slides have rendered
     return () => { cancelAnimationFrame(raf); window.clearTimeout(raf); io?.disconnect(); };
-  }, [seen]);
-  const [cur, setCur] = useState(0);
+  }, [seen, coverReady]);
   const water = HOME_CAROUSEL_TRANSITION === "water" && !projected;   // the projected look dissolves into the wall itself: no reflection band under it
   /* Water reflection: at most two layers (previous + current) are mounted so only the visible photo is requested; the older one is dropped after the crossfade. */
   const [layers, setLayers] = useState<number[]>([0]);
@@ -144,6 +203,11 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
     if (now < lockUntil.current) { pending.current = j; return; }
     const from = curRef.current;
     if (j === from) return;
+    if (!readyDone.current.has(j)) {   // not decoded yet: hold the current slide (nothing moves, no text first), then play the move
+      lockUntil.current = Number.MAX_SAFE_INTEGER;
+      readyOf(j).then(() => { lockUntil.current = 0; const p = pending.current ?? j; pending.current = null; goRef.current(p); });
+      return;
+    }
     curRef.current = j; setCur(j); setLeaving(from);
     const dur = reduceRef.current ? REDUCED_MS : XFADE_MS;
     lockUntil.current = now + dur;
@@ -180,7 +244,7 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
   };
 
   return (
-    <div ref={root} className={`live-carousel${seen ? " is-seen" : ""}${intro ? " live-carousel--story" : ""}${bars ? " live-carousel--bars" : ""}${projected ? " live-carousel--projected" : ""}${HOME_CAROUSEL_ANALOG ? " live-carousel--analog" : ""}`} role="region" aria-roledescription="carousel" aria-label={c.label} onKeyDown={onKey} onWheel={onWheel} style={{ ["--lc-xfade" as string]: `${reduce ? REDUCED_MS : XFADE_MS}ms`, ["--lc-ease" as string]: EASE, ["--lc-settle" as string]: reduce ? "1" : String(SETTLE_SCALE), ["--lc-settle-ms" as string]: `${SETTLE_MS}ms`, ["--lc-cap-delay" as string]: `${CAP_DELAY_MS}ms`, ["--lc-cap" as string]: `${reduce ? REDUCED_MS : CAP_MS}ms`, ["--lc-drift" as string]: reduce ? "0px" : `${CAP_DRIFT_PX}px`, ["--lc-cap-out" as string]: `${CAP_OUT_MS}ms`, ["--lc-bar" as string]: `${reduce ? REDUCED_MS : BAR_MS}ms` }}>
+    <div ref={root} className={`live-carousel${seen ? " is-seen" : ""}${coverReady ? " is-cover-ready" : ""}${intro ? " live-carousel--story" : ""}${bars ? " live-carousel--bars" : ""}${projected ? " live-carousel--projected" : ""}${HOME_CAROUSEL_ANALOG ? " live-carousel--analog" : ""}`} role="region" aria-roledescription="carousel" aria-label={c.label} onKeyDown={onKey} onWheel={onWheel} style={{ ["--lc-xfade" as string]: `${reduce ? REDUCED_MS : XFADE_MS}ms`, ["--lc-ease" as string]: EASE, ["--lc-settle" as string]: reduce ? "1" : String(SETTLE_SCALE), ["--lc-settle-ms" as string]: `${SETTLE_MS}ms`, ["--lc-cap-delay" as string]: `${CAP_DELAY_MS}ms`, ["--lc-cap" as string]: `${reduce ? REDUCED_MS : CAP_MS}ms`, ["--lc-drift" as string]: reduce ? "0px" : `${CAP_DRIFT_PX}px`, ["--lc-cap-out" as string]: `${CAP_OUT_MS}ms`, ["--lc-bar" as string]: `${reduce ? REDUCED_MS : BAR_MS}ms` }}>
       {projected && xf && <div key={xf.k} className="live-xfade" aria-hidden="true"><Image src={slides[xf.from].src} alt="" fill sizes="100vw" /></div>}
       {bars && (
         <div className="live-bars">
@@ -197,8 +261,8 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
           return (
             <div className={`live-slide${p.cover && !p.src ? " live-slide--textcover" : ""}${cap ? " live-slide--cap" : ""}${i === cur ? " is-cur" : ""}${i === leaving ? " is-leaving" : ""}`} key={`${p.src}-${i}`} role="group" aria-roledescription="slide" aria-label={label(i)}>
               <div className="live-photo">
-              {p.video && <SlideVideo src={p.video} poster={p.poster} active={i === cur || i === leaving} always={p.always} />}
-              {p.src && !p.video && <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1500px) 1400px, 100vw" unoptimized priority={i === 0} loading={i === 0 ? undefined : "lazy"} style={p.pos ? { objectPosition: p.pos } : undefined} />}
+              {p.video && <SlideVideo src={p.video} poster={p.poster} active={i === cur || i === leaving} always={p.always} warm={warm} />}
+              {p.src && !p.video && <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1500px) 1400px, 100vw" unoptimized priority={i === 0} loading={i === 0 ? undefined : warm ? "eager" : "lazy"} style={p.pos ? { objectPosition: p.pos } : undefined} />}
               {HOME_CAROUSEL_ANALOG && p.src && <span className="live-analog" aria-hidden="true" />}
               {bars && i === cur && (
                 <>

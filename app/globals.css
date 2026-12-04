@@ -2727,3 +2727,7 @@ html[data-home] {
 .water-mirror .scr { opacity: 1 !important; transform: none !important; filter: none !important; }
 
 /* 1796421465 */
+/* Cover: no scrim-only state. The scrim (and the text) wait until the cover poster is decoded and painted. */
+.live-carousel--story:not(.is-cover-ready) .live-slide--textcover::after { opacity: 0; }
+.live-carousel--story .live-slide--textcover::after { transition: opacity 0.4s ease-out; }
+/* 1796421931 */
