@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { getWork } from '@/data/works';
 import { getLatestRelease } from '@/lib/latest-release';
-import { STORYTELLER_URL } from '@/lib/library';
 
 export interface PortalCopy {
   eyebrow: string;
@@ -65,7 +64,7 @@ export default function HomePortal({
         {latest && <Item href={`/works/${latest.slug}`} kicker={latestLabel} title={latest.title} src={latest.coverImage} />}
         <Item href="/works/langs-med-vagen-album" kicker={`${t.kinds.album} · ${comingSoon}`} title="Längs med vägen" src={cover('langs-med-vagen-album')} />
         <Item href="/works/glenn-ep" kicker={t.kinds.ep} title="Glenn" src={cover('glenn-ep')} />
-        <Item external href={STORYTELLER_URL} kicker={t.kinds.live} title={t.titles.concert} src="/images/home/storytelling-concert.jpg" position="50% 50%" />
+        <Item href="/stories/glenn" kicker={t.kinds.live} title={t.titles.concert} src="/images/home/storytelling-concert.jpg" position="50% 50%" />
       </div>
       <div className="home-lib-links">
         <Link href="/songs" className="home-lib-more">{t.door.cta}</Link>

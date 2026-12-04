@@ -2283,3 +2283,27 @@ html[data-home] .contact-photo ~ .mail-section .mail-inner { padding-top: 0 !imp
 .show-rider > div { min-width: 0; }
 @media (max-width: 700px) { .show-photos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; } .show-photos img { scroll-snap-align: center; } .show-rider { grid-template-columns: minmax(0, 1fr); } }
 /* show1 1796377539 */
+
+
+/* Home button (top bar on inner pages + index overlay) */
+.topbar-home {
+  font-family: var(--font-inter);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-ink-primary);
+  border: 1px solid rgba(var(--meta-rgb),0.35);
+  border-radius: var(--radius-s);
+  padding: 0 0.85rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  background: rgba(var(--page-rgb),0.94);
+  transition: opacity 200ms ease, color 150ms ease, border-color 150ms ease;
+}
+.topbar-home:hover, .topbar-home:focus-visible { color: var(--accent-ink); border-color: var(--accent-ink); }
+.topbar-home[data-hidden="true"] { opacity: 0; pointer-events: none; }
+.topbar-home--overlay { min-height: 40px; }
+@media (max-width: 480px) { .topbar-home { padding: 0 0.7rem; letter-spacing: 0.16em; } }
+/* 1796378362 */

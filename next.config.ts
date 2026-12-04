@@ -26,8 +26,9 @@ const nextConfig: NextConfig = {
       //    long-term) ────────────────────────────────────────────────────────
       { source: "/sync",                                       destination: "https://sync.eriksjoholm.com",        permanent: true },
       { source: "/:locale(de|es|sv|fi|it|fr|pt)/sync",        destination: "https://sync.eriksjoholm.com",        permanent: true },
-      { source: "/storyteller",                                destination: "https://storyteller.eriksjoholm.com", permanent: true },
-      { source: "/:locale(de|es|sv|fi|it|fr|pt)/storyteller", destination: "https://storyteller.eriksjoholm.com", permanent: true },
+      { source: "/storyteller",                                destination: "/stories",                           permanent: true },
+      { source: "/:locale(de|es|sv|fi|it|fr|pt)/storyteller", destination: "/:locale/stories",                  permanent: true },
+      { source: "/:locale(de|es|sv|fi|it|fr|pt)/glenn",       destination: "/:locale/stories/glenn",            permanent: true },
 
       // ── Release short-links ───────────────────────────────────────────────
       { source: "/for-att-do",                                 destination: "/works/for-att-do-maste-vi-leva",             permanent: false },
@@ -55,9 +56,9 @@ const nextConfig: NextConfig = {
       { source: "/biography", destination: "/about", permanent: true },
 
       // Storyteller / show concepts
-      { source: "/glenn",          destination: "/storyteller", permanent: true },
-      { source: "/bonfirestories", destination: "/storyteller", permanent: true },
-      { source: "/lostandfound",   destination: "/storyteller", permanent: true },
+      { source: "/glenn",          destination: "/stories/glenn", permanent: true },
+      { source: "/bonfirestories", destination: "/stories", permanent: true },
+      { source: "/lostandfound",   destination: "/stories", permanent: true },
 
       // Songs / discography
       { source: "/music",             destination: "/works", permanent: true },

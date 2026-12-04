@@ -45,6 +45,10 @@ function pageNumber(pathname: string): number | null {
   return null;
 }
 
+const HOME_LABELS: Record<string, string> = {
+  en: 'Home', sv: 'Hem', de: 'Startseite', fi: 'Etusivu', pt: 'In\u00edcio', it: 'Home', fr: 'Accueil', es: 'Inicio',
+};
+
 interface NavSection { label: string; anchor: string; }
 interface NavItem    { label: string; href: string; sections?: NavSection[]; }
 
@@ -53,6 +57,8 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
   const router    = useRouter();
   const current   = getLocale(pathname);
   const folio     = pageNumber(pathname);
+  const homeLabel = HOME_LABELS[current] ?? HOME_LABELS.en;
+  const homeHref  = current === DEFAULT_LOCALE ? '/' : `/${current}`;
 
   const [open, setOpen]             = useState(false);
   const [hoveredEntry, setHovered]  = useState<number | null>(null);
@@ -186,6 +192,20 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
         alignItems:  'center',
         gap:         '1.25rem',
       }}>
+
+        {/* Home button: on every inner page, a clear way back to the main page */}
+        {!isHome && (
+          <Link
+            href={homeHref}
+            className="topbar-home"
+            aria-label={homeLabel}
+            data-hidden={hideBtn && !open ? 'true' : 'false'}
+            style={{ opacity: open ? 0 : undefined, pointerEvents: open ? 'none' : undefined }}
+            tabIndex={open ? -1 : 0}
+          >
+            {homeLabel}
+          </Link>
+        )}
 
         {/* Folio — page number in the index, e.g. "03 / 06". Hidden on
             the overlay is open and on pages outside the six nav entries. */}
@@ -444,35 +464,15 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
             gap:            '0.75rem 1.5rem',
             paddingTop:     '1.5rem',
           }}>
-            {/* See also */}
-            <p style={{
-              fontFamily:    'var(--font-inter)',
-              fontSize:      '0.62rem',
-              fontStyle:     'italic',
-              color:         'rgba(var(--muted-rgb),0.45)',
-              letterSpacing: '0.02em',
-            }}>
-              see also —{' '}
-              <Link
-                href="https://storyteller.eriksjoholm.com"
-                onClick={close}
-                tabIndex={open ? 0 : -1}
-                style={{ color: 'inherit', textDecoration: 'none' }}
-                className="hover:text-[color:var(--accent-ink)] transition-colors duration-150"
-              >
-                Storyteller
-              </Link>
-              {' · '}
-              <Link
-                href="https://sync.eriksjoholm.com"
-                onClick={close}
-                tabIndex={open ? 0 : -1}
-                style={{ color: 'inherit', textDecoration: 'none' }}
-                className="hover:text-[color:var(--accent-ink)] transition-colors duration-150"
-              >
-                Sync licensing
-              </Link>
-            </p>
+            {/* Home: back to the main page */}
+            <Link
+              href={homeHref}
+              onClick={close}
+              tabIndex={open ? 0 : -1}
+              className="topbar-home topbar-home--overlay"
+            >
+              {homeLabel}
+            </Link>
 
             {/* Compact locale switcher — shows current language; expands to all on click */}
             {langOpen ? (

@@ -225,21 +225,7 @@ export default async function Contact({
               {c.forProfessionals}
             </p>
             <div className="flex flex-col gap-3">
-              <a
-                href="https://storyteller.eriksjoholm.com"
-                style={{
-                  fontFamily: "var(--font-inter)",
-                  fontSize: "0.78rem",
-                  color: "var(--color-ink-body)",
-                  letterSpacing: "0.03em",
-                  borderBottom: "1px solid rgba(var(--meta-rgb),0.25)",
-                  paddingBottom: "2px",
-                  width: "fit-content",
-                }}
-                className="hover:text-[color:var(--accent-ink)] hover:border-[#C8922A] transition-colors duration-200"
-              >
-                {c.glennLink}
-              </a>
+
               <a
                 href="https://sync.eriksjoholm.com"
                 style={{

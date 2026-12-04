@@ -91,8 +91,8 @@ export function buildLibrary(
     title:    labels.concertTitle,
     meta:     labels.concertMeta,
     cover:    '/images/home/storytelling-concert.jpg',
-    href:     STORYTELLER_URL,
-    external: true,
+    href:     '/stories/glenn',
+    external: false,
     ongoing:  true,
     order:    KIND_ORDER.storytelling,
   });

@@ -304,13 +304,6 @@ export default async function About({
                       {a.works}
                     </Link>
                     <Link
-                      href="https://storyteller.eriksjoholm.com"
-                      className="block hover:text-[color:var(--color-ink-primary)] transition-colors duration-200"
-                      style={{ fontFamily: "var(--font-inter)", fontSize: "0.9rem", color: "var(--color-ink-body)", letterSpacing: "0.03em", padding: "0.25rem 0" }}
-                    >
-                      {a.theStoryteller}
-                    </Link>
-                    <Link
                       href="https://sync.eriksjoholm.com"
                       className="block hover:text-[color:var(--color-ink-primary)] transition-colors duration-200"
                       style={{ fontFamily: "var(--font-inter)", fontSize: "0.9rem", color: "var(--color-ink-body)", letterSpacing: "0.03em", padding: "0.25rem 0" }}
