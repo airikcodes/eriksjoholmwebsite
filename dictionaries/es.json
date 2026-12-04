@@ -488,7 +488,9 @@
       "song": "Pedir una canción",
       "sync": "Licencia de sincronización",
       "about": "Más sobre mí",
-      "concerts": "Sobre los conciertos"
+      "concerts": "Sobre los conciertos",
+      "story": "Lee la historia",
+      "storyFull": "Lee la historia completa"
     },
     "_status": "unapproved translation (Erik has not reviewed)"
   }

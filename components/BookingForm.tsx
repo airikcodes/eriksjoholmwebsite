@@ -31,6 +31,7 @@ type Tab = "live" | "song";
 const TO = "erik@eriksjoholm.com";
 const PIECES = ["GLENN", "The Donkey's Jaw", "Freedombird", "Fox Fire", "Myths Unplugged", "The Whistler of Dreams", "Only You", "A Touch of Luck"];
 const PICK_EVENT = "book:pick"; // fired by the show cards (ShowWindow)
+export const BOOK_TAB_EVENT = "book:tab"; // fired by the two request buttons (BookingDisclosure): detail = "live" | "song"
 
 // No mail server is set up for this site, so the enquiry opens the visitor's own
 // email app with everything filled in. Nothing is sent from the site itself.
@@ -56,22 +57,32 @@ export default function BookingForm({ c }: { c: BookCopy }) {
     return () => window.removeEventListener(PICK_EVENT, on);
   }, []);
 
-  // #custom-song opens the song request and scrolls to the sheet (#book itself lands at the top of the band)
+  // #custom-song / #live-performance (slide CTAs) and the two request buttons (BOOK_TAB_EVENT) pick the tab, scroll to the sheet
+  // and move focus to its first field. The form sits in a collapsible (BookingDisclosure) that opens on the same signals.
   useEffect(() => {
-    const apply = () => {
-      const h = window.location.hash;
-      if (h !== "#custom-song" && h !== "#live-performance") return;
-      setTab(h === "#custom-song" ? "song" : "live");
+    const show = (t: Tab, focus: boolean) => {
+      setTab(t);
       requestAnimationFrame(() => {
         const el = document.getElementById("bk-form");
-        if (!el) return;
-        const lenis = (window as unknown as { __lenis?: { scrollTo: (t: HTMLElement, o?: object) => void } }).__lenis;
-        if (lenis) lenis.scrollTo(el, { duration: 1.0, offset: -24 }); else el.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (el) {
+          const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          const lenis = (window as unknown as { __lenis?: { scrollTo: (t: HTMLElement, o?: object) => void } }).__lenis;
+          if (lenis && !calm) lenis.scrollTo(el, { duration: 1.0, offset: -24 }); else el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+        }
+        if (focus) requestAnimationFrame(() => (document.getElementById(t === "song" ? "bk-s-name" : "bk-name") as HTMLElement | null)?.focus({ preventScroll: true }));
       });
     };
-    apply();
-    window.addEventListener("hashchange", apply);
-    return () => window.removeEventListener("hashchange", apply);
+    const fromHash = (focus: boolean) => {
+      const h = window.location.hash;
+      if (h !== "#custom-song" && h !== "#live-performance") return;
+      show(h === "#custom-song" ? "song" : "live", focus);
+    };
+    const onHash = () => fromHash(true);
+    const onTab = (e: Event) => show((e as CustomEvent<Tab>).detail, true);
+    fromHash(false);
+    window.addEventListener("hashchange", onHash);
+    window.addEventListener(BOOK_TAB_EVENT, onTab);
+    return () => { window.removeEventListener("hashchange", onHash); window.removeEventListener(BOOK_TAB_EVENT, onTab); };
   }, []);
 
   function onKey(e: KeyboardEvent<HTMLDivElement>) {

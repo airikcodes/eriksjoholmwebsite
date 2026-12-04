@@ -3,7 +3,7 @@ import RevealSection from "@/components/RevealSection";
 import BookingForm, { type BookCopy } from "@/components/BookingForm";
 import IceVideo from "@/components/IceVideo"; // kept for the revert below
 import LiveCarousel, { type LiveCarouselIntro } from "@/components/LiveCarousel";
-import FitH2 from "@/components/FitH2";
+import BookingDisclosure from "@/components/BookingDisclosure";
 
 // Home sections after the hero: 2 · the concierge (passed in as `listen`), 3 · Book.
 // Book mirrors the v4 mock-up (eyebrow, headline, lede, audience chips; enquiry form on the right).
@@ -29,12 +29,9 @@ export default function ToldAndSung({ listen, book, intro, introPlacement = "top
         {introPlacement === "below-carousel" && intro}
         <div className="ts-inner ts-book-inner">
           <RevealSection>
-            <div className="bk-head">
-              <FitH2 id="shows-heading" className="bk-h2 home-title font-[family-name:var(--font-cormorant)] font-light">{book.showsHeading}</FitH2>
-            </div>
-          </RevealSection>
-          <RevealSection>
-            <BookingForm c={book} />
+            <BookingDisclosure heading={book.showsHeading} showLabel={carouselIntro?.links.show ?? book.req.tabLive} songLabel={carouselIntro?.links.song ?? book.req.tabSong}>
+              <BookingForm c={book} />
+            </BookingDisclosure>
           </RevealSection>
         </div>
       </section>

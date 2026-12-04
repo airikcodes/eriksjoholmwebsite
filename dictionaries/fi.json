@@ -488,7 +488,9 @@
       "song": "Pyydä laulu",
       "sync": "Synkronointilisenssit",
       "about": "Lisää minusta",
-      "concerts": "Konserteista"
+      "concerts": "Konserteista",
+      "story": "Lue tarina",
+      "storyFull": "Lue koko tarina"
     },
     "_status": "unapproved translation (Erik has not reviewed)"
   }

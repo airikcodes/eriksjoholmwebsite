@@ -488,7 +488,9 @@
       "song": "Request a song",
       "sync": "Sync licensing",
       "about": "More about me",
-      "concerts": "About the concerts"
+      "concerts": "About the concerts",
+      "story": "Read the story",
+      "storyFull": "Read the full story"
     }
   }
 }
