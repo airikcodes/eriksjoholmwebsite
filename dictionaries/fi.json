@@ -472,6 +472,17 @@
     "a": "Olen laulaja-lauluntekijä ja tarinankertoja Pohjanmaalta, Suomen ruotsinkieliseltä rannikolta. Kirjoitan lauluja, joilla ei ole kiire — musiikkia todellisista hetkistä, hiljaa eletyistä ja syvästi koetuista. Lauluja ja puhuttua kerrontaa, kudottuna yhteen.",
     "b": "Laulaja-lauluntekijänä ja tarinankertojana olen esiintynyt eri puolilla Eurooppaa, Ruotsin Arbogast-festivaalilta Amsterdam Storytelling Festivalille. Konserttimuotoni GLENN kutoo yhteen omia lauluja ja puhuttua kerrontaa: jokainen laulu ansaitsee paikkansa huoneessa ennen kuin se soitetaan.",
     "readMore": "Lue lisää",
+    "slide": "Dia {n} / {total}",
+    "story": [
+      "Olen laulaja-lauluntekijä ja tarinankertoja Pohjanmaalta, Suomen ruotsinkieliseltä rannikolta.",
+      "Kirjoitan lauluja, joilla ei ole kiire — musiikkia todellisista hetkistä, hiljaa eletyistä ja syvästi koetuista.",
+      "Lauluja rakkaudesta, menetyksestä, etäisyydestä ja kotiinpaluusta — ja niiden välisestä ohuesta rajasta.",
+      "Kirjoitan englanniksi ja ruotsiksi, joskus molemmilla samalla hengenvedolla.",
+      "Lauluja ja puhuttua kerrontaa, kudottuna yhteen.",
+      "Olen esiintynyt eri puolilla Eurooppaa, Ruotsin Arbogast-festivaalilta Mezrabiin ja Amsterdam Storytelling Festivalille.",
+      "Jokainen laulu ansaitsee paikkansa huoneessa ennen kuin se soitetaan.",
+      "Konserttimuotoni GLENN kutoo yhteen omia lauluja ja puhuttua kerrontaa."
+    ],
     "_status": "unapproved translation (Erik has not reviewed)"
   }
 }

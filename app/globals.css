@@ -2366,3 +2366,23 @@ html[data-home] .contact-photo ~ .mail-section .mail-inner { padding-top: 0 !imp
 
 .home-intro--below-carousel { margin-bottom: 0; padding: clamp(2.5rem, 6vw, 4rem) var(--content-pad, 1.25rem) clamp(1.5rem, 4vw, 2.5rem); background: var(--page-solid); }
 /* 1796379667 */
+
+
+/* Home intro as captions on the live photos (HOME_INTRO_PLACEMENT = "in-carousel"): soft dark gradient at the bottom, light serif text */
+.live-slide--cap::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 85%; background: linear-gradient(to top, rgba(12,10,8,0.9) 0%, rgba(12,10,8,0.68) 40%, rgba(12,10,8,0.28) 72%, rgba(12,10,8,0) 100%); pointer-events: none; z-index: 1; }
+.live-cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; text-align: center; padding: 0 clamp(3.75rem, 12vw, 8rem) clamp(4.6rem, 8vw, 5.2rem); display: flex; flex-direction: column; align-items: center; }
+.live-cap-text { margin: 0; max-width: 40rem; font-family: var(--font-cormorant), serif; font-weight: 500; letter-spacing: 0.02em; line-height: 1.3; font-size: clamp(1.15rem, 4.2vw, 2.1rem); color: #FCFAF6; text-shadow: 0 1px 12px rgba(0,0,0,0.55); text-wrap: balance; }
+.live-cap-place { margin: 0.55rem 0 0; font-family: var(--font-inter); font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(252,250,246,0.85); text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
+.live-cap-text + .live-cap-place { margin-top: 0.7rem; }
+.live-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.4rem; font-family: var(--font-inter); font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: #FCFAF6; border-bottom: 1px solid rgba(252,250,246,0.6); text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
+.live-more:hover { color: #fff; border-color: #fff; }
+.live-more:focus-visible { outline: 2px solid #FCFAF6; outline-offset: 3px; }
+/* 1796380138 */
+/* 1796380156 */
+/* 1796380181 */
+/* 1796380201 */
+
+/* Story mode on phones: portrait-ish slides (Instagram-like) so the caption never swallows the photo */
+@media (max-width: 699px) { .live-carousel--story .live-slide { aspect-ratio: 4 / 5; } }
+/* 1796380220 */
+/* 1796380236 */

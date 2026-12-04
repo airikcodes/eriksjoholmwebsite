@@ -1,6 +1,6 @@
 // Home page intro teaser (Erik, 2026-12-04). Flip these two constants to compare.
 //  HOME_INTRO_VARIANT:   "a" = general "who I am"; "b" = more live / performance.
-//  HOME_INTRO_PLACEMENT: "top" = above "Which path shall we take?"; "booking" = above the live-photo carousel; "below-carousel" = between the carousel and the booking heading.
+//  HOME_INTRO_PLACEMENT: "top" = above "Which path shall we take?"; "booking" = above the live-photo carousel; "below-carousel" = between the carousel and the booking heading; "in-carousel" = the sentences become text-card slides inside the live carousel (HomeIntro block not rendered).
 // Texts live in dictionaries/*.json under "homeIntro" (non-English locales are unapproved translations).
 export const HOME_INTRO_VARIANT: "a" | "b" = "a";
-export const HOME_INTRO_PLACEMENT: "top" | "booking" | "below-carousel" = "below-carousel";
+export const HOME_INTRO_PLACEMENT: "top" | "booking" | "below-carousel" | "in-carousel" = "in-carousel";

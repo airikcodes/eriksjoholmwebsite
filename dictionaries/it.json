@@ -472,6 +472,17 @@
     "a": "Sono un cantautore e narratore dell’Ostrobotnia, la costa svedese-parlante della Finlandia. Scrivo canzoni che non hanno fretta — musica costruita su momenti reali, vissuti in silenzio e sentiti nel profondo. Canzoni e narrazione parlata, intrecciate.",
     "b": "Cantautore e narratore, mi sono esibito in tutta Europa, dall’Arbogast Festival in Svezia all’Amsterdam Storytelling Festival. Il mio formato di concerto GLENN intreccia canzoni originali e narrazione parlata: ogni canzone si guadagna il suo posto nella sala prima di essere suonata.",
     "readMore": "Scopri di più",
+    "slide": "Slide {n} di {total}",
+    "story": [
+      "Sono un cantautore e narratore dell’Ostrobotnia, la costa svedese-parlante della Finlandia.",
+      "Scrivo canzoni che non hanno fretta — musica costruita su momenti reali, vissuti in silenzio e sentiti nel profondo.",
+      "Canzoni su amore, perdita, distanza e ritorno a casa — e il confine sottile tra tutti loro.",
+      "Scrivo in inglese e in svedese, a volte entrambi nello stesso respiro.",
+      "Canzoni e narrazione parlata, intrecciate.",
+      "Mi sono esibito in tutta Europa, dall’Arbogast Festival in Svezia al Mezrab e all’Amsterdam Storytelling Festival.",
+      "Ogni canzone si guadagna il suo posto nella sala prima di essere suonata.",
+      "Il mio formato di concerto GLENN intreccia canzoni originali e narrazione parlata."
+    ],
     "_status": "unapproved translation (Erik has not reviewed)"
   }
 }

@@ -472,6 +472,17 @@
     "a": "Jag är singer-songwriter och berättare från Österbotten, Finlands svenskspråkiga kust. Jag skriver låtar som inte har bråttom — musik byggd av verkliga ögonblick, levda i stillhet och kända på djupet. Sånger och talad berättelse, vävda samman.",
     "b": "Som singer-songwriter och berättare har jag uppträtt runt om i Europa, från Arbogast Festival i Sverige till Amsterdam Storytelling Festival. Mitt konsertformat GLENN väver originallåtar med talad berättelse: varje låt förtjänar sin plats i rummet innan den spelas.",
     "readMore": "Läs mer",
+    "slide": "Bild {n} av {total}",
+    "story": [
+      "Jag är singer-songwriter och berättare från Österbotten, Finlands svenskspråkiga kust.",
+      "Jag skriver låtar som inte har bråttom — musik byggd av verkliga ögonblick, levda i stillhet och kända på djupet.",
+      "Sånger om kärlek, förlust, avstånd och hemkomst — och den tunna gränsen mellan dem.",
+      "Jag skriver på engelska och svenska, ibland båda i samma andetag.",
+      "Sånger och talad berättelse, vävda samman.",
+      "Jag har uppträtt runt om i Europa, från Arbogast Festival i Sverige till Mezrab och Amsterdam Storytelling Festival.",
+      "Varje låt förtjänar sin plats i rummet innan den spelas.",
+      "Mitt konsertformat GLENN väver originallåtar med talad berättelse."
+    ],
     "_status": "unapproved translation (Erik has not reviewed)"
   }
 }

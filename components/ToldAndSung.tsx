@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import RevealSection from "@/components/RevealSection";
 import BookingForm, { type BookCopy } from "@/components/BookingForm";
 import IceVideo from "@/components/IceVideo"; // kept for the revert below
-import LiveCarousel from "@/components/LiveCarousel";
+import LiveCarousel, { type LiveCarouselIntro } from "@/components/LiveCarousel";
 import FitH2 from "@/components/FitH2";
 
 // Home sections after the hero: 2 · the concierge (passed in as `listen`), 3 · Book.
@@ -10,7 +10,7 @@ import FitH2 from "@/components/FitH2";
 
 export type BookDict = BookCopy & { showsHeading: string; showsAll: string; showsLess: string; carouselLabel: string; carouselPrev: string; carouselNext: string; carouselDot: string; donkeyText: string; whistlerText: string; onlyYouText: string; freedombirdText: string; luckText: string; glennText: string; eyebrow: string; heading: string; chips: string[] };
 
-export default function ToldAndSung({ listen, book, intro, introPlacement = "top" }: { listen?: ReactNode; book: BookDict; intro?: ReactNode; introPlacement?: "top" | "booking" | "below-carousel" }) {
+export default function ToldAndSung({ listen, book, intro, introPlacement = "top", carouselIntro }: { listen?: ReactNode; book: BookDict; intro?: ReactNode; introPlacement?: "top" | "booking" | "below-carousel" | "in-carousel"; carouselIntro?: LiveCarouselIntro }) {
   return (
     <div className="ts-wrap">
       {/* Mountain ridge: sky cut out, so the hero shows through and the peaks form the edge; its foot fades into the page paper. Decorative. */}
@@ -25,7 +25,7 @@ export default function ToldAndSung({ listen, book, intro, introPlacement = "top
       {introPlacement === "booking" && intro}
       <section id="book" aria-labelledby="shows-heading" className="ts-section ts-book ts-book--band">
         {/* Live photo carousel (Erik, 2026-12-04). Revert to the performance-loop video band: replace the next line with <IceVideo /> (IceVideo.tsx and /videos/performance-loop.mp4 are untouched; the .ice-band CSS is still in globals.css). */}
-        <LiveCarousel c={{ label: book.carouselLabel, prev: book.carouselPrev, next: book.carouselNext, dot: book.carouselDot }} />
+        <LiveCarousel c={{ label: book.carouselLabel, prev: book.carouselPrev, next: book.carouselNext, dot: book.carouselDot }} intro={introPlacement === "in-carousel" ? carouselIntro : undefined} />
         {introPlacement === "below-carousel" && intro}
         <div className="ts-inner ts-book-inner">
           <RevealSection>
