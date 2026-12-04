@@ -474,15 +474,21 @@
     "readMore": "Saber mais",
     "slide": "Slide {n} de {total}",
     "story": [
-      "Sou cantautor e contador de histórias da Ostrobótnia, a costa sueco-falante da Finlândia.",
-      "Escrevo canções que não têm pressa — música feita de momentos reais, vividos em silêncio e sentidos com profundidade.",
-      "Canções sobre amor, perda, distância e regresso a casa — e a linha ténue entre todos eles.",
-      "Escrevo em inglês e em sueco, por vezes os dois no mesmo fôlego.",
-      "Canções e narração falada, tecidas em conjunto.",
-      "Atuei por toda a Europa, do Arbogast Festival, na Suécia, ao Mezrab e ao Amsterdam Storytelling Festival.",
-      "Cada canção merece o seu lugar na sala antes de ser tocada.",
-      "O meu formato de concerto GLENN entrelaça canções originais com narração falada."
+      "Sou cantautor da Finlândia e vivo agora em Lucerna, na Suíça.",
+      "Escrevo canções que não têm pressa: música feita de momentos reais, vividos em silêncio e sentidos com profundidade.",
+      "Escrevo e conto espetáculos de narração, onde canções e histórias faladas se entrelaçam.",
+      "Apresentei-os em festivais e teatros por toda a Europa.",
+      "Queres um espetáculo na tua sala ou no teu palco? Entra em contacto.",
+      "Tens uma ideia para uma canção, ou uma prenda para dar a alguém? Escrevo canções por medida.",
+      "O meu catálogo está aberto ao licenciamento de sincronização. Queres uma canção no teu filme? Entra em contacto.",
+      "Diz-me o que tens em mente."
     ],
+    "links": {
+      "show": "Pedir um espetáculo",
+      "song": "Pedir uma canção",
+      "sync": "Licenciamento sync",
+      "about": "Mais sobre mim"
+    },
     "_status": "unapproved translation (Erik has not reviewed)"
   }
 }

@@ -474,14 +474,20 @@
     "readMore": "Read more",
     "slide": "Slide {n} of {total}",
     "story": [
-      "I’m a singer-songwriter and storyteller from Ostrobothnia, the Swedish-speaking coast of Finland.",
-      "I write songs that don’t rush — music built from real moments, lived quietly and felt deeply.",
-      "Songs about love, loss, distance, and homecoming — and the thin line between all of them.",
-      "I write in English and Swedish, sometimes both in the same breath.",
-      "Songs and spoken narrative, woven together.",
-      "I’ve performed across Europe, from the Arbogast Festival in Sweden to Mezrab and the Amsterdam Storytelling Festival.",
-      "Every song earns its place in the room before it’s played.",
-      "My concert format GLENN weaves original songs with spoken narrative."
-    ]
+      "I’m a singer-songwriter from Finland, now living in Lucerne, Switzerland.",
+      "I write songs that don’t rush: music built from real moments, lived quietly and felt deeply.",
+      "I write and tell storytelling shows, where songs and spoken stories are woven together.",
+      "I’ve performed them at festivals and theatres across Europe.",
+      "Want a show in your own room or on your stage? Get in touch.",
+      "Have a song idea, or a gift you’d like to give someone? I write custom songs.",
+      "My catalogue is open for sync licensing. Want a song in your film? Get in touch.",
+      "Tell me what you have in mind."
+    ],
+    "links": {
+      "show": "Request a show",
+      "song": "Request a song",
+      "sync": "Sync licensing",
+      "about": "More about me"
+    }
   }
 }

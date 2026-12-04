@@ -10,8 +10,8 @@ import Link from "next/link";
 
 export type LiveCarouselCopy = { label: string; prev: string; next: string; dot: string };
 /* Optional story mode (home "in-carousel" placement): the About sentences ride on the photos, like one Instagram post.
-   lines = one sentence per slide (homeIntro.story, 8 lines). */
-export type LiveCarouselIntro = { lines: string[]; readMore: string; href: string; slide: string };
+   lines = one sentence per slide (homeIntro.story, 8 lines); links = labels of the small links; href = locale-aware /about. */
+export type LiveCarouselIntro = { lines: string[]; links: { show: string; song: string; sync: string; about: string }; href: string; slide: string };
 
 const PHOTOS = [
   { src: "/images/live/01-amsterdam-storytelling.jpg", alt: "Erik performing at the Amsterdam Storytelling Festival" },
@@ -24,21 +24,31 @@ const PHOTOS = [
   { src: "/images/live/08-wasa-teater-band.jpg", alt: "Erik with the band at Wasa Teater" },
 ];
 
-/* STORY: order of the slides in story mode; slide i shows intro.lines[i] (dictionary homeIntro.story, 8 lines). Reorder freely:
-   move an entry and its line together (the lines are in the dictionaries, in this order).
-   place = small proper-noun caption taken from the alt texts / About copy (not translated).  more = the "Read more" link. */
-type Slide = { src: string; alt: string; place?: string; more?: boolean };
+/* STORY: order of the slides in story mode; slide i shows intro.lines[i] (dictionary homeIntro.story, 8 lines, same order).
+   Reorder freely: move an entry and its line together.
+   place = small proper-noun caption from the alt texts (not translated).
+   link  = optional small link under the sentence: show / song scroll to the request form and pick that tab, sync opens the sync site, about opens /about. */
+type LinkKind = "show" | "song" | "sync" | "about";
+type Slide = { src: string; alt: string; place?: string; link?: LinkKind };
 const byFile = (f: string) => PHOTOS.find((p) => p.src.includes(f))!;
 const STORY: Slide[] = [
-  { ...byFile("02-amsterdam-spotlight") },                                   // who I am
-  { ...byFile("06-oerol"), place: "Oerol" },                                  // songs that don't rush
-  { ...byFile("05-mezrab-stage"), place: "Mezrab" },                          // love, loss, distance, homecoming
-  { ...byFile("03-arbogast-festival"), place: "Arbogast Festival" },          // English and Swedish
-  { ...byFile("01-amsterdam-storytelling"), place: "Amsterdam Storytelling Festival" }, // songs and spoken narrative
-  { ...byFile("04-mezrab-band"), place: "Mezrab" },                           // performed across Europe
-  { ...byFile("07-tackork-lakeside"), place: "Tackork" },                     // every song earns its place
-  { ...byFile("08-wasa-teater-band"), place: "Wasa Teater", more: true },     // GLENN + Read more
+  { ...byFile("02-amsterdam-spotlight") },                                                  // from Finland, living in Lucerne
+  { ...byFile("06-oerol"), place: "Oerol" },                                                 // songs that don't rush
+  { ...byFile("01-amsterdam-storytelling"), place: "Amsterdam Storytelling Festival" },      // storytelling shows
+  { ...byFile("03-arbogast-festival"), place: "Arbogast Festival" },                         // performed across Europe
+  { ...byFile("05-mezrab-stage"), link: "show" },                                            // a show in your room
+  { ...byFile("07-tackork-lakeside"), link: "song" },                                        // custom song
+  { ...byFile("04-mezrab-band"), link: "sync" },                                             // sync licensing
+  { ...byFile("08-wasa-teater-band"), place: "Wasa Teater", link: "about" },                 // tell me what you have in mind
 ];
+const HREF: Record<LinkKind, string> = { show: "#live-performance", song: "#custom-song", sync: "https://sync.eriksjoholm.com", about: "" };
+
+/* #live-performance / #custom-song: BookingForm listens to hashchange (picks the tab, scrolls to the form). Re-clicking the same hash re-fires it. */
+function jump(e: React.MouseEvent, hash: string) {
+  e.preventDefault();
+  if (window.location.hash === hash) window.dispatchEvent(new Event("hashchange"));
+  else window.location.hash = hash;
+}
 
 export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?: LiveCarouselIntro }) {
   const slides: Slide[] = intro ? STORY : PHOTOS;
@@ -80,7 +90,7 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
       <div className="live-track" ref={track}>
         {slides.map((p, i) => {
           const text = intro ? intro.lines[i] : undefined;
-          const cap = !!(intro && (text || p.place || p.more));
+          const cap = !!(intro && (text || p.place || p.link));
           return (
             <div className={`live-slide${cap ? " live-slide--cap" : ""}`} key={p.src} role="group" aria-roledescription="slide" aria-label={label(i)}>
               <Image src={p.src} alt={p.alt} fill sizes="100vw" priority={i === 0} loading={i === 0 ? undefined : "lazy"} />
@@ -88,7 +98,10 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
                 <div className="live-cap">
                   {text && <p className="live-cap-text">{text}</p>}
                   {p.place && <p className="live-cap-place">{p.place}</p>}
-                  {p.more && <Link href={intro.href} className="live-more">{intro.readMore}</Link>}
+                  {p.link === "about" && <Link href={intro.href} className="live-more">{intro.links.about}</Link>}
+                  {p.link && p.link !== "about" && (
+                    <a href={HREF[p.link]} className="live-more" onClick={p.link === "sync" ? undefined : (e) => jump(e, HREF[p.link!])}>{intro.links[p.link]}</a>
+                  )}
                 </div>
               )}
             </div>

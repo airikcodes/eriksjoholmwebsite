@@ -474,15 +474,21 @@
     "readMore": "Läs mer",
     "slide": "Bild {n} av {total}",
     "story": [
-      "Jag är singer-songwriter och berättare från Österbotten, Finlands svenskspråkiga kust.",
-      "Jag skriver låtar som inte har bråttom — musik byggd av verkliga ögonblick, levda i stillhet och kända på djupet.",
-      "Sånger om kärlek, förlust, avstånd och hemkomst — och den tunna gränsen mellan dem.",
-      "Jag skriver på engelska och svenska, ibland båda i samma andetag.",
-      "Sånger och talad berättelse, vävda samman.",
-      "Jag har uppträtt runt om i Europa, från Arbogast Festival i Sverige till Mezrab och Amsterdam Storytelling Festival.",
-      "Varje låt förtjänar sin plats i rummet innan den spelas.",
-      "Mitt konsertformat GLENN väver originallåtar med talad berättelse."
+      "Jag är singer-songwriter från Finland och bor numera i Luzern i Schweiz.",
+      "Jag skriver låtar som inte har bråttom: musik byggd av verkliga ögonblick, levda i stillhet och kända på djupet.",
+      "Jag skriver och berättar berättarkonserter, där sånger och talade berättelser vävs samman.",
+      "Jag har framfört dem på festivaler och teatrar runt om i Europa.",
+      "Vill du ha en föreställning i ditt eget rum eller på din scen? Hör av dig.",
+      "Har du en låtidé, eller en present du vill ge någon? Jag skriver skräddarsydda låtar.",
+      "Min katalog är öppen för synkronisering. Vill du ha en låt i din film? Hör av dig.",
+      "Berätta vad du har i åtanke."
     ],
+    "links": {
+      "show": "Beställ en föreställning",
+      "song": "Beställ en låt",
+      "sync": "Synklicensiering",
+      "about": "Mer om mig"
+    },
     "_status": "unapproved translation (Erik has not reviewed)"
   }
 }

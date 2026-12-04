@@ -474,15 +474,21 @@
     "readMore": "Mehr erfahren",
     "slide": "Folie {n} von {total}",
     "story": [
-      "Ich bin Singer-Songwriter und Geschichtenerzähler aus Österbotten, der schwedischsprachigen Küste Finnlands.",
-      "Ich schreibe Lieder, die sich nicht hetzen — Musik aus echten Momenten, still gelebt und tief gefühlt.",
-      "Lieder über Liebe, Verlust, Distanz und Heimkehr — und die dünne Linie zwischen ihnen.",
-      "Ich schreibe auf Englisch und Schwedisch, manchmal beides in einem Atemzug.",
-      "Lieder und gesprochene Erzählung, miteinander verwoben.",
-      "Ich bin in ganz Europa aufgetreten, vom Arbogast Festival in Schweden bis zu Mezrab und dem Amsterdam Storytelling Festival.",
-      "Jedes Lied verdient sich seinen Platz im Raum, bevor es gespielt wird.",
-      "Mein Konzertformat GLENN verwebt eigene Lieder mit erzähltem Wort."
+      "Ich bin Singer-Songwriter aus Finnland und lebe jetzt in Luzern in der Schweiz.",
+      "Ich schreibe Lieder, die sich nicht hetzen: Musik aus echten Momenten, still gelebt und tief gefühlt.",
+      "Ich schreibe und erzähle Storytelling-Shows, in denen Lieder und gesprochene Geschichten ineinander verwoben sind.",
+      "Ich habe sie auf Festivals und in Theatern quer durch Europa gespielt.",
+      "Du möchtest eine Show in deinem Raum oder auf deiner Bühne? Melde dich.",
+      "Du hast eine Songidee oder ein Geschenk für jemanden? Ich schreibe Songs nach Maß.",
+      "Mein Katalog steht für Sync-Lizenzierung offen. Du willst einen Song in deinem Film? Melde dich.",
+      "Erzähl mir, was dir vorschwebt."
     ],
+    "links": {
+      "show": "Show anfragen",
+      "song": "Song anfragen",
+      "sync": "Sync-Lizenzierung",
+      "about": "Mehr über mich"
+    },
     "_status": "unapproved translation (Erik has not reviewed)"
   }
 }

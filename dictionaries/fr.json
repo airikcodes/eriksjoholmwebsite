@@ -474,15 +474,21 @@
     "readMore": "En savoir plus",
     "slide": "Diapositive {n} sur {total}",
     "story": [
-      "Je suis auteur-compositeur-interprète et conteur, originaire d’Ostrobotnie, la côte finlandaise de langue suédoise.",
-      "J’écris des chansons qui ne se pressent pas — une musique bâtie sur des moments vrais, vécus en silence et ressentis profondément.",
-      "Des chansons sur l’amour, la perte, la distance et le retour chez soi — et la frontière ténue entre tout cela.",
-      "J’écris en anglais et en suédois, parfois les deux dans le même souffle.",
-      "Des chansons et du récit parlé, tissés ensemble.",
-      "Je me suis produit dans toute l’Europe, de l’Arbogast Festival en Suède au Mezrab et à l’Amsterdam Storytelling Festival.",
-      "Chaque chanson mérite sa place dans la salle avant d’être jouée.",
-      "Mon format de concert GLENN tisse des chansons originales avec du récit parlé."
+      "Je suis auteur-compositeur-interprète finlandais, et je vis aujourd’hui à Lucerne, en Suisse.",
+      "J’écris des chansons qui ne se pressent pas : une musique bâtie sur des moments vrais, vécus en silence et ressentis profondément.",
+      "J’écris et je raconte des spectacles de conte, où chansons et histoires parlées se tissent ensemble.",
+      "Je les ai joués dans des festivals et des théâtres à travers l’Europe.",
+      "Vous voulez un spectacle dans votre salle ou sur votre scène ? Contactez-moi.",
+      "Vous avez une idée de chanson, ou un cadeau à offrir ? J’écris des chansons sur mesure.",
+      "Mon catalogue est ouvert à la synchronisation. Vous voulez une chanson dans votre film ? Contactez-moi.",
+      "Dites-moi ce que vous avez en tête."
     ],
+    "links": {
+      "show": "Demander un spectacle",
+      "song": "Demander une chanson",
+      "sync": "Licence de synchronisation",
+      "about": "En savoir plus sur moi"
+    },
     "_status": "unapproved translation (Erik has not reviewed)"
   }
 }

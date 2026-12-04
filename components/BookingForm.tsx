@@ -59,8 +59,9 @@ export default function BookingForm({ c }: { c: BookCopy }) {
   // #custom-song opens the song request and scrolls to the sheet (#book itself lands at the top of the band)
   useEffect(() => {
     const apply = () => {
-      if (window.location.hash !== "#custom-song") return;
-      setTab("song");
+      const h = window.location.hash;
+      if (h !== "#custom-song" && h !== "#live-performance") return;
+      setTab(h === "#custom-song" ? "song" : "live");
       requestAnimationFrame(() => {
         const el = document.getElementById("bk-form");
         if (!el) return;
