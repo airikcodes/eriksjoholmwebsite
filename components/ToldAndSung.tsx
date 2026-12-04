@@ -3,6 +3,7 @@ import RevealSection from "@/components/RevealSection";
 import BookingForm, { type BookCopy } from "@/components/BookingForm";
 import IceVideo from "@/components/IceVideo"; // kept for the revert below
 import LiveCarousel, { type LiveCarouselIntro } from "@/components/LiveCarousel";
+import { HOME_CAROUSEL_AFTER_HERO } from "@/lib/home-intro";
 
 
 // Home sections after the hero: 2 · the concierge (passed in as `listen`), 3 · Book.
@@ -11,7 +12,12 @@ import LiveCarousel, { type LiveCarouselIntro } from "@/components/LiveCarousel"
 export type BookDict = BookCopy & { showsHeading: string; showsAll: string; showsLess: string; carouselLabel: string; carouselPrev: string; carouselNext: string; carouselDot: string; donkeyText: string; whistlerText: string; onlyYouText: string; freedombirdText: string; luckText: string; glennText: string; eyebrow: string; heading: string; chips: string[] };
 
 export default function ToldAndSung({ listen, book, intro, introPlacement = "top", carouselIntro }: { listen?: ReactNode; book: BookDict; intro?: ReactNode; introPlacement?: "top" | "booking" | "below-carousel" | "in-carousel"; carouselIntro?: LiveCarouselIntro }) {
+  const carousel = (
+    <LiveCarousel c={{ label: book.carouselLabel, prev: book.carouselPrev, next: book.carouselNext, dot: book.carouselDot }} intro={introPlacement === "in-carousel" ? carouselIntro : undefined} />
+  );
   return (
+    <>
+    {HOME_CAROUSEL_AFTER_HERO && <div className="home-carousel">{carousel}</div>}
     <div className="ts-wrap">
       {/* Mountain ridge: sky cut out, so the hero shows through and the peaks form the edge; its foot fades into the page paper. Decorative. */}
       <div className="ridge" aria-hidden="true">
@@ -25,7 +31,7 @@ export default function ToldAndSung({ listen, book, intro, introPlacement = "top
       {introPlacement === "booking" && intro}
       <section id="book" aria-labelledby="shows-heading" className="ts-section ts-book ts-book--band">
         {/* Live photo carousel (Erik, 2026-12-04). Revert to the performance-loop video band: replace the next line with <IceVideo /> (IceVideo.tsx and /videos/performance-loop.mp4 are untouched; the .ice-band CSS is still in globals.css). */}
-        <LiveCarousel c={{ label: book.carouselLabel, prev: book.carouselPrev, next: book.carouselNext, dot: book.carouselDot }} intro={introPlacement === "in-carousel" ? carouselIntro : undefined} />
+        {!HOME_CAROUSEL_AFTER_HERO && carousel}
         {introPlacement === "below-carousel" && intro}
         <div className="ts-inner ts-book-inner">
           <RevealSection>
@@ -34,5 +40,6 @@ export default function ToldAndSung({ listen, book, intro, introPlacement = "top
         </div>
       </section>
     </div>
+    </>
   );
 }

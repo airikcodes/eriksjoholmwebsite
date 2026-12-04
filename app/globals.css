@@ -2542,3 +2542,12 @@ html[data-home] .ts-book--band .ts-book-inner { padding-top: 0 !important; }
 /* 1796412133 */
 /* 1796412309 */
 /* 1796412322 */
+
+/* Carousel right after the hero (HOME_CAROUSEL_AFTER_HERO): sits above the ridge; a transparent gap below it lets the mountain edge rise over the page background as it did over the hero */
+html[data-home]:has(.home-carousel) { --ridge-extra: 0px; }
+.home-carousel { position: relative; z-index: 3; }
+.home-carousel .live-carousel--bars:not(.live-carousel--projected) { margin-top: 0; margin-bottom: 0; }
+.home-carousel::after { content: ""; display: block; height: calc(var(--ridge-h, 36vw) * 0.92 - 1rem); pointer-events: none; }
+/* 1796412403 */
+/* 1796412421 */
+/* 1796412451 */
