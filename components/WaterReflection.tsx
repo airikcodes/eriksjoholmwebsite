@@ -27,6 +27,10 @@ const LIVE_FPS = 30;            // redraw rate of the reflection
 const LIVE_SCALE = 0.5;         // canvas resolution relative to CSS px (it is blurred anyway)
 const RIPPLE_PX = 5;            // max sideways shift at the bottom of the band (canvas px); 0 at the surface so the join is seamless
 const RIPPLE_SPEED = 1.1;       // ripple drift, radians per second
+const FLARE_SIDE = 0.12;        // perspective: by the bottom the reflection is this much wider on EACH side (fraction of the carousel width); exactly flush at the surface
+const FLARE_POW = 0.85;         // < 1: it opens up quickly near the surface and flattens out (a gentle curve, like a sun path on water)
+const STRETCH = 0.4;            // rows get taller (source rows per band row shrink) towards the viewer by this much at the bottom
+const EDGE_PX = 12;             // soft, rippling side edge (canvas px at the bottom; 0 at the surface so the join stays crisp)
 const COVER_SCRIM = 0.36;       // same flat darkening as the cover slide
 const PHOTO_SCRIM = 0.5;        // darkening of photo slides (their caption gradient)   // px: height of the band under the carousel; the request heading simply moves down by this much (see globals.css "water: carousel mode")
 
@@ -125,26 +129,48 @@ export default function WaterReflection() {
       const im = el as HTMLImageElement;
       return im.complete && im.naturalWidth ? { el: im, w: im.naturalWidth, h: im.naturalHeight, px, py } : null;
     };
-    const drawSlide = (ctx: CanvasRenderingContext2D, slide: HTMLElement, alpha: number, t: number) => {
+    const layers: HTMLCanvasElement[] = [];
+    const edgeGrad: { l?: CanvasGradient; r?: CanvasGradient } = {};
+    const drawSlide = (main: CanvasRenderingContext2D, slide: HTMLElement, alpha: number, t: number, li: number) => {
       const src = sourceOf(slide); if (!src) return;
-      const box = slide;   // the slide box is what the photo covers (.live-photo has no height of its own)
-      const W = box.offsetWidth, H = box.offsetHeight; if (!W || !H) return;
-      const cW = ctx.canvas.width, cH = ctx.canvas.height;
+      const W = slide.offsetWidth, H = slide.offsetHeight; if (!W || !H) return;   // the slide box is what the photo covers (.live-photo has no height of its own)
+      const cW = main.canvas.width, cH = main.canvas.height;
+      const lc = layers[li] ?? (layers[li] = document.createElement("canvas"));
+      if (lc.width !== cW || lc.height !== cH) { lc.width = cW; lc.height = cH; }
+      const ctx = lc.getContext("2d"); if (!ctx) return;
+      ctx.globalCompositeOperation = "source-over"; ctx.clearRect(0, 0, cW, cH);
       const scale = Math.max(W / src.w, H / src.h);
       const offX = (W - src.w * scale) * src.px, offY = (H - src.h * scale) * src.py;
-      const k = CAROUSEL_WATER_H / cH;                         // box px per canvas px
-      const sw = W / scale, sh = k / scale, sx0 = -offX / scale;
-      ctx.globalAlpha = alpha;
-      for (let y = 0; y < cH; y++) {                             // row y shows the box row (H - y*k): the surface row is the slide's last row
+      const fw = W * LIVE_SCALE;                                  // the carousel's width in canvas px (the face of the reflection at the surface)
+      const k0 = CAROUSEL_WATER_H / cH;                           // box px per canvas px at the surface (1:1)
+      const sw = W / scale, sx0 = -offX / scale;
+      if (!edgeGrad.l) {
+        edgeGrad.l = ctx.createLinearGradient(0, 0, EDGE_PX, 0); edgeGrad.l.addColorStop(0, "rgba(0,0,0,1)"); edgeGrad.l.addColorStop(1, "rgba(0,0,0,0)");
+        edgeGrad.r = ctx.createLinearGradient(0, 0, EDGE_PX, 0); edgeGrad.r.addColorStop(0, "rgba(0,0,0,0)"); edgeGrad.r.addColorStop(1, "rgba(0,0,0,1)");
+      }
+      for (let y = 0; y < cH; y++) {                                // row y shows the box row (H - off): the surface row is the slide's last row, then further up, a little more stretched
         const d = y / cH;
+        const kk = k0 * (1 - STRETCH * d), off = k0 * (y - (STRETCH * y * y) / (2 * cH));
         const dx = RIPPLE_PX * Math.pow(d, 0.8) * (Math.sin(y * 0.55 + t * RIPPLE_SPEED) + 0.55 * Math.sin(y * 1.25 - t * RIPPLE_SPEED * 0.8)) * (W / cW / scale);
         const sx = Math.max(0, Math.min(src.w - sw, sx0 + dx));
-        const sy = Math.max(0, Math.min(src.h - sh, (H - (y + 1) * k - offY) / scale));
-        ctx.drawImage(src.el, sx, sy, sw, sh, 0, y, cW, 1);
+        const sh = kk / scale, sy = Math.max(0, Math.min(src.h - sh, (H - off - kk - offY) / scale));
+        const dw = fw * (1 + 2 * FLARE_SIDE * Math.pow(d, FLARE_POW));   // perspective: wider the closer to the viewer
+        const sh2 = Math.sin(y * 0.9 + t * RIPPLE_SPEED * 1.3) * 1.5 * d;   // shimmer of the border
+        const x0 = (cW - dw) / 2 + sh2;
+        ctx.globalCompositeOperation = "source-over";
+        ctx.drawImage(src.el, sx, sy, sw, sh, x0, y, dw, 1);
+        const e = EDGE_PX * d;                                     // soft side edge, growing with depth
+        if (e > 0.5) {
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.save(); ctx.translate(x0, y); ctx.scale(e / EDGE_PX, 1); ctx.fillStyle = edgeGrad.l!; ctx.fillRect(0, 0, EDGE_PX, 1); ctx.restore();
+          ctx.save(); ctx.translate(x0 + dw - e, y); ctx.scale(e / EDGE_PX, 1); ctx.fillStyle = edgeGrad.r!; ctx.fillRect(0, 0, EDGE_PX, 1); ctx.restore();
+        }
       }
-      ctx.globalAlpha = alpha * (slide.classList.contains("live-slide--textcover") ? COVER_SCRIM : PHOTO_SCRIM);
+      ctx.globalCompositeOperation = "source-atop";                // darken only where the picture is (never the empty sides)
+      ctx.globalAlpha = slide.classList.contains("live-slide--textcover") ? COVER_SCRIM : PHOTO_SCRIM;
       ctx.fillStyle = "#000"; ctx.fillRect(0, 0, cW, cH);
-      ctx.globalAlpha = 1;
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+      main.globalAlpha = alpha; main.drawImage(lc, 0, 0); main.globalAlpha = 1;
     };
     const render = (now: number) => {
       const cv = liveRef.current, car = [...document.querySelectorAll<HTMLElement>(".live-carousel")].find((c) => !c.closest(".water"));
@@ -152,8 +178,8 @@ export default function WaterReflection() {
       ctx.clearRect(0, 0, cv.width, cv.height);
       const cur = car.querySelector<HTMLElement>(".live-slide.is-cur"), out = car.querySelector<HTMLElement>(".live-slide.is-leaving");
       const t = reduced ? 0 : now / 1000;
-      if (out) drawSlide(ctx, out, 1, t);                                                    // the old slide stays solid underneath, like the carousel
-      if (cur) drawSlide(ctx, cur, out ? parseFloat(getComputedStyle(cur).opacity) || 0 : 1, t);   // the new one fades in with the carousel's own transition
+      if (out) drawSlide(ctx, out, 1, t, 0);                                                    // the old slide stays solid underneath, like the carousel
+      if (cur) drawSlide(ctx, cur, out ? parseFloat(getComputedStyle(cur).opacity) || 0 : 1, t, 1);   // the new one fades in with the carousel's own transition
     };
     const live = (() => {
       let lraf = 0, last = 0, visible = true;
@@ -180,9 +206,10 @@ export default function WaterReflection() {
         band.style.display = "";
         // whole pixels, rounded so the band overlaps the carousel by a fraction of a pixel rather than leaving a gap: flush on the left, right and bottom edge
         const L = Math.floor(cr.left), R = Math.ceil(cr.right), B = Math.floor(cr.bottom);
-        band.style.left = `${L - Math.round(ox)}px`; band.style.top = `${B - Math.round(oy)}px`; band.style.width = `${R - L}px`;
+        const fl = Math.round((R - L) * FLARE_SIDE);                // the band is wider than the carousel by the flare on each side
+        band.style.left = `${L - fl - Math.round(ox)}px`; band.style.top = `${B - Math.round(oy)}px`; band.style.width = `${R - L + 2 * fl}px`;
         const cv = liveRef.current;
-        if (cv) { const w = Math.max(2, Math.round((R - L) * LIVE_SCALE)), h = Math.max(2, Math.round(CAROUSEL_WATER_H * LIVE_SCALE)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } }
+        if (cv) { const w = Math.max(2, Math.round((R - L + 2 * fl) * LIVE_SCALE)), h = Math.max(2, Math.round(CAROUSEL_WATER_H * LIVE_SCALE)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } }
         live.kick();
         return;
       }
