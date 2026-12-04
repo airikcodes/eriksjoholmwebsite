@@ -2576,7 +2576,7 @@ html[data-home] .water-mirror { opacity: 0.6; }
 
 /* Contained carousel (Erik, 2026-12-04): same width as the concierge column (--col-w), centred, fixed 16:9, text sized from the block width (cqw) */
 @media (min-width: 700px) {
-  html[data-home] .live-carousel--bars:not(.live-carousel--projected) { width: min(100% - 2 * var(--content-pad, 1.25rem), var(--col-w)) !important; margin-left: auto !important; margin-right: auto !important; border-radius: 0.9rem; overflow: hidden; container-type: inline-size; }
+  html[data-home] .live-carousel--bars:not(.live-carousel--projected) { width: min(100% - 2 * var(--content-pad, 1.25rem), var(--col-w)) !important; margin-left: auto !important; margin-right: auto !important; border-radius: 0 !important; overflow: hidden; container-type: inline-size; }
   html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-slide { aspect-ratio: 16 / 9 !important; height: auto !important; max-height: 80svh !important; }
   html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-cap { padding: 0 12cqw 6cqw !important; }
   html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-slide--textcover .live-cap { padding: 0 12cqw !important; }
@@ -2599,3 +2599,13 @@ html[data-home] .ts-book-inner .bkc { padding-top: 0 !important; }
   html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-slide:not(.live-slide--textcover) .live-cap { top: auto !important; padding-top: 12cqw !important; background: linear-gradient(to top, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.18) 80%, rgba(0,0,0,0) 100%); }
 }
 /* 1796417340 */
+
+/* Cover slide: soft blurred atmosphere from an existing carousel photo (public/images/live/08-wasa-teater-band.jpg), no new download. Swap the url() to change it. */
+.live-slide--textcover .live-photo { position: absolute; inset: 0; overflow: hidden; background: url(/images/live/08-wasa-teater-band.jpg) center 40% / cover no-repeat; filter: blur(34px) saturate(0.8); transform: scale(1.18); opacity: 0; transition: opacity 1.6s ease-out; }
+.live-carousel.is-seen .live-slide--textcover .live-photo { opacity: 1; }
+html .live-carousel--bars:not(.live-carousel--projected) .live-slide--textcover::after { content: ""; display: block !important; position: absolute; inset: 0; width: auto !important; height: auto !important; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 60% 45% at 50% 50%, rgba(0,0,0,0.35), rgba(0,0,0,0) 100%), rgba(0,0,0,0.7); }
+html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-slide--textcover .live-cap { z-index: 2; }
+.live-carousel.is-seen .live-cap .live-cover.live-cover--text { animation-delay: 0.9s; }
+@media (prefers-reduced-motion: reduce) { .live-slide--textcover .live-photo { opacity: 1; transition: none; } }
+/* 1796417820 */
+/* 1796417858 */
