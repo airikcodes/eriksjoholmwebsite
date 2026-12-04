@@ -2779,3 +2779,8 @@ html[data-bottom="blur"] .water, html[data-bottom="blur"] .bg-mirror, html[data-
 }
 .live-cover--text:focus-visible { outline: 2px solid #FCFAF6; outline-offset: 10px; }
 @media (prefers-reduced-motion: reduce) { html[data-home] .live-carousel .live-cover--text .live-cover-more, html[data-home] .live-carousel.is-seen .live-cover--text .live-cover-more { opacity: 1; animation: none; } }
+
+/* Hamburger: no circle, border or background in any state (Erik, 2026-12-04): just the three lines / the X. Ink colour comes from TopBar (cream over the hero, dark over cream). */
+.hamburger, .hamburger:hover, .hamburger[data-past="true"], .hamburger[data-inner="true"], .hamburger[data-inner="true"]:hover, .hamburger[data-open="true"] { background: none !important; border: 0 !important; box-shadow: none !important; }
+.hamburger:focus, .hamburger:focus-visible, html[data-home] .hamburger:focus-visible { outline: none !important; }
+.hamburger:focus-visible .hb-line { height: 2.5px; }   /* keyboard focus without a circle: the lines simply get a little heavier */
