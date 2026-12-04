@@ -2755,9 +2755,9 @@ html[data-bottom="blur"] .water, html[data-bottom="blur"] .bg-mirror, html[data-
 @media (min-width: 700px) {
   html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-slide--textcover .live-cap { justify-content: center !important; }   /* dead centre, like a film title card (Erik) */
   html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-cap .live-cover--text .live-cap-text {
-    --ct-track: 0.26em;
+    --ct-track: 0.3em;
     font-family: var(--font-cormorant), "Cormorant Garamond", serif;
-    font-size: clamp(1rem, 3.5cqw, 2.4rem) !important; font-weight: 500; line-height: 1.5; letter-spacing: var(--ct-track); text-transform: uppercase;
+    font-size: clamp(1rem, 3.5cqw, 2.4rem) !important; font-weight: 600; line-height: 1.5; letter-spacing: var(--ct-track); text-transform: uppercase;
     color: #FFFFFF; text-shadow: 0 1px 3px rgba(0,0,0,0.45), 0 2px 16px rgba(0,0,0,0.55), 0 0 36px rgba(0,0,0,0.35);   /* layered soft shadow carries legibility over the horizon */
     white-space: normal !important; text-wrap: balance; max-width: 64cqw !important; margin-left: auto; margin-right: auto;
     padding-left: var(--ct-track);   /* the trailing letter-space would otherwise push the block off centre */
