@@ -31,13 +31,12 @@ type Tab = "live" | "song";
 const TO = "erik@eriksjoholm.com";
 const PIECES = ["GLENN", "The Donkey's Jaw", "Freedombird", "Fox Fire", "Myths Unplugged", "The Whistler of Dreams", "Only You", "A Touch of Luck"];
 const PICK_EVENT = "book:pick"; // fired by the show cards (ShowWindow)
-export const BOOK_TAB_EVENT = "book:tab"; // fired by the two request buttons (BookingDisclosure): detail = "live" | "song"
 
 // No mail server is set up for this site, so the enquiry opens the visitor's own
 // email app with everything filled in. Nothing is sent from the site itself.
 // Two request types share one sheet: both panels stay mounted (so each keeps its own values) and sit in the
 // same grid cell, so the card is always as tall as the taller one and nothing jumps when switching.
-export default function BookingForm({ c }: { c: BookCopy }) {
+export default function BookingForm({ c, heading }: { c: BookCopy; heading?: string }) {
   const r = c.req;
   const [tab, setTab] = useState<Tab>("live");
   const [err, setErr] = useState(false);
@@ -57,8 +56,7 @@ export default function BookingForm({ c }: { c: BookCopy }) {
     return () => window.removeEventListener(PICK_EVENT, on);
   }, []);
 
-  // #custom-song / #live-performance (slide CTAs) and the two request buttons (BOOK_TAB_EVENT) pick the tab, scroll to the sheet
-  // and move focus to its first field. The form sits in a collapsible (BookingDisclosure) that opens on the same signals.
+  // #custom-song / #live-performance (the slide 5 / 6 CTAs) pick the tab, scroll to the card and move focus to its first field.
   useEffect(() => {
     const show = (t: Tab, focus: boolean) => {
       setTab(t);
@@ -78,11 +76,9 @@ export default function BookingForm({ c }: { c: BookCopy }) {
       show(h === "#custom-song" ? "song" : "live", focus);
     };
     const onHash = () => fromHash(true);
-    const onTab = (e: Event) => show((e as CustomEvent<Tab>).detail, true);
     fromHash(false);
     window.addEventListener("hashchange", onHash);
-    window.addEventListener(BOOK_TAB_EVENT, onTab);
-    return () => { window.removeEventListener("hashchange", onHash); window.removeEventListener(BOOK_TAB_EVENT, onTab); };
+    return () => { window.removeEventListener("hashchange", onHash); };
   }, []);
 
   function onKey(e: KeyboardEvent<HTMLDivElement>) {
@@ -142,6 +138,7 @@ export default function BookingForm({ c }: { c: BookCopy }) {
   const live = tab === "live";
   return (
     <form id="bk-form" className="bk-form" onSubmit={onSubmit} noValidate>
+      {heading && <h2 id="shows-heading" className="bk-card-h font-[family-name:var(--font-cormorant)]">{heading}</h2>}
       <div className="ss-tabs bk-tabs" role="tablist" aria-label={r.tabsLabel} onKeyDown={onKey}>
         {(["live", "song"] as Tab[]).map((t) => (
           <button
@@ -159,10 +156,6 @@ export default function BookingForm({ c }: { c: BookCopy }) {
             {t === "live" ? r.tabLive : r.tabSong}
           </button>
         ))}
-      </div>
-      <div className="bk-titles">
-        <h3 className="bk-title font-[family-name:var(--font-cormorant)]" data-on={live} aria-hidden={!live}>{c.formTitle}</h3>
-        <h3 className="bk-title font-[family-name:var(--font-cormorant)]" data-on={!live} aria-hidden={live}>{r.songTitle}</h3>
       </div>
 
       <div className="bk-panels">
