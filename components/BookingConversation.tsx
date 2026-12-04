@@ -15,6 +15,7 @@ const NEW = {
   phSong: "Tell me about the song idea, or who it’s for…",
   step2: "Just a few details, so I can reply properly.",
   next: "Continue",
+  other: "Something else",
 };
 
 export default function BookingConversation({ c, heading }: { c: BookCopy; heading: string }) {
@@ -109,7 +110,7 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
     window.location.href = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
-  const chips = live ? c.chips : r.occasions;
+  const chips = live ? [...c.chips, NEW.other] : r.occasions;   // live: the 7 audience types + "Something else" = 8, two rows of four
   const cur = live ? evt : occ;
   const setCur = (v: string) => { if (live) setEvt(cur === v ? "" : v); else setOcc(cur === v ? "" : v); if (cur !== v) reveal(false); };
 
@@ -132,7 +133,7 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
             </button>
           )}
         </div>
-        <div className="conc-quick bkc-rv" style={{ ["--i" as string]: 4 }} role="group" aria-label={live ? c.eventLabel : r.occasion}>
+        <div className={`conc-quick bkc-rv${live ? " bkc-chips8" : ""}`} style={{ ["--i" as string]: 4 }} role="group" aria-label={live ? c.eventLabel : r.occasion}>
           {chips.map((x) => <button key={x} type="button" className="conc-quick-btn" aria-pressed={cur === x} onClick={() => setCur(x)}>{x}</button>)}
         </div>
         <div className="bkc-more" data-open={open} aria-hidden={!open}>
@@ -166,6 +167,8 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
         .bkc-form{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;border-radius:0 !important}
         .bkc-rv{transition:opacity 700ms ease,transform 700ms ease;transition-delay:calc(var(--i,0) * 120ms)}
         .bkc-hide .bkc-rv{opacity:0;transform:translateY(16px);transition:none}
+        .bkc-chips8{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+        .bkc-chips8 .conc-quick-btn{width:100%;padding:0 .6rem;white-space:nowrap}
         .bkc-big{position:relative}
         .bkc-ta{display:block;width:100%;min-height:8.5rem;resize:none;padding:1.15rem 3.4rem 1.15rem 1.35rem;font-size:1rem;line-height:1.55;letter-spacing:.02em;font-family:var(--font-inter);border-radius:1.4rem}
         .bkc-ta[hidden]{display:none}
