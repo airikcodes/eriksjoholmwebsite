@@ -2445,24 +2445,27 @@ html[data-home] .contact-photo ~ .mail-section .mail-inner { padding-top: 0 !imp
 /* 1796400986 */
 /* 1796401008 */
 
-/* Projected look (HOME_CAROUSEL_LOOK = "projected"): photos projected on a plaster wall. Scoped; builds on the story-bars rules above.
-   Grain is a tiny static SVG image tile (rendered once, never animated). The photo dissolves into the wall with masks (sides, bottom, uneven falloff); no filters on the photos. */
-.live-carousel--projected { background: var(--page-solid, #FCFAF6); isolation: isolate; }
-.live-carousel--projected::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .31 0 0 0 0 .25 .22 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 220px 220px; opacity: 0.55; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent); }
-.live-carousel--projected .live-track { position: relative; z-index: 1; }
-.live-carousel--projected .live-slide {
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3.4rem), transparent 100%), linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%), radial-gradient(ellipse 88% 96% at 47% 38%, #000 52%, rgba(0,0,0,0.8) 100%);
-  -webkit-mask-composite: source-in, source-in;
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 3.4rem), transparent 100%), linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%), radial-gradient(ellipse 88% 96% at 47% 38%, #000 52%, rgba(0,0,0,0.8) 100%);
-  mask-composite: intersect;
-}
-@media (min-width: 700px) { .live-carousel--projected .live-slide { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 4.6rem), transparent 100%), linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%), radial-gradient(ellipse 88% 96% at 47% 38%, #000 52%, rgba(0,0,0,0.78) 100%); mask-image: linear-gradient(to bottom, #000 calc(100% - 4.6rem), transparent 100%), linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%), radial-gradient(ellipse 88% 96% at 47% 38%, #000 52%, rgba(0,0,0,0.78) 100%); } }
-/* Wall texture shows through the photo: multiply on pointer/large screens only, and only where supported (never on phones: stays light). */
+/* Projected look (HOME_CAROUSEL_LOOK = "projected"): a lit rectangle projected on a plaster wall. Scoped; builds on the story-bars rules above.
+   Crisp edge (the track clips the slides), inset from the viewport so the wall shows around it, a tight warm spill just outside the edge (box-shadow),
+   static wall grain (tiny SVG image tile, rendered once, never animated), brighter centre / darker corners (one overlay). No filters, no blend modes on phones. */
+.live-carousel--projected { --pj-x: 4%; --pj-t: 0.9rem; --pj-b: 1.7rem; isolation: isolate; padding: var(--pj-t) var(--pj-x) var(--pj-b);
+  background: linear-gradient(to bottom, transparent calc(100% - 2.6rem), var(--page-solid, #FCFAF6)), linear-gradient(to bottom, var(--page-solid, #FCFAF6), transparent 1.8rem), radial-gradient(ellipse 120% 95% at 50% 35%, #F3EDE2 0%, #E9E1D3 100%); }
+@media (max-width: 699px) { .live-carousel--projected { --pj-x: 1.2%; --pj-t: 0.6rem; --pj-b: 1.4rem; } }
+.live-carousel--projected::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .31 0 0 0 0 .25 .22 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 220px 220px; opacity: 0.6; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.6rem), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 2.6rem), transparent); }
+.live-carousel--projected .live-track { position: relative; z-index: 1; border-radius: 1px; box-shadow: 0 0 18px 2px rgba(255,226,170,0.5), 0 0 58px 8px rgba(255,236,204,0.32); }
+/* uneven light on the picture: brighter off-centre middle, slightly darker corners, plus the wall grain showing through (static) */
+.live-carousel--projected::after { content: ""; position: absolute; left: var(--pj-x); right: var(--pj-x); top: var(--pj-t); bottom: var(--pj-b); z-index: 2; pointer-events: none;
+  background: radial-gradient(ellipse 75% 85% at 49% 42%, rgba(255,240,208,0.07), rgba(255,240,208,0) 62%), radial-gradient(ellipse 105% 105% at 47% 40%, rgba(8,6,4,0) 52%, rgba(8,6,4,0.34) 100%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .31 0 0 0 0 .25 .22 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: auto, auto, 220px 220px; }
+/* wall texture also shows through the lights of the photo: multiply on pointer/large screens only, where supported (phones stay light) */
 @media (min-width: 700px) and (hover: hover) { @supports (mix-blend-mode: multiply) { .live-carousel--projected .live-slide img { mix-blend-mode: multiply; } } }
-.live-carousel--projected .live-bars { left: clamp(1rem, 9%, 7rem); right: clamp(1rem, 9%, 7rem); }
-/* Dissolve: a warm wall-light veil rises and falls over the photo (opacity only), the photo swaps at the peak. Programmatic changes only (bars, arrows, half-tap, keys); swipes stay native. */
-.live-dissolve { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(ellipse 70% 80% at 48% 40%, rgba(255,246,226,0.95), rgba(252,250,246,0.96)); opacity: 0; animation: live-dissolve 520ms ease-in-out both; }
+.live-carousel--projected .live-bars { top: calc(var(--pj-t) + 0.2rem); left: calc(var(--pj-x) + 0.75rem); right: calc(var(--pj-x) + 0.75rem); }
+.live-carousel--projected .live-btn--prev { left: calc(var(--pj-x) + 0.25rem); }
+.live-carousel--projected .live-btn--next { right: calc(var(--pj-x) + 0.25rem); }
+/* Dissolve: a warm wall-light veil rises and falls over the picture (opacity only), the photo swaps at the peak. Programmatic changes only (bars, arrows, half-tap, keys); swipes stay native. */
+.live-dissolve { position: absolute; left: var(--pj-x, 0); right: var(--pj-x, 0); top: var(--pj-t, 0); bottom: var(--pj-b, 0); z-index: 2; pointer-events: none; background: radial-gradient(ellipse 70% 80% at 48% 40%, rgba(255,246,226,0.95), rgba(252,250,246,0.96)); opacity: 0; animation: live-dissolve 520ms ease-in-out both; }
 @keyframes live-dissolve { 0% { opacity: 0; } 34% { opacity: 0.82; } 52% { opacity: 0.82; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .live-dissolve { display: none; } }
 /* 1796401265 */
 /* 1796401282 */
+/* 1796401656 */
+/* 1796401672 */
