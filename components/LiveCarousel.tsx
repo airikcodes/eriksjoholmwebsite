@@ -15,14 +15,14 @@ export type LiveCarouselCopy = { label: string; prev: string; next: string; dot:
 export type LiveCarouselIntro = { lines: string[]; links: { show: string; song: string; sync: string; about: string }; href: string; slide: string };
 
 const PHOTOS = [
-  { src: "/images/live/01-amsterdam-storytelling.jpg", alt: "Erik performing at the Amsterdam Storytelling Festival" },
-  { src: "/images/live/02-amsterdam-spotlight.jpg", alt: "Erik performing in a spotlight in Amsterdam" },
-  { src: "/images/live/03-arbogast-festival.jpg", alt: "Erik playing guitar at the Arbogast Festival" },
-  { src: "/images/live/04-mezrab-band.jpg", alt: "Erik with the band at Mezrab" },
-  { src: "/images/live/05-mezrab-stage.jpg", alt: "Erik on stage at Mezrab" },
-  { src: "/images/live/06-oerol.jpg", alt: "Erik playing at Oerol" },
-  { src: "/images/live/07-tackork-lakeside.jpg", alt: "Erik playing beside a lake at Tackork" },
-  { src: "/images/live/08-wasa-teater-band.jpg", alt: "Erik with the band at Wasa Teater" },
+  { src: "/images/live/01-amsterdam-storytelling.jpg", alt: "Erik performing live on stage" },
+  { src: "/images/live/02-amsterdam-spotlight.jpg", alt: "Erik performing live on stage" },
+  { src: "/images/live/03-arbogast-festival.jpg", alt: "Erik performing live on stage" },
+  { src: "/images/live/04-mezrab-band.jpg", alt: "Erik performing live on stage" },
+  { src: "/images/live/05-mezrab-stage.jpg", alt: "Erik performing live on stage" },
+  { src: "/images/live/06-oerol.jpg", alt: "Erik performing live on stage" },
+  { src: "/images/live/07-tackork-lakeside.jpg", alt: "Erik performing live on stage" },
+  { src: "/images/live/08-wasa-teater-band.jpg", alt: "Erik performing live on stage" },
 ];
 
 /* STORY: order of the slides in story mode; slide i shows intro.lines[i] (dictionary homeIntro.story, 8 lines, same order).
