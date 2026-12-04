@@ -2767,3 +2767,15 @@ html[data-bottom="blur"] .water, html[data-bottom="blur"] .bg-mirror, html[data-
     padding-left: var(--ct-track);   /* the trailing letter-space would otherwise push the block off centre */
   }
 }
+
+/* Cover link under the film title (Erik, 2026-12-04): hangs below the title (absolute, so the title stays dead centre), same quiet style as the other slide links, no arrow.
+   Fades in with the title's scroll-triggered fade, a little later. */
+@media (min-width: 700px) {
+  html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-cover--text .live-cover-more {
+    font-size: clamp(0.62rem, 1.5cqw, 0.8rem); letter-spacing: 0.2em; color: rgba(252,250,246,0.85); text-shadow: 0 1px 3px rgba(0,0,0,0.45), 0 2px 12px rgba(0,0,0,0.5);
+    margin-top: 1.6cqw; opacity: 0; padding-left: 0.2em;
+  }
+  html[data-home] .live-carousel.is-seen .live-cover--text .live-cover-more { animation: lcFade 2.4s ease-out 2.6s both; }
+}
+.live-cover--text:focus-visible { outline: 2px solid #FCFAF6; outline-offset: 10px; }
+@media (prefers-reduced-motion: reduce) { html[data-home] .live-carousel .live-cover--text .live-cover-more, html[data-home] .live-carousel.is-seen .live-cover--text .live-cover-more { opacity: 1; animation: none; } }

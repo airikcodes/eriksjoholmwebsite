@@ -277,6 +277,7 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
                   {p.cover && text ? (
                     <button type="button" className={`live-cover${p.src ? "" : " live-cover--text"}`} onClick={() => goTo(1)}>
                       <span className="live-cap-text">{text}</span>
+                      {intro.coverMore && <span className="live-cover-more">{intro.coverMore}</span>}
                     </button>
                   ) : text && <p className="live-cap-text">{text}</p>}
                   {p.place && <p className="live-cap-place">{p.place}</p>}
