@@ -18,7 +18,17 @@ import { usePathname } from "next/navigation";
                 and there is no fixed band at the bottom of the viewport. Other pages keep the viewport band.
    "viewport" = the original fixed band at the bottom of the screen everywhere. Switch back by changing this one line. */
 export const WATER_MODE: "carousel" | "viewport" = "carousel";
-export const CAROUSEL_WATER_H = 96;   // px: height of the band under the carousel; the request heading simply moves down by this much (see globals.css "water: carousel mode")
+export const CAROUSEL_WATER_H = 150;   // px: height of the reflection; it fades out before the request heading
+export const CAROUSEL_WATER_GAP = 96;   // px: the carousel margin the band starts in (the heading only moves down by this much)
+/* Live reflection (carousel mode): the bottom rows of the current slide (video frame or photo) are drawn flipped into a small canvas, and a slow
+   sideways sine ripple that is zero at the surface and grows with depth is added row by row. During the slide crossfade the canvas crossfades too
+   (it reads the real slide's opacity, so it uses the same XFADE_MS / EASE as the carousel). */
+const LIVE_FPS = 30;            // redraw rate of the reflection
+const LIVE_SCALE = 0.5;         // canvas resolution relative to CSS px (it is blurred anyway)
+const RIPPLE_PX = 5;            // max sideways shift at the bottom of the band (canvas px); 0 at the surface so the join is seamless
+const RIPPLE_SPEED = 1.1;       // ripple drift, radians per second
+const COVER_SCRIM = 0.36;       // same flat darkening as the cover slide
+const PHOTO_SCRIM = 0.5;        // darkening of photo slides (their caption gradient)   // px: height of the band under the carousel; the request heading simply moves down by this much (see globals.css "water: carousel mode")
 
 function pageMain(): HTMLElement | null {
   return ([...document.querySelectorAll("main")] as HTMLElement[]).find((m) => !m.closest(".water")) ?? null;
@@ -27,6 +37,7 @@ function pageMain(): HTMLElement | null {
 export default function WaterReflection() {
   const bandRef = useRef<HTMLDivElement>(null);
   const mirrorRef = useRef<HTMLDivElement>(null);
+  const liveRef = useRef<HTMLCanvasElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -39,7 +50,7 @@ export default function WaterReflection() {
     band.classList.toggle("water--ripple", !ios && !safari);
     const rootEl = document.documentElement;
     const carouselMode = WATER_MODE === "carousel" && rootEl.hasAttribute("data-home");
-    if (carouselMode) { rootEl.setAttribute("data-water", "carousel"); rootEl.style.setProperty("--cw-h", `${CAROUSEL_WATER_H}px`); }
+    if (carouselMode) { rootEl.setAttribute("data-water", "carousel"); rootEl.style.setProperty("--cw-h", `${CAROUSEL_WATER_H}px`); rootEl.style.setProperty("--cw-gap", `${CAROUSEL_WATER_GAP}px`); }
     let raf = 0, timer = 0, mainTop = 0, mainLeft = 0;
     let ro: ResizeObserver | null = null;
     let mo: MutationObserver | null = null;
@@ -93,6 +104,68 @@ export default function WaterReflection() {
       const rt = real.querySelector<HTMLElement>(".live-track"), ct = copy.querySelector<HTMLElement>(".live-track");
       if (rt && ct) ct.scrollLeft = rt.scrollLeft;
     };
+    // ---- live canvas reflection (carousel mode) ----
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const posters = new Map<string, HTMLImageElement>();
+    type Src = { el: CanvasImageSource; w: number; h: number; px: number; py: number };
+    const sourceOf = (slide: HTMLElement): Src | null => {
+      const v = slide.querySelector<HTMLVideoElement>("video.live-video");
+      const el = v ?? slide.querySelector<HTMLImageElement>(".live-photo img");
+      if (!el) return null;
+      const op = getComputedStyle(el).objectPosition.split(" ").map((x) => parseFloat(x) / 100);
+      const px = Number.isFinite(op[0]) ? op[0] : 0.5, py = Number.isFinite(op[1]) ? op[1] : 0.5;
+      if (v) {
+        if (v.readyState >= 2 && v.videoWidth) return { el: v, w: v.videoWidth, h: v.videoHeight, px, py };
+        const url = v.getAttribute("poster");   // not playing yet (or reduced motion): its poster still, no gap, no flash once it plays
+        if (!url) return null;
+        let im = posters.get(url);
+        if (!im) { im = new Image(); im.src = url; posters.set(url, im); }
+        return im.complete && im.naturalWidth ? { el: im, w: im.naturalWidth, h: im.naturalHeight, px, py } : null;
+      }
+      const im = el as HTMLImageElement;
+      return im.complete && im.naturalWidth ? { el: im, w: im.naturalWidth, h: im.naturalHeight, px, py } : null;
+    };
+    const drawSlide = (ctx: CanvasRenderingContext2D, slide: HTMLElement, alpha: number, t: number) => {
+      const src = sourceOf(slide); if (!src) return;
+      const box = slide;   // the slide box is what the photo covers (.live-photo has no height of its own)
+      const W = box.offsetWidth, H = box.offsetHeight; if (!W || !H) return;
+      const cW = ctx.canvas.width, cH = ctx.canvas.height;
+      const scale = Math.max(W / src.w, H / src.h);
+      const offX = (W - src.w * scale) * src.px, offY = (H - src.h * scale) * src.py;
+      const k = CAROUSEL_WATER_H / cH;                         // box px per canvas px
+      const sw = W / scale, sh = k / scale, sx0 = -offX / scale;
+      ctx.globalAlpha = alpha;
+      for (let y = 0; y < cH; y++) {                             // row y shows the box row (H - y*k): the surface row is the slide's last row
+        const d = y / cH;
+        const dx = RIPPLE_PX * Math.pow(d, 0.8) * (Math.sin(y * 0.55 + t * RIPPLE_SPEED) + 0.55 * Math.sin(y * 1.25 - t * RIPPLE_SPEED * 0.8)) * (W / cW / scale);
+        const sx = Math.max(0, Math.min(src.w - sw, sx0 + dx));
+        const sy = Math.max(0, Math.min(src.h - sh, (H - (y + 1) * k - offY) / scale));
+        ctx.drawImage(src.el, sx, sy, sw, sh, 0, y, cW, 1);
+      }
+      ctx.globalAlpha = alpha * (slide.classList.contains("live-slide--textcover") ? COVER_SCRIM : PHOTO_SCRIM);
+      ctx.fillStyle = "#000"; ctx.fillRect(0, 0, cW, cH);
+      ctx.globalAlpha = 1;
+    };
+    const render = (now: number) => {
+      const cv = liveRef.current, car = [...document.querySelectorAll<HTMLElement>(".live-carousel")].find((c) => !c.closest(".water"));
+      const ctx = cv?.getContext("2d"); if (!cv || !ctx || !car) return;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      const cur = car.querySelector<HTMLElement>(".live-slide.is-cur"), out = car.querySelector<HTMLElement>(".live-slide.is-leaving");
+      const t = reduced ? 0 : now / 1000;
+      if (out) drawSlide(ctx, out, 1, t);                                                    // the old slide stays solid underneath, like the carousel
+      if (cur) drawSlide(ctx, cur, out ? parseFloat(getComputedStyle(cur).opacity) || 0 : 1, t);   // the new one fades in with the carousel's own transition
+    };
+    const live = (() => {
+      let lraf = 0, last = 0, visible = true;
+      const tick = (now: number) => {
+        lraf = 0;
+        if (!visible || document.hidden || reduced) return;
+        if (now - last >= 1000 / LIVE_FPS) { last = now; render(now); }
+        lraf = requestAnimationFrame(tick);
+      };
+      const kick = () => { if (reduced) { render(0); return; } if (visible && !document.hidden && !lraf) lraf = requestAnimationFrame(tick); };
+      return { kick, setVisible: (v: boolean) => { visible = v; kick(); }, stop: () => { if (lraf) cancelAnimationFrame(lraf); lraf = 0; } };
+    })();
     const place = () => {
       raf = 0;
       tone();
@@ -105,9 +178,12 @@ export default function WaterReflection() {
         let ox = -window.scrollX, oy = -window.scrollY;
         if ((op && op !== document.body && op !== document.documentElement) || getComputedStyle(document.body).position !== "static") { const r = (op ?? document.body).getBoundingClientRect(); ox = r.left; oy = r.top; }
         band.style.display = "";
-        band.style.left = `${Math.round(cr.left - ox)}px`; band.style.top = `${Math.round(cr.bottom - oy)}px`; band.style.width = `${Math.round(cr.width)}px`;
-        const rip = mirror.parentElement; if (rip) rip.style.clipPath = "";
-        mirror.style.transform = `translate3d(${mainLeft - (cr.left + window.scrollX)}px, ${cr.bottom + window.scrollY - mainTop}px, 0) scaleY(-1)`;   // mirror axis = the carousel's bottom edge
+        // whole pixels, rounded so the band overlaps the carousel by a fraction of a pixel rather than leaving a gap: flush on the left, right and bottom edge
+        const L = Math.floor(cr.left), R = Math.ceil(cr.right), B = Math.floor(cr.bottom);
+        band.style.left = `${L - Math.round(ox)}px`; band.style.top = `${B - Math.round(oy)}px`; band.style.width = `${R - L}px`;
+        const cv = liveRef.current;
+        if (cv) { const w = Math.max(2, Math.round((R - L) * LIVE_SCALE)), h = Math.max(2, Math.round(CAROUSEL_WATER_H * LIVE_SCALE)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } }
+        live.kick();
         return;
       }
       const h = band.offsetHeight;
@@ -120,6 +196,7 @@ export default function WaterReflection() {
       const main = pageMain();
       mirror.textContent = "";
       if (!main) return;
+      if (carouselMode) { place(); return; }   // carousel mode draws the live canvas instead of cloning the page
       const r = main.getBoundingClientRect();
       mainTop = r.top + window.scrollY; mainLeft = r.left + window.scrollX;
       const clone = main.cloneNode(true) as HTMLElement;
@@ -161,6 +238,14 @@ export default function WaterReflection() {
     let mo2: MutationObserver | null = null;
     if (realCar) { mo2 = new MutationObserver(onScroll); mo2.observe(realCar, { attributes: true, attributeFilter: ["class"], subtree: true }); }
     window.addEventListener("resize", schedule);
+    let liveIo: IntersectionObserver | null = null; const liveTimers: number[] = [];
+    const onVis = () => live.kick();
+    if (carouselMode) {
+      liveIo = new IntersectionObserver(([e]) => live.setVisible(e.isIntersecting), { rootMargin: "150px 0px" });
+      if (realCar) liveIo.observe(realCar);
+      document.addEventListener("visibilitychange", onVis);
+      if (reduced) [300, 1200, 3000].forEach((ms) => liveTimers.push(window.setTimeout(() => render(0), ms)));   // static: redraw once things have loaded
+    }
     const main = pageMain();
     if (main) {
       mo = new MutationObserver(schedule);
@@ -170,6 +255,7 @@ export default function WaterReflection() {
     }
     return () => {
       window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", schedule);
+      live.stop(); liveIo?.disconnect(); document.removeEventListener("visibilitychange", onVis); liveTimers.forEach((x) => window.clearTimeout(x));
       window.clearTimeout(timer); if (raf) cancelAnimationFrame(raf);
       mo?.disconnect(); ro?.disconnect(); realTrack?.removeEventListener("scroll", onScroll); mo2?.disconnect();
       if (carouselMode) { rootEl.removeAttribute("data-water"); rootEl.style.removeProperty("--cw-h"); band.removeAttribute("style"); }
@@ -180,6 +266,7 @@ export default function WaterReflection() {
   return (
     <>
       <div ref={bandRef} className="water" aria-hidden="true">
+        <canvas ref={liveRef} className="water-live" />
         <div className="water-ripple">
           <div ref={mirrorRef} className="water-mirror" />
         </div>
