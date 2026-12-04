@@ -4,3 +4,5 @@
 // Texts live in dictionaries/*.json under "homeIntro" (non-English locales are unapproved translations).
 export const HOME_INTRO_VARIANT: "a" | "b" = "a";
 export const HOME_INTRO_PLACEMENT: "top" | "booking" | "below-carousel" | "in-carousel" = "in-carousel";
+// HOME_CAROUSEL_LOOK: "story-bars" = Instagram-style segmented progress bars on top, half-tap prev/next, thin arrows on desktop, no dots pill; "classic" = round arrow buttons + dots pill.
+export const HOME_CAROUSEL_LOOK: "story-bars" | "classic" = "story-bars";

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { HOME_CAROUSEL_LOOK } from "../lib/home-intro";
 
 /* Photo carousel of live shows; replaces the performance-loop video band (components/IceVideo.tsx is kept, see ToldAndSung.tsx for the one-line switch back).
    Native scroll-snap track: swipe and trackpad work for free, the arrows and dots just scroll it. No autoplay.
@@ -51,6 +52,7 @@ function jump(e: React.MouseEvent, hash: string) {
 }
 
 export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?: LiveCarouselIntro }) {
+  const bars = HOME_CAROUSEL_LOOK === "story-bars";
   const slides: Slide[] = intro ? STORY : PHOTOS;
   const track = useRef<HTMLDivElement>(null);
   const [cur, setCur] = useState(0);
@@ -60,7 +62,7 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
   const goTo = useCallback((i: number) => {
     const el = track.current;
     if (!el) return;
-    const j = (i + n) % n;
+    const j = HOME_CAROUSEL_LOOK === "story-bars" ? Math.max(0, Math.min(n - 1, i)) : (i + n) % n;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     el.scrollTo({ left: j * el.clientWidth, behavior: reduce ? "auto" : "smooth" });
   }, [n]);
@@ -86,7 +88,15 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
   };
 
   return (
-    <div className={`live-carousel${intro ? " live-carousel--story" : ""}`} role="region" aria-roledescription="carousel" aria-label={c.label} onKeyDown={onKey}>
+    <div className={`live-carousel${intro ? " live-carousel--story" : ""}${bars ? " live-carousel--bars" : ""}`} role="region" aria-roledescription="carousel" aria-label={c.label} onKeyDown={onKey}>
+      {bars && (
+        <div className="live-bars">
+          {slides.map((p, i) => (
+            <button type="button" key={p.src} className={`live-bar${i <= cur ? " is-on" : ""}`} aria-label={label(i)} aria-current={i === cur ? "true" : undefined} onClick={() => goTo(i)} />
+          ))}
+        </div>
+      )}
+      {bars && <div className="sr-only" aria-live="polite" aria-atomic="true">{label(cur)}</div>}
       <div className="live-track" ref={track}>
         {slides.map((p, i) => {
           const text = intro ? intro.lines[i] : undefined;
@@ -94,6 +104,12 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
           return (
             <div className={`live-slide${cap ? " live-slide--cap" : ""}`} key={p.src} role="group" aria-roledescription="slide" aria-label={label(i)}>
               <Image src={p.src} alt={p.alt} fill sizes="100vw" priority={i === 0} loading={i === 0 ? undefined : "lazy"} />
+              {bars && i === cur && (
+                <>
+                  {i > 0 && <button type="button" tabIndex={-1} className="live-zone live-zone--prev" aria-label={c.prev} onClick={() => goTo(cur - 1)} />}
+                  {i < n - 1 && <button type="button" tabIndex={-1} className="live-zone live-zone--next" aria-label={c.next} onClick={() => goTo(cur + 1)} />}
+                </>
+              )}
               {cap && intro && (
                 <div className="live-cap">
                   {text && <p className="live-cap-text">{text}</p>}
@@ -108,17 +124,17 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
           );
         })}
       </div>
-      <button type="button" className="live-btn live-btn--prev" aria-label={c.prev} onClick={() => goTo(cur - 1)}>
+      <button type="button" className="live-btn live-btn--prev" aria-label={c.prev} aria-disabled={bars && cur === 0 ? "true" : undefined} onClick={() => goTo(cur - 1)}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
       </button>
-      <button type="button" className="live-btn live-btn--next" aria-label={c.next} onClick={() => goTo(cur + 1)}>
+      <button type="button" className="live-btn live-btn--next" aria-label={c.next} aria-disabled={bars && cur === n - 1 ? "true" : undefined} onClick={() => goTo(cur + 1)}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
       </button>
-      <div className="live-dots">
+      {!bars && <div className="live-dots">
         {slides.map((p, i) => (
           <button type="button" key={p.src} className="live-dot" aria-label={label(i)} aria-current={i === cur ? "true" : undefined} onClick={() => goTo(i)} />
         ))}
-      </div>
+      </div>}
     </div>
   );
 }
