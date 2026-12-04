@@ -3,17 +3,16 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import NextPage from '@/components/NextPage';
 import KeepInTouch from '@/components/KeepInTouch';
-import { CONCERT_FORMATS } from '@/data/concertFormats';
 import { splitEvents, type LiveEvent } from '@/data/events';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
 
 export const metadata: Metadata = {
-  title: 'Concerts — Erik Sjøholm',
+  title: 'Tour — Erik Sjøholm',
   description:
     'Upcoming concerts, storytelling performances, and past stages across Europe by Erik Sjøholm.',
   alternates: { canonical: 'https://eriksjoholm.com/live' },
   openGraph: {
-    title: 'Concerts — Erik Sjøholm',
+    title: 'Tour — Erik Sjøholm',
     description: 'Concerts, storytelling performances, and live appearances.',
     url: 'https://eriksjoholm.com/live',
     images: [{ url: '/images/portrait.jpg', width: 800, height: 800, alt: 'Erik Sjøholm' }],
@@ -21,7 +20,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Concerts — Erik Sjøholm',
+    title: 'Tour — Erik Sjøholm',
     images: ['/images/portrait.jpg'],
   },
 };
@@ -260,27 +259,6 @@ export default async function LivePage({
               </ul>
             )}
 
-          </div>
-
-          {/* ── Music-gig formats: names only; a description shows once it is set in data/concertFormats.ts ── */}
-          <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
-            <ul>
-              {CONCERT_FORMATS.map((f, i, arr) => (
-                <li key={f.id} style={{ borderBottom: i === arr.length - 1 ? 'none' : '1px solid rgba(var(--fg-rgb),0.07)', padding: '1.75rem 0' }}>
-                  <h2
-                    className="font-[family-name:var(--font-cormorant)] font-light"
-                    style={{ fontSize: 'clamp(1.6rem, 4vw, 2.4rem)', color: 'var(--color-ink-primary)', lineHeight: 1.1 }}
-                  >
-                    {f.name}
-                  </h2>
-                  {f.description && (
-                    <p style={{ fontFamily: 'var(--font-inter)', fontSize: '1rem', color: 'var(--color-ink-body)', lineHeight: 1.9, maxWidth: '50ch', marginTop: '0.9rem' }}>
-                      {f.description}
-                    </p>
-                  )}
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* ── Keep in touch ── */}

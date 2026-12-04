@@ -6,12 +6,12 @@ import SongConcierge, { type SongConciergeProps } from "./SongConcierge";
 import AlbumAccordion, { type AccGroup } from "./AlbumAccordion";
 import ShowWindow, { ALL_SHOW_IDS, SHOW_TAGS, matchShows, type ShowTexts } from "./ShowWindow";
 
-/* One section, three tabs (Songs, Storytelling, Concerts; Concerts is a link to its page). The concierge (heading, tabs, typed field, chips) is shared and follows the active tab:
+/* One section, three tabs (Songs, Concerts, Storytelling; Concerts is a link to its page). The concierge (heading, tabs, typed field, chips) is shared and follows the active tab:
    Songs  -> song search + cover wall;  Stories -> client-side match over the shows + the show cards.
    Both panels stay mounted (state such as open/closed is kept); the inactive one is hidden. */
 
 type Tab = "songs" | "stories" | "concerts";
-const TABS: Tab[] = ["songs", "stories", "concerts"];
+const TABS: Tab[] = ["songs", "concerts", "stories"];
 
 export type SongsStoriesLabels = {
   tabSongs: string; tabStories: string; tabConcerts: string; concertsHref: string; tabsLabel: string;
@@ -68,7 +68,7 @@ export default function SongsStories({ concierge, acc, shows, labels }: {
     if (e.key === "ArrowRight" || e.key === "ArrowDown") n = TABS[(i + 1) % TABS.length];
     else if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = TABS[(i + TABS.length - 1) % TABS.length];
     else if (e.key === "Home") n = "songs";
-    else if (e.key === "End") n = "concerts";
+    else if (e.key === "End") n = "stories";
     if (n) { e.preventDefault(); choose(n, true); }
   }
 

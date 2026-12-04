@@ -16,8 +16,8 @@ const SUBTITLES: Record<string, string> = {
   '/audio-player': 'hear a track',
 };
 
-// Ordered list of nav paths — defines the 01-07 folio numbering
-const NAV_PATHS = ['/about', '/songs', '/stories', '/live', '/notes', '/shop', '/contact'];
+// Ordered list of nav paths — defines the 01-08 folio numbering
+const NAV_PATHS = ['/about', '/songs', '/concerts', '/stories', '/live', '/notes', '/shop', '/contact'];
 
 function getLocale(pathname: string): string {
   for (const l of LOCALES) {

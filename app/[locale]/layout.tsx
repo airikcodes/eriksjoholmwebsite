@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import TopBar from '@/components/TopBar';
 import { getDictionary } from '@/lib/dictionaries';
+import { CONCERTS_LABEL } from '@/data/concertFormats';
 
 const locales = ['en', 'de', 'es', 'sv', 'fi', 'it', 'fr', 'pt'];
 
@@ -29,6 +30,7 @@ export default async function LocaleLayout({
         { label: 'Songs For You',  anchor: 'songs-for-you' },
       ],
     },
+    { label: CONCERTS_LABEL, href: '/concerts' },
     { label: t.nav.stories, href: '/stories' },
     { label: t.nav.live,    href: '/live'    },
     { label: t.nav.notes,   href: '/notes'   },

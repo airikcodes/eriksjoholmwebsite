@@ -60,8 +60,9 @@ ${noteLines}
 ## Site
 
 - [About](${base}/about): who Erik is and how he works
+- [Concerts](${base}/concerts)
 - [Storytelling](${base}/stories): storytelling concerts
-- [Concerts](${base}/live): upcoming shows and dates
+- [Tour](${base}/live): upcoming shows and dates
 - [Shop](${base}/shop): merch and prints
 - [Contact](${base}/contact): get in touch
 

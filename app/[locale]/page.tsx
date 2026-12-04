@@ -19,6 +19,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import BeehiivForm from "@/components/BeehiivForm";
 import { getNotes } from "@/lib/notes";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
+import { CONCERTS_LABEL } from "@/data/concertFormats";
 
 export const metadata: Metadata = {
   title: "ERIK SJØHOLM",
@@ -117,7 +118,7 @@ export default async function Home({
               quote: FEATURED_QUOTE, allLabel: t.book.showsAll, lessLabel: t.book.showsLess,
             }}
             labels={{
-              tabSongs: t.concierge.tabSongs, tabStories: t.concierge.tabStories, tabConcerts: t.nav.live, concertsHref: locale === DEFAULT_LOCALE ? "/live" : `/${locale}/live`, tabsLabel: t.concierge.tabsLabel,
+              tabSongs: t.concierge.tabSongs, tabStories: t.concierge.tabStories, tabConcerts: CONCERTS_LABEL, concertsHref: locale === DEFAULT_LOCALE ? "/concerts" : `/${locale}/concerts`, tabsLabel: t.concierge.tabsLabel,
               storyPrompt: t.concierge.storyPrompt, storyChips: t.concierge.storyChips,
               storyNoMatch: t.concierge.storyNoMatch, storyShowAll: t.concierge.storyShowAll,
             }}
