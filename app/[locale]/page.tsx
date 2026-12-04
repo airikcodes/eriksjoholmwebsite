@@ -74,6 +74,7 @@ export default async function Home({
         className="hero-section relative flex flex-col items-center justify-center" data-section-theme="dark"
         style={{ minHeight: "100svh", zIndex: 2, position: "relative", padding: "4rem clamp(1.25rem, 5vw, 1.5rem)" }}
       >
+        <div className="hero-black-fade" aria-hidden="true" />
         <div className="hero-copy-pos">
           <div className="hero-copy hero-copy--center">
             <HeroName />

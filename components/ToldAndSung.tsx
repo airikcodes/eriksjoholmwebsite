@@ -4,6 +4,7 @@ import BookingForm, { type BookCopy } from "@/components/BookingForm";
 import IceVideo from "@/components/IceVideo"; // kept for the revert below
 import LiveCarousel, { type LiveCarouselIntro } from "@/components/LiveCarousel";
 import { HOME_CAROUSEL_AFTER_HERO } from "@/lib/home-intro";
+import MountainRise from "@/components/MountainRise";
 
 
 // Home sections after the hero: 2 · the concierge (passed in as `listen`), 3 · Book.
@@ -17,7 +18,12 @@ export default function ToldAndSung({ listen, book, intro, introPlacement = "top
   );
   return (
     <>
-    {HOME_CAROUSEL_AFTER_HERO && <div className="home-carousel" data-section-theme="dark">{carousel}</div>}
+    {HOME_CAROUSEL_AFTER_HERO && <div className="home-carousel" data-section-theme="dark">
+      <div className="carousel-stage">
+        {carousel}
+      </div>
+    </div>}
+    {HOME_CAROUSEL_AFTER_HERO && <MountainRise />}
     <div className="ts-wrap" data-section-theme="light">
       {/* Mountain ridge: sky cut out, so the hero shows through and the peaks form the edge; its foot fades into the page paper. Decorative. */}
       <div className="ridge" aria-hidden="true">

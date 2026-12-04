@@ -1958,8 +1958,8 @@ html[data-home] .hero-section::after { content: ""; position: absolute; inset: 0
 /* ── Mountain ridge edge (replaces the straight lifted-sheet edge) ──
    Sits on top of the white layer, behind its content (z-index -1 inside .ts-wrap). Tune: --ridge-h (height), --ridge-in (share that sinks into the page), --ridge-shadow. */
 html[data-home] { --ridge-h: max(200px, 36.8vw); --ridge-in: 8%; --ridge-shadow: drop-shadow(0 -14px 20px rgba(0,0,0,0.38)) drop-shadow(0 -2px 3px rgba(0,0,0,0.35)); }
-html[data-home] .ridge { position: absolute; left: 0; right: 0; bottom: 100%; height: var(--ridge-h); z-index: -1; pointer-events: none; transform: translateY(var(--ridge-in)); clip-path: inset(-140px 0 -48px 0); }
-html[data-home] .ridge::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 3px); height: 51px; background: #FCFAF6; }
+html[data-home] .ridge { position: absolute; left: 0; right: 0; bottom: 100%; height: var(--ridge-h); z-index: -1; pointer-events: none; transform: translateY(calc(var(--ridge-in) - var(--ridge-lift, 0px))); clip-path: inset(-140px 0 calc(-48px - var(--ridge-lift, 0px)) 0); will-change: transform; }
+html[data-home] .ridge::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 3px); height: calc(51px + var(--ridge-lift, 0px)); background: #FCFAF6; }
 html[data-home][data-home][data-home] .ridge img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 0; filter: var(--ridge-shadow) !important; }
 /* Concierge section starts clearly below the ridge's solid foot */
 html[data-home] #listen.ts-section { padding-top: clamp(4.5rem, 8svh, 7rem); }
@@ -2397,12 +2397,12 @@ html[data-home] .contact-photo ~ .mail-section .mail-inner { padding-top: 0 !imp
 /* Story-bars look (HOME_CAROUSEL_LOOK = "story-bars", lib/home-intro.ts). Scoped to .live-carousel--bars; "classic" leaves everything above untouched. */
 .live-carousel--bars .live-dots { display: none; }
 .live-carousel--bars .live-slide::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5.5rem; background: linear-gradient(to bottom, rgba(12,10,8,0.5) 0%, rgba(12,10,8,0.22) 55%, rgba(12,10,8,0) 100%); pointer-events: none; z-index: 1; }
-.live-bars { position: absolute; top: 0.25rem; left: clamp(0.6rem, 2vw, 1.5rem); right: clamp(0.6rem, 2vw, 1.5rem); display: flex; gap: 4px; z-index: 3; }
+.live-bars { position: absolute; bottom: 0; left: clamp(0.6rem, 2vw, 1.5rem); right: clamp(0.6rem, 2vw, 1.5rem); display: flex; gap: 4px; z-index: 3; }
 .live-bar { flex: 1 1 0; min-width: 0; height: 2.75rem; border: 0; padding: 0; background: transparent; cursor: pointer; position: relative; -webkit-tap-highlight-color: transparent; }
-.live-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 0.8rem; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.35); box-shadow: 0 0 4px rgba(0,0,0,0.35); transition: background 220ms ease; }
+.live-bar::before { content: ""; position: absolute; left: 0; right: 0; bottom: max(0.9rem, 2.5svh); height: 3px; border-radius: 2px; background: rgba(255,255,255,0.35); box-shadow: 0 0 4px rgba(0,0,0,0.35); transition: background 220ms ease; }
 .live-bar.is-on::before { background: #fff; }
 .live-bar:focus-visible { outline: 2px solid #C8922A; outline-offset: -2px; border-radius: 4px; }
-.live-zone { position: absolute; top: 2.75rem; bottom: 0; width: 50%; border: 0; padding: 0; margin: 0; background: transparent; cursor: pointer; z-index: 1; -webkit-tap-highlight-color: transparent; }
+.live-zone { position: absolute; top: 0; bottom: 2.75rem; width: 50%; border: 0; padding: 0; margin: 0; background: transparent; cursor: pointer; z-index: 1; -webkit-tap-highlight-color: transparent; }
 .live-zone--prev { left: 0; }
 .live-zone--next { right: 0; }
 .live-zone:focus-visible { outline: 2px solid #C8922A; outline-offset: -4px; }
@@ -2545,7 +2545,7 @@ html[data-home] .ts-book--band .ts-book-inner { padding-top: 0 !important; }
 
 /* Carousel right after the hero (HOME_CAROUSEL_AFTER_HERO): sits above the ridge; a transparent gap below it lets the mountain edge rise over the page background as it did over the hero */
 html[data-home]:has(.home-carousel) { --ridge-extra: 0px; }
-.home-carousel { position: relative; z-index: 2; isolation: isolate; background: #000; padding: clamp(4rem, 10svh, 8rem) 0 calc(var(--ridge-cover) + 6svh); }
+.home-carousel { position: relative; background: #000; padding: clamp(4rem, 10svh, 8rem) 0 calc(var(--ridge-cover) + 6svh); }
 .home-carousel .live-carousel--bars:not(.live-carousel--projected) { margin-top: 0; margin-bottom: 0; }
 /* 1796412403 */
 /* 1796412421 */
@@ -2561,3 +2561,16 @@ html[data-home] { --ridge-cover: calc(var(--ridge-h) * 0.92); }
 
 /* water theme *//* 1796412973 */
 /* 1796413007 */
+
+/* Pure-black fade at the bottom of the hero into the black carousel section; sits above the hero overlay, under the title (hero-copy-pos z 1) */
+.hero-black-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 28%; z-index: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.04) 14%, rgba(0,0,0,0.14) 30%, rgba(0,0,0,0.32) 46%, rgba(0,0,0,0.56) 62%, rgba(0,0,0,0.8) 78%, rgba(0,0,0,0.95) 92%, #000 100%); }
+html[data-home] .home-carousel { margin-top: -1px; padding-top: clamp(1.5rem, 4svh, 3rem); }
+
+/* mountain climbs over the photo: stays above the photo (ts-wrap later in the DOM), below the pinned title (z 4); bars below it too */
+.home-carousel .live-bars { z-index: 1; }
+/* 1796413227 */
+/* 1796413248 */
+
+
+/* 1796413281 */
+/* 1796413313 */
