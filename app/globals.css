@@ -2600,13 +2600,10 @@ html[data-home] .ts-book-inner .bkc { padding-top: 0 !important; }
 }
 /* 1796417340 */
 
-/* Cover slide: soft blurred atmosphere from an existing carousel photo (public/images/live/08-wasa-teater-band.jpg), no new download. Swap the url() to change it. */
-.live-slide--textcover .live-photo { position: absolute; inset: 0; overflow: hidden; background: url(/images/live/08-wasa-teater-band.jpg) center 40% / cover no-repeat; filter: blur(34px) saturate(0.8); transform: scale(1.18); opacity: 0; transition: opacity 1.6s ease-out; }
-.live-carousel.is-seen .live-slide--textcover .live-photo { opacity: 1; }
-html .live-carousel--bars:not(.live-carousel--projected) .live-slide--textcover::after { content: ""; display: block !important; position: absolute; inset: 0; width: auto !important; height: auto !important; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 60% 45% at 50% 50%, rgba(0,0,0,0.35), rgba(0,0,0,0) 100%), rgba(0,0,0,0.7); }
+/* (old blurred-photo cover removed; see ice cover below) */
+html .live-carousel--bars:not(.live-carousel--projected) .live-slide--textcover::after { content: ""; display: block !important; position: absolute; inset: 0; width: auto !important; height: auto !important; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 60% 38% at 50% 50%, rgba(0,0,0,0.58), rgba(0,0,0,0) 100%), rgba(0,0,0,0.28); }
 html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-slide--textcover .live-cap { z-index: 2; }
 .live-carousel.is-seen .live-cap .live-cover.live-cover--text { animation-delay: 0.9s; }
-@media (prefers-reduced-motion: reduce) { .live-slide--textcover .live-photo { opacity: 1; transition: none; } }
 /* 1796417820 */
 /* 1796417858 */
 
@@ -2629,3 +2626,9 @@ html[data-home] .live-carousel--bars:not(.live-carousel--projected) .live-slide-
 /* 1796418601 */
 .gl-glide { will-change: transform; transform-origin: 50% 50%; }
 /* 1796418810 */
+
+/* Cover slide = the ice clip (public/videos/ice-cover.mp4, a 1280px / 3.4MB copy of ice-section.mp4; poster ice-cover-poster.jpg). Swap the two paths in STORY (LiveCarousel.tsx). Scrim: 26% black + soft radial behind the question. */
+.live-slide--textcover .live-video { object-position: 50% 50%; }
+/* 1796418990 */
+/* 1796419023 */
+/* 1796419048 */

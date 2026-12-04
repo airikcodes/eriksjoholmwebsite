@@ -33,7 +33,7 @@ type LinkKind = "show" | "song" | "sync" | "about" | "concerts" | "story" | "sto
 type Slide = { src: string; alt: string; place?: string; link?: LinkKind; pos?: string; cover?: boolean; video?: string; poster?: string };   // pos = CSS object-position (keeps faces in the 4:5 phone crop)
 const byFile = (f: string) => PHOTOS.find((p) => p.src.includes(f))!;
 const STORY: Slide[] = [
-  { src: "", alt: "", cover: true },   // text-only cover (Erik, 2026-12-04): the question on rgb(22,22,22), no photo is loaded; /images/live/00-cover.jpg is now unused
+  { src: "", alt: "", cover: true, video: "/videos/ice-cover.mp4", poster: "/videos/ice-cover-poster.jpg" },   // text-only cover (Erik, 2026-12-04): the question on rgb(22,22,22), no photo is loaded; /images/live/00-cover.jpg is now unused
   { ...byFile("02-amsterdam-spotlight"), link: "storyFull", video: "/videos/first-gig.mp4", poster: "/images/live/first-gig-poster.jpg" },                                                  // from Finland, living in Lucerne
   { ...byFile("06-oerol") },                                                 // songs that don't rush
   { ...byFile("01-amsterdam-storytelling"), place: "Amsterdam Storytelling Festival", link: "concerts" },      // storytelling shows
