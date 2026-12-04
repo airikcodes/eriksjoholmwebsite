@@ -12,7 +12,7 @@ import { HOME_CAROUSEL_LOOK, HOME_CAROUSEL_TRANSITION, HOME_CAROUSEL_ANALOG } fr
 export type LiveCarouselCopy = { label: string; prev: string; next: string; dot: string };
 /* Optional story mode (home "in-carousel" placement): the About sentences ride on the photos, like one Instagram post.
    lines = one sentence per slide (homeIntro.story, 8 lines); links = labels of the small links; href = locale-aware /about. */
-export type LiveCarouselIntro = { lines: string[]; links: { show: string; song: string; sync: string; about: string; concerts: string; story: string; storyFull: string }; href: string; hrefConcerts: string; cover: string; slide: string };
+export type LiveCarouselIntro = { lines: string[]; links: { show: string; song: string; sync: string; about: string; concerts: string; story: string; storyFull: string }; href: string; hrefConcerts: string; cover: string; coverMore?: string; slide: string };
 
 const PHOTOS = [
   { src: "/images/live/01-amsterdam-storytelling.jpg", alt: "Erik performing live on stage" },
@@ -33,7 +33,7 @@ type LinkKind = "show" | "song" | "sync" | "about" | "concerts" | "story" | "sto
 type Slide = { src: string; alt: string; place?: string; link?: LinkKind; pos?: string; cover?: boolean };   // pos = CSS object-position (keeps faces in the 4:5 phone crop)
 const byFile = (f: string) => PHOTOS.find((p) => p.src.includes(f))!;
 const STORY: Slide[] = [
-  { src: "/images/live/00-cover.jpg", alt: "Erik performing live on stage", pos: "44% 50%", cover: true },   // cover: "Read my story" + arrow; own photo (TASF 2021 opening night, tile 14)
+  { src: "", alt: "", cover: true },   // text-only cover (Erik, 2026-12-04): the question on rgb(22,22,22), no photo is loaded; /images/live/00-cover.jpg is now unused
   { ...byFile("02-amsterdam-spotlight"), link: "storyFull" },                                                  // from Finland, living in Lucerne
   { ...byFile("06-oerol") },                                                 // songs that don't rush
   { ...byFile("01-amsterdam-storytelling"), place: "Amsterdam Storytelling Festival", link: "concerts" },      // storytelling shows
@@ -58,6 +58,15 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
   const [xf, setXf] = useState<{ from: number; k: number } | null>(null);   // projected look: plain crossfade (old photo fades out over the new one)
   const slides: Slide[] = intro ? STORY : PHOTOS;
   const track = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const [seen, setSeen] = useState(false);   // starts the slow fade-in of the text cover once the carousel is on screen
+  useEffect(() => {
+    const el = root.current;
+    if (!el || seen) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [seen]);
   const [cur, setCur] = useState(0);
   const water = HOME_CAROUSEL_TRANSITION === "water" && !projected;   // the projected look dissolves into the wall itself: no reflection band under it
   /* Water reflection: at most two layers (previous + current) are mounted so only the visible photo is requested; the older one is dropped after the crossfade. */
@@ -113,7 +122,7 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
   };
 
   return (
-    <div className={`live-carousel${intro ? " live-carousel--story" : ""}${bars ? " live-carousel--bars" : ""}${projected ? " live-carousel--projected" : ""}${HOME_CAROUSEL_ANALOG ? " live-carousel--analog" : ""}`} role="region" aria-roledescription="carousel" aria-label={c.label} onKeyDown={onKey}>
+    <div ref={root} className={`live-carousel${seen ? " is-seen" : ""}${intro ? " live-carousel--story" : ""}${bars ? " live-carousel--bars" : ""}${projected ? " live-carousel--projected" : ""}${HOME_CAROUSEL_ANALOG ? " live-carousel--analog" : ""}`} role="region" aria-roledescription="carousel" aria-label={c.label} onKeyDown={onKey}>
       {projected && xf && <div key={xf.k} className="live-xfade" aria-hidden="true"><Image src={slides[xf.from].src} alt="" fill sizes="100vw" /></div>}
       {bars && (
         <div className="live-bars">
@@ -128,10 +137,10 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
           const text = intro ? (p.cover ? intro.cover : intro.lines[i - 1]) : undefined;
           const cap = !!(intro && (text || p.place || p.link));
           return (
-            <div className={`live-slide${cap ? " live-slide--cap" : ""}${i === cur ? " is-cur" : ""}`} key={`${p.src}-${i}`} role="group" aria-roledescription="slide" aria-label={label(i)}>
+            <div className={`live-slide${p.cover && !p.src ? " live-slide--textcover" : ""}${cap ? " live-slide--cap" : ""}${i === cur ? " is-cur" : ""}`} key={`${p.src}-${i}`} role="group" aria-roledescription="slide" aria-label={label(i)}>
               <div className="live-photo">
-              <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1500px) 1400px, 100vw" unoptimized priority={i === 0} loading={i === 0 ? undefined : "lazy"} style={p.pos ? { objectPosition: p.pos } : undefined} />
-              {HOME_CAROUSEL_ANALOG && <span className="live-analog" aria-hidden="true" />}
+              {p.src && <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1500px) 1400px, 100vw" unoptimized priority={i === 0} loading={i === 0 ? undefined : "lazy"} style={p.pos ? { objectPosition: p.pos } : undefined} />}
+              {HOME_CAROUSEL_ANALOG && p.src && <span className="live-analog" aria-hidden="true" />}
               {bars && i === cur && (
                 <>
                   {i > 0 && <button type="button" tabIndex={-1} className="live-zone live-zone--prev" aria-label={c.prev} onClick={() => goTo(cur - 1)} />}
@@ -143,9 +152,9 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
               {cap && intro && (
                 <div className="live-cap">
                   {p.cover && text ? (
-                    <button type="button" className="live-cover" onClick={() => goTo(1)}>
+                    <button type="button" className={`live-cover${p.src ? "" : " live-cover--text"}`} onClick={() => goTo(1)}>
                       <span className="live-cap-text">{text}</span>
-                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M14 7l5 5-5 5" /></svg>
+                      {intro.coverMore && <span className="live-cover-more">{intro.coverMore}</span>}
                     </button>
                   ) : text && <p className="live-cap-text">{text}</p>}
                   {p.place && <p className="live-cap-place">{p.place}</p>}
