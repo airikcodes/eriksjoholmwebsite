@@ -2285,27 +2285,6 @@ html[data-home] .contact-photo ~ .mail-section .mail-inner { padding-top: 0 !imp
 /* show1 1796377539 */
 
 
-/* Home button (top bar on inner pages + index overlay) */
-.topbar-home {
-  font-family: var(--font-inter);
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--color-ink-primary);
-  border: 1px solid rgba(var(--meta-rgb),0.35);
-  border-radius: var(--radius-s);
-  padding: 0 0.85rem;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  background: rgba(var(--page-rgb),0.94);
-  transition: opacity 200ms ease, color 150ms ease, border-color 150ms ease;
-}
-.topbar-home:hover, .topbar-home:focus-visible { color: var(--accent-ink); border-color: var(--accent-ink); }
-.topbar-home[data-hidden="true"] { opacity: 0; pointer-events: none; }
-.topbar-home--overlay { min-height: 40px; }
-@media (max-width: 480px) { .topbar-home { padding: 0 0.7rem; letter-spacing: 0.16em; } }
 /* 1796378362 */
 /* 1796378450 */
 
@@ -2319,7 +2298,6 @@ html[data-home] .contact-photo ~ .mail-section .mail-inner { padding-top: 0 !imp
   .concierge-btn::after { content: ""; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
   .live-dot { width: 2.75rem; height: 2.75rem; }
   .live-dots { padding: 0.15rem 0.5rem; max-width: calc(100% - 1rem); }
-  .topbar-home--overlay { min-height: 44px; }
   .back-nav { min-height: 44px; }
   #nav-overlay button[aria-label^="Language"] { min-height: 44px; min-width: 44px; }
 }
@@ -2348,7 +2326,7 @@ html[data-home] .contact-photo ~ .mail-section .mail-inner { padding-top: 0 !imp
 /* 1796379078 */
 
 /* Visible keyboard focus on controls with enlarged hit areas */
-.topbar-home:focus-visible, .back-nav:focus-visible, .nav-sec-toggle:focus-visible, .concierge-btn:focus-visible, .lib-filter:focus-visible, .live-dot:focus-visible, button[aria-label="Open cart"]:focus-visible, button[aria-label="Close cart"]:focus-visible { outline: 2px solid #C8922A; outline-offset: 2px; }
+.back-nav:focus-visible, .nav-sec-toggle:focus-visible, .concierge-btn:focus-visible, .lib-filter:focus-visible, .live-dot:focus-visible, button[aria-label="Open cart"]:focus-visible, button[aria-label="Close cart"]:focus-visible { outline: 2px solid #C8922A; outline-offset: 2px; }
 .concierge-btn:focus-visible::after { outline: none; }
 /* 1796379133 */
 

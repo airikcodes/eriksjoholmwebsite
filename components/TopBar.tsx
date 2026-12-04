@@ -45,10 +45,6 @@ function pageNumber(pathname: string): number | null {
   return null;
 }
 
-const HOME_LABELS: Record<string, string> = {
-  en: 'Home', sv: 'Hem', de: 'Startseite', fi: 'Etusivu', pt: 'In\u00edcio', it: 'Home', fr: 'Accueil', es: 'Inicio',
-};
-
 interface NavSection { label: string; anchor: string; }
 interface NavItem    { label: string; href: string; sections?: NavSection[]; }
 
@@ -184,53 +180,14 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
 
   return (
     <>
-      {/* ── Home mark: inner pages only, upper left ─────────────────────── */}
-      {!isHome && (
-        <>
-          <style>{`
-            .topbar-mark { transition: color 220ms ease, opacity 220ms ease, border-color 220ms ease; }
-            .topbar-mark:hover, .topbar-mark:focus-visible { color: var(--accent-ink); border-color: var(--accent-ink); }
-            .topbar-mark:focus-visible { outline: 2px solid rgba(200,146,42,0.6); outline-offset: 4px; }
-          `}</style>
-          <Link
-            href={homeHref}
-            aria-label="Home"
-            title="Home"
-            className="topbar-mark font-[family-name:var(--font-cormorant)] font-normal"
-            tabIndex={open ? -1 : 0}
-            style={{
-              position:       'fixed',
-              top:            'max(1.5rem, calc(env(safe-area-inset-top, 0px) + 0.75rem))',
-              left:           'max(1.5rem, env(safe-area-inset-left, 0px))',
-              zIndex:         60,
-              width:          '44px',
-              height:         '44px',
-              display:        'inline-flex',
-              alignItems:     'center',
-              justifyContent: 'center',
-              paddingLeft:    '0.12em',
-              background:     'rgba(var(--page-rgb),0.94)',
-              border:         '1px solid rgba(var(--meta-rgb),0.35)',
-              borderRadius:   'var(--radius-s)',
-              fontSize:       '0.95rem',
-              letterSpacing:  '0.12em',
-              color:          'var(--color-ink-primary)',
-              textDecoration: 'none',
-              opacity:        open ? 0 : 1,
-              pointerEvents:  open ? 'none' : undefined,
-            }}
-          >
-            ES
-          </Link>
-        </>
-      )}
-
       {/* ── Toggle + folio ──────────────────────────────────────────────── */}
       <div style={{
         position:    'fixed',
         top:         'max(1.5rem, calc(env(safe-area-inset-top, 0px) + 0.75rem))',
         right:       'max(1.5rem, env(safe-area-inset-right, 0px))',
         zIndex:      60,
+        // white lines + difference blend: they read dark over cream and light over dark photos/video, on every page. Off while the menu is open (X sits on the overlay).
+        mixBlendMode: open ? 'normal' : 'difference',
         display:     'flex',
         alignItems:  'center',
         gap:         '1.25rem',
@@ -245,7 +202,7 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
             style={{
               fontSize:      '0.75rem',
               letterSpacing: '0.08em',
-              color:         'rgba(var(--ink-rgb),0.3)',
+              color:         'rgba(255,255,255,0.45)',
               lineHeight:    1,
               userSelect:    'none',
               opacity:       open ? 0 : 1,
@@ -269,7 +226,7 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
           data-past={isHome && pastHero ? 'true' : 'false'}
           data-hidden={hideBtn && !open ? 'true' : 'false'}
           style={{
-            color: open ? 'rgba(var(--fg-rgb),0.92)' : isHome ? (pastHero ? '#1C1A17' : '#F1EADF') : 'var(--color-ink-primary)',
+            color: open ? 'rgba(var(--fg-rgb),0.92)' : '#FFFFFF',
           }}
         >
           <span className="hb-line hb-1" aria-hidden="true" />
