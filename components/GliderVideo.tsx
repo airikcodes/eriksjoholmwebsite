@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from "react";
 
 /* The paraglider (Erik himself) as a looping cut-out video: VP9 WebM with alpha, 480x480, canopy across the top ~90% of the frame.
    Safari (no VP9 alpha), browsers without VP9 and reduced motion get the transparent poster PNG instead. Plays only while near the viewport. */
-const SRC = "/videos/paraglider-loop.webm";
-const POSTER = "/images/paraglider-loop-poster.png";
+const SRC = "/videos/paraglider-loop.webm?v=3";
+const POSTER = "/images/paraglider-loop-poster.png?v=3";
 const SIZE = "min(70vw, 290px)";   // square frame; the canopy fills ~90% of it, so ~260 px on desktop
 const NEAR_PX = 250;
 
