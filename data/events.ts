@@ -23,8 +23,8 @@ export interface LiveEvent {
   eventUrl?: string;
   /** Slugs of works featured in this show */
   relatedWorks?: string[];
-  /** Upcoming events have a date in the future; past events are historical records */
-  status: 'upcoming' | 'past';
+  /** Legacy hint only: the live page derives upcoming/past from `date` automatically. */
+  status?: 'upcoming' | 'past';
 }
 
 export const events: LiveEvent[] = [
@@ -97,9 +97,22 @@ export const events: LiveEvent[] = [
   },
 ];
 
-export const upcomingEvents = events
-  .filter((e) => e.status === 'upcoming')
-  .sort((a, b) => (a.date ?? '').localeCompare(b.date ?? ''));
+/** Today's date in Europe/Zurich as YYYY-MM-DD. */
+export function todayZurich(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+}
 
-export const pastEvents = events
-  .filter((e) => e.status === 'past');
+/**
+ * Automatic split (no manual edit needed): an event with an ISO `date` is upcoming through the END of its day (Europe/Zurich),
+ * and moves to past shows the day after. Events without a date are historical records (`undatedPast`, the "Past stages" list).
+ * Pages that call this must revalidate (the live page does, hourly) so the split never goes stale.
+ */
+export function splitEvents(now: Date = new Date()) {
+  const today = todayZurich(now);
+  const dated = events.filter((e) => e.date);
+  return {
+    upcoming: dated.filter((e) => (e.date as string) >= today).sort((a, b) => (a.date as string).localeCompare(b.date as string)),
+    pastDated: dated.filter((e) => (e.date as string) < today).sort((a, b) => (b.date as string).localeCompare(a.date as string)),   // newest first
+    undatedPast: events.filter((e) => !e.date),
+  };
+}
