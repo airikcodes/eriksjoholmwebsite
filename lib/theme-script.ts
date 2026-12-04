@@ -53,7 +53,7 @@ export const THEME_SCRIPT = `(function(){
     var sub=/^(sync)\\./.test(location.hostname);
     var home=!sub&&/^\\/([a-z]{2})?\\/?$/.test(location.pathname);
     if(home)d.setAttribute('data-home','');else d.removeAttribute('data-home');
-    if(home&&${BOTTOM_MODE === "blur" ? "true" : "false"})d.setAttribute('data-bottom','blur');else d.removeAttribute('data-bottom');   // lib/bottom-mode.ts
+    if(${BOTTOM_MODE === "blur" ? "true" : "false"})d.setAttribute('data-bottom','blur');else d.removeAttribute('data-bottom');   // lib/bottom-mode.ts
   }
   window.__applyTheme=apply;
   apply();

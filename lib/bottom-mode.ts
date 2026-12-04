@@ -1,7 +1,7 @@
-/* How the bottom of the viewport is treated on the HOME page (Erik, 2026-12-04).
+/* How the bottom of the viewport is treated on ALL pages (home + inner pages; Erik, 2026-12-04).
    "blur"  = no water, no reflection, no mirror: a soft progressive blur over the bottom zone (components/BottomBlur.tsx). The page dissolves at the bottom edge.
    "water" = the original fixed water band with the mirrored page (components/WaterReflection.tsx), at its original height. One line flips back.
-   Other pages are not affected by this flag (they keep the water band and the older bottom blur). */
+ */
 export const BOTTOM_MODE: "blur" | "water" = "blur";
 
 /* Height of the blur zone: the same as the original (unhalved) fixed bottom band on the home page. A CSS length, also used as --water-h in blur mode

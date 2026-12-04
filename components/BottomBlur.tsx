@@ -14,7 +14,7 @@ export default function BottomBlur() {
     let raf = 0;
     const update = () => {
       raf = 0;
-      const hero = document.querySelector<HTMLElement>(".hero-section");
+      const hero = document.querySelector<HTMLElement>(".hero-section, .page-photo-wrap");
       const h = hero ? hero.offsetHeight : 0;
       let k = 1;                                        // no hero on this page: full strength
       if (h > 0) {
@@ -45,7 +45,7 @@ export default function BottomBlur() {
   });
   return (
     <>
-      <style>{`html[data-bottom="blur"][data-home]{--water-h:${BLUR_ZONE_H};--blur-zone-h:${BLUR_ZONE_H}}`}</style>
+      <style>{`html[data-bottom="blur"]{--blur-zone-h:${BLUR_ZONE_H}}html[data-bottom="blur"][data-home]{--water-h:${BLUR_ZONE_H}}`}</style>
       <div ref={ref} className="bottom-blur" aria-hidden="true" style={{ visibility: "hidden" }}>
         {layers.map((l, i) => (
           <div key={i} className="bottom-blur-layer"
