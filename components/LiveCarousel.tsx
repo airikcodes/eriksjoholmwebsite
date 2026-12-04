@@ -29,7 +29,9 @@ const PHOTOS = [
    Reorder freely: move an entry and its line together.
    place = small proper-noun caption from the alt texts (not translated).
    link  = optional small link under the sentence: show / song scroll to the request form and pick that tab, sync opens the sync site, about opens /about. */
-type LinkKind = "show" | "song" | "sync" | "about" | "concerts" | "story" | "storyFull";
+type LinkKind = "show" | "song" | "sync" | "about" | "concerts" | "story" | "storyFull" | "mail";
+const MAIL_TO = "erik@eriksjoholm.com";   // same recipient as the request form (BookingConversation TO)
+const MAIL_SUBJECT = "Hello from your website";   // English only for now (translation_todo.md)
 type Slide = { src: string; alt: string; place?: string; link?: LinkKind; pos?: string; cover?: boolean; video?: string; poster?: string };   // pos = CSS object-position (keeps faces in the 4:5 phone crop)
 const byFile = (f: string) => PHOTOS.find((p) => p.src.includes(f))!;
 const STORY: Slide[] = [
@@ -41,9 +43,9 @@ const STORY: Slide[] = [
   { ...byFile("05-mezrab-stage"), link: "show" },                                            // a show in your room
   { ...byFile("07-tackork-lakeside"), pos: "92% 35%", link: "song" },                                        // custom song
   { ...byFile("04-mezrab-band"), pos: "30% 35%", link: "sync" },                                             // sync licensing
-  { ...byFile("08-wasa-teater-band"), link: "about" },                 // tell me what you have in mind
+  { ...byFile("08-wasa-teater-band"), link: "mail" },                 // tell me what you have in mind
 ];
-const HREF: Record<LinkKind, string> = { show: "#live-performance", song: "#custom-song", sync: "https://sync.eriksjoholm.com", about: "", concerts: "", story: "", storyFull: "" };
+const HREF: Record<LinkKind, string> = { show: "#live-performance", song: "#custom-song", sync: "https://sync.eriksjoholm.com", about: "", concerts: "", story: "", storyFull: "", mail: "" };
 
 /* #live-performance / #custom-song: BookingForm listens to hashchange (picks the tab, scrolls to the form). Re-clicking the same hash re-fires it. */
 function jump(e: React.MouseEvent, hash: string) {
@@ -183,7 +185,8 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
                   {p.place && <p className="live-cap-place">{p.place}</p>}
                   {(p.link === "about" || p.link === "story" || p.link === "storyFull") && <Link href={intro.href} className="live-more">{intro.links[p.link]}</Link>}
                   {p.link === "concerts" && <Link href={intro.hrefConcerts} className="live-more">{intro.links.concerts}</Link>}
-                  {p.link && p.link !== "about" && p.link !== "concerts" && p.link !== "story" && p.link !== "storyFull" && (
+                  {p.link === "mail" && <a href={`mailto:${MAIL_TO}?subject=${encodeURIComponent(MAIL_SUBJECT)}`} className="live-more live-more--mail">{MAIL_TO}</a>}
+                  {p.link && p.link !== "mail" && p.link !== "about" && p.link !== "concerts" && p.link !== "story" && p.link !== "storyFull" && (
                     <a href={HREF[p.link]} className="live-more" onClick={p.link === "sync" ? undefined : (e) => jump(e, HREF[p.link!])}>{intro.links[p.link]}</a>
                   )}
                 </div>
