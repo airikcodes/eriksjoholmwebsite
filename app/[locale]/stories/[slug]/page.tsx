@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 }
 
 const EYEBROW: React.CSSProperties = {
-  fontFamily: 'var(--font-inter)', fontSize: '0.7rem', letterSpacing: '0.35em', textTransform: 'uppercase', color: 'var(--color-ink-meta)',
+  fontFamily: 'var(--font-inter)', fontSize: '0.75rem', letterSpacing: '0.35em', textTransform: 'uppercase', color: 'var(--color-ink-meta)',
 };
 const H2: React.CSSProperties = {
   fontSize: 'clamp(1.9rem, 4.6vw, 2.8rem)', lineHeight: 1.08, letterSpacing: '0.01em', color: 'var(--color-ink-primary)', margin: '0.9rem 0 1.6rem',

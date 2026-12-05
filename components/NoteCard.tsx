@@ -27,7 +27,7 @@ export default function NoteCard({ note, locale, readMoreLabel = 'Read' }: { not
           {date && (
             <p style={{
               fontFamily:    'var(--font-inter)',
-              fontSize:      '0.7rem',
+              fontSize:      '0.75rem',
               letterSpacing: '0.3em',
               textTransform: 'uppercase',
               color:         'var(--color-ink-meta)',
@@ -67,7 +67,7 @@ export default function NoteCard({ note, locale, readMoreLabel = 'Read' }: { not
             className="group-hover:text-[color:var(--accent-ink)] transition-colors duration-200"
             style={{
               fontFamily:    'var(--font-inter)',
-              fontSize:      '0.7rem',
+              fontSize:      '0.75rem',
               letterSpacing: '0.2em',
               textTransform: 'uppercase',
               color:         'var(--color-ink-meta)',

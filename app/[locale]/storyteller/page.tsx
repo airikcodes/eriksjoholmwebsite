@@ -35,7 +35,7 @@ const sectionPad: React.CSSProperties = {
 
 const eyebrowStyle: React.CSSProperties = {
   fontFamily: "var(--font-inter)",
-  fontSize: "0.7rem",
+  fontSize: "0.75rem",
   letterSpacing: "0.35em",
   textTransform: "uppercase" as const,
   color: "var(--color-ink-meta)",
@@ -163,7 +163,7 @@ export default async function Storyteller({
                     color: "var(--accent-ink)",
                     padding: "0.7rem 2rem",
                     fontFamily: "var(--font-inter)",
-                    fontSize: "0.5rem",
+                    fontSize: "0.75rem",
                     letterSpacing: "0.3em",
                     textTransform: "uppercase",
                   }}
@@ -265,7 +265,7 @@ export default async function Storyteller({
                     <p
                       style={{
                         fontFamily: "var(--font-inter)",
-                        fontSize: "0.55rem",
+                        fontSize: "0.75rem",
                         letterSpacing: "0.2em",
                         textTransform: "uppercase",
                         color: "var(--accent-ink)",
@@ -277,7 +277,7 @@ export default async function Storyteller({
                     <p
                       style={{
                         fontFamily: "var(--font-inter)",
-                        fontSize: "0.7rem",
+                        fontSize: "0.75rem",
                         color: "var(--color-ink-body)",
                       }}
                     >
@@ -358,7 +358,7 @@ export default async function Storyteller({
                     <p
                       style={{
                         fontFamily: "var(--font-inter)",
-                        fontSize: "0.48rem",
+                        fontSize: "0.75rem",
                         letterSpacing: "0.25em",
                         textTransform: "uppercase",
                         color: "var(--accent-ink)",
@@ -423,7 +423,7 @@ export default async function Storyteller({
                 <p
                   style={{
                     fontFamily: "var(--font-inter)",
-                    fontSize: "0.48rem",
+                    fontSize: "0.75rem",
                     letterSpacing: "0.3em",
                     textTransform: "uppercase",
                     color: "var(--accent-ink)",
@@ -438,7 +438,7 @@ export default async function Storyteller({
                       <dt
                         style={{
                           fontFamily: "var(--font-inter)",
-                          fontSize: "0.7rem",
+                          fontSize: "0.75rem",
                           letterSpacing: "0.25em",
                           textTransform: "uppercase",
                           color: "var(--color-ink-meta)",
@@ -468,7 +468,7 @@ export default async function Storyteller({
                 <p
                   style={{
                     fontFamily: "var(--font-inter)",
-                    fontSize: "0.48rem",
+                    fontSize: "0.75rem",
                     letterSpacing: "0.3em",
                     textTransform: "uppercase",
                     color: "var(--accent-ink)",
@@ -483,7 +483,7 @@ export default async function Storyteller({
                       <dt
                         style={{
                           fontFamily: "var(--font-inter)",
-                          fontSize: "0.7rem",
+                          fontSize: "0.75rem",
                           letterSpacing: "0.25em",
                           textTransform: "uppercase",
                           color: "var(--color-ink-meta)",
@@ -552,7 +552,7 @@ export default async function Storyteller({
                       color: "var(--color-ink-primary)",
                       padding: "0.6rem 1.5rem",
                       fontFamily: "var(--font-inter)",
-                      fontSize: "0.48rem",
+                      fontSize: "0.75rem",
                       letterSpacing: "0.28em",
                       textTransform: "uppercase",
                       textDecoration: "none",
@@ -596,7 +596,7 @@ export default async function Storyteller({
                       color: "var(--accent-ink)",
                       padding: "0.6rem 1.5rem",
                       fontFamily: "var(--font-inter)",
-                      fontSize: "0.48rem",
+                      fontSize: "0.75rem",
                       letterSpacing: "0.28em",
                       textTransform: "uppercase",
                     }}

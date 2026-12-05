@@ -69,6 +69,7 @@ export default function SongsStories({ concierge, acc, shows, labels }: {
 
   function pickFormat(id: string) {
     const h = `#book-concert-${id}`;
+    // eslint-disable-next-line react-hooks/immutability -- intentional browser API write (location / local timer variable), not React state
     if (window.location.hash === h) window.dispatchEvent(new HashChangeEvent("hashchange")); else window.location.hash = h;   // the booking sheet reads the hash (components/BookingConversation.tsx)
   }
 

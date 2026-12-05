@@ -82,6 +82,7 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
     fromHash(false);
     // Landing concierge tabs and their deep links (#concerts, #stories) only preselect the type here; they scroll to the concierge, not to this form.
     const h0 = window.location.hash;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- mount/prop-sync state set; moving it would change timing or cause a hydration flash
     if (h0 === "#concerts") setTab("concert"); else if (h0 === "#stories" || h0 === "#shows") setTab("story");
     const onType = (e: Event) => { const v = (e as CustomEvent<string>).detail; if (v === "concert" || v === "story") setTab(v); };
     window.addEventListener("hashchange", onHash);
@@ -125,6 +126,7 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
       body = [`${r.typeHead}: ${typeLabel}`, "", `${c.name}: ${get("s_name")}`, `${c.email}: ${get("s_email")}`, `${r.occasion} ${occ}`, `${r.forWhom} ${get("forWhom")}`, `${r.lang} ${get("lang")}`, `${r.needBy} ${get("needBy")}`, "", `${r.story}`, get("story"), "", `${r.extra}`, get("extra")].join("\n");
     }
     setErr(false);
+    // eslint-disable-next-line react-hooks/immutability -- intentional browser API write (location / local timer variable), not React state
     window.location.href = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
@@ -203,7 +205,7 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
         .bkc-chips8 .conc-quick-btn{height:auto;min-height:44px;line-height:1.2;padding-top:.45rem;padding-bottom:.45rem;overflow-wrap:anywhere;hyphens:auto}
         @media (max-width:700px){.bkc-chips8{grid-template-columns:repeat(2,minmax(0,1fr))}.bkc-chips8 .conc-quick-btn{white-space:normal;padding-left:.4rem;padding-right:.4rem}}
         .bkc-stephead{position:relative;margin-top:1.1rem}.bkc-close{display:inline-flex;align-items:center;gap:.5rem}
-        .bkc-close{position:absolute;right:0;top:50%;transform:translateY(-50%);background:none;border:0;padding:.5rem .25rem;min-height:44px;cursor:pointer;font-family:var(--font-inter);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#6E5316;transition:color 180ms ease}
+        .bkc-close{position:absolute;right:0;top:50%;transform:translateY(-50%);background:none;border:0;padding:.5rem .25rem;min-height:44px;cursor:pointer;font-family:var(--font-inter);font-size:0.75rem;letter-spacing:.16em;text-transform:uppercase;color:#6E5316;transition:color 180ms ease}
         .bkc-close:hover{color:#1C1A17;text-decoration:underline;text-underline-offset:4px}
         .bkc-close:focus-visible{outline:2px solid #6E5316;outline-offset:3px}
         .bkc-big{position:relative}

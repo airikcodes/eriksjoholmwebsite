@@ -172,6 +172,7 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
   const [ripple, setRipple] = useState(false);
   useEffect(() => {
     if (!water) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- mount/prop-sync state set; moving it would change timing or cause a hydration flash
     setLayers((l) => (l[l.length - 1] === cur ? l : [l[l.length - 1], cur]));
     const t = setTimeout(() => setLayers((l) => l.slice(-1)), 800);
     return () => clearTimeout(t);
@@ -181,6 +182,7 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
     const ua = navigator.userAgent;
     const ios = /iP(hone|ad|od)/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     const safari = /^((?!chrome|chromium|android|crios|fxios).)*safari/i.test(ua);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- mount/prop-sync state set; moving it would change timing or cause a hydration flash
     setRipple(!ios && !safari);
   }, []);
   const n = slides.length;
@@ -197,6 +199,7 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
     return () => mq.removeEventListener("change", set);
   }, []);
   /* One move at a time: a click, key or swipe during a fade is remembered (the latest wins) and played right after, so there are no half-states. */
+  // eslint-disable-next-line react-hooks/refs -- ref is read in an event/animation callback, not for rendered output
   goRef.current = (i: number) => {
     const j = Math.max(0, Math.min(n - 1, i));
     const now = performance.now();

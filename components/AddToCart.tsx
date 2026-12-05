@@ -44,7 +44,7 @@ export default function AddToCart({ variants }: { variants: FWVariant[] }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
           <p style={{
             fontFamily: 'var(--font-inter)',
-            fontSize: '0.7rem',
+            fontSize: '0.75rem',
             letterSpacing: '0.2em',
             textTransform: 'uppercase',
             color: 'var(--color-ink-meta)',
@@ -62,7 +62,7 @@ export default function AddToCart({ variants }: { variants: FWVariant[] }) {
                   disabled={!avail}
                   style={{
                     fontFamily: 'var(--font-inter)',
-                    fontSize: '0.7rem',
+                    fontSize: '0.75rem',
                     letterSpacing: '0.05em',
                     padding: '0.45rem 1rem',
                     background: 'transparent',
@@ -91,7 +91,7 @@ export default function AddToCart({ variants }: { variants: FWVariant[] }) {
           border: `1px solid ${canAdd ? 'rgba(200,146,42,0.6)' : 'rgba(var(--fg-rgb),0.08)'}`,
           color: canAdd ? '#C8922A' : '#3A3730',
           fontFamily: 'var(--font-inter)',
-          fontSize: '0.5rem',
+          fontSize: '0.75rem',
           letterSpacing: '0.28em',
           textTransform: 'uppercase',
           padding: '1rem 2rem',

@@ -174,7 +174,7 @@ export default async function WorkPage({
               <div style={{ minWidth: 0, paddingTop: '0.25rem' }}>
                 <p style={{
                   fontFamily:    'var(--font-inter)',
-                  fontSize:      '0.7rem',
+                  fontSize:      '0.75rem',
                   letterSpacing: '0.32em',
                   textTransform: 'uppercase',
                   color:         'var(--color-ink-meta)',
@@ -202,7 +202,7 @@ export default async function WorkPage({
                 {work.meta && (
                   <p style={{
                     fontFamily:    'var(--font-inter)',
-                    fontSize:      '0.7rem',
+                    fontSize:      '0.75rem',
                     letterSpacing: '0.12em',
                     textTransform: 'uppercase',
                     color:         'var(--color-ink-meta)',
@@ -215,7 +215,7 @@ export default async function WorkPage({
                 {albumWork && (
                   <p style={{
                     fontFamily:    'var(--font-inter)',
-                    fontSize:      '0.7rem',
+                    fontSize:      '0.75rem',
                     letterSpacing: '0.12em',
                     textTransform: 'uppercase',
                     color:         'var(--color-ink-meta)',
@@ -242,7 +242,7 @@ export default async function WorkPage({
             <div style={{ paddingBottom: '3rem' }}>
               <p style={{
                 fontFamily:    'var(--font-inter)',
-                fontSize:      '0.7rem',
+                fontSize:      '0.75rem',
                 letterSpacing: '0.35em',
                 textTransform: 'uppercase',
                 color:         'var(--color-ink-meta)',
@@ -259,7 +259,7 @@ export default async function WorkPage({
                     className="hover:text-[#1DB954] transition-colors duration-200"
                     style={{
                       fontFamily:    'var(--font-inter)',
-                      fontSize:      '0.7rem',
+                      fontSize:      '0.75rem',
                       letterSpacing: '0.2em',
                       textTransform: 'uppercase',
                       color:         'var(--color-ink-meta)',
@@ -278,7 +278,7 @@ export default async function WorkPage({
                     className="hover:text-[#00FFFF] transition-colors duration-200"
                     style={{
                       fontFamily:    'var(--font-inter)',
-                      fontSize:      '0.7rem',
+                      fontSize:      '0.75rem',
                       letterSpacing: '0.2em',
                       textTransform: 'uppercase',
                       color:         'var(--color-ink-meta)',
@@ -297,7 +297,7 @@ export default async function WorkPage({
                     className="hover:text-[#FA243C] transition-colors duration-200"
                     style={{
                       fontFamily:    'var(--font-inter)',
-                      fontSize:      '0.7rem',
+                      fontSize:      '0.75rem',
                       letterSpacing: '0.2em',
                       textTransform: 'uppercase',
                       color:         'var(--color-ink-meta)',
@@ -316,7 +316,7 @@ export default async function WorkPage({
                     className="hover:text-[#FF0000] transition-colors duration-200"
                     style={{
                       fontFamily:    'var(--font-inter)',
-                      fontSize:      '0.7rem',
+                      fontSize:      '0.75rem',
                       letterSpacing: '0.2em',
                       textTransform: 'uppercase',
                       color:         'var(--color-ink-meta)',
@@ -337,7 +337,7 @@ export default async function WorkPage({
               {descriptionHeading && (
                 <p style={{
                   fontFamily:    'var(--font-inter)',
-                  fontSize:      '0.7rem',
+                  fontSize:      '0.75rem',
                   letterSpacing: '0.35em',
                   textTransform: 'uppercase',
                   color:         'var(--color-ink-meta)',
@@ -376,7 +376,7 @@ export default async function WorkPage({
             <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
               <p style={{
                 fontFamily:    'var(--font-inter)',
-                fontSize:      '0.7rem',
+                fontSize:      '0.75rem',
                 letterSpacing: '0.35em',
                 textTransform: 'uppercase',
                 color:         'var(--color-ink-meta)',
@@ -408,7 +408,7 @@ export default async function WorkPage({
             <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
               <p style={{
                 fontFamily:    'var(--font-inter)',
-                fontSize:      '0.7rem',
+                fontSize:      '0.75rem',
                 letterSpacing: '0.35em',
                 textTransform: 'uppercase',
                 color:         'var(--color-ink-meta)',
@@ -435,7 +435,7 @@ export default async function WorkPage({
                 <div key={i}>
                   <p style={{
                     fontFamily:    'var(--font-inter)',
-                    fontSize:      '0.7rem',
+                    fontSize:      '0.75rem',
                     letterSpacing: '0.35em',
                     textTransform: 'uppercase',
                     color:         'var(--color-ink-meta)',
@@ -464,7 +464,7 @@ export default async function WorkPage({
                     </h2>
                     <p style={{
                       fontFamily:    'var(--font-inter)',
-                      fontSize:      '0.7rem',
+                      fontSize:      '0.75rem',
                       letterSpacing: '0.15em',
                       textTransform: 'uppercase',
                       color:         'var(--color-ink-meta)',
@@ -479,7 +479,7 @@ export default async function WorkPage({
                         alignItems:    'center',
                         gap:           '0.4rem',
                         fontFamily:    'var(--font-inter)',
-                        fontSize:      '0.52rem',
+                        fontSize:      '0.75rem',
                         letterSpacing: '0.18em',
                         textTransform: 'uppercase',
                         color:         'var(--accent-ink)',
@@ -510,7 +510,7 @@ export default async function WorkPage({
             <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
               <p style={{
                 fontFamily:    'var(--font-inter)',
-                fontSize:      '0.7rem',
+                fontSize:      '0.75rem',
                 letterSpacing: '0.35em',
                 textTransform: 'uppercase',
                 color:         'var(--color-ink-meta)',
@@ -549,7 +549,7 @@ export default async function WorkPage({
             <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
               <p style={{
                 fontFamily:    'var(--font-inter)',
-                fontSize:      '0.7rem',
+                fontSize:      '0.75rem',
                 letterSpacing: '0.35em',
                 textTransform: 'uppercase',
                 color:         'var(--color-ink-meta)',
@@ -564,7 +564,7 @@ export default async function WorkPage({
                     href={`/${locale}/notes/${noteSlug}`}
                     style={{
                       fontFamily:    'var(--font-inter)',
-                      fontSize:      '0.72rem',
+                      fontSize:      '0.75rem',
                       letterSpacing: '0.08em',
                       color:         'var(--accent-ink)',
                       textDecoration: 'none',
@@ -583,7 +583,7 @@ export default async function WorkPage({
             <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
               <p style={{
                 fontFamily:    'var(--font-inter)',
-                fontSize:      '0.7rem',
+                fontSize:      '0.75rem',
                 letterSpacing: '0.35em',
                 textTransform: 'uppercase',
                 color:         'var(--color-ink-meta)',
@@ -615,7 +615,7 @@ export default async function WorkPage({
                   {albumWork.meta && (
                     <p style={{
                       fontFamily:    'var(--font-inter)',
-                      fontSize:      '0.65rem',
+                      fontSize:      '0.75rem',
                       letterSpacing: '0.12em',
                       textTransform: 'uppercase',
                       color:         'var(--color-ink-meta)',
@@ -626,7 +626,7 @@ export default async function WorkPage({
                   )}
                   <p style={{
                     fontFamily:    'var(--font-inter)',
-                    fontSize:      '0.65rem',
+                    fontSize:      '0.75rem',
                     letterSpacing: '0.15em',
                     textTransform: 'uppercase',
                     color:         'var(--accent-ink)',
@@ -644,7 +644,7 @@ export default async function WorkPage({
             <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
               <p style={{
                 fontFamily:    'var(--font-inter)',
-                fontSize:      '0.7rem',
+                fontSize:      '0.75rem',
                 letterSpacing: '0.35em',
                 textTransform: 'uppercase',
                 color:         'var(--color-ink-meta)',
@@ -679,7 +679,7 @@ export default async function WorkPage({
                     )}
                     <p style={{
                       fontFamily:    'var(--font-inter)',
-                      fontSize:      '0.7rem',
+                      fontSize:      '0.75rem',
                       color:         'var(--color-ink-body)',
                       letterSpacing: '0.08em',
                       marginTop:     '0.2rem',
@@ -697,7 +697,7 @@ export default async function WorkPage({
             <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
               <p style={{
                 fontFamily:    'var(--font-inter)',
-                fontSize:      '0.7rem',
+                fontSize:      '0.75rem',
                 letterSpacing: '0.35em',
                 textTransform: 'uppercase',
                 color:         'var(--color-ink-meta)',

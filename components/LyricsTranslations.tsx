@@ -54,7 +54,7 @@ export default function LyricsTranslations({
     <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
       <p style={{
         fontFamily:    'var(--font-inter)',
-        fontSize:      '0.7rem',
+        fontSize:      '0.75rem',
         letterSpacing: '0.35em',
         textTransform: 'uppercase',
         color:         'var(--color-ink-meta)',
@@ -81,7 +81,7 @@ export default function LyricsTranslations({
               className="hover:text-[color:var(--color-ink-primary)] transition-colors duration-200"
               style={{
                 fontFamily:    'var(--font-inter)',
-                fontSize:      '0.7rem',
+                fontSize:      '0.75rem',
                 letterSpacing: '0.14em',
                 textTransform: 'uppercase',
                 color:         selected ? '#C8922A' : 'var(--color-ink-meta)',
@@ -101,7 +101,7 @@ export default function LyricsTranslations({
       {!isOriginal && (
         <p style={{
           fontFamily:    'var(--font-inter)',
-          fontSize:      '0.62rem',
+          fontSize:      '0.75rem',
           letterSpacing: '0.2em',
           textTransform: 'uppercase',
           color:         'var(--color-ink-meta)',

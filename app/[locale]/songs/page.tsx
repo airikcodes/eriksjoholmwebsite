@@ -37,10 +37,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const picked = wanted.map((id) => ordered.find((e) => e.id === id)).filter(Boolean) as typeof ordered;
   const featuredIds = (picked.length === 2 ? picked : ordered.slice(0, 2)).map((e) => e.id);
 
-  const AMBER = { border: "1px solid rgba(200,146,42,0.45)", color: "var(--accent-ink)", fontFamily: "var(--font-inter)", fontSize: "0.66rem", letterSpacing: "0.22em", textTransform: "uppercase" as const, padding: "0.8rem 1.6rem", textDecoration: "none", display: "inline-block" };
+  const AMBER = { border: "1px solid rgba(200,146,42,0.45)", color: "var(--accent-ink)", fontFamily: "var(--font-inter)", fontSize: "0.75rem", letterSpacing: "0.22em", textTransform: "uppercase" as const, padding: "0.8rem 1.6rem", textDecoration: "none", display: "inline-block" };
   const H = { fontSize: "clamp(1.8rem, 3vw, 2.4rem)", lineHeight: 1.08, letterSpacing: "0.01em", marginBottom: "1.25rem", color: "var(--color-ink-primary)" };
   const P = { fontFamily: "var(--font-inter)", fontSize: "0.95rem", color: "var(--color-ink-body)", lineHeight: 1.85, marginBottom: "2rem", maxWidth: "48ch" };
-  const EY = { fontFamily: "var(--font-inter)", fontSize: "0.62rem", letterSpacing: "0.3em", textTransform: "uppercase" as const, color: "var(--color-ink-meta)", marginBottom: "1.1rem", fontWeight: 500 };
+  const EY = { fontFamily: "var(--font-inter)", fontSize: "0.75rem", letterSpacing: "0.3em", textTransform: "uppercase" as const, color: "var(--color-ink-meta)", marginBottom: "1.1rem", fontWeight: 500 };
   const custom = (
     <div className="sv2-two">
       <div>

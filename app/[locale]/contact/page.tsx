@@ -66,7 +66,7 @@ export default async function Contact({
 
             <p style={{
               fontFamily: "var(--font-inter)",
-              fontSize: "0.7rem",
+              fontSize: "0.75rem",
               letterSpacing: "0.35em",
               textTransform: "uppercase",
               color: "var(--color-ink-meta)",
@@ -91,7 +91,7 @@ export default async function Contact({
 
             <p style={{
               fontFamily: "var(--font-inter)",
-              fontSize: "0.7rem",
+              fontSize: "0.75rem",
               letterSpacing: "0.35em",
               textTransform: "uppercase",
               color: "var(--color-ink-meta)",
@@ -136,7 +136,7 @@ export default async function Contact({
 
             <p style={{
               fontFamily: "var(--font-inter)",
-              fontSize: "0.7rem",
+              fontSize: "0.75rem",
               letterSpacing: "0.35em",
               textTransform: "uppercase",
               color: "var(--color-ink-meta)",
@@ -193,7 +193,7 @@ export default async function Contact({
           <div style={{ borderTop: "1px solid rgba(var(--fg-rgb),0.07)", paddingTop: "5rem", paddingBottom: "5rem" }}>
             <p style={{
               fontFamily: "var(--font-inter)",
-              fontSize: "0.7rem",
+              fontSize: "0.75rem",
               letterSpacing: "0.35em",
               textTransform: "uppercase",
               color: "var(--color-ink-meta)",
@@ -245,7 +245,7 @@ export default async function Contact({
 
             <p style={{
               fontFamily: "var(--font-inter)",
-              fontSize: "0.7rem",
+              fontSize: "0.75rem",
               letterSpacing: "0.35em",
               textTransform: "uppercase",
               color: "var(--color-ink-meta)",

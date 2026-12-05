@@ -167,7 +167,7 @@ export default function StudioPhotos({ photos }: { photos: string[] }) {
       >
         <span style={{
           fontFamily:    'var(--font-inter)',
-          fontSize:      '0.7rem',
+          fontSize:      '0.75rem',
           letterSpacing: '0.35em',
           textTransform: 'uppercase',
           color:         open ? 'var(--color-ink-body)' : 'var(--color-ink-meta)',
@@ -179,9 +179,9 @@ export default function StudioPhotos({ photos }: { photos: string[] }) {
         <span style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
           <span style={{
             fontFamily:    'var(--font-inter)',
-            fontSize:      '0.45rem',
+            fontSize:      '0.75rem',
             letterSpacing: '0.15em',
-            color:         'rgba(var(--meta-rgb),0.45)',
+            color:         'rgba(var(--meta-rgb),0.9)',
           }}>
             {photos.length} photos
           </span>

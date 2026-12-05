@@ -84,7 +84,7 @@ export default function CartDrawer() {
         }}>
           <p style={{
             fontFamily: 'var(--font-inter)',
-            fontSize: '0.7rem',
+            fontSize: '0.75rem',
             letterSpacing: '0.35em',
             textTransform: 'uppercase',
             color: 'var(--color-ink-meta)',
@@ -171,7 +171,7 @@ export default function CartDrawer() {
                       </p>
                       <p style={{
                         fontFamily: 'var(--font-inter)',
-                        fontSize: '0.7rem',
+                        fontSize: '0.75rem',
                         color: 'var(--color-ink-body)',
                         marginBottom: '0.5rem',
                       }}>
@@ -194,7 +194,7 @@ export default function CartDrawer() {
                         border: 'none',
                         cursor: isPending ? 'not-allowed' : 'pointer',
                         color: 'var(--color-ink-meta)',
-                        fontSize: '0.7rem',
+                        fontSize: '0.75rem',
                         letterSpacing: '0.1em',
                         textTransform: 'uppercase',
                         fontFamily: 'var(--font-inter)',
@@ -230,7 +230,7 @@ export default function CartDrawer() {
             }}>
               <span style={{
                 fontFamily: 'var(--font-inter)',
-                fontSize: '0.7rem',
+                fontSize: '0.75rem',
                 letterSpacing: '0.2em',
                 textTransform: 'uppercase',
                 color: 'var(--color-ink-meta)',
@@ -255,7 +255,7 @@ export default function CartDrawer() {
                 border: '1px solid rgba(200,146,42,0.6)',
                 color: 'var(--accent-ink)',
                 fontFamily: 'var(--font-inter)',
-                fontSize: '0.5rem',
+                fontSize: '0.75rem',
                 letterSpacing: '0.28em',
                 textTransform: 'uppercase',
                 padding: '1rem',

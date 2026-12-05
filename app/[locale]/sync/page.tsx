@@ -63,7 +63,7 @@ export default async function Sync({
               }}>
                 <span style={{
                   display: "block",
-                  fontSize: "0.62rem",
+                  fontSize: "0.75rem",
                   letterSpacing: "0.2em",
                   textTransform: "uppercase",
                   color: "var(--color-ink-body)",
@@ -81,7 +81,7 @@ export default async function Sync({
             <div className="flex items-baseline justify-between gap-4" style={{ marginBottom: "3rem" }}>
               <p style={{
                 fontFamily: "var(--font-inter)",
-                fontSize: "0.7rem",
+                fontSize: "0.75rem",
                 letterSpacing: "0.35em",
                 textTransform: "uppercase",
                 color: "var(--color-ink-meta)",
@@ -94,7 +94,7 @@ export default async function Sync({
                 rel="noopener noreferrer"
                 style={{
                   fontFamily: "var(--font-inter)",
-                  fontSize: "0.48rem",
+                  fontSize: "0.75rem",
                   letterSpacing: "0.15em",
                   textTransform: "uppercase",
                   color: "var(--accent-ink)",
@@ -115,7 +115,7 @@ export default async function Sync({
           <div style={{ borderTop: "1px solid rgba(var(--fg-rgb),0.07)", paddingTop: "5rem", paddingBottom: "5rem" }}>
             <p style={{
               fontFamily: "var(--font-inter)",
-              fontSize: "0.7rem",
+              fontSize: "0.75rem",
               letterSpacing: "0.35em",
               textTransform: "uppercase",
               color: "var(--color-ink-meta)",
@@ -128,7 +128,7 @@ export default async function Sync({
                 <div key={label}>
                   <p style={{
                     fontFamily: "var(--font-inter)",
-                    fontSize: "0.42rem",
+                    fontSize: "0.75rem",
                     letterSpacing: "0.35em",
                     textTransform: "uppercase",
                     color: "var(--accent-ink)",
@@ -159,7 +159,7 @@ export default async function Sync({
           <div style={{ borderTop: "1px solid rgba(var(--fg-rgb),0.07)", paddingTop: "5rem", paddingBottom: "9rem" }}>
             <p style={{
               fontFamily: "var(--font-inter)",
-              fontSize: "0.7rem",
+              fontSize: "0.75rem",
               letterSpacing: "0.35em",
               textTransform: "uppercase",
               color: "var(--color-ink-meta)",

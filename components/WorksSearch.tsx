@@ -42,7 +42,7 @@ export default function WorksSearch({ works, defaultLimit = 3 }: Props) {
     border:          'none',
     cursor:          'pointer',
     fontFamily:      'var(--font-inter)',
-    fontSize:        '0.48rem',
+    fontSize:        '0.75rem',
     letterSpacing:   '0.25em',
     textTransform:   'uppercase',
     padding:         '0.4rem 0',
@@ -117,7 +117,7 @@ export default function WorksSearch({ works, defaultLimit = 3 }: Props) {
                   <div className="flex items-center gap-4 min-w-0">
                     <span style={{
                       fontFamily:   'var(--font-inter)',
-                      fontSize:     '0.48rem',
+                      fontSize:     '0.75rem',
                       color:        'rgba(200,146,42,0.3)',
                       letterSpacing:'0.08em',
                       flexShrink:   0,
@@ -144,7 +144,7 @@ export default function WorksSearch({ works, defaultLimit = 3 }: Props) {
                       {work.meta && (
                         <p style={{
                           fontFamily:    'var(--font-inter)',
-                          fontSize:      '0.7rem',
+                          fontSize:      '0.75rem',
                           letterSpacing: '0.12em',
                           textTransform: 'uppercase',
                           color:         '#7A6F62',
@@ -184,7 +184,7 @@ export default function WorksSearch({ works, defaultLimit = 3 }: Props) {
                         <div style={{ marginBottom: '2rem' }}>
                           <p style={{
                             fontFamily:    'var(--font-inter)',
-                            fontSize:      '0.7rem',
+                            fontSize:      '0.75rem',
                             letterSpacing: '0.32em',
                             textTransform: 'uppercase',
                             color:         '#7A6F62',
@@ -208,7 +208,7 @@ export default function WorksSearch({ works, defaultLimit = 3 }: Props) {
                         <div>
                           <p style={{
                             fontFamily:    'var(--font-inter)',
-                            fontSize:      '0.7rem',
+                            fontSize:      '0.75rem',
                             letterSpacing: '0.32em',
                             textTransform: 'uppercase',
                             color:         '#7A6F62',
@@ -223,7 +223,7 @@ export default function WorksSearch({ works, defaultLimit = 3 }: Props) {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="hover:text-[#1DB954] transition-colors duration-200"
-                                style={{ fontFamily: 'var(--font-inter)', fontSize: '0.72rem', letterSpacing: '0.12em', color: '#C8922A' }}
+                                style={{ fontFamily: 'var(--font-inter)', fontSize: '0.75rem', letterSpacing: '0.12em', color: '#C8922A' }}
                               >
                                 Spotify
                               </a>
@@ -234,7 +234,7 @@ export default function WorksSearch({ works, defaultLimit = 3 }: Props) {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="hover:text-[#00FFFF] transition-colors duration-200"
-                                style={{ fontFamily: 'var(--font-inter)', fontSize: '0.72rem', letterSpacing: '0.12em', color: '#C8922A' }}
+                                style={{ fontFamily: 'var(--font-inter)', fontSize: '0.75rem', letterSpacing: '0.12em', color: '#C8922A' }}
                               >
                                 Tidal
                               </a>
@@ -262,7 +262,7 @@ export default function WorksSearch({ works, defaultLimit = 3 }: Props) {
             border:        'none',
             cursor:        'pointer',
             fontFamily:    'var(--font-inter)',
-            fontSize:      '0.7rem',
+            fontSize:      '0.75rem',
             letterSpacing: '0.25em',
             textTransform: 'uppercase',
             color:         '#7A6F62',

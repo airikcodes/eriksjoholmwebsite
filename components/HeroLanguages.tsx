@@ -75,7 +75,7 @@ export default function HeroLanguages() {
           borderRadius:   0,
           cursor:         'pointer',
           fontFamily:     'var(--font-inter)',
-          fontSize:       '0.62rem',
+          fontSize:       '0.75rem',
           letterSpacing:  '0.2em',
           textTransform:  'uppercase',
           padding:        '0 0.7rem',
@@ -93,7 +93,7 @@ export default function HeroLanguages() {
             display:        'inline-block',
             transform:      open ? 'rotate(180deg)' : 'none',
             transition:     'transform 150ms ease',
-            fontSize:       '0.65rem',
+            fontSize:       '0.75rem',
             lineHeight:     1,
           }}
         >
@@ -138,7 +138,7 @@ export default function HeroLanguages() {
                   textAlign:           'left',
                   whiteSpace:          'nowrap',
                   fontFamily:          'var(--font-inter)',
-                  fontSize:            '0.68rem',
+                  fontSize:            '0.75rem',
                   letterSpacing:       '0.06em',
                   padding:             '0.35rem 0.2rem',
                   lineHeight:          1.4,

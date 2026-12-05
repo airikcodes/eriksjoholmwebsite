@@ -102,7 +102,7 @@ export default async function LivePage({
           <div style={{ paddingTop: '2rem', paddingBottom: '5rem' }}>
             <p style={{
               fontFamily:    'var(--font-inter)',
-              fontSize:      '0.7rem',
+              fontSize:      '0.75rem',
               letterSpacing: '0.35em',
               textTransform: 'uppercase',
               color:         'var(--color-ink-meta)',
@@ -173,7 +173,7 @@ export default async function LivePage({
                         {event.venue ? `${event.venue} · ` : ''}{event.city}, {event.country}
                       </p>
                       {event.note && (
-                        <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.72rem', color: 'var(--color-ink-meta)', letterSpacing: '0.06em', marginTop: '0.35rem' }}>
+                        <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.75rem', color: 'var(--color-ink-meta)', letterSpacing: '0.06em', marginTop: '0.35rem' }}>
                           {event.note}
                         </p>
                       )}
@@ -182,7 +182,7 @@ export default async function LivePage({
                       {event.date && (
                         <p style={{
                           fontFamily: 'var(--font-inter)',
-                          fontSize:   '0.62rem',
+                          fontSize:   '0.75rem',
                           color:      'var(--accent-ink)',
                           letterSpacing: '0.08em',
                           marginBottom: event.ticketUrl ? '0.5rem' : 0,
@@ -197,7 +197,7 @@ export default async function LivePage({
                           rel="noopener noreferrer"
                           style={{
                             fontFamily: 'var(--font-inter)',
-                            fontSize: '0.7rem',
+                            fontSize: '0.75rem',
                             letterSpacing: '0.22em',
                             textTransform: 'uppercase',
                             color: 'var(--color-ink-meta)',
@@ -218,7 +218,7 @@ export default async function LivePage({
                             display: 'inline-block',
                             marginLeft: event.ticketUrl ? '1.25rem' : 0,
                             fontFamily: 'var(--font-inter)',
-                            fontSize: '0.7rem',
+                            fontSize: '0.75rem',
                             letterSpacing: '0.22em',
                             textTransform: 'uppercase',
                             color: 'var(--color-ink-meta)',
@@ -247,7 +247,7 @@ export default async function LivePage({
           <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '5rem', paddingBottom: '5rem' }}>
             <p style={{
               fontFamily:    'var(--font-inter)',
-              fontSize:      '0.7rem',
+              fontSize:      '0.75rem',
               letterSpacing: '0.35em',
               textTransform: 'uppercase',
               color:         'var(--color-ink-meta)',
@@ -294,7 +294,7 @@ export default async function LivePage({
                 href="/contact"
                 style={{
                   fontFamily:    'var(--font-inter)',
-                  fontSize:      '0.7rem',
+                  fontSize:      '0.75rem',
                   letterSpacing: '0.25em',
                   textTransform: 'uppercase',
                   color:         'var(--color-ink-meta)',
@@ -313,7 +313,7 @@ export default async function LivePage({
           {(pastDated.length + pastEvents.length) > 0 && (
             <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '1rem' }}>
               <p style={{
-                fontFamily: 'var(--font-inter)', fontSize: '0.7rem', letterSpacing: '0.35em', textTransform: 'uppercase',
+                fontFamily: 'var(--font-inter)', fontSize: '0.75rem', letterSpacing: '0.35em', textTransform: 'uppercase',
                 color: 'var(--color-ink-meta)', marginBottom: '2rem',
               }}>
                 {t.ui.live.pastShows}
@@ -330,7 +330,7 @@ export default async function LivePage({
                         {event.date ? (event.title ?? event.venue ?? event.city) : (event.venue ?? event.title ?? event.city)}
                       </p>
                       {event.date && (
-                        <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.72rem', color: 'var(--color-ink-body)', letterSpacing: '0.08em' }}>
+                        <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.75rem', color: 'var(--color-ink-body)', letterSpacing: '0.08em' }}>
                           {event.title && event.venue ? `${event.venue} · ` : ''}{event.city}, {event.country}
                         </p>
                       )}
@@ -341,7 +341,7 @@ export default async function LivePage({
                       </p>
                       {event.date && event.eventUrl && (
                         <a href={event.eventUrl} target="_blank" rel="noopener noreferrer"
-                          style={{ fontFamily: 'var(--font-inter)', fontSize: '0.66rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--color-ink-meta)', borderBottom: '1px solid rgba(var(--meta-rgb),0.3)', paddingBottom: '2px' }}
+                          style={{ fontFamily: 'var(--font-inter)', fontSize: '0.75rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--color-ink-meta)', borderBottom: '1px solid rgba(var(--meta-rgb),0.3)', paddingBottom: '2px' }}
                           className="hover:text-[color:var(--accent-ink)] hover:border-[#C8922A] transition-colors duration-200">
                           {t.ui.live.festivalPage}
                         </a>

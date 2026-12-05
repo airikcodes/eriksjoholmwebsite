@@ -14,7 +14,7 @@ export default function Header() {
       <nav className="flex items-center gap-6 md:gap-8">
         <Link
           href="/about"
-          className="text-[0.6rem] tracking-[0.25em] uppercase text-[#AAAAAA] hover:text-[#0A0A0A] transition-colors duration-300"
+          className="text-[0.75rem] tracking-[0.25em] uppercase text-[#AAAAAA] hover:text-[#0A0A0A] transition-colors duration-300"
         >
           About
         </Link>
@@ -22,13 +22,13 @@ export default function Header() {
           href="https://erik-sjoeholm-shop.fourthwall.com/"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[0.6rem] tracking-[0.25em] uppercase text-[#AAAAAA] hover:text-[#0A0A0A] transition-colors duration-300"
+          className="text-[0.75rem] tracking-[0.25em] uppercase text-[#AAAAAA] hover:text-[#0A0A0A] transition-colors duration-300"
         >
           Shop
         </a>
         <a
           href="mailto:erik@eriksjoholm.com"
-          className="text-[0.6rem] tracking-[0.25em] uppercase text-[#AAAAAA] hover:text-[#0A0A0A] transition-colors duration-300"
+          className="text-[0.75rem] tracking-[0.25em] uppercase text-[#AAAAAA] hover:text-[#0A0A0A] transition-colors duration-300"
         >
           Contact
         </a>

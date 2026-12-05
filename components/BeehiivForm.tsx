@@ -84,7 +84,7 @@ export default function BeehiivForm({
           border: '1px solid rgba(200,146,42,0.5)',
           color: 'var(--accent-ink)',
           fontFamily: 'var(--font-inter)',
-          fontSize: '0.72rem',
+          fontSize: '0.75rem',
           letterSpacing: '0.2em',
           textTransform: 'uppercase',
           padding: '0.85rem 1.6rem',

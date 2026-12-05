@@ -110,7 +110,7 @@ export default async function About({
 
               <p style={{
                 fontFamily: "var(--font-inter)",
-                fontSize: "0.7rem",
+                fontSize: "0.75rem",
                 letterSpacing: "0.35em",
                 textTransform: "uppercase",
                 color: "var(--color-ink-meta)",
@@ -124,7 +124,7 @@ export default async function About({
                 <div>
                   <p style={{
                     fontFamily: "var(--font-inter)",
-                    fontSize: "0.7rem",
+                    fontSize: "0.75rem",
                     letterSpacing: "0.35em",
                     textTransform: "uppercase",
                     color: "var(--color-ink-meta)",
@@ -155,7 +155,7 @@ export default async function About({
                 <div>
                   <p style={{
                     fontFamily: "var(--font-inter)",
-                    fontSize: "0.7rem",
+                    fontSize: "0.75rem",
                     letterSpacing: "0.35em",
                     textTransform: "uppercase",
                     color: "var(--color-ink-meta)",
@@ -209,7 +209,7 @@ export default async function About({
                 <div>
                   <p style={{
                     fontFamily: "var(--font-inter)",
-                    fontSize: "0.7rem",
+                    fontSize: "0.75rem",
                     letterSpacing: "0.35em",
                     textTransform: "uppercase",
                     color: "var(--color-ink-meta)",
@@ -229,7 +229,7 @@ export default async function About({
                 <div>
                   <p style={{
                     fontFamily: "var(--font-inter)",
-                    fontSize: "0.7rem",
+                    fontSize: "0.75rem",
                     letterSpacing: "0.35em",
                     textTransform: "uppercase",
                     color: "var(--color-ink-meta)",

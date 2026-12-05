@@ -35,7 +35,7 @@ export default async function AudioPlayerPage({
           <BackNav />
           <p style={{
             fontFamily:    'var(--font-inter)',
-            fontSize:      '0.7rem',
+            fontSize:      '0.75rem',
             letterSpacing: '0.35em',
             textTransform: 'uppercase',
             color:         'var(--color-ink-meta)',
@@ -78,7 +78,7 @@ export default async function AudioPlayerPage({
               rel="noopener noreferrer"
               className="hover:text-[#1DB954] transition-colors duration-200"
               style={{
-                fontFamily: 'var(--font-inter)', fontSize: '0.7rem', letterSpacing: '0.2em',
+                fontFamily: 'var(--font-inter)', fontSize: '0.75rem', letterSpacing: '0.2em',
                 textTransform: 'uppercase', color: 'var(--color-ink-meta)',
                 borderBottom: '1px solid rgba(var(--meta-rgb),0.3)', paddingBottom: '2px',
               }}
@@ -91,7 +91,7 @@ export default async function AudioPlayerPage({
               rel="noopener noreferrer"
               className="hover:text-[#00FFFF] transition-colors duration-200"
               style={{
-                fontFamily: 'var(--font-inter)', fontSize: '0.7rem', letterSpacing: '0.2em',
+                fontFamily: 'var(--font-inter)', fontSize: '0.75rem', letterSpacing: '0.2em',
                 textTransform: 'uppercase', color: 'var(--color-ink-meta)',
                 borderBottom: '1px solid rgba(var(--meta-rgb),0.3)', paddingBottom: '2px',
               }}

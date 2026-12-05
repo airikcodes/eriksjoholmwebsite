@@ -18,24 +18,24 @@ const VIDEO = "/videos/songs-vinyl.mp4";   // 9 s seamless loop (1 s crossfade) 
 const CSS = `
 html[data-theme="light"] .hero-title.sv2-title{top:calc(var(--banner-h) - 2rem);transform:translateY(-100%);font-size:clamp(3rem,8vw,5.5rem)!important}
 .sv2-wrap{max-width:1100px;margin:0 auto;padding:0 1.5rem}
-.sv2-link{font-family:var(--font-inter);font-size:.66rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--color-ink-meta);text-decoration:none;border-bottom:1px solid rgba(var(--meta-rgb),.3);padding-bottom:2px;transition:color 200ms}
+.sv2-link{font-family:var(--font-inter);font-size:0.75rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--color-ink-meta);text-decoration:none;border-bottom:1px solid rgba(var(--meta-rgb),.3);padding-bottom:2px;transition:color 200ms}
 .sv2-link:hover{color:var(--accent-ink)}
-.sv2-chip{font-family:var(--font-inter);font-size:.66rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;background:none;border:0;border-bottom:1px solid transparent;padding:.35rem 0;color:var(--color-ink-meta);cursor:pointer;transition:color 200ms,border-color 200ms}
+.sv2-chip{font-family:var(--font-inter);font-size:0.75rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;background:none;border:0;border-bottom:1px solid transparent;padding:.35rem 0;color:var(--color-ink-meta);cursor:pointer;transition:color 200ms,border-color 200ms}
 .sv2-chip:hover{color:var(--color-ink-primary)}
 .sv2-chip:focus-visible,.sv2-tile:focus-visible,.sv2-btn:focus-visible,.sv2-offer:focus-visible,.amp-key:focus-visible,.amp-knob:focus-visible{outline:2px solid #C8922A;outline-offset:3px}
 .sv2-cover{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:0;outline:0;padding:0;background:#efe9de;border-radius:2px;box-shadow:0 1px 0 rgba(var(--fg-rgb),.06);transition:transform 260ms ease}
 .sv2-newest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5rem}
 .sv2-new{display:grid;grid-template-columns:minmax(0,170px) 1fr;gap:1.6rem;align-items:center}
-.sv2-h{font-family:var(--font-inter);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--color-ink-meta);margin:0 0 1.4rem;font-weight:500}
+.sv2-h{font-family:var(--font-inter);font-size:0.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--color-ink-meta);margin:0 0 1.4rem;font-weight:500}
 .sv2-block{padding-bottom:4.5rem}
-.sv2-btn{display:inline-block;border:1px solid rgba(200,146,42,.45);color:var(--accent-ink);font-family:var(--font-inter);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;padding:.8rem 1.6rem;text-decoration:none;transition:border-color 200ms,color 200ms}
+.sv2-btn{display:inline-block;border:1px solid rgba(200,146,42,.45);color:var(--accent-ink);font-family:var(--font-inter);font-size:0.75rem;letter-spacing:.22em;text-transform:uppercase;padding:.8rem 1.6rem;text-decoration:none;transition:border-color 200ms,color 200ms}
 .sv2-btn:hover{border-color:#C8922A;color:var(--color-ink-primary)}
 .sv2-albums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.1rem}
 .sv2-tile{display:block;text-decoration:none;position:relative;color:inherit}
 .sv2-album:hover .sv2-cover,.sv2-album:focus-visible .sv2-cover{transform:translateY(-3px)}
-.sv2-album-title{font-family:var(--font-inter);font-size:.74rem;line-height:1.35;margin-top:.7rem;color:var(--color-ink-body);transition:color 200ms;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sv2-album-title{font-family:var(--font-inter);font-size:0.75rem;line-height:1.35;margin-top:.7rem;color:var(--color-ink-body);transition:color 200ms;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sv2-album:hover .sv2-album-title{color:var(--accent-ink)}
-.sv2-year{font-family:var(--font-inter);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--color-ink-meta);margin-top:.15rem}
+.sv2-year{font-family:var(--font-inter);font-size:0.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--color-ink-meta);margin-top:.15rem}
 .sv2-all-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.75rem}
 .sv2-single:hover .sv2-cover,.sv2-single:focus-visible .sv2-cover{transform:translateY(-3px)}
 .sv2-cap{position:absolute;left:0;right:0;bottom:0;padding:1.8rem .55rem .5rem;border-radius:0 0 2px 2px;background:linear-gradient(to top,rgba(13,11,9,.88),rgba(13,11,9,0));color:#f3ece0;font-family:var(--font-cormorant);font-size:.95rem;line-height:1.1;opacity:0;transition:opacity 220ms ease;pointer-events:none}
@@ -52,25 +52,25 @@ html[data-theme="light"] .hero-title.sv2-title{top:calc(var(--banner-h) - 2rem);
 .amp-pointer{position:absolute;left:50%;top:.55rem;width:3px;height:1.4rem;margin-left:-1.5px;border-radius:2px;background:#C8922A;box-shadow:0 0 .3rem rgba(255,170,40,.6);transform-origin:50% 2.25rem;transform:rotate(var(--a));transition:transform 460ms cubic-bezier(.3,1.35,.5,1)}
 /* source switches: the same pill toggle as the song concierge on the home page (white track, brown-gold active pill), mounted in the panel */
 .amp-keys{display:flex;align-items:center;padding:3px;border-radius:999px;background:rgba(255,255,255,.94);border:1px solid rgba(110,83,22,.4);box-shadow:inset 0 2px 5px rgba(60,45,20,.28),0 1px 0 rgba(255,255,255,.8)}
-.amp-key{position:relative;flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.1rem;padding:0 1.4rem;border:0;border-radius:999px;background:transparent;cursor:pointer;font-family:var(--font-inter);font-size:.74rem;font-weight:400;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;color:#6E5316;transition:background 220ms,color 220ms}
+.amp-key{position:relative;flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.1rem;padding:0 1.4rem;border:0;border-radius:999px;background:transparent;cursor:pointer;font-family:var(--font-inter);font-size:0.75rem;font-weight:400;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;color:#6E5316;transition:background 220ms,color 220ms}
 .amp-key:hover{background:rgba(110,83,22,.08)}
 .amp-key[aria-selected="true"]{background:#6E5316;color:#fff;box-shadow:0 1px 3px rgba(40,28,10,.35)}
 .amp-lamp{width:.45rem;height:.45rem;border-radius:50%;background:rgba(110,83,22,.35);transition:background 250ms,box-shadow 250ms}
 .amp-key[aria-selected="true"] .amp-lamp{background:#ffbf4a;box-shadow:0 0 .5rem .1rem rgba(255,170,40,.8)}
 .amp-disp{padding:.8rem 1rem .85rem;border-radius:2px;background:linear-gradient(180deg,#0e0b08,#1b150e);box-shadow:inset 0 0 0 1px #000,inset 0 2px 8px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.7);color:#ffbf4a;font-family:var(--font-inter);min-height:4.6rem}
-.amp-disp-top{font-size:.52rem;letter-spacing:.3em;text-transform:uppercase;opacity:.6}
+.amp-disp-top{font-size:0.75rem;letter-spacing:.3em;text-transform:uppercase;opacity:.6}
 .amp-disp-name{margin-top:.4rem;font-size:.82rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 0 .6rem rgba(255,170,40,.6)}
-.amp-disp-sub{margin-top:.35rem;font-size:.62rem;letter-spacing:.05em;line-height:1.45;opacity:.65}
+.amp-disp-sub{margin-top:.35rem;font-size:0.75rem;letter-spacing:.05em;line-height:1.45;opacity:.65}
 .sv2-phead{padding:2.75rem 0 2.5rem}
-.sv2-phead-eyebrow{display:block;font-family:var(--font-inter);font-size:.62rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#8A6A1F}
+.sv2-phead-eyebrow{display:block;font-family:var(--font-inter);font-size:0.75rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#8A6A1F}
 .sv2-phead-intro{display:block;font-family:var(--font-inter);font-size:.95rem;line-height:1.7;color:var(--color-ink-body);margin-top:.6rem;max-width:52ch}
 .sv2-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%}
 .sv2-panel{padding-top:0;padding-bottom:1rem}
 .sv2-prose{max-width:46rem}
 .sv2-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4.5rem;align-items:start}
-@media (max-width:900px){.sv2-newest,.sv2-two{grid-template-columns:1fr}.sv2-two{gap:3rem}.amp{grid-template-columns:1fr;gap:1rem;margin-top:2.25rem;padding:1.4rem 1rem 1.1rem}.amp-dial{display:none}.amp-key{padding:0 .4rem;gap:.35rem;font-size:.6rem;letter-spacing:.1em;min-height:2.6rem}.amp-lamp{display:none}.amp-disp{min-height:0;padding:.7rem .9rem}.amp-disp-sub{display:none}.sv2-phead{padding:2.25rem 0 2rem}.sv2-albums{grid-template-columns:repeat(3,minmax(0,1fr))}.sv2-all-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.sv2-block{padding-bottom:3.5rem}}
-@media (max-width:640px){.amp-key{min-height:2.75rem;font-size:.68rem;letter-spacing:.08em}.amp-disp-top{font-size:.6rem}.amp-disp-name{font-size:.82rem}.sv2-h,.sv2-phead-eyebrow{font-size:.7rem}.sv2-year{font-size:.68rem}.sv2-album-title{font-size:.8rem}.sv2-link,.sv2-chip{font-size:.72rem}.sv2-link{display:inline-block;padding:.7rem 0 2px}.sv2-new{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:1.1rem}.sv2-albums{gap:.9rem}.sv2-all-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:360px){.amp-key{padding:0 .25rem;letter-spacing:.04em;font-size:.64rem}}
+@media (max-width:900px){.sv2-newest,.sv2-two{grid-template-columns:1fr}.sv2-two{gap:3rem}.amp{grid-template-columns:1fr;gap:1rem;margin-top:2.25rem;padding:1.4rem 1rem 1.1rem}.amp-dial{display:none}.amp-key{padding:0 .4rem;gap:.35rem;font-size:0.75rem;letter-spacing:.1em;min-height:2.6rem}.amp-lamp{display:none}.amp-disp{min-height:0;padding:.7rem .9rem}.amp-disp-sub{display:none}.sv2-phead{padding:2.25rem 0 2rem}.sv2-albums{grid-template-columns:repeat(3,minmax(0,1fr))}.sv2-all-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.sv2-block{padding-bottom:3.5rem}}
+@media (max-width:640px){.amp-key{min-height:2.75rem;font-size:0.75rem;letter-spacing:.08em}.amp-disp-top{font-size:0.75rem}.amp-disp-name{font-size:.82rem}.sv2-h,.sv2-phead-eyebrow{font-size:0.75rem}.sv2-year{font-size:0.75rem}.sv2-album-title{font-size:.8rem}.sv2-link,.sv2-chip{font-size:0.75rem}.sv2-link{display:inline-block;padding:.7rem 0 2px}.sv2-new{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:1.1rem}.sv2-albums{gap:.9rem}.sv2-all-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:360px){.amp-key{padding:0 .25rem;letter-spacing:.04em;font-size:0.75rem}}
 @media (prefers-reduced-motion:reduce){.sv2-cover,.amp-key,.amp-lamp,.amp-pointer,.amp-tick{transition:none}.sv2-album:hover .sv2-cover,.sv2-single:hover .sv2-cover{transform:none}}
 `;
 
@@ -112,6 +112,7 @@ export default function SongsPage(p: {
   const [still, setStill] = useState(false);   // reduced motion: poster only
   const vref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- mount/prop-sync state set; moving it would change timing or cause a hydration flash
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setStill(true); return; }
     const v = vref.current;
     const vis = () => { if (!v) return; if (document.hidden) v.pause(); else v.play().catch(() => {}); };
@@ -191,7 +192,7 @@ export default function SongsPage(p: {
                     <h2 className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: "clamp(1.6rem, 2.6vw, 2.1rem)", lineHeight: 1.08 }}>
                       <Link href={e.href} style={{ color: "inherit", textDecoration: "none" }}>{e.title}</Link>
                     </h2>
-                    <p style={{ marginTop: ".7rem", fontFamily: "var(--font-inter)", fontSize: ".62rem", fontWeight: 500, letterSpacing: ".16em", textTransform: "uppercase", color: "var(--color-ink-meta)", lineHeight: 1.7 }}>{metaLine(e)}</p>
+                    <p style={{ marginTop: ".7rem", fontFamily: "var(--font-inter)", fontSize: "0.75rem", fontWeight: 500, letterSpacing: ".16em", textTransform: "uppercase", color: "var(--color-ink-meta)", lineHeight: 1.7 }}>{metaLine(e)}</p>
                     {e.spotifyUrl && (
                       <div style={{ marginTop: "1rem" }}><a className="sv2-link" href={e.spotifyUrl} target="_blank" rel="noopener noreferrer">Spotify</a></div>
                     )}

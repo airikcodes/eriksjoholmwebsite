@@ -61,7 +61,7 @@ export default function Hero() {
         {/* Tagline */}
         <p
           className="mt-10 text-[#888888] tracking-[0.4em] uppercase"
-          style={{ fontSize: "0.65rem" }}
+          style={{ fontSize: "0.75rem" }}
         >
           Artist &nbsp;·&nbsp; Musician
         </p>
@@ -85,7 +85,7 @@ export default function Hero() {
 
       {/* Scroll indicator */}
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-        <span className="text-[#444444] text-[0.55rem] tracking-[0.3em] uppercase">Scroll</span>
+        <span className="text-[#444444] text-[0.75rem] tracking-[0.3em] uppercase">Scroll</span>
         <div className="w-px h-12 bg-gradient-to-b from-[#444444] to-transparent" />
       </div>
     </section>

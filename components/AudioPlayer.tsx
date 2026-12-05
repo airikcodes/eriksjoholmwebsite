@@ -100,7 +100,7 @@ export default function AudioPlayer({ src, title, meta, artworkUrl, index }: Pro
         <span
           style={{
             fontFamily:    'var(--font-inter)',
-            fontSize:      '0.48rem',
+            fontSize:      '0.75rem',
             color:         'rgba(200,146,42,0.35)',
             letterSpacing: '0.08em',
           }}
@@ -180,7 +180,7 @@ export default function AudioPlayer({ src, title, meta, artworkUrl, index }: Pro
           <p
             style={{
               fontFamily:    'var(--font-inter)',
-              fontSize:      '0.7rem',
+              fontSize:      '0.75rem',
               letterSpacing: '0.12em',
               textTransform: 'uppercase',
               color:         'var(--color-ink-meta)',
@@ -236,7 +236,7 @@ export default function AudioPlayer({ src, title, meta, artworkUrl, index }: Pro
       <span
         style={{
           fontFamily:        'var(--font-inter)',
-          fontSize:          '0.6rem',
+          fontSize:          '0.75rem',
           color:             'var(--color-ink-body)',
           flexShrink:        0,
           fontVariantNumeric: 'tabular-nums',

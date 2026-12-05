@@ -15,7 +15,7 @@ export default function Footer() {
             href="https://www.instagram.com/eriksjoholmofficial"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[0.6rem] tracking-[0.25em] uppercase text-[#444444] hover:text-[#F59E0B] transition-colors duration-300"
+            className="text-[0.75rem] tracking-[0.25em] uppercase text-[#444444] hover:text-[#F59E0B] transition-colors duration-300"
           >
             Instagram
           </a>
@@ -24,7 +24,7 @@ export default function Footer() {
             href="https://open.spotify.com/artist/1UpcgaCHBwic2IqUQ3hHdp"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[0.6rem] tracking-[0.25em] uppercase text-[#444444] hover:text-[#1DB954] transition-colors duration-300"
+            className="text-[0.75rem] tracking-[0.25em] uppercase text-[#444444] hover:text-[#1DB954] transition-colors duration-300"
           >
             Spotify
           </a>
@@ -33,14 +33,14 @@ export default function Footer() {
             href="https://portfolio.eriksjoholm.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[0.6rem] tracking-[0.25em] uppercase text-[#444444] hover:text-white transition-colors duration-300"
+            className="text-[0.75rem] tracking-[0.25em] uppercase text-[#444444] hover:text-white transition-colors duration-300"
           >
             Portfolio
           </a>
           <span className="w-px h-3 bg-white/10" />
           <a
             href="mailto:erik@eriksjoholm.com"
-            className="text-[0.6rem] tracking-[0.25em] uppercase text-[#444444] hover:text-white transition-colors duration-300"
+            className="text-[0.75rem] tracking-[0.25em] uppercase text-[#444444] hover:text-white transition-colors duration-300"
           >
             Contact
           </a>

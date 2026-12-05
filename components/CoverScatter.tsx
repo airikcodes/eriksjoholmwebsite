@@ -18,7 +18,7 @@ interface Props {
 
 const EYEBROW: React.CSSProperties = {
   fontFamily:    'var(--font-inter)',
-  fontSize:      '0.7rem',
+  fontSize:      '0.75rem',
   letterSpacing: '0.35em',
   textTransform: 'uppercase' as const,
   color:         '#7A6F62',
@@ -120,7 +120,7 @@ export default function CoverScatter({
                     {work.title}
                   </p>
                   {work.meta && (
-                    <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.7rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#7A6F62', marginTop: '0.2rem' }}>
+                    <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#7A6F62', marginTop: '0.2rem' }}>
                       {work.meta}
                     </p>
                   )}
@@ -166,7 +166,7 @@ export default function CoverScatter({
                     top:           '0.5rem',
                     left:          '0.5rem',
                     fontFamily:    'var(--font-inter)',
-                    fontSize:      '0.42rem',
+                    fontSize:      '0.75rem',
                     letterSpacing: '0.1em',
                     color:         'rgba(232,224,212,0.85)',
                     background:    'rgba(13,11,9,0.55)',
@@ -193,7 +193,7 @@ export default function CoverScatter({
                 <p
                   style={{
                     fontFamily:    'var(--font-inter)',
-                    fontSize:      '0.7rem',
+                    fontSize:      '0.75rem',
                     letterSpacing: '0.1em',
                     textTransform: 'uppercase',
                     color:         '#7A6F62',

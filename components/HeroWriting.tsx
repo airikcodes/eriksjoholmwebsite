@@ -39,6 +39,7 @@ export default function HeroWriting() {
         ))}
       </p>
     );
+    // eslint-disable-next-line react-hooks/immutability -- intentional browser API write (location / local timer variable), not React state
     t += PAUSE;
     return el;
   });

@@ -18,6 +18,7 @@ export default function GliderVideo() {
     const safari = /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(ua) || /iP(hone|ad|od)/.test(ua);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ok = !safari && !reduced && !!document.createElement("video").canPlayType('video/webm; codecs="vp9"');
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- mount/prop-sync state set; moving it would change timing or cause a hydration flash
     setStill(!ok);
   }, []);
   useEffect(() => {

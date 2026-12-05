@@ -38,7 +38,7 @@ export default function SongsAccordion({ songs }: { songs: Song[] }) {
               <div className="flex items-baseline gap-5 min-w-0">
                 <span style={{
                   fontFamily: "var(--font-inter)",
-                  fontSize: "0.48rem",
+                  fontSize: "0.75rem",
                   color: "rgba(200,146,42,0.35)",
                   letterSpacing: "0.08em",
                   flexShrink: 0,
@@ -56,7 +56,7 @@ export default function SongsAccordion({ songs }: { songs: Song[] }) {
                   {song.meta && (
                     <p style={{
                       fontFamily: "var(--font-inter)",
-                      fontSize: "0.7rem",
+                      fontSize: "0.75rem",
                       letterSpacing: "0.12em",
                       textTransform: "uppercase",
                       color: "#7A6F62",
@@ -99,7 +99,7 @@ export default function SongsAccordion({ songs }: { songs: Song[] }) {
                   <div style={{ marginBottom: "3rem" }}>
                     <p style={{
                       fontFamily: "var(--font-inter)",
-                      fontSize: "0.7rem",
+                      fontSize: "0.75rem",
                       letterSpacing: "0.32em",
                       textTransform: "uppercase",
                       color: "#7A6F62",
@@ -129,7 +129,7 @@ export default function SongsAccordion({ songs }: { songs: Song[] }) {
                   <div style={{ marginBottom: "2.5rem" }}>
                     <p style={{
                       fontFamily: "var(--font-inter)",
-                      fontSize: "0.7rem",
+                      fontSize: "0.75rem",
                       letterSpacing: "0.32em",
                       textTransform: "uppercase",
                       color: "#7A6F62",
@@ -153,7 +153,7 @@ export default function SongsAccordion({ songs }: { songs: Song[] }) {
                   <div>
                     <p style={{
                       fontFamily: "var(--font-inter)",
-                      fontSize: "0.7rem",
+                      fontSize: "0.75rem",
                       letterSpacing: "0.32em",
                       textTransform: "uppercase",
                       color: "#7A6F62",
@@ -169,7 +169,7 @@ export default function SongsAccordion({ songs }: { songs: Song[] }) {
                         className="hover:text-[#1DB954] transition-colors duration-200"
                         style={{
                           fontFamily: "var(--font-inter)",
-                          fontSize: "0.72rem",
+                          fontSize: "0.75rem",
                           letterSpacing: "0.12em",
                           color: "#C8922A",
                         }}
@@ -183,7 +183,7 @@ export default function SongsAccordion({ songs }: { songs: Song[] }) {
                         className="hover:text-[#00FFFF] transition-colors duration-200"
                         style={{
                           fontFamily: "var(--font-inter)",
-                          fontSize: "0.72rem",
+                          fontSize: "0.75rem",
                           letterSpacing: "0.12em",
                           color: "#C8922A",
                         }}

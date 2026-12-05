@@ -223,7 +223,7 @@ function FilterChip({
       onClick={onClick}
       style={{
         fontFamily: "var(--font-inter)",
-        fontSize: "0.7rem",
+        fontSize: "0.75rem",
         letterSpacing: "0.16em",
         textTransform: "uppercase",
         padding: "0.45rem 1rem",
@@ -272,7 +272,7 @@ export default function SyncCatalog() {
 
           {/* Tempo */}
           <div>
-            <p style={{ fontFamily: "var(--font-inter)", fontSize: "0.7rem", letterSpacing: "0.25em", textTransform: "uppercase", color: "var(--color-ink-body)", marginBottom: "0.75rem" }}>
+            <p style={{ fontFamily: "var(--font-inter)", fontSize: "0.75rem", letterSpacing: "0.25em", textTransform: "uppercase", color: "var(--color-ink-body)", marginBottom: "0.75rem" }}>
               Tempo
             </p>
             <div className="flex flex-wrap gap-2">
@@ -284,7 +284,7 @@ export default function SyncCatalog() {
 
           {/* Mood */}
           <div>
-            <p style={{ fontFamily: "var(--font-inter)", fontSize: "0.7rem", letterSpacing: "0.25em", textTransform: "uppercase", color: "var(--color-ink-body)", marginBottom: "0.75rem" }}>
+            <p style={{ fontFamily: "var(--font-inter)", fontSize: "0.75rem", letterSpacing: "0.25em", textTransform: "uppercase", color: "var(--color-ink-body)", marginBottom: "0.75rem" }}>
               Mood
             </p>
             <div className="flex flex-wrap gap-2">
@@ -296,7 +296,7 @@ export default function SyncCatalog() {
 
           {/* Use case */}
           <div>
-            <p style={{ fontFamily: "var(--font-inter)", fontSize: "0.7rem", letterSpacing: "0.25em", textTransform: "uppercase", color: "var(--color-ink-body)", marginBottom: "0.75rem" }}>
+            <p style={{ fontFamily: "var(--font-inter)", fontSize: "0.75rem", letterSpacing: "0.25em", textTransform: "uppercase", color: "var(--color-ink-body)", marginBottom: "0.75rem" }}>
               Use case
             </p>
             <div className="flex flex-wrap gap-2">
@@ -310,13 +310,13 @@ export default function SyncCatalog() {
 
         {/* Count + clear */}
         <div className="flex items-center gap-5 mt-5 pt-4" style={{ borderTop: "1px solid rgba(var(--fg-rgb),0.05)" }}>
-          <span style={{ fontFamily: "var(--font-inter)", fontSize: "0.72rem", letterSpacing: "0.1em", color: "var(--color-ink-body)" }}>
+          <span style={{ fontFamily: "var(--font-inter)", fontSize: "0.75rem", letterSpacing: "0.1em", color: "var(--color-ink-body)" }}>
             {filtered.length} of {syncCatalog.length} tracks
           </span>
           {hasFilter && (
             <button
               onClick={clearAll}
-              style={{ fontFamily: "var(--font-inter)", fontSize: "0.68rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--accent-ink)", cursor: "pointer" }}
+              style={{ fontFamily: "var(--font-inter)", fontSize: "0.75rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--accent-ink)", cursor: "pointer" }}
             >
               Clear ×
             </button>
@@ -347,7 +347,7 @@ export default function SyncCatalog() {
               <div className="flex items-center gap-5 min-w-0">
                 <span style={{
                   fontFamily: "var(--font-inter)",
-                  fontSize: "0.62rem",
+                  fontSize: "0.75rem",
                   color: "rgba(200,146,42,0.55)",
                   letterSpacing: "0.05em",
                   flexShrink: 0,
@@ -365,7 +365,7 @@ export default function SyncCatalog() {
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2">
                     <span style={{
                       fontFamily: "var(--font-inter)",
-                      fontSize: "0.62rem",
+                      fontSize: "0.75rem",
                       letterSpacing: "0.14em",
                       textTransform: "uppercase",
                       padding: "0.26rem 0.65rem",
@@ -375,12 +375,12 @@ export default function SyncCatalog() {
                       {track.tempo}
                     </span>
                     {track.languages && (
-                      <span style={{ fontFamily: "var(--font-inter)", fontSize: "0.68rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--color-ink-meta)" }}>
+                      <span style={{ fontFamily: "var(--font-inter)", fontSize: "0.75rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--color-ink-meta)" }}>
                         {track.languages}
                       </span>
                     )}
                     {track.notes && (
-                      <span style={{ fontFamily: "var(--font-inter)", fontSize: "0.68rem", letterSpacing: "0.02em", color: "var(--color-ink-meta)" }}>
+                      <span style={{ fontFamily: "var(--font-inter)", fontSize: "0.75rem", letterSpacing: "0.02em", color: "var(--color-ink-meta)" }}>
                         {track.notes}
                       </span>
                     )}
@@ -396,7 +396,7 @@ export default function SyncCatalog() {
                       key={m}
                       style={{
                         fontFamily: "var(--font-inter)",
-                        fontSize: "0.62rem",
+                        fontSize: "0.75rem",
                         letterSpacing: "0.08em",
                         textTransform: "uppercase",
                         padding: "0.26rem 0.65rem",
@@ -417,7 +417,7 @@ export default function SyncCatalog() {
                     className="transition-colors duration-150"
                     style={{
                       fontFamily: "var(--font-inter)",
-                      fontSize: "0.72rem",
+                      fontSize: "0.75rem",
                       letterSpacing: "0.16em",
                       textTransform: "uppercase",
                       color: isOpen ? "#1DB954" : "var(--color-ink-body)",
@@ -436,7 +436,7 @@ export default function SyncCatalog() {
                     className="transition-colors duration-150 hover:text-[color:var(--accent-ink)]"
                     style={{
                       fontFamily: "var(--font-inter)",
-                      fontSize: "0.72rem",
+                      fontSize: "0.75rem",
                       letterSpacing: "0.1em",
                       textTransform: "uppercase",
                       color: "var(--color-ink-meta)",

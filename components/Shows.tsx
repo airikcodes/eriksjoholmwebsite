@@ -21,7 +21,7 @@ export default function Shows() {
         {/* Section header */}
         <div className="flex items-center gap-6 mb-16">
           <span className="block w-10 h-px bg-[#F59E0B]" />
-          <span className="text-[0.6rem] tracking-[0.35em] uppercase text-[#888888]">Shows</span>
+          <span className="text-[0.75rem] tracking-[0.35em] uppercase text-[#888888]">Shows</span>
         </div>
 
         {hasShows ? (
@@ -41,14 +41,14 @@ export default function Shows() {
                 {/* Location */}
                 <div className="flex-1">
                   <p className="text-white text-sm tracking-wide">{show.venue}</p>
-                  <p className="text-[0.65rem] tracking-[0.2em] uppercase text-[#666666] mt-0.5">
+                  <p className="text-[0.75rem] tracking-[0.2em] uppercase text-[#666666] mt-0.5">
                     {show.city}, {show.country}
                   </p>
                 </div>
 
                 {/* Ticket */}
                 {show.soldOut ? (
-                  <span className="text-[0.6rem] tracking-[0.25em] uppercase text-[#444444]">
+                  <span className="text-[0.75rem] tracking-[0.25em] uppercase text-[#444444]">
                     Sold out
                   </span>
                 ) : (
@@ -56,7 +56,7 @@ export default function Shows() {
                     href={show.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[0.6rem] tracking-[0.25em] uppercase text-[#888888] border border-white/10 px-6 py-2.5 hover:border-[#F59E0B] hover:text-[#F59E0B] transition-all duration-300 whitespace-nowrap"
+                    className="text-[0.75rem] tracking-[0.25em] uppercase text-[#888888] border border-white/10 px-6 py-2.5 hover:border-[#F59E0B] hover:text-[#F59E0B] transition-all duration-300 whitespace-nowrap"
                   >
                     Tickets
                   </a>
@@ -69,7 +69,7 @@ export default function Shows() {
             <p className="font-[family-name:var(--font-cormorant)] text-3xl font-light text-white/20">
               More shows coming soon
             </p>
-            <p className="text-[0.6rem] tracking-[0.3em] uppercase text-[#333333] mt-4">
+            <p className="text-[0.75rem] tracking-[0.3em] uppercase text-[#333333] mt-4">
               Follow on Instagram for announcements
             </p>
           </div>

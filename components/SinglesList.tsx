@@ -26,7 +26,7 @@ export default function SinglesList({
     <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
       <p style={{
         fontFamily:    'var(--font-inter)',
-        fontSize:      '0.7rem',
+        fontSize:      '0.75rem',
         letterSpacing: '0.35em',
         textTransform: 'uppercase',
         color:         'var(--color-ink-meta)',
@@ -76,7 +76,7 @@ export default function SinglesList({
                     {track.meta && (
                       <p style={{
                         fontFamily:    'var(--font-inter)',
-                        fontSize:      '0.52rem',
+                        fontSize:      '0.75rem',
                         letterSpacing: '0.1em',
                         textTransform: 'uppercase',
                         color:         'var(--color-ink-meta)',
@@ -89,7 +89,7 @@ export default function SinglesList({
                       <p style={{
                         fontFamily: 'var(--font-inter)',
                         fontSize:   '0.75rem',
-                        color:      'rgba(var(--muted-rgb),0.6)',
+                        color:      'rgba(var(--muted-rgb),0.8)',
                         lineHeight: 1.65,
                         marginTop:  '0.5rem',
                         maxWidth:   '44ch',

@@ -29,7 +29,7 @@ export default function CustomSongPlayer({ songs, playlistUrl, moreLabel = 'Hear
           >
             <span style={{
               fontFamily:    'var(--font-inter)',
-              fontSize:      '0.48rem',
+              fontSize:      '0.75rem',
               color:         'rgba(200,146,42,0.35)',
               letterSpacing: '0.08em',
             }}>
@@ -64,7 +64,7 @@ export default function CustomSongPlayer({ songs, playlistUrl, moreLabel = 'Hear
         style={{
           display:        'inline-block',
           fontFamily:     'var(--font-inter)',
-          fontSize:       '0.7rem',
+          fontSize:       '0.75rem',
           letterSpacing:  '0.2em',
           textTransform:  'uppercase',
           color:          'var(--color-ink-meta)',

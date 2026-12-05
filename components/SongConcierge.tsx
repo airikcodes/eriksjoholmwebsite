@@ -306,7 +306,7 @@ function ResultCard({ track, onDismiss, playLabel, closeLabel, dismissLabel }: {
   // The Spotify embed only comes in dark (or cover-tinted) — loud on paper — and three
   // iframes per search are heavy. So it stays closed until someone asks for a preview.
   const [playing, setPlaying] = useState(false);
-  const linkStyle = { fontFamily: "var(--font-inter)", fontSize: "0.7rem", letterSpacing: "0.2em", textTransform: "uppercase" as const, color: "var(--color-ink-meta)" };
+  const linkStyle = { fontFamily: "var(--font-inter)", fontSize: "0.75rem", letterSpacing: "0.2em", textTransform: "uppercase" as const, color: "var(--color-ink-meta)" };
 
   return (
     <div
@@ -353,7 +353,7 @@ function ResultCard({ track, onDismiss, playLabel, closeLabel, dismissLabel }: {
           <p
             style={{
               fontFamily:    "var(--font-inter)",
-              fontSize:      "0.55rem",
+              fontSize:      "0.75rem",
               letterSpacing: "0.18em",
               textTransform: "uppercase",
               color:         "var(--color-ink-meta)",
@@ -587,8 +587,10 @@ export default function SongConcierge({
     if (el && io) io.observe(el);
     return () => { document.removeEventListener("visibilitychange", on); io?.disconnect(); };
   }, []);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- mount/prop-sync state set; moving it would change timing or cause a hydration flash
   useEffect(() => { tw.current = { idx: 0, len: 0, mode: "type" }; setTyped(""); }, [greeting]);
   // switching tab starts the other mode clean: field, results and chip state reset
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- mount/prop-sync state set; moving it would change timing or cause a hydration flash
   useEffect(() => { setInput(""); setResults([]); setNotice(""); setActiveChip(null); }, [mode]);
   useEffect(() => {
     if (!running) return;

@@ -298,7 +298,7 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
           {/* ── INDEX kicker ──────────────────────────────────────────────── */}
           <p style={{
             fontFamily:    'var(--font-inter)',
-            fontSize:      '0.7rem',
+            fontSize:      '0.75rem',
             letterSpacing: '0.42em',
             textTransform: 'uppercase',
             color:         'var(--color-ink-meta)',
@@ -331,9 +331,9 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
                     {ui.menu.home}
                   </span>
                   <span style={{ flex: 1, display: 'block', borderBottom: `1px dotted ${hoveredEntry === -1 ? 'rgba(200,146,42,0.4)' : 'rgba(var(--muted-rgb),0.2)'}`, margin: '0 0.85rem 0.3em', transition: 'border-color 150ms ease' }} />
-                  <span style={{ fontFamily: 'var(--font-inter)', fontSize: '0.72rem', letterSpacing: '0.1em', color: hoveredEntry === -1 ? 'rgba(200,146,42,0.75)' : 'rgba(var(--muted-rgb),0.3)', lineHeight: 1, paddingBottom: '0.15em', flexShrink: 0, transition: 'color 150ms ease' }}>00</span>
+                  <span style={{ fontFamily: 'var(--font-inter)', fontSize: '0.75rem', letterSpacing: '0.1em', color: hoveredEntry === -1 ? 'rgba(200,146,42,0.75)' : 'rgba(var(--muted-rgb),0.78)', lineHeight: 1, paddingBottom: '0.15em', flexShrink: 0, transition: 'color 150ms ease' }}>00</span>
                 </div>
-                <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.67rem', fontStyle: 'italic', letterSpacing: '0.01em', color: hoveredEntry === -1 ? 'rgba(var(--muted-rgb),0.8)' : 'rgba(var(--muted-rgb),0.38)', marginTop: '0.3rem', transition: 'color 150ms ease' }}>
+                <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.75rem', fontStyle: 'italic', letterSpacing: '0.01em', color: hoveredEntry === -1 ? 'rgba(var(--muted-rgb),0.8)' : 'rgba(var(--muted-rgb),0.78)', marginTop: '0.3rem', transition: 'color 150ms ease' }}>
                   {ui.menu.homeSub}
                 </p>
               </Link>
@@ -389,9 +389,9 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
 
                         <span style={{
                           fontFamily:    'var(--font-inter)',
-                          fontSize:      '0.72rem',
+                          fontSize:      '0.75rem',
                           letterSpacing: '0.1em',
-                          color:         hot ? 'rgba(200,146,42,0.75)' : 'rgba(var(--muted-rgb),0.3)',
+                          color:         hot ? 'rgba(200,146,42,0.75)' : 'rgba(var(--muted-rgb),0.78)',
                           lineHeight:    1,
                           paddingBottom: '0.15em',
                           flexShrink:    0,
@@ -403,10 +403,10 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
 
                       <p style={{
                         fontFamily:    'var(--font-inter)',
-                        fontSize:      '0.67rem',
+                        fontSize:      '0.75rem',
                         fontStyle:     'italic',
                         letterSpacing: '0.01em',
-                        color:         hot ? 'rgba(var(--muted-rgb),0.8)' : 'rgba(var(--muted-rgb),0.38)',
+                        color:         hot ? 'rgba(var(--muted-rgb),0.8)' : 'rgba(var(--muted-rgb),0.78)',
                         marginTop:     '0.3rem',
                         transition:    'color 150ms ease',
                       }}>
@@ -429,7 +429,7 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
                           cursor:      'pointer',
                           padding:     '0 0.2rem 0 0.75rem',
                           alignSelf:   'center',
-                          color:       hot ? 'rgba(var(--muted-rgb),0.6)' : 'rgba(var(--muted-rgb),0.28)',
+                          color:       hot ? 'rgba(var(--muted-rgb),0.92)' : 'rgba(var(--muted-rgb),0.78)',
                           lineHeight:  1,
                           transition:  'color 150ms ease',
                           flexShrink:  0,
@@ -439,7 +439,7 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
                           aria-hidden="true"
                           style={{
                             display:    'inline-block',
-                            fontSize:   '0.65rem',
+                            fontSize:   '0.75rem',
                             transition: 'transform 220ms cubic-bezier(0.4,0,0.2,1)',
                             transform:  isExp ? 'rotate(180deg)' : 'rotate(0deg)',
                           }}
@@ -530,9 +530,9 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
                       background:          'none',
                       border:              'none',
                       cursor:              'pointer',
-                      color:               l === current ? 'rgba(var(--fg-rgb),0.85)' : 'rgba(var(--muted-rgb),0.35)',
+                      color:               l === current ? 'rgba(var(--fg-rgb),0.85)' : 'rgba(var(--muted-rgb),0.78)',
                       fontFamily:          'var(--font-inter)',
-                      fontSize:            '0.58rem',
+                      fontSize:            '0.75rem',
                       letterSpacing:       '0.18em',
                       textTransform:       'uppercase',
                       padding:             '0.25rem 0.2rem',
@@ -553,7 +553,7 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
                     background: 'none',
                     border:     'none',
                     cursor:     'pointer',
-                    color:      'rgba(var(--muted-rgb),0.35)',
+                    color:      'rgba(var(--muted-rgb),0.78)',
                     fontSize:   '0.9rem',
                     lineHeight: 1,
                     padding:    '0.25rem 0.3rem',
@@ -576,7 +576,7 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
                   cursor:        'pointer',
                   color:         'rgba(var(--fg-rgb),0.85)',
                   fontFamily:    'var(--font-inter)',
-                  fontSize:      '0.58rem',
+                  fontSize:      '0.75rem',
                   letterSpacing: '0.18em',
                   textTransform: 'uppercase',
                   padding:       '0.25rem 0',
@@ -588,7 +588,7 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
                 }}
               >
                 {current.toUpperCase()}
-                <span aria-hidden="true" style={{ fontSize: '0.7rem', opacity: 0.4, lineHeight: 1 }}>›</span>
+                <span aria-hidden="true" style={{ fontSize: '0.75rem', opacity: 0.4, lineHeight: 1 }}>›</span>
               </button>
             )}
           </div>

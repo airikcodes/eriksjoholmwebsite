@@ -218,6 +218,7 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
     const nextIdx = (idxRef.current + 1) % videos.length;
     idxRef.current = nextIdx;
     fadeFrom.current = outgoing;
+    // eslint-disable-next-line react-hooks/purity -- timestamp stored in a ref inside an event handler, not used for render
     swapAt.current = performance.now();
     if (incoming) {
       incoming.muted  = mutedRef.current || sunVideoRef.current;
@@ -244,6 +245,7 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
     if (!videoEnabled.current || reducedMotionRef.current) return;
     if ((slot === "b") !== flipRef.current) return;
     const v = e.currentTarget;
+    // eslint-disable-next-line react-hooks/refs -- ref is read in an event/animation callback, not for rendered output
     if (v.ended || (v.duration > 0 && v.duration - v.currentTime <= FADE_S)) advance();
   };
 

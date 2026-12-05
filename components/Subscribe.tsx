@@ -10,7 +10,7 @@ export default function Subscribe() {
       <div className="px-6 md:px-10 max-w-3xl mx-auto">
         <div className="flex items-center gap-6 mb-14">
           <span className="block w-10 h-px bg-[#F59E0B]" />
-          <span className="text-[0.6rem] tracking-[0.35em] uppercase text-[#888888]">
+          <span className="text-[0.75rem] tracking-[0.35em] uppercase text-[#888888]">
             Stay in the loop
           </span>
         </div>

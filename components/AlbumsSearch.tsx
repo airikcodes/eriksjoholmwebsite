@@ -106,7 +106,7 @@ export default function AlbumsSearch({ albums, defaultLimit = 3 }: Props) {
                     {album.year && (
                       <span style={{
                         fontFamily:    'var(--font-inter)',
-                        fontSize:      '0.65rem',
+                        fontSize:      '0.75rem',
                         letterSpacing: '0.1em',
                         color:         '#B8B0A6',
                       }}>
@@ -115,7 +115,7 @@ export default function AlbumsSearch({ albums, defaultLimit = 3 }: Props) {
                     )}
                     <span style={{
                       fontFamily:    'var(--font-inter)',
-                      fontSize:      '0.45rem',
+                      fontSize:      '0.75rem',
                       letterSpacing: '0.22em',
                       textTransform: 'uppercase',
                       color:         'rgba(200,146,42,0.5)',
@@ -125,7 +125,7 @@ export default function AlbumsSearch({ albums, defaultLimit = 3 }: Props) {
                     {album.meta && (
                       <span style={{
                         fontFamily:    'var(--font-inter)',
-                        fontSize:      '0.65rem',
+                        fontSize:      '0.75rem',
                         letterSpacing: '0.08em',
                         color:         '#B8B0A6',
                       }}>
@@ -145,7 +145,7 @@ export default function AlbumsSearch({ albums, defaultLimit = 3 }: Props) {
                       className="hover:text-[#1DB954] transition-colors duration-200"
                       style={{
                         fontFamily:    'var(--font-inter)',
-                        fontSize:      '0.7rem',
+                        fontSize:      '0.75rem',
                         letterSpacing: '0.15em',
                         textTransform: 'uppercase',
                         color:         '#7A6F62',
@@ -163,7 +163,7 @@ export default function AlbumsSearch({ albums, defaultLimit = 3 }: Props) {
                       className="hover:text-[#00FFFF] transition-colors duration-200"
                       style={{
                         fontFamily:    'var(--font-inter)',
-                        fontSize:      '0.7rem',
+                        fontSize:      '0.75rem',
                         letterSpacing: '0.15em',
                         textTransform: 'uppercase',
                         color:         '#7A6F62',
@@ -189,7 +189,7 @@ export default function AlbumsSearch({ albums, defaultLimit = 3 }: Props) {
             border:        'none',
             cursor:        'pointer',
             fontFamily:    'var(--font-inter)',
-            fontSize:      '0.7rem',
+            fontSize:      '0.75rem',
             letterSpacing: '0.25em',
             textTransform: 'uppercase',
             color:         '#7A6F62',
