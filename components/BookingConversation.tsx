@@ -199,6 +199,8 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
         .bkc-form{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;border-radius:0 !important}
         .bkc-chips8{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
         .bkc-chips8 .conc-quick-btn{width:100%;padding:0 .6rem;white-space:nowrap}
+        .bkc-chips8 .conc-quick-btn{height:auto;min-height:44px;line-height:1.2;padding-top:.45rem;padding-bottom:.45rem;overflow-wrap:anywhere;hyphens:auto}
+        @media (max-width:700px){.bkc-chips8{grid-template-columns:repeat(2,minmax(0,1fr))}.bkc-chips8 .conc-quick-btn{white-space:normal;padding-left:.4rem;padding-right:.4rem}}
         .bkc-stephead{position:relative;margin-top:1.1rem}.bkc-close{display:inline-flex;align-items:center;gap:.5rem}
         .bkc-close{position:absolute;right:0;top:50%;transform:translateY(-50%);background:none;border:0;padding:.5rem .25rem;min-height:44px;cursor:pointer;font-family:var(--font-inter);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#6E5316;transition:color 180ms ease}
         .bkc-close:hover{color:#1C1A17;text-decoration:underline;text-underline-offset:4px}

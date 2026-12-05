@@ -151,6 +151,14 @@ export default function SongsStories({ concierge, acc, shows, labels }: {
             </div>
             <div role="tabpanel" id={ids.p.concerts} aria-labelledby={ids.t.concerts} hidden={tab !== "concerts"} className="ss-panel">
               <style>{`
+/* responsive (2026-12-05): the segmented toggles never exceed the column on phones */
+@media (max-width:640px){
+.ss-tabs{max-width:100%}
+.ss-tabs .ss-tab{min-width:0;flex:1 1 auto;padding:0 .8rem;letter-spacing:.06em;white-space:nowrap}
+.ss-tabs.ss-tabs-eq{grid-auto-columns:minmax(0,auto);width:fit-content}
+.ss-tabs.ss-tabs-eq .ss-tab::after{display:none}
+}
+@media (max-width:380px){.ss-tabs .ss-tab{padding:0 .55rem;letter-spacing:.03em}}
 /* Concerts tab: one text card per format, same card behaviour as .conc-cover (lift on hover, shadow, focus ring) */
 .conc-fan--fmt { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 50rem; align-items: stretch; }   /* 2x2, same column width as the search box */
 button.conc-fmt { display: flex; flex-direction: column; gap: 0.8rem; padding: 1.5rem 1.25rem 1.6rem; background: #FFFFFF; color: #1C1A17; text-align: left; border-radius: 3px; width: 100%; }
