@@ -2,7 +2,7 @@
    Descriptions below are drafts from Erik's own wording; he reacts to them in place. */
 
 export const CONCERTS_LABEL = 'Concerts';
-export const CONCERTS_SUBTITLE = "Tell me the occasion, and I'll suggest the evening."; // DRAFT for Erik
+export const CONCERTS_SUBTITLE = 'Live music for your occasion.'; // DRAFT for Erik
 export const CONCERTS_DESCRIPTION = 'Book Erik Sjøholm for concerts: solo troubadour, duo, trio or full band, for festivals, venues and private events.'; // DRAFT for Erik
 
 export type ConcertPhoto = { src: string; w: number; h: number; alt: string };
