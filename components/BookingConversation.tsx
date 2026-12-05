@@ -84,7 +84,7 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
     /* Prefill from the Concerts page: ?concept=<christmas|valentines|livingroom|garden|wedding|company|other>, ?format=<troubadour|duo|trio|band>, ?guests=<small|mid|large>, ?feel=<quiet|singalong|dancing>.
        The message starts with a summary such as "Duo, Christmas concert" and a second line with guests and feel; the format select is preselected by the #book-concert-<format> hash (and here). */
     const q = new URLSearchParams(window.location.search);
-    const cn = concertUi.current.concepts?.[q.get("concept") ?? ""]?.name;
+    const cn = (concertUi.current.concepts as Record<string, { name?: string } | undefined> | undefined)?.[q.get("concept") ?? ""]?.name;
     const gl = (concertUi.current.guests as Record<string, string> | undefined)?.[q.get("guests") ?? ""];
     const fl = (concertUi.current.feel as Record<string, string> | undefined)?.[q.get("feel") ?? ""];
     const fq = CONCERT_FORMATS.find((f) => f.id === q.get("format"));
