@@ -28,6 +28,8 @@ const nextConfig: NextConfig = {
       { source: "/:locale(de|es|sv|fi|it|fr|pt)/sync",        destination: "https://sync.eriksjoholm.com",        permanent: true },
       { source: "/storyteller",                                destination: "/stories",                           permanent: true },
       { source: "/:locale(de|es|sv|fi|it|fr|pt)/storyteller", destination: "/:locale/stories",                  permanent: true },
+      { source: "/en/sync",                                    destination: "https://sync.eriksjoholm.com",        permanent: true },
+      { source: "/en/storyteller",                             destination: "/en/stories",                        permanent: true },
       { source: "/:locale(de|es|sv|fi|it|fr|pt)/glenn",       destination: "/:locale/stories/glenn",            permanent: true },
 
       // ── Release short-links ───────────────────────────────────────────────
