@@ -12,10 +12,8 @@ export type ConcertFormat = { id: string; name: string; description?: string; co
 export const CONCERT_FORMATS: ConcertFormat[] = [
   { id: 'troubadour', name: 'Erik Sjøholm Troubadour',
     description: 'Just me, an acoustic guitar and my songs. Intimate, flexible, and it works almost anywhere.', // DRAFT for Erik
-    cover: { src: '/images/concerts/troubadour/troubadour-02.jpg', w: 1328, h: 2000, pos: '50% 30%', alt: 'Erik Sjøholm solo with guitar' },
+    cover: { src: '/images/concerts/troubadour/troubadour-03.jpg', w: 2000, h: 1333, pos: '48% 50%', alt: 'Erik Sjøholm solo with guitar on a dark stage' },
     photos: [
-      { src: '/images/concerts/troubadour/troubadour-01.jpg', w: 1333, h: 2000, alt: 'Erik Sjøholm solo with guitar at a venue' },
-      { src: '/images/concerts/troubadour/troubadour-02.jpg', w: 1328, h: 2000, alt: 'Erik Sjøholm solo with guitar on an outdoor stage' },
       { src: '/images/concerts/troubadour/troubadour-03.jpg', w: 2000, h: 1333, alt: 'Erik Sjøholm solo with guitar on a dark stage' },
       { src: '/images/concerts/troubadour/troubadour-04.jpg', w: 2000, h: 1333, alt: 'Erik Sjøholm solo with guitar, eyes closed in the song' },
       { src: '/images/concerts/troubadour/troubadour-05.jpg', w: 2000, h: 1500, alt: 'Erik Sjøholm singing at the microphone with guitar, black and white' },
@@ -34,8 +32,10 @@ export const CONCERT_FORMATS: ConcertFormat[] = [
     photos: [] },
   { id: 'band', name: 'Erik Sjøholm Band',
     description: 'A full band of four or more, with drums, bass, keyboards and guitar. Horns and strings can join when the stage allows.', // DRAFT for Erik
-    cover: { src: '/images/concerts/band/band-01.jpg', w: 2000, h: 1500, pos: '61% 50%', alt: 'Erik Sjøholm with his band' },
+    cover: { src: '/images/concerts/band/band-04.jpg', w: 1328, h: 2000, pos: '50% 30%', alt: 'Erik Sjøholm singing with his band at a festival' },
     photos: [
+      { src: '/images/concerts/band/band-04.jpg', w: 1328, h: 2000, alt: 'Erik Sjøholm singing with his band at a festival' },
+      { src: '/images/concerts/band/band-03.jpg', w: 1333, h: 2000, alt: 'Erik Sjøholm with guitar at a venue gig with his band' },
       { src: '/images/concerts/band/band-01.jpg', w: 2000, h: 1500, alt: 'Erik Sjøholm with his band on stage, black and white' },
       { src: '/images/concerts/band/band-02.jpg', w: 1600, h: 1066, alt: 'Erik Sjøholm with his band in blue stage light' },
     ] },
