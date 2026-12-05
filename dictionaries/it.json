@@ -466,6 +466,8 @@
     "rider": "Rider",
     "book": "Prenota",
     "bookShow": "Prenota {title}",
+    "notTouring": "Questo spettacolo al momento non è in tournée.",
+    "notTouringLink": "Scrivimi se ti interessa.",
     "watchTrailer": "Guarda il trailer",
     "format": "Formato",
     "duration": "Durata",
@@ -598,6 +600,7 @@
     },
     "stories": {
       "windowLabel": "Spettacoli di storytelling",
+      "notActive": "Spettacolo non attivo",
       "fromStudio": "Dallo studio"
     },
     "shop": {

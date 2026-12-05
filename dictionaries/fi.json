@@ -466,6 +466,8 @@
     "rider": "Raideri",
     "book": "Varaa",
     "bookShow": "Varaa {title}",
+    "notTouring": "Tämä esitys ei ole tällä hetkellä kiertueella.",
+    "notTouringLink": "Ota yhteyttä, jos olet kiinnostunut.",
     "watchTrailer": "Katso traileri",
     "format": "Muoto",
     "duration": "Kesto",
@@ -598,6 +600,7 @@
     },
     "stories": {
       "windowLabel": "Tarinaesitykset",
+      "notActive": "Ei aktiivinen esitys",
       "fromStudio": "Studiosta"
     },
     "shop": {

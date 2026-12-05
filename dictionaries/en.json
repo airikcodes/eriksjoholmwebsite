@@ -466,6 +466,8 @@
     "rider": "Rider",
     "book": "Book",
     "bookShow": "Book {title}",
+    "notTouring": "This show is not currently touring.",
+    "notTouringLink": "Get in touch if you are interested.",
     "watchTrailer": "Watch the trailer",
     "format": "Format",
     "duration": "Duration",
@@ -597,6 +599,7 @@
     },
     "stories": {
       "windowLabel": "Storytelling shows",
+      "notActive": "Not an active show",
       "fromStudio": "From the Studio"
     },
     "shop": {

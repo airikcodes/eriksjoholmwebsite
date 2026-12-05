@@ -258,11 +258,14 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
             {show.tagline && <p className="body-copy hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)',  maxWidth: '52ch', marginBottom: '1.75rem' }}>{show.tagline}</p>}
             <span className="block" style={{ width: '2rem', height: '1px', background: '#C8922A', marginBottom: '1.75rem' }} />
             {show.byline && show.byline !== 'Erik Sj\u00f8holm' && <p className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: '1.35rem', fontStyle: 'italic', color: 'var(--color-ink-primary)', margin: '0 0 0.9rem' }}>{show.byline}</p>}   {/* shows with more than one performer: everyone, main teller first */}
-            {show.kind && <p style={{ ...EYEBROW, marginBottom: '1rem' }}>{show.kind}</p>}
+            {show.kind && <p style={{ ...EYEBROW, marginBottom: show.archive ? '0.4rem' : '1rem' }}>{show.kind}</p>}
+            {show.archive && <p style={{ ...EYEBROW, color: '#C8922A', marginBottom: '1rem' }}>{t.ui.stories.notActive}</p>}   {/* DRAFT for Erik: archive show, made but never sold or pushed */}
             {show.intro && <p style={{ ...BODY, fontSize: '1.05rem' }}>{show.intro}</p>}
             {show.facts && <p style={{ ...EYEBROW, letterSpacing: '0.16em', marginBottom: '1.75rem' }}>{show.facts}</p>}
             <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
-              {!show.archive && <a href="#booking" className="show-cta">{bookLabel}</a>}
+              {show.archive
+                ? <p style={{ ...BODY, fontSize: '0.95rem', margin: 0 }}>{sp.notTouring} <a href={`/${locale}/contact`} style={{ color: 'inherit', borderBottom: '1px solid rgba(var(--meta-rgb),0.35)', textDecoration: 'none' }}>{sp.notTouringLink}</a></p>   /* DRAFT for Erik: not bookable, quiet line to contact */
+                : <a href="#booking" className="show-cta">{bookLabel}</a>}
               {show.trailerYoutubeId && (
                 <a href="#watch" style={{ ...EYEBROW, color: 'var(--color-ink-body)', borderBottom: '1px solid rgba(var(--meta-rgb),0.35)', paddingBottom: '2px', textDecoration: 'none' }}>{sp.watchTrailer}</a>
               )}

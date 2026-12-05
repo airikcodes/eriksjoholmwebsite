@@ -22,6 +22,8 @@ const shows = [
   { id: "onlyyou", title: "Only You", src: "/images/stories/onlyyou/cover.jpg", w: 1500, h: 2000, pos: "50% 70%" },
   { id: "luck", title: "By The Touch Of A Lucky Coin", src: "/images/stories/luck/cover.jpg", w: 2000, h: 1335, pos: "50% 50%", fit: "contain" },   // photo has a baked-in credit line: shown whole so it stays visible
 ] as const;
+// Made but never sold or pushed: not bookable, not in the booking sheet or search. Shown only where the list links to show pages (the Stories page), marked "not an active show".
+const INACTIVE = { id: "silaba", title: "Silaba", src: "/images/stories/silaba/cover.jpg", w: 2000, h: 1333, pos: "50% 50%" } as const;
 // Fixed card shape (the old cover size, 800x1192) on a dark ground; each photo fills it, cropped around its focal point.
 // container-type lets the title size itself from the card width (cqw), so every title stays on one line.
 const CARD: React.CSSProperties = { aspectRatio: "800 / 1192", background: "#16130f", containerType: "inline-size" };
@@ -60,7 +62,7 @@ export type ShowTexts = { glenn: string; fox: string; myths: string; donkey: str
 
 export default function ShowWindow({ texts, quote, allLabel, lessLabel, order = null, status = null, pickHref, startOpen = false, showHrefs }: { texts: ShowTexts; quote?: { quote: string; name: string; place: string }; allLabel: string; lessLabel: string; pickHref?: string; startOpen?: boolean; showHrefs?: Record<string, string>; order?: readonly string[] | null; status?: ReactNode }) {
   const ui = useUI().stories;
-  const list = order ? order.map((id) => shows.find((x) => x.id === id)).filter((x): x is (typeof shows)[number] => !!x) : [...shows];
+  const list: ReadonlyArray<(typeof shows)[number] | typeof INACTIVE> = order ? order.map((id) => shows.find((x) => x.id === id)).filter((x): x is (typeof shows)[number] => !!x) : [...shows, ...(showHrefs?.[INACTIVE.id] ? [INACTIVE] : [])];
   const orderKey = list.map((x) => x.id).join(",");
   // Collapsed: the first three shows (one row), cut crisply; the toggle sits 2rem below. Phones (carousel) simply hide the rest.
   const SHOWN = 3;
@@ -140,7 +142,7 @@ export default function ShowWindow({ texts, quote, allLabel, lessLabel, order = 
               <span className="conc-ov" aria-hidden="true"><strong style={titleStyle(s.title)}>{s.title}</strong><em style={BYLINE_STYLE}>{SHOW_BYLINES[s.id] ?? "Erik Sj\u00f8holm"}</em></span>
             </button>
             )}
-            <p className="conc-tag">{texts[s.id]}</p>
+            <p className="conc-tag">{s.id === INACTIVE.id ? ui.notActive : texts[s.id as keyof ShowTexts]}</p>
             {s.id === "glenn" && quote ? (
               <figure className="conc-quote">
                 <blockquote>&ldquo;{quote.quote}&rdquo;</blockquote>

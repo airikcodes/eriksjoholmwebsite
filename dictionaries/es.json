@@ -466,6 +466,8 @@
     "rider": "Rider",
     "book": "Reservar",
     "bookShow": "Reservar {title}",
+    "notTouring": "Este espectáculo no está de gira por ahora.",
+    "notTouringLink": "Escríbeme si te interesa.",
     "watchTrailer": "Ver el tráiler",
     "format": "Formato",
     "duration": "Duración",
@@ -598,6 +600,7 @@
     },
     "stories": {
       "windowLabel": "Espectáculos de narración",
+      "notActive": "Espectáculo no activo",
       "fromStudio": "Desde el estudio"
     },
     "shop": {

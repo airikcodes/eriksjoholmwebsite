@@ -466,6 +466,8 @@
     "rider": "Rider",
     "book": "Boka",
     "bookShow": "Boka {title}",
+    "notTouring": "Den här föreställningen är inte på turné just nu.",
+    "notTouringLink": "Hör av dig om du är intresserad.",
     "watchTrailer": "Se trailern",
     "format": "Format",
     "duration": "Längd",
@@ -598,6 +600,7 @@
     },
     "stories": {
       "windowLabel": "Berättarföreställningar",
+      "notActive": "Inte en aktiv föreställning",
       "fromStudio": "Från studion"
     },
     "shop": {
