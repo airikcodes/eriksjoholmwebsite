@@ -70,7 +70,7 @@ export default function BeehiivForm({
           border: '1px solid var(--field-border)',
           color: 'var(--color-ink-primary)',
           fontFamily: 'var(--font-inter)',
-          fontSize: '0.95rem',
+          fontSize: '1rem',   // 16px: iOS Safari zooms the page on focus below that
           padding: '0.85rem 1.1rem',
           outline: 'none',
           borderRadius: 'var(--radius-s)',
