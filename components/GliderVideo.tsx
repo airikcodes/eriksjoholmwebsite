@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 /* Erik paragliding, seen as if through binoculars: the original footage in full colour, 640x640, VP9 WebM with alpha.
    The alpha is a soft round viewport with a feathered edge, so the picture dissolves into the paper like a soft ball (no hard circle).
    Safari (no VP9 alpha), browsers without VP9 and reduced motion get the matching poster PNG instead. Plays only while near the viewport. */
-const SRC = "/videos/paraglider-binoculars.webm?v=4";
-const POSTER = "/images/paraglider-binoculars-poster.png?v=4";
+const SRC = "/videos/paraglider-binoculars.webm?v=5";
+const POSTER = "/images/paraglider-binoculars-poster.png?v=5";
 const SIZE = "min(78vw, 360px)";   // square frame; the soft ball fills it (visible disc ~ 96%)
 const NEAR_PX = 250;
 
