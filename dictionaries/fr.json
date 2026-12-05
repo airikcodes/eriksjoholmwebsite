@@ -404,7 +404,7 @@
       "Événements privés"
     ],
     "formTitle": "Demande",
-    "name": "Votre nom",
+    "name": "Ton nom",
     "namePh": "Nom",
     "org": "Organisation",
     "orgPh": "Association, entreprise, école, particulier …",
@@ -606,7 +606,7 @@
     "shop": {
       "sub": "Emporte-en un peu avec toi. Merch et tirages.",
       "cart": "Panier",
-      "yourCart": "Votre panier",
+      "yourCart": "Ton panier",
       "openCart": "Ouvrir le panier",
       "closeCart": "Fermer le panier",
       "remove": "Retirer",
