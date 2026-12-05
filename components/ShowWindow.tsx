@@ -23,7 +23,7 @@ const shows = [
   { id: "luck", title: "By The Touch Of A Lucky Coin", src: "/images/stories/luck/cover.jpg", w: 2000, h: 1335, pos: "50% 50%", fit: "contain" },   // photo has a baked-in credit line: shown whole so it stays visible
 ] as const;
 // Made but never sold or pushed: not bookable, not in the booking sheet or search. Shown only where the list links to show pages (the Stories page), marked "not an active show".
-const INACTIVE = { id: "silaba", title: "Silaba", src: "/images/stories/silaba/cover.jpg", w: 2000, h: 1333, pos: "50% 50%" } as const;
+const INACTIVE = { id: "silaba", title: "Silaba", src: "/images/stories/silaba/oerol-card.jpg", w: 1400, h: 2100, pos: "50% 50%" }   // Oerol 2021 group shot, all three performers (Photo: Nichon Glerum) as const;
 // Fixed card shape (the old cover size, 800x1192) on a dark ground; each photo fills it, cropped around its focal point.
 // container-type lets the title size itself from the card width (cqw), so every title stays on one line.
 const CARD: React.CSSProperties = { aspectRatio: "800 / 1192", background: "#16130f", containerType: "inline-size" };
@@ -58,7 +58,7 @@ export const ALL_SHOW_IDS: string[] = shows.map((s) => s.id);
 
 export const BOOK_PICK_EVENT = "book:pick";
 
-export type ShowTexts = { glenn: string; fox: string; myths: string; donkey: string; whistler: string; onlyyou: string; freedombird: string; luck: string };
+export type ShowTexts = { glenn: string; fox: string; myths: string; donkey: string; whistler: string; onlyyou: string; freedombird: string; luck: string; silaba?: string };
 
 export default function ShowWindow({ texts, quote, allLabel, lessLabel, order = null, status = null, pickHref, startOpen = false, showHrefs }: { texts: ShowTexts; quote?: { quote: string; name: string; place: string }; allLabel: string; lessLabel: string; pickHref?: string; startOpen?: boolean; showHrefs?: Record<string, string>; order?: readonly string[] | null; status?: ReactNode }) {
   const ui = useUI().stories;
@@ -134,15 +134,15 @@ export default function ShowWindow({ texts, quote, allLabel, lessLabel, order = 
             {showHrefs?.[s.id] ? (
               <Link href={showHrefs[s.id]} className={`conc-cover conc-cover--${s.id}`} aria-label={s.title} title={s.title} style={CARD}>
                 {s.fit === "contain" && <Image src={s.src} alt="" aria-hidden="true" width={s.w} height={s.h} sizes="380px" style={BLUR_FILL} />}<Image src={s.src} alt="" width={s.w} height={s.h} sizes="(min-width: 1240px) 380px, (min-width: 901px) 30vw, (min-width: 641px) 45vw, 62vw" style={cardImg(s)} />
-                <span className="conc-ov" aria-hidden="true"><strong style={titleStyle(s.title)}>{s.title}</strong><em style={BYLINE_STYLE}>{SHOW_BYLINES[s.id] ?? "Erik Sj\u00f8holm"}</em></span>
+                <span className="conc-ov" aria-hidden="true"><strong style={titleStyle(s.title)}>{s.title}</strong><em style={BYLINE_STYLE}>{SHOW_BYLINES[s.id] ?? "Erik Sj\u00f8holm"}</em>{s.id === INACTIVE.id && <span style={{ display: "block", marginTop: "0.35em", fontSize: "0.62rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "#C8922A", whiteSpace: "nowrap" }}>{ui.notActive}</span>}</span>
               </Link>
             ) : (
             <button type="button" onClick={() => pick(s.title)} className={`conc-cover conc-cover--${s.id}`} aria-label={s.title} title={s.title} style={CARD}>
               {s.fit === "contain" && <Image src={s.src} alt="" aria-hidden="true" width={s.w} height={s.h} sizes="380px" style={BLUR_FILL} />}<Image src={s.src} alt="" width={s.w} height={s.h} sizes="(min-width: 1240px) 380px, (min-width: 901px) 30vw, (min-width: 641px) 45vw, 62vw" style={cardImg(s)} />
-              <span className="conc-ov" aria-hidden="true"><strong style={titleStyle(s.title)}>{s.title}</strong><em style={BYLINE_STYLE}>{SHOW_BYLINES[s.id] ?? "Erik Sj\u00f8holm"}</em></span>
+              <span className="conc-ov" aria-hidden="true"><strong style={titleStyle(s.title)}>{s.title}</strong><em style={BYLINE_STYLE}>{SHOW_BYLINES[s.id] ?? "Erik Sj\u00f8holm"}</em>{s.id === INACTIVE.id && <span style={{ display: "block", marginTop: "0.35em", fontSize: "0.62rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "#C8922A", whiteSpace: "nowrap" }}>{ui.notActive}</span>}</span>
             </button>
             )}
-            <p className="conc-tag">{s.id === INACTIVE.id ? ui.notActive : texts[s.id as keyof ShowTexts]}</p>
+            <p className="conc-tag">{s.id === INACTIVE.id ? texts.silaba : texts[s.id as keyof ShowTexts]}</p>
             {s.id === "glenn" && quote ? (
               <figure className="conc-quote">
                 <blockquote>&ldquo;{quote.quote}&rdquo;</blockquote>

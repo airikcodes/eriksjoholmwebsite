@@ -42,7 +42,7 @@ export default async function StoriesPage({ params }: { params: Promise<{ locale
 
           <div className="bk-shows">
             <ShowWindow
-              texts={{ glenn: b.glennText, fox: b.foxText, myths: b.mythsText, donkey: b.donkeyText, whistler: b.whistlerText, onlyyou: b.onlyYouText, freedombird: b.freedombirdText, luck: b.luckText }}
+              texts={{ glenn: b.glennText, fox: b.foxText, myths: b.mythsText, donkey: b.donkeyText, whistler: b.whistlerText, onlyyou: b.onlyYouText, freedombird: b.freedombirdText, luck: b.luckText, silaba: b.silabaText }}
               quote={FEATURED_QUOTE}
               allLabel={b.showsAll}
               lessLabel={b.showsLess}
