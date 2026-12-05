@@ -2,17 +2,18 @@
 
 import { useUI } from "@/components/UIProvider";
 // Songs page: three equal offers (Listen / Custom song / License) over the catalogue. Panels open from the offer cards or from #custom-song / #license.
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import RevealSection from "@/components/RevealSection";
+import BannerVideo from "@/components/BannerVideo";
 import type { LibraryEntry } from "@/lib/library";
 import { HERO_BANNER_H } from '@/lib/layout';
 
 type Offer = "listen" | "custom" | "license";
 const SPOTIFY_ARTIST = "https://open.spotify.com/artist/1UpcgaCHBwic2IqUQ3hHdp";
 const TIDAL_ARTIST = "https://tidal.com/artist/47687355";
-const POSTER = "/images/songs/vinyl-poster.jpg";   // still from the vinyl clip: fallback + reduced motion
-const VIDEO = "/videos/songs-vinyl.mp4";   // 9 s seamless loop (1 s crossfade) cut from Pexels clip 13087440, 1920 px, no audio
+const POSTER = "/videos/songs-banner-poster.jpg";   // still of the banner clip: fallback + reduced motion
+const VIDEO = "/videos/songs-banner.mp4";   // 30 s seamless loop (fades from/to black): colour shots from "Ray of Light" + old b/w film from "For the love", no audio
 // DRAFT for Erik: public/images/songs/hero.jpg (festival photo) is kept on disk but no longer used; swap it back into the hero if the vinyl clip is not wanted
 
 const CSS = `
@@ -64,7 +65,6 @@ html[data-theme="light"] .hero-title.sv2-title{top:calc(var(--banner-h) - 2rem);
 .sv2-phead{padding:2.75rem 0 2.5rem}
 .sv2-phead-eyebrow{display:block;font-family:var(--font-inter);font-size:0.75rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#8A6A1F}
 .sv2-phead-intro{display:block;font-family:var(--font-inter);font-size:.95rem;line-height:1.7;color:var(--color-ink-body);margin-top:.6rem;max-width:52ch}
-.sv2-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%}
 .sv2-panel{padding-top:0;padding-bottom:1rem}
 .sv2-prose{max-width:46rem}
 .sv2-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4.5rem;align-items:start}
@@ -109,17 +109,6 @@ export default function SongsPage(p: {
     return () => window.removeEventListener("hashchange", fromHash);
   }, []);
   const [allSingles, setAllSingles] = useState(false);
-  const [still, setStill] = useState(false);   // reduced motion: poster only
-  const vref = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- mount/prop-sync state set; moving it would change timing or cause a hydration flash
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setStill(true); return; }
-    const v = vref.current;
-    const vis = () => { if (!v) return; if (document.hidden) v.pause(); else v.play().catch(() => {}); };
-    document.addEventListener("visibilitychange", vis);
-    return () => document.removeEventListener("visibilitychange", vis);
-  }, []);
-
   const featured = p.featuredIds.map((id) => p.entries.find((e) => e.id === id)).filter(Boolean) as LibraryEntry[];
   const isFeat = (e: LibraryEntry) => featured.some((x) => x.id === e.id);
   const shelf = p.entries.filter((e) => e.kind !== "single" && !isFeat(e));
@@ -136,14 +125,15 @@ export default function SongsPage(p: {
     <main className="min-h-screen" style={{ background: "var(--page-solid)", color: "var(--color-ink-primary)", ["--banner-h" as string]: HERO_BANNER_H }}>
       <style>{CSS}</style>
       <link rel="preload" as="image" href={POSTER} fetchPriority="high" />
-      {/* Hero in the same system as Stories/Concerts: fixed wrap that globals.css turns into the banner band (--banner-h). Vinyl clip over its poster. */}
+      {/* Hero in the same system as Stories/Concerts: fixed wrap that globals.css turns into the banner band (--banner-h). Banner clip (components/BannerVideo.tsx) over its poster. */}
       <div className="page-photo-wrap" style={{ position: "fixed", inset: 0, zIndex: 0 }}>
         <div className="page-photo" aria-hidden="true" style={{
           position: "absolute", inset: 0,
-          backgroundImage: `url(${POSTER})`, backgroundSize: "cover", backgroundPosition: "50% 56%", backgroundColor: "#14100C",
+          backgroundImage: `url(${POSTER})`, backgroundSize: "cover", backgroundPosition: "50% 40%", backgroundColor: "#14100C",
           opacity: "calc(0.06 * var(--ghost-k))", filter: "var(--ghost-filter)", mixBlendMode: "var(--ghost-blend)" as React.CSSProperties["mixBlendMode"],
-        }} />
-        {!still && <video ref={vref} className="sv2-hero-video" src={VIDEO} poster={POSTER} muted loop playsInline autoPlay preload="auto" aria-hidden="true" tabIndex={-1} />}
+        }}>
+          <BannerVideo src={VIDEO} poster={POSTER} position="50% 40%" />
+        </div>
       </div>
       <div className="relative" style={{ zIndex: 1 }}>
       <div className="sv2-wrap">
