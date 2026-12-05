@@ -11,7 +11,7 @@ interface Props {
 export default function BeehiivForm({
   subscribeLabel = 'Subscribe',
   successMsg = "You're in. Watch for the first letter.",
-  errorMsg = 'Something went wrong — try again or write to sjoholm.e@gmail.com.',
+  errorMsg = 'Something went wrong — try again or write to erik@eriksjoholm.com.',
 }: Props) {
   const [email, setEmail] = useState('');
   const [state, setState] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
