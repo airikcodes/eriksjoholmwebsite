@@ -27,14 +27,14 @@ const CSS = `
 .cc-clip[data-open="true"] { grid-template-rows: 1fr; margin-top: 0; visibility: visible; transition: grid-template-rows 520ms cubic-bezier(.22,.8,.3,1), margin-top 520ms cubic-bezier(.22,.8,.3,1), visibility 0s; }
 .cc-clip > div { overflow: hidden; min-height: 0; }
 .cc-panel { position: relative; max-width: none; margin: 0; padding: 2.5rem 0 1rem; }
-.cc-x { position: absolute; top: 1.4rem; right: 0; width: 2.5rem; height: 2.5rem; border: 0; background: none; cursor: pointer; color: var(--color-ink-primary); opacity: 0.6; font-size: 1.6rem; line-height: 1; }
+.cc-x { position: absolute; top: 1.2rem; right: 0; width: 2.75rem; height: 2.75rem; border: 0; background: none; cursor: pointer; color: var(--color-ink-primary); opacity: 0.6; font-size: 1.6rem; line-height: 1; }
 .cc-x:hover, .cc-x:focus-visible { opacity: 1; outline: none; }
 .cc-x:focus-visible { box-shadow: 0 0 0 2px #E8B54D; border-radius: 50%; }
 .cc-gal { position: relative; margin-top: 1.75rem; }
 .cc-row { display: flex; gap: 0.9rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 2px 0; }
 .cc-row::-webkit-scrollbar { display: none; }
 .cc-row img { flex: 0 0 auto; height: 22rem; width: auto; max-width: none; border-radius: 3px; scroll-snap-align: start; filter: none; }
-.cc-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 0; cursor: pointer; background: rgba(20,18,15,0.72); color: #fff; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; }
+.cc-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0; cursor: pointer; background: rgba(20,18,15,0.72); color: #fff; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; }
 .cc-nav:hover, .cc-nav:focus-visible { background: rgba(20,18,15,0.92); outline: none; }
 .cc-nav:focus-visible { box-shadow: 0 0 0 2px #E8B54D; }
 .cc-nav[hidden] { display: none; }
@@ -52,7 +52,17 @@ export default function ConcertCards({ locale }: { locale: string }) {
   const rowRef = useRef<HTMLDivElement>(null);
   const clipRefs = useRef<(HTMLDivElement | null)[]>([null, null]);
   const idRef = useRef<string | null>(null);
-  const rowOf = (id: string | null) => (CONCERT_FORMATS.findIndex((x) => x.id === id) < 3 ? 0 : 1);
+  const twoRef = useRef(false);   // 2-column grid (<=900px): the panel sits under its own pair of cards, so 4 formats make a clean 2x2
+  const [two, setTwo] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 900px)");
+    const upd = () => { twoRef.current = mq.matches; setTwo(mq.matches); };
+    upd();
+    mq.addEventListener("change", upd);
+    return () => mq.removeEventListener("change", upd);
+  }, []);
+  const perRow = () => (twoRef.current ? 2 : 3);
+  const rowOf = (id: string | null) => (CONCERT_FORMATS.findIndex((x) => x.id === id) < perRow() ? 0 : 1);
 
   const scrollToPanel = useCallback(() => {
     window.setTimeout(() => {
@@ -138,7 +148,7 @@ export default function ConcertCards({ locale }: { locale: string }) {
         {CONCERT_FORMATS.map((c, i) => (
           <Fragment key={c.id}>
           <article className="conc-show" aria-label={c.name}>
-            <button type="button" className={`conc-cover conc-cover--${c.id}`} style={CARD} aria-expanded={open === c.id} aria-controls={`cc-panel-${i < 3 ? 0 : 1}`} title={c.name} onClick={() => toggle(c.id)}>
+            <button type="button" className={`conc-cover conc-cover--${c.id}`} style={CARD} aria-expanded={open === c.id} aria-controls={`cc-panel-${i < (two ? 2 : 3) ? 0 : 1}`} title={c.name} onClick={() => toggle(c.id)}>
               {c.cover ? (
                 <Image
                   src={c.cover.src}
@@ -153,7 +163,7 @@ export default function ConcertCards({ locale }: { locale: string }) {
             </button>
             {descOf(c.id, c.description) && <p className="conc-tag">{descOf(c.id, c.description)}</p>}
           </article>
-          {i === 2 && renderPanel(0)}
+          {i === (two ? 1 : 2) && renderPanel(0)}
           </Fragment>
         ))}
         {renderPanel(1)}
