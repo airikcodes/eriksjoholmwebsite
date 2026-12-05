@@ -5,6 +5,7 @@ import NextPage from '@/components/NextPage';
 import ConcertCards from '@/components/ConcertCards';
 import { CONCERTS_LABEL, CONCERTS_SUBTITLE, CONCERTS_DESCRIPTION } from '@/data/concertFormats';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
+import { HERO_BANNER_H } from '@/lib/layout';
 
 export const metadata: Metadata = {
   title: `${CONCERTS_LABEL} — Erik Sjøholm`,
@@ -40,7 +41,7 @@ export default async function ConcertsPage({
   const contactHref = locale === 'en' ? '/contact' : `/${locale}/contact`;
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)' }}>
+    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: HERO_BANNER_H } as React.CSSProperties}>
       {/* Fixed background */}
       <link rel="preload" as="image" href="/images/live/web/04-mezrab-band.jpg" fetchPriority="high" />
       <div className="page-photo-wrap" style={{ position: 'fixed', inset: 0, zIndex: 0 }}>

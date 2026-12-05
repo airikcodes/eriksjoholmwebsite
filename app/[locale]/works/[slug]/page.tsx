@@ -9,6 +9,7 @@ import AlbumBg from '@/components/AlbumBg';
 import Link from 'next/link';
 import { works, albums, getWork, type Work } from '@/data/works';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
+import { PROSE_BOX } from '@/lib/layout';
 
 const LOCALES = ['en', 'de', 'es', 'sv', 'fi', 'it', 'fr', 'pt'];
 
@@ -146,7 +147,7 @@ export default async function WorkPage({
       )}
 
       <div className="relative" style={{ zIndex: 1 }}>
-        <div style={{ maxWidth: '680px', margin: '0 auto', padding: '0 1.5rem' }}>
+        <div style={PROSE_BOX}>
 
           {/* ── Header ── */}
           <div style={{ paddingTop: '5.5rem', paddingBottom: '4rem' }}>

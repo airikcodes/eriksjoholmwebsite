@@ -5,6 +5,7 @@ import AddToCart from '@/components/AddToCart';
 import ProductGallery from '@/components/ProductGallery';
 import { getProducts, getProduct } from '@/lib/fourthwall';
 import { hasLocale } from '@/lib/dictionaries';
+import { WIDE_BOX } from '@/lib/layout';
 
 export const revalidate = 3600;
 
@@ -80,7 +81,7 @@ export default async function ProductPage({
       </div>
 
       <div className="relative" style={{ zIndex: 1 }}>
-        <div style={{ maxWidth: '960px', margin: '0 auto', padding: '0 1.5rem' }}>
+        <div style={WIDE_BOX}>
 
           {/* Back to shop listing */}
           <div style={{ paddingTop: '5.5rem' }}>

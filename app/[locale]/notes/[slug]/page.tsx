@@ -5,6 +5,7 @@ import BackNav from '@/components/BackNav';
 import KeepInTouch from '@/components/KeepInTouch';
 import { getNote, getNoteSlugs, formatNoteDate } from '@/lib/notes';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
+import { PROSE_BOX } from '@/lib/layout';
 
 export const revalidate = false; // static — revalidated only on redeploy
 
@@ -104,7 +105,7 @@ export default async function NotePost({
       </div>
 
       <div className="relative" style={{ zIndex: 1 }}>
-        <div style={{ maxWidth: '640px', margin: '0 auto', padding: '0 1.5rem' }}>
+        <div style={PROSE_BOX}>
 
           {/* ── Header ── */}
           <div style={{ paddingTop: '5.5rem', paddingBottom: '3.5rem' }}>

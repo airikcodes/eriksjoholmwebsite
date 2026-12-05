@@ -4,6 +4,7 @@ import NextPage from '@/components/NextPage';
 import ProductCard from '@/components/ProductCard';
 import { getProducts } from '@/lib/fourthwall';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
+import { WIDE_BOX, HERO_BANNER_H } from '@/lib/layout';
 
 export const revalidate = 3600;
 
@@ -33,7 +34,7 @@ export default async function ShopPage({
   const available = products.filter((p) => p.state.type === 'AVAILABLE');
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)' }}>
+    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: HERO_BANNER_H } as React.CSSProperties}>
 
       {/* Fixed background */}
       <link rel="preload" as="image" href="/images/banners/shop.jpg" fetchPriority="high" />
@@ -49,7 +50,7 @@ export default async function ShopPage({
       </div>
 
       <div className="relative" style={{ zIndex: 1 }}>
-        <div style={{ maxWidth: '900px', margin: '0 auto', padding: '0 1.5rem' }}>
+        <div style={WIDE_BOX}>
 
           {/* ── Hero ── */}
           <div style={{ paddingTop: '5.5rem', paddingBottom: '1rem' }}>

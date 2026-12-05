@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import RevealSection from "@/components/RevealSection";
 import BackNav from "@/components/BackNav";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
+import { PROSE_BOX } from '@/lib/layout';
 
 export const metadata: Metadata = {
   title: "GLENN — Erik Sjøholm",
@@ -25,12 +26,7 @@ export const metadata: Metadata = {
   },
 };
 
-const container: React.CSSProperties = {
-  maxWidth: "720px",
-  margin: "0 auto",
-  padding: "0 1.5rem",
-  width: "100%",
-};
+const container: React.CSSProperties = PROSE_BOX;
 
 const sectionPad: React.CSSProperties = {
   paddingTop: "5rem",

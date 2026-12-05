@@ -6,6 +6,7 @@ import ShowWindow from '@/components/ShowWindow';
 import { FEATURED_QUOTE } from '@/components/Reviews';
 import { SHOW_PAGE_SLUGS } from '@/data/shows';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
+import { WIDE_BOX, HERO_BANNER_H } from '@/lib/layout';
 
 export const metadata: Metadata = {
   title: 'Storytelling — Erik Sjøholm',
@@ -27,7 +28,7 @@ export default async function StoriesPage({ params }: { params: Promise<{ locale
   const b = t.book;
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: 'clamp(20rem, 66.55vw, 100svh)' } as React.CSSProperties}>
+    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: HERO_BANNER_H } as React.CSSProperties}>
       <link rel="preload" as="image" href="/images/stories/whistler/cover.jpg" fetchPriority="high" />
       <div className="page-photo-wrap" style={{ position: "fixed", inset: 0, zIndex: 0 }}>
         <div className="page-photo" style={{
@@ -40,7 +41,7 @@ export default async function StoriesPage({ params }: { params: Promise<{ locale
         }} />
       </div>
       <div className="relative" style={{ zIndex: 1 }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 1.5rem' }}>
+        <div style={WIDE_BOX}>
           <header style={{ paddingTop: '5.5rem', paddingBottom: '1rem' }}>
             <h1
               className="font-[family-name:var(--font-cormorant)] font-light hero-title"

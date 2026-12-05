@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import RevealSection from "@/components/RevealSection";
 import type { LibraryEntry } from "@/lib/library";
+import { HERO_BANNER_H } from '@/lib/layout';
 
 type Offer = "listen" | "custom" | "license";
 const SPOTIFY_ARTIST = "https://open.spotify.com/artist/1UpcgaCHBwic2IqUQ3hHdp";
@@ -111,7 +112,7 @@ export default function SongsPage(p: {
   const order: Offer[] = ["listen", "custom", "license"];
 
   return (
-    <main className="min-h-screen" style={{ background: "var(--page-solid)", color: "var(--color-ink-primary)", ["--banner-h" as string]: "clamp(20rem, 34vw, 30rem)" }}>
+    <main className="min-h-screen" style={{ background: "var(--page-solid)", color: "var(--color-ink-primary)", ["--banner-h" as string]: HERO_BANNER_H }}>
       <style>{CSS}</style>
       <link rel="preload" as="image" href={POSTER} fetchPriority="high" />
       {/* Hero in the same system as Stories/Concerts: fixed wrap that globals.css turns into the banner band (--banner-h). Vinyl clip over its poster. */}

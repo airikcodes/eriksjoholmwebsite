@@ -5,6 +5,7 @@ import NextPage from '@/components/NextPage';
 import KeepInTouch from '@/components/KeepInTouch';
 import { splitEvents, type LiveEvent } from '@/data/events';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
+import { PROSE_BOX, HERO_BANNER_H } from '@/lib/layout';
 
 export const metadata: Metadata = {
   title: 'Tour — Erik Sjøholm',
@@ -79,7 +80,7 @@ export default async function LivePage({
   }));
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: 'clamp(20rem, 66.55vw, 100svh)' } as React.CSSProperties}>
+    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: HERO_BANNER_H } as React.CSSProperties}>
       {eventsJsonLd.map((e) => (
         <script
           key={e['@id']}
@@ -103,7 +104,7 @@ export default async function LivePage({
       </div>
 
       <div className="relative" style={{ zIndex: 1 }}>
-        <div style={{ maxWidth: '720px', margin: '0 auto', padding: '0 1.5rem' }}>
+        <div style={PROSE_BOX}>
 
           {/* ── Hero ── */}
           <div style={{ paddingTop: '5.5rem', paddingBottom: '1rem' }}>

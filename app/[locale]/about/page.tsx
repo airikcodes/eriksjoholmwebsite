@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import NextPage from '@/components/NextPage';
 import RevealSection from "@/components/RevealSection";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
+import { PROSE_BOX, HERO_BANNER_H } from '@/lib/layout';
 
 export const metadata: Metadata = {
   title: "About — Erik Sjøholm",
@@ -38,7 +39,7 @@ export default async function About({
   const a = t.about;
 
   return (
-    <main className="min-h-screen" style={{ background: "var(--page-solid)", color: "var(--color-ink-primary)" }}>
+    <main className="min-h-screen" style={{ background: "var(--page-solid)", color: "var(--color-ink-primary)", ['--banner-h' as string]: HERO_BANNER_H } as React.CSSProperties}>
 
       {/* Fixed background */}
       <link rel="preload" as="image" href="/images/banners/about.jpg" fetchPriority="high" />
@@ -60,7 +61,7 @@ export default async function About({
       </div>
 
       <div className="relative" style={{ zIndex: 1 }}>
-        <div style={{ maxWidth: "720px", margin: "0 auto", padding: "0 1.5rem" }}>
+        <div style={PROSE_BOX}>
 
           <div style={{ paddingTop: "5.5rem" }} />
 

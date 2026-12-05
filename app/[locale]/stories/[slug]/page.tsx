@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import BackNav from '@/components/BackNav';
 import { getShowPage, localizeShow } from '@/data/shows';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
+import { WIDE_BOX, HERO_BANNER_H } from '@/lib/layout';
 
 type Params = { locale: string; slug: string };
 
@@ -220,7 +221,7 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
   );
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)' }}>
+    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: HERO_BANNER_H } as React.CSSProperties}>
       {/* Top photo band (light theme; a faint ghost in dark) */}
       <link rel="preload" as="image" href={show.heroImage} fetchPriority="high" />
       <div className="page-photo-wrap" style={{ position: "fixed", inset: 0, zIndex: 0 }}>
@@ -234,7 +235,7 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
         }} />
       </div>
       <div className="relative" style={{ zIndex: 1 }}>
-        <div style={{ maxWidth: '900px', margin: '0 auto', padding: '0 1.5rem' }}>
+        <div style={WIDE_BOX}>
           <header style={{ paddingTop: '5.5rem', paddingBottom: '3rem' }}>
             <BackNav href="/stories" label={t.nav.stories} />
             {show.cover && (
