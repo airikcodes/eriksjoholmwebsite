@@ -44,10 +44,12 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     <>
       <div className="sv2-prose" style={{ marginBottom: "3rem" }}>
         <span style={EYB}>{t.songs.forYou.title}</span>
-        <p style={P}>{t.songs.forYou.desc}</p>
-        <Link href={`/${locale}#custom-song`} style={AMBER}>{t.songs.forYou.cta}</Link>
+        <p style={{ ...P, marginBottom: 0 }}>{t.songs.forYou.desc}</p>
       </div>
       <CustomSongPlayer songs={featuredCustomSongs} playlistUrl={CUSTOM_SONGS_PLAYLIST_URL} moreLabel={t.ui.songs.moreExamples} />
+      <div style={{ marginTop: "3rem" }}>
+        <Link href={`/${locale}#custom-song`} style={AMBER}>{t.songs.forYou.cta}</Link>
+      </div>
     </>
   );
   const license = (
