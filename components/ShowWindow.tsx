@@ -24,7 +24,7 @@ const shows = [
 // Fixed card shape (the old cover size, 800x1192) on a dark ground; each photo fills it, cropped around its focal point.
 // container-type lets the title size itself from the card width (cqw), so every title stays on one line.
 const CARD: React.CSSProperties = { aspectRatio: "800 / 1192", background: "#16130f", containerType: "inline-size" };
-const cardImg = (s: { pos: string; fit?: string }): React.CSSProperties => ({ width: "100%", height: "100%", objectFit: (s.fit as "contain" | undefined) ?? "cover", objectPosition: s.pos });
+/* ambient fill for the one card whose photo must stay whole (baked-in credit): dimmed blurred copy of the same photo */ const BLUR_FILL: React.CSSProperties = { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", filter: "blur(28px) brightness(0.5) saturate(1.1)", transform: "scale(1.25)", zIndex: 0 }; const cardImg = (s: { pos: string; fit?: string }): React.CSSProperties => ({ width: "100%", height: "100%", objectFit: (s.fit as "contain" | undefined) ?? "cover", objectPosition: s.pos, ...(s.fit ? { position: "relative", zIndex: 1 } : {}) });
 // One line each: the title shrinks only as far as its length needs (0.48em per character is a safe average for Cormorant); padding is 2.2rem.
 const titleStyle = (t: string): React.CSSProperties => ({ whiteSpace: "nowrap", fontSize: `min(clamp(1.25rem, 2.1vw, 1.7rem), calc((100cqw - 2.2rem) / ${(t.length * 0.48).toFixed(2)}))` });
 const BYLINE_STYLE: React.CSSProperties = { whiteSpace: "nowrap" };
@@ -129,12 +129,12 @@ export default function ShowWindow({ texts, quote, allLabel, lessLabel, order = 
           <article key={s.id} className="conc-show" aria-label={s.title}>
             {showHrefs?.[s.id] ? (
               <Link href={showHrefs[s.id]} className={`conc-cover conc-cover--${s.id}`} aria-label={s.title} title={s.title} style={CARD}>
-                <Image src={s.src} alt="" width={s.w} height={s.h} sizes="(min-width: 1240px) 380px, (min-width: 901px) 30vw, (min-width: 641px) 45vw, 62vw" style={cardImg(s)} />
+                {s.fit === "contain" && <Image src={s.src} alt="" aria-hidden="true" width={s.w} height={s.h} sizes="380px" style={BLUR_FILL} />}<Image src={s.src} alt="" width={s.w} height={s.h} sizes="(min-width: 1240px) 380px, (min-width: 901px) 30vw, (min-width: 641px) 45vw, 62vw" style={cardImg(s)} />
                 <span className="conc-ov" aria-hidden="true"><strong style={titleStyle(s.title)}>{s.title}</strong><em style={BYLINE_STYLE}>{SHOW_BYLINES[s.id] ?? "Erik Sj\u00f8holm"}</em></span>
               </Link>
             ) : (
             <button type="button" onClick={() => pick(s.title)} className={`conc-cover conc-cover--${s.id}`} aria-label={s.title} title={s.title} style={CARD}>
-              <Image src={s.src} alt="" width={s.w} height={s.h} sizes="(min-width: 1240px) 380px, (min-width: 901px) 30vw, (min-width: 641px) 45vw, 62vw" style={cardImg(s)} />
+              {s.fit === "contain" && <Image src={s.src} alt="" aria-hidden="true" width={s.w} height={s.h} sizes="380px" style={BLUR_FILL} />}<Image src={s.src} alt="" width={s.w} height={s.h} sizes="(min-width: 1240px) 380px, (min-width: 901px) 30vw, (min-width: 641px) 45vw, 62vw" style={cardImg(s)} />
               <span className="conc-ov" aria-hidden="true"><strong style={titleStyle(s.title)}>{s.title}</strong><em style={BYLINE_STYLE}>{SHOW_BYLINES[s.id] ?? "Erik Sj\u00f8holm"}</em></span>
             </button>
             )}
