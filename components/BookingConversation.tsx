@@ -1,14 +1,18 @@
 "use client";
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import type { BookCopy } from "@/components/BookingForm";
+import { CONCERT_FORMATS } from "@/data/concertFormats";
 
 /* PREVIEW (not on staging): the request section in the concierge style: big serif heading, one light line, the same pill toggle,
    ONE large rounded field with a send arrow, chips under it; name / email / details slide in as a second step.
    Same mailto behaviour and #live-performance / #custom-song hash behaviour as BookingForm. English-only new strings: see translation_todo.md. */
-type Tab = "live" | "song";
+type Tab = "concert" | "story" | "song";
+const TABS: Tab[] = ["concert", "story", "song"];
+const CONCERT_NAMES = CONCERT_FORMATS.map((f) => f.name);
 const TO = "erik@eriksjoholm.com";
 const PIECES = ["GLENN", "The Donkey's Jaw", "Freedombird", "Fox Fire", "Myths Unplugged", "The Whistler of Dreams", "Only You", "A Touch of Luck"];
 const PICK_EVENT = "book:pick";
+const TYPE_EVENT = "book:type";   // fired by the landing concierge tabs (components/SongsStories.tsx): detail "concert" | "story"
 const NEW = {
   sub: "A show for your guests, or a song for someone special.",
   phLive: "Tell me about your event…",
@@ -17,29 +21,35 @@ const NEW = {
   next: "Continue",
   other: "Something else",
   hide: "Hide details",
+  tabConcert: "Concert",
+  tabStory: "Storytelling show",
+  format: "Which format?",
 };
 
 export default function BookingConversation({ c, heading }: { c: BookCopy; heading: string }) {
   const r = c.req;
-  const [tab, setTab] = useState<Tab>("live");
+  const [tab, setTab] = useState<Tab>("concert");
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement | null>(null);
   const dismissed = useRef(false);   // the person closed step 2: typing alone does not reopen it (a chip, the arrow or a show pick does)
   const [err, setErr] = useState(false);
-  const [piece, setPiece] = useState(c.unsure);
+  const [piece, setPiece] = useState(c.unsure);   // storytelling show
+  const [fmt, setFmt] = useState(c.unsure);       // concert format
   const [evt, setEvt] = useState("");
   const [occ, setOcc] = useState("");
   const uid = useId();
-  const btns = useRef<Record<Tab, HTMLButtonElement | null>>({ live: null, song: null });
+  const btns = useRef<Record<Tab, HTMLButtonElement | null>>({ concert: null, story: null, song: null });
   const bigRef = useRef<HTMLTextAreaElement | null>(null);
   const bigSong = useRef<HTMLTextAreaElement | null>(null);
-  const live = tab === "live";
+  const live = tab !== "song";   // concert and storytelling show share the event fields; custom song has its own
+  const isStory = tab === "story";
+  const typeLabel = tab === "concert" ? NEW.tabConcert : tab === "story" ? NEW.tabStory : r.tabSong;
   const choose = (t: Tab, focus = false) => { setTab(t); setErr(false); if (focus) requestAnimationFrame(() => btns.current[t]?.focus()); };
 
   /* Scroll reveal: handled by components/ScrollReveal.tsx (two-way, scroll-linked), the same as the rest of the page. */
 
   useEffect(() => {
-    const on = (e: Event) => { const v = (e as CustomEvent<string>).detail; if (PIECES.includes(v)) { setPiece(v); setTab("live"); dismissed.current = false; setOpen(true); } };
+    const on = (e: Event) => { const v = (e as CustomEvent<string>).detail; if (PIECES.includes(v)) { setPiece(v); setTab("story"); dismissed.current = false; setOpen(true); } };
     window.addEventListener(PICK_EVENT, on);
     return () => window.removeEventListener(PICK_EVENT, on);
   }, []);
@@ -60,19 +70,27 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
     };
     const fromHash = (focus: boolean) => {
       const h = window.location.hash;
-      if (h !== "#custom-song" && h !== "#live-performance") return;
-      show(h === "#custom-song" ? "song" : "live", focus);
+      const t: Tab | null = h === "#custom-song" ? "song" : h === "#live-performance" || h === "#book-concert" ? "concert" : h === "#book-storytelling" ? "story" : null;
+      if (!t) return;
+      show(t, focus);
     };
     const onHash = () => fromHash(true);
     fromHash(false);
+    // Landing concierge tabs and their deep links (#concerts, #stories) only preselect the type here; they scroll to the concierge, not to this form.
+    const h0 = window.location.hash;
+    if (h0 === "#concerts") setTab("concert"); else if (h0 === "#stories" || h0 === "#shows") setTab("story");
+    const onType = (e: Event) => { const v = (e as CustomEvent<string>).detail; if (v === "concert" || v === "story") setTab(v); };
     window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
+    window.addEventListener(TYPE_EVENT, onType);
+    return () => { window.removeEventListener("hashchange", onHash); window.removeEventListener(TYPE_EVENT, onType); };
   }, []);
 
   function onKey(e: KeyboardEvent<HTMLDivElement>) {
     let n: Tab | null = null;
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "ArrowDown") n = tab === "live" ? "song" : "live";
-    else if (e.key === "Home") n = "live"; else if (e.key === "End") n = "song";
+    const i = TABS.indexOf(tab);
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") n = TABS[(i + 1) % TABS.length];
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = TABS[(i + TABS.length - 1) % TABS.length];
+    else if (e.key === "Home") n = "concert"; else if (e.key === "End") n = "song";
     if (n) { e.preventDefault(); choose(n, true); }
   }
 
@@ -96,11 +114,11 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
     if (live) {
       if (!get("name") || !get("email")) { setErr(true); return; }
       subject = `${c.subject}: ${get("name")}`;
-      body = [`${r.typeHead}: ${r.tabLive}`, "", `${c.name}: ${get("name")}`, `${c.org}: ${get("org")}`, `${c.email}: ${get("email")}`, evt ? `${c.eventLabel} ${evt}` : "", `${c.piece} ${get("piece")}`, `${c.when} ${get("when")}`, "", `${c.about}`, get("about")].join("\n");
+      body = [`${r.typeHead}: ${typeLabel}`, `${NEW.format} ${get("piece")}`, "", `${c.name}: ${get("name")}`, `${c.org}: ${get("org")}`, `${c.email}: ${get("email")}`, evt ? `${c.eventLabel} ${evt}` : "", `${c.when} ${get("when")}`, "", `${c.about}`, get("about")].join("\n");
     } else {
       if (!get("s_name") || !get("s_email")) { setErr(true); return; }
       subject = `${r.songSubject}: ${get("s_name")}`;
-      body = [`${r.typeHead}: ${r.tabSong}`, "", `${c.name}: ${get("s_name")}`, `${c.email}: ${get("s_email")}`, `${r.occasion} ${occ}`, `${r.forWhom} ${get("forWhom")}`, `${r.lang} ${get("lang")}`, `${r.needBy} ${get("needBy")}`, "", `${r.story}`, get("story"), "", `${r.extra}`, get("extra")].join("\n");
+      body = [`${r.typeHead}: ${typeLabel}`, "", `${c.name}: ${get("s_name")}`, `${c.email}: ${get("s_email")}`, `${r.occasion} ${occ}`, `${r.forWhom} ${get("forWhom")}`, `${r.lang} ${get("lang")}`, `${r.needBy} ${get("needBy")}`, "", `${r.story}`, get("story"), "", `${r.extra}`, get("extra")].join("\n");
     }
     setErr(false);
     window.location.href = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -115,8 +133,8 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
       <h2 id="shows-heading" className="bkc-rv concierge-heading has-sub home-title font-[family-name:var(--font-cormorant)] font-light text-center" style={{ ["--i" as string]: 0, fontSize: "clamp(1.65rem, 3.8vw, 2rem)", lineHeight: 1.65, letterSpacing: "0.02em", marginBottom: "2rem" }}>{heading}</h2>
       <p className="bk-sub concierge-sub bkc-sub bkc-rv" style={{ ["--i" as string]: 1 }}>{NEW.sub}</p>
       <div className="ss-tabs bkc-rv" style={{ ["--i" as string]: 2 }} role="tablist" aria-label={r.tabsLabel} onKeyDown={onKey}>
-        {(["live", "song"] as Tab[]).map((t) => (
-          <button key={t} ref={(el) => { btns.current[t] = el; }} type="button" role="tab" id={`${uid}-${t}`} aria-selected={tab === t} tabIndex={tab === t ? 0 : -1} className="ss-tab" onClick={() => choose(t)}>{t === "live" ? r.tabLive : r.tabSong}</button>
+        {TABS.map((t) => (
+          <button key={t} ref={(el) => { btns.current[t] = el; }} type="button" role="tab" id={`${uid}-${t}`} aria-selected={tab === t} tabIndex={tab === t ? 0 : -1} className="ss-tab" onClick={() => choose(t)}>{t === "concert" ? NEW.tabConcert : t === "story" ? NEW.tabStory : r.tabSong}</button>
         ))}
       </div>
       <form id="bk-form" className="relative concierge-form bkc-form" onSubmit={onSubmit} noValidate>
@@ -143,8 +161,8 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
               <div className="bk-f"><label htmlFor="bk-email">{c.email}</label><input id="bk-email" name="email" type="email" autoComplete="email" placeholder={c.emailPh} required /></div>
               <div className="bk-f"><label htmlFor="bk-org">{c.org}</label><input id="bk-org" name="org" autoComplete="organization" placeholder={c.orgPh} /></div>
               <div className="bk-f"><label htmlFor="bk-when">{c.when}</label><input id="bk-when" name="when" placeholder={c.whenPh} /></div>
-              <div className="bk-f bk-f--full"><label htmlFor="bk-piece">{c.piece}</label>
-                <select id="bk-piece" name="piece" value={piece} onChange={(e) => setPiece(e.target.value)}><option>{c.unsure}</option>{PIECES.map((p) => <option key={p}>{p}</option>)}</select></div>
+              <div className="bk-f bk-f--full"><label htmlFor="bk-piece">{NEW.format}</label>
+                <select id="bk-piece" name="piece" value={isStory ? piece : fmt} onChange={(e) => (isStory ? setPiece(e.target.value) : setFmt(e.target.value))}><option>{c.unsure}</option>{(isStory ? PIECES : CONCERT_NAMES).map((p) => <option key={p}>{p}</option>)}</select></div>
             </div>
             <div className="bk-grid bkc-grid" hidden={live}>
               <div className="bk-f"><label htmlFor="bk-s-name">{c.name}</label><input id="bk-s-name" name="s_name" autoComplete="name" placeholder={c.namePh} required /></div>

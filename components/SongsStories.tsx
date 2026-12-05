@@ -39,6 +39,7 @@ export default function SongsStories({ concierge, acc, shows, labels }: {
   const resetStories = useCallback(() => { setOrder(null); setNoMatch(false); setChip(null); }, []);
   const choose = useCallback((t: Tab, focus = false) => {
     setTab(t);
+    if (t === "concerts" || t === "stories") window.dispatchEvent(new CustomEvent("book:type", { detail: t === "concerts" ? "concert" : "story" }));   // preselect the matching type in the request section
     resetStories();
     if (focus) btnRefs.current[t]?.focus();
   }, [resetStories]);
@@ -50,6 +51,7 @@ export default function SongsStories({ concierge, acc, shows, labels }: {
       const t: Tab | null = h === "#stories" || h === "#shows" ? "stories" : h === "#concerts" ? "concerts" : h === "#songs" || h === "#listen" ? "songs" : null;
       if (!t) return;
       setTab(t);
+      if (t === "concerts" || t === "stories") window.dispatchEvent(new CustomEvent("book:type", { detail: t === "concerts" ? "concert" : "story" }));
       requestAnimationFrame(() => {
         const el = document.getElementById("listen");
         if (!el) return;
