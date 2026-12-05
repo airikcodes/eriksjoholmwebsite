@@ -2,7 +2,7 @@
    Descriptions below are drafts from Erik's own wording; he reacts to them in place. */
 
 export const CONCERTS_LABEL = 'Concerts';
-export const CONCERTS_SUBTITLE = 'Four ways to bring the music to your stage.'; // DRAFT for Erik
+export const CONCERTS_SUBTITLE = "Tell me the occasion, and I'll suggest the evening."; // DRAFT for Erik
 export const CONCERTS_DESCRIPTION = 'Book Erik Sjøholm for concerts: solo troubadour, duo, trio or full band, for festivals, venues and private events.'; // DRAFT for Erik
 
 export type ConcertPhoto = { src: string; w: number; h: number; alt: string };
@@ -58,7 +58,7 @@ export const CONCERT_CONCEPTS: ConcertConcept[] = [
   { id: 'livingroom', works: ['troubadour', 'duo'],   // DRAFT for Erik
     photo: { src: '/images/concerts/troubadour/troubadour-07.jpg', w: 1500, h: 2000, pos: '50% 40%', alt: 'Erik Sjøholm singing and playing guitar in front of a bookshelf, black and white' } },
   { id: 'garden', works: ['troubadour', 'duo', 'trio'],   // DRAFT for Erik
-    photo: { src: '/images/concerts/duo/duo-01.jpg', w: 1328, h: 2000, pos: '55% 22%', alt: 'Erik Sjøholm with guitar and a percussionist at an outdoor summer concert' } },
+    photo: { src: '/images/concerts/garden-gig-1600.jpg', w: 1200, h: 1600, pos: '50% 62%', alt: 'People gathered in a park under trees with balloons and bunting' } }, // photo: Pexels, storybyphil (free licence)
   { id: 'wedding', works: ['troubadour', 'duo', 'trio', 'band'],   // DRAFT for Erik
     photo: { src: '/images/concerts/wedding-gig-1600.jpg', w: 1066, h: 1600, pos: '55% 62%', alt: 'A couple holding hands, showing their wedding rings' } }, // photo: Pexels, feyzayildirimphoto (free licence)
 ];

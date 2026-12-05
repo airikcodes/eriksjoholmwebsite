@@ -566,7 +566,7 @@
       "moreExamples": "Escucha más ejemplos"
     },
     "concerts": {
-      "subtitle": "Cuatro maneras de llevar la música a tu escenario.",
+      "subtitle": "Dime la ocasión y te propongo la velada.",
       "setHeading": "El repertorio",
       "setText": "El repertorio es sobre todo de canciones mías, de vez en cuando con un clásico de compositores a los que admiro, como Paul Simon, Bob Dylan o Bruce Springsteen.",
       "formats": {
@@ -601,7 +601,8 @@
         },
         "garden": {
           "name": "Tarde de verano en el jardín",
-          "text": "Música en la luz larga de una tarde de verano, en un jardín, un patio o una terraza."
+          "text": "Música en la luz larga de una tarde de verano, en un jardín, un patio o una terraza.",
+          "alt": "Gente reunida en un parque bajo los árboles, con globos y banderines"
         },
         "wedding": {
           "name": "Actuación de boda",

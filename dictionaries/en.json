@@ -565,7 +565,7 @@
       "moreExamples": "Hear more examples"
     },
     "concerts": {
-      "subtitle": "Four ways to bring the music to your stage.",
+      "subtitle": "Tell me the occasion, and I'll suggest the evening.",
       "setHeading": "The set",
       "setText": "The set is mostly my own songs, now and then with a classic by songwriters I look up to, like Paul Simon, Bob Dylan or Bruce Springsteen.",
       "formats": {
@@ -600,7 +600,8 @@
         },
         "garden": {
           "name": "Summer garden evening",
-          "text": "Music in the long light of a summer evening, in a garden, a courtyard or on a terrace."
+          "text": "Music in the long light of a summer evening, in a garden, a courtyard or on a terrace.",
+          "alt": "People gathered in a park under trees with balloons and bunting"
         },
         "wedding": {
           "name": "Wedding gig",

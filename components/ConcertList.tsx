@@ -6,7 +6,7 @@ import { CONCERT_CONCEPTS, CONCERT_FORMATS } from "@/data/concertFormats";
    Posters: (Christmas, Valentine's, Living room, Summer garden evening, Wedding gig).
    Booking prefill: links go to the home booking sheet, /<locale>?concept=<id>&format=<format>#book-concert[-<format>],
    which components/BookingConversation.tsx reads (message starts with e.g. "Duo, Christmas concert"; format select preselected).
-   Posters without a photo (concept.photo missing) show a typographic fallback. Layout: 6-column grid, 3 + 2 wider posters (no orphan);
+   Posters without a photo (concept.photo missing) show a typographic fallback. Layout: every poster is the same portrait card, 3 per row (second row of 2 left-aligned);
    on phones a snap-scroll row. Strings: dictionaries ui.concerts. */
 
 type Ui = {
@@ -27,9 +27,7 @@ const CSS = `
 .cl-fdesc { font-family: var(--font-inter); font-size: 0.95rem; line-height: 1.7; color: var(--color-ink-body); margin-top: 0.35rem; max-width: 56ch; }
 .cl-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3rem 1.75rem; margin-top: 2rem; }
 .cl-card { grid-column: span 2; display: flex; flex-direction: column; min-width: 0; }
-.cl-card:nth-child(n+4) { grid-column: span 3; }
 .cl-img { position: relative; overflow: hidden; border-radius: 3px; aspect-ratio: 4 / 5; background: #16130f; box-shadow: 0 14px 34px rgba(0,0,0,0.4); }
-.cl-card:nth-child(n+4) .cl-img { aspect-ratio: 16 / 10; }
 .cl-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cl-fallback { display: flex; align-items: center; justify-content: center; padding: 2rem; text-align: center; background: radial-gradient(ellipse at 50% 35%, #2a2318 0%, #16130f 70%); color: #f3ead8; font-family: var(--font-cormorant); font-weight: 300; font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.1; }
 .cl-ctitle { font-family: var(--font-cormorant); font-weight: 400; font-size: clamp(1.5rem, 2.8vw, 1.9rem); line-height: 1.15; color: var(--color-ink-primary); margin-top: 1.1rem; }
@@ -45,8 +43,7 @@ const CSS = `
   .cl-thumb { width: 4.5rem; }
   .cl-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1.1rem; margin-left: -1.5rem; margin-right: -1.5rem; padding: 0 1.5rem 1.25rem; scrollbar-width: none; }
   .cl-grid::-webkit-scrollbar { display: none; }
-  .cl-card, .cl-card:nth-child(n+4) { flex: 0 0 78%; scroll-snap-align: start; }
-  .cl-card:nth-child(n+4) .cl-img { aspect-ratio: 4 / 5; }
+  .cl-card { flex: 0 0 78%; scroll-snap-align: start; }
 }
 `;
 

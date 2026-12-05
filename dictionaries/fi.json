@@ -566,7 +566,7 @@
       "moreExamples": "Kuuntele lisää esimerkkejä"
     },
     "concerts": {
-      "subtitle": "Neljä tapaa tuoda musiikki sinun lavallesi.",
+      "subtitle": "Kerro tilaisuus, niin ehdotan illan.",
       "setHeading": "Setti",
       "setText": "Setti koostuu enimmäkseen omista biiseistäni, silloin tällöin mukana klassikko lauluntekijöiltä, joita ihailen, kuten Paul Simon, Bob Dylan tai Bruce Springsteen.",
       "formats": {
@@ -601,7 +601,8 @@
         },
         "garden": {
           "name": "Kesäilta puutarhassa",
-          "text": "Musiikkia kesäillan pitkässä valossa puutarhassa, sisäpihalla tai terassilla."
+          "text": "Musiikkia kesäillan pitkässä valossa puutarhassa, sisäpihalla tai terassilla.",
+          "alt": "Ihmisiä koolla puistossa puiden alla, ilmapalloja ja viirinauhoja"
         },
         "wedding": {
           "name": "Hääkeikka",

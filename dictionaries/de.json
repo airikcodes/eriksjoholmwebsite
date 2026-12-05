@@ -566,7 +566,7 @@
       "moreExamples": "Mehr Beispiele anhören"
     },
     "concerts": {
-      "subtitle": "Vier Wege, die Musik auf deine Bühne zu bringen.",
+      "subtitle": "Sag mir den Anlass, und ich schlage dir den Abend vor.",
       "setHeading": "Das Set",
       "setText": "Das Set besteht meist aus meinen eigenen Liedern, ab und zu mit einem Klassiker von Songwritern, zu denen ich aufschaue, wie Paul Simon, Bob Dylan oder Bruce Springsteen.",
       "formats": {
@@ -601,7 +601,8 @@
         },
         "garden": {
           "name": "Sommerabend im Garten",
-          "text": "Musik im langen Licht eines Sommerabends, in einem Garten, einem Innenhof oder auf einer Terrasse."
+          "text": "Musik im langen Licht eines Sommerabends, in einem Garten, einem Innenhof oder auf einer Terrasse.",
+          "alt": "Menschen versammelt in einem Park unter Bäumen, mit Luftballons und Wimpelketten"
         },
         "wedding": {
           "name": "Hochzeitsauftritt",

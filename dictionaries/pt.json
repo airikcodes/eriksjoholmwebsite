@@ -566,7 +566,7 @@
       "moreExamples": "Ouve mais exemplos"
     },
     "concerts": {
-      "subtitle": "Quatro maneiras de levar a música ao teu palco.",
+      "subtitle": "Diga-me a ocasião e sugiro-lhe a noite.",
       "setHeading": "O alinhamento",
       "setText": "O alinhamento é sobretudo de canções minhas, de vez em quando com um clássico de compositores que admiro, como Paul Simon, Bob Dylan ou Bruce Springsteen.",
       "formats": {
@@ -601,7 +601,8 @@
         },
         "garden": {
           "name": "Noite de verão no jardim",
-          "text": "Música na luz longa de uma noite de verão, num jardim, num pátio ou num terraço."
+          "text": "Música na luz longa de uma noite de verão, num jardim, num pátio ou num terraço.",
+          "alt": "Pessoas reunidas num parque debaixo das árvores, com balões e bandeirolas"
         },
         "wedding": {
           "name": "Atuação de casamento",

@@ -566,7 +566,7 @@
       "moreExamples": "Lyssna på fler exempel"
     },
     "concerts": {
-      "subtitle": "Fyra sätt att ta musiken till din scen.",
+      "subtitle": "Berätta om tillfället så föreslår jag kvällen.",
       "setHeading": "Repertoaren",
       "setText": "Repertoaren består mest av mina egna låtar, ibland med en klassiker av låtskrivare jag ser upp till, som Paul Simon, Bob Dylan eller Bruce Springsteen.",
       "formats": {
@@ -601,7 +601,8 @@
         },
         "garden": {
           "name": "Sommarkväll i trädgården",
-          "text": "Musik i sommarkvällens långa ljus, i en trädgård, på en innergård eller en terrass."
+          "text": "Musik i sommarkvällens långa ljus, i en trädgård, på en innergård eller en terrass.",
+          "alt": "Människor samlade i en park under träd med ballonger och vimplar"
         },
         "wedding": {
           "name": "Bröllopsspelning",

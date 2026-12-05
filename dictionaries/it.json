@@ -566,7 +566,7 @@
       "moreExamples": "Ascolta altri esempi"
     },
     "concerts": {
-      "subtitle": "Quattro modi per portare la musica sul tuo palco.",
+      "subtitle": "Dimmi l'occasione e ti propongo la serata.",
       "setHeading": "La scaletta",
       "setText": "La scaletta è fatta soprattutto di canzoni mie, ogni tanto con un classico di cantautori che ammiro, come Paul Simon, Bob Dylan o Bruce Springsteen.",
       "formats": {
@@ -601,7 +601,8 @@
         },
         "garden": {
           "name": "Serata d'estate in giardino",
-          "text": "Musica nella luce lunga di una sera d'estate, in un giardino, in un cortile o su una terrazza."
+          "text": "Musica nella luce lunga di una sera d'estate, in un giardino, in un cortile o su una terrazza.",
+          "alt": "Persone riunite in un parco sotto gli alberi, con palloncini e festoni"
         },
         "wedding": {
           "name": "Concerto di nozze",

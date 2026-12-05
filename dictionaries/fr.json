@@ -566,7 +566,7 @@
       "moreExamples": "Écouter d'autres exemples"
     },
     "concerts": {
-      "subtitle": "Quatre façons d’amener la musique sur ta scène.",
+      "subtitle": "Dis-moi l'occasion, et je te propose la soirée.",
       "setHeading": "Le programme",
       "setText": "Le programme est surtout fait de mes propres chansons, avec de temps en temps un classique d’auteurs-compositeurs que j’admire, comme Paul Simon, Bob Dylan ou Bruce Springsteen.",
       "formats": {
@@ -601,7 +601,8 @@
         },
         "garden": {
           "name": "Soirée d'été au jardin",
-          "text": "De la musique dans la longue lumière d'un soir d'été, dans un jardin, une cour ou sur une terrasse."
+          "text": "De la musique dans la longue lumière d'un soir d'été, dans un jardin, une cour ou sur une terrasse.",
+          "alt": "Des gens réunis dans un parc sous les arbres, avec des ballons et des fanions"
         },
         "wedding": {
           "name": "Concert de mariage",
