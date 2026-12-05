@@ -1,10 +1,7 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import NextPage from '@/components/NextPage';
 import KeepInTouch from '@/components/KeepInTouch';
-import RevealSection from '@/components/RevealSection';
-import { DEFAULT_LOCALE } from '@/lib/locales';
 import ShowWindow from '@/components/ShowWindow';
 import { FEATURED_QUOTE } from '@/components/Reviews';
 import { SHOW_PAGE_SLUGS } from '@/data/shows';
@@ -28,10 +25,6 @@ export default async function StoriesPage({ params }: { params: Promise<{ locale
   if (!hasLocale(locale)) notFound();
   const t = await getDictionary(locale);
   const b = t.book;
-  const cs = t.live.concertSeries;
-  const notesHref = locale === DEFAULT_LOCALE ? '/notes' : `/${locale}/notes`;
-  const NOTES_LINK_TEXT = 'Notes subscribers';   /* the words inside cs.desc2 that link to the Notes page */
-  const [desc2Before, desc2After] = cs.desc2.split(NOTES_LINK_TEXT);
 
   return (
     <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: 'clamp(20rem, 66.55vw, 100svh)' } as React.CSSProperties}>
@@ -73,34 +66,7 @@ export default async function StoriesPage({ params }: { params: Promise<{ locale
             <KeepInTouch variant="works" locale={locale} />
           </div>
 
-          {/* ── Concert concept: Songs of the Seasons (copy moved here from the Live page) ── */}
-          <RevealSection>
-            <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '5rem', paddingBottom: '5rem' }}>
-              <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.7rem', letterSpacing: '0.35em', textTransform: 'uppercase', color: 'var(--color-ink-meta)', marginBottom: '1.25rem' }}>
-                {cs.label}
-              </p>
-              <h2
-                className="font-[family-name:var(--font-cormorant)] font-light"
-                style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: 'var(--color-ink-primary)', lineHeight: 1.05, marginBottom: '2rem' }}
-              >
-                Songs of<br />the Seasons
-              </h2>
-              <p style={{ fontFamily: 'var(--font-inter)', fontSize: '1rem', color: 'var(--color-ink-body)', lineHeight: 1.9, maxWidth: '50ch', marginBottom: '2rem' }}>
-                {cs.desc1}
-              </p>
-              <p style={{ fontFamily: 'var(--font-inter)', fontSize: '1rem', color: 'var(--color-ink-body)', lineHeight: 1.9, maxWidth: '50ch' }}>
-                {desc2After === undefined ? cs.desc2 : (
-                  <>
-                    {desc2Before}
-                    <Link href={notesHref} className="hover:text-[color:var(--accent-ink)] transition-colors duration-200" style={{ color: 'inherit', borderBottom: '1px solid rgba(var(--meta-rgb),0.4)', paddingBottom: '1px' }}>
-                      {NOTES_LINK_TEXT}
-                    </Link>
-                    {desc2After}
-                  </>
-                )}
-              </p>
-            </div>
-          </RevealSection>
+          {/* Songs of the Seasons (concert series) removed from this page for now; belongs on the Concerts page. Copy stays in dictionaries (live.concertSeries). */}
           <NextPage current="stories" locale={locale} nav={t.nav} />
         </div>
       </div>
