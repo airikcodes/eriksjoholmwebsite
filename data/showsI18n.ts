@@ -1498,8 +1498,13 @@ export const SHOW_I18N: Record<string, Partial<Record<ShowLocale, ShowCopy>>> = 
   "silaba": {
     "sv": {
       "kind": "En berättarföreställning med levande musik",
-      "intro": "Tre utexaminerade från Mezrab Storytelling School i samma båt: Naomi Namutebi, Betal Özay och Erik Sjøholm. Silaba betyder ”osynlig” på luganda; det kan också betyda ”jag kan inte se”.",
-      "facts": "Tre artister · Cirka en timme",
+      "tagline": "En berättarföreställning om tillit och osäkerhet",
+      "intro": "En mamma i Uganda skickar iväg sin dotter. En pappa från Turkiet håller på att förlora vårdnaden om sin son.",
+      "about": [
+        "Silaba betyder ”osynlig” på luganda, men det kan också betyda ”jag kan inte se”. Vi sitter i en båt tillsammans med Naomi Namutebi (UG), Betal Özay (TU) och Erik Sjøholm (FIN), på väg mot en ö som heter Atlantis. Är det här en dröm?",
+        "På den här berättarresan flyter sanningens gräns ihop mellan råa personliga berättelser och förvridna mytologiska berättelser. Mellan berättelserna ringer ett gitarrackord, röster förenas i sång, och när vi når bryggan har en förvandling skett."
+      ],
+      "facts": "Tre artister · 55 minuter",
       "creditRoles": [
         "Med",
         "Regi"
@@ -1507,8 +1512,13 @@ export const SHOW_I18N: Record<string, Partial<Record<ShowLocale, ShowCopy>>> = 
     },
     "de": {
       "kind": "Eine Erzählshow mit Live-Musik",
-      "intro": "Drei Absolventen der Mezrab Storytelling School in einem Boot: Naomi Namutebi, Betal Özay und Erik Sjøholm. Silaba bedeutet auf Luganda „unsichtbar“; es kann auch „ich kann nicht sehen“ heissen.",
-      "facts": "Drei Künstler · Etwa eine Stunde",
+      "tagline": "Eine Erzählshow über Vertrauen und Ungewissheit",
+      "intro": "Eine Mutter in Uganda schickt ihre Tochter fort. Ein Vater aus der Türkei steht kurz davor, das Sorgerecht für seinen Sohn zu verlieren.",
+      "about": [
+        "Silaba bedeutet in der Sprache Luganda „unsichtbar“, kann aber auch „ich kann nicht sehen“ heissen. Wir sitzen gemeinsam in einem Boot, mit Naomi Namutebi (UG), Betal Özay (TU) und Erik Sjøholm (FIN), auf dem Weg zu einer Insel namens Atlantis. Ist das ein Traum?",
+        "Auf dieser Erzählreise verschwimmt die Grenze der Wahrheit zwischen rohen persönlichen Geschichten und verdrehten mythologischen Geschichten. Zwischen den Geschichten erklingt ein Gitarrenakkord, Stimmen stimmen in den Gesang ein, und wenn wir am Steg ankommen, hat eine Verwandlung stattgefunden."
+      ],
+      "facts": "Drei Künstler · 55 Minuten",
       "creditRoles": [
         "Mit",
         "Regie"
@@ -1516,8 +1526,13 @@ export const SHOW_I18N: Record<string, Partial<Record<ShowLocale, ShowCopy>>> = 
     },
     "fi": {
       "kind": "Tarinaesitys live-musiikilla",
-      "intro": "Kolme Mezrab Storytelling Schoolin kouluttamaa samassa veneessä: Naomi Namutebi, Betal Özay ja Erik Sjøholm. Silaba tarkoittaa luganda-kielellä ”näkymätön”; se voi tarkoittaa myös ”en näe”.",
-      "facts": "Kolme esiintyjää · Noin tunti",
+      "tagline": "Tarinaesitys luottamuksesta ja epävarmuudesta",
+      "intro": "Äiti Ugandassa lähettää tyttärensä pois. Isä Turkista on menettämässä poikansa huoltajuuden.",
+      "about": [
+        "Silaba tarkoittaa luganda-kielellä ”näkymätön”, mutta se voi tarkoittaa myös ”en näe”. Istumme yhdessä veneessä Naomi Namutebin (UG), Betal Özayn (TU) ja Erik Sjøholmin (FIN) kanssa matkalla saarelle nimeltä Atlantis. Onko tämä unta?",
+        "Tällä tarinamatkalla totuuden raja hämärtyy raakojen henkilökohtaisten tarinoiden ja vääristyneiden myyttisten tarinoiden välillä. Tarinoiden välissä kitaran sointu soi, äänet yhtyvät lauluun, ja kun saavumme laiturille, on tapahtunut muutos."
+      ],
+      "facts": "Kolme esiintyjää · 55 minuuttia",
       "creditRoles": [
         "Mukana",
         "Ohjaus"
@@ -1525,8 +1540,13 @@ export const SHOW_I18N: Record<string, Partial<Record<ShowLocale, ShowCopy>>> = 
     },
     "fr": {
       "kind": "Spectacle conté avec musique live",
-      "intro": "Trois élèves de la Mezrab Storytelling School dans le même bateau : Naomi Namutebi, Betal Özay et Erik Sjøholm. Silaba signifie « invisible » en luganda ; cela peut aussi signifier « je ne vois pas ».",
-      "facts": "Trois interprètes · Environ une heure",
+      "tagline": "Un spectacle de contes sur la confiance et les incertitudes",
+      "intro": "Une mère en Ouganda envoie sa fille au loin. Un père turc est sur le point de perdre la garde de son fils.",
+      "about": [
+        "En luganda, silaba signifie « invisible », mais cela peut aussi vouloir dire « je ne vois pas ». Nous sommes assis ensemble dans un bateau, avec Naomi Namutebi (UG), Betal Özay (TU) et Erik Sjøholm (FIN), en route vers une île appelée Atlantis. Est-ce un rêve ?",
+        "Dans ce voyage de contes, la ligne de la vérité se brouille entre des récits personnels à vif et des récits mythologiques tordus. Entre les histoires, un accord de guitare résonne, des voix se joignent pour chanter, et quand nous arrivons au quai, une transformation a eu lieu."
+      ],
+      "facts": "Trois artistes · 55 minutes",
       "creditRoles": [
         "Avec",
         "Mise en scène"
@@ -1534,8 +1554,13 @@ export const SHOW_I18N: Record<string, Partial<Record<ShowLocale, ShowCopy>>> = 
     },
     "it": {
       "kind": "Spettacolo di narrazione con musica dal vivo",
-      "intro": "Tre allievi della Mezrab Storytelling School nella stessa barca: Naomi Namutebi, Betal Özay ed Erik Sjøholm. Silaba significa «invisibile» in luganda; può significare anche «non vedo».",
-      "facts": "Tre interpreti · Circa un'ora",
+      "tagline": "Uno spettacolo di storytelling su fiducia e incertezze",
+      "intro": "Una madre in Uganda manda via sua figlia. Un padre turco sta per perdere l'affidamento di suo figlio.",
+      "about": [
+        "In lingua luganda, silaba significa «invisibile», ma può anche voler dire «non vedo». Siamo seduti insieme in una barca, con Naomi Namutebi (UG), Betal Özay (TU) ed Erik Sjøholm (FIN), diretti verso un'isola chiamata Atlantis. È un sogno?",
+        "In questo viaggio di storie il confine della verità si fa sfocato tra racconti personali crudi e racconti mitologici distorti. Tra una storia e l'altra risuona un accordo di chitarra, le voci si uniscono nel canto, e quando arriviamo al molo è avvenuta una trasformazione."
+      ],
+      "facts": "Tre artisti · 55 minuti",
       "creditRoles": [
         "Con",
         "Regia"
@@ -1543,8 +1568,13 @@ export const SHOW_I18N: Record<string, Partial<Record<ShowLocale, ShowCopy>>> = 
     },
     "es": {
       "kind": "Espectáculo de narración con música en directo",
-      "intro": "Tres alumnos de la Mezrab Storytelling School en el mismo barco: Naomi Namutebi, Betal Özay y Erik Sjøholm. Silaba significa «invisible» en luganda; también puede significar «no veo».",
-      "facts": "Tres intérpretes · Aproximadamente una hora",
+      "tagline": "Un espectáculo de cuentacuentos sobre la confianza y las incertidumbres",
+      "intro": "Una madre en Uganda envía lejos a su hija. Un padre de Turquía está a punto de perder la custodia de su hijo.",
+      "about": [
+        "En lengua luganda, silaba significa «invisible», pero también puede significar «no veo». Estamos sentados juntos en un barco, con Naomi Namutebi (UG), Betal Özay (TU) y Erik Sjøholm (FIN), rumbo a una isla llamada Atlantis. ¿Es un sueño?",
+        "En este viaje de historias, la línea de la verdad se desdibuja entre relatos personales crudos y relatos mitológicos retorcidos. Entre las historias suena un acorde de guitarra, las voces se unen para cantar y, cuando llegamos al muelle, ha tenido lugar una transformación."
+      ],
+      "facts": "Tres artistas · 55 minutos",
       "creditRoles": [
         "Con",
         "Dirección"
@@ -1552,8 +1582,13 @@ export const SHOW_I18N: Record<string, Partial<Record<ShowLocale, ShowCopy>>> = 
     },
     "pt": {
       "kind": "Espetáculo de narração com música ao vivo",
-      "intro": "Três alunos da Mezrab Storytelling School no mesmo barco: Naomi Namutebi, Betal Özay e Erik Sjøholm. Silaba significa «invisível» em luganda; também pode significar «não vejo».",
-      "facts": "Três intérpretes · Cerca de uma hora",
+      "tagline": "Um espetáculo de contos sobre confiança e incertezas",
+      "intro": "Uma mãe no Uganda manda a filha para longe. Um pai da Turquia está prestes a perder a guarda do filho.",
+      "about": [
+        "Em luganda, silaba significa «invisível», mas também pode significar «não vejo». Estamos sentados juntos num barco, com Naomi Namutebi (UG), Betal Özay (TU) e Erik Sjøholm (FIN), rumo a uma ilha chamada Atlantis. Será um sonho?",
+        "Nesta viagem de histórias, a linha da verdade esbate-se entre relatos pessoais cruos e relatos mitológicos distorcidos. Entre as histórias soa um acorde de guitarra, as vozes juntam-se para cantar e, quando chegamos ao cais, deu-se uma transformação."
+      ],
+      "facts": "Três artistas · 55 minutos",
       "creditRoles": [
         "Com",
         "Encenação"

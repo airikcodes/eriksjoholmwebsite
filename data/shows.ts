@@ -674,12 +674,17 @@ export const SHOW_PAGES: ShowPage[] = [
     title: "Silaba",
     byline: SHOW_BYLINES.silaba,
     kind: "A storytelling show with live music",
-    intro: "Three graduates of the Mezrab Storytelling School in one boat: Naomi Namutebi, Betal Özay and Erik Sjøholm. Silaba means \"invisible\" in Luganda; it can also mean \"I can't see\".",
-    facts: "Three performers · About an hour",
+    tagline: "A storytelling show about trust and uncertainties",
+    intro: "A mother in Uganda sends her daughter away. A father from Turkey is about to lose custody of his son.",
+    facts: "Three performers · 55 minutes",
     heroImage: "/images/stories/silaba/cover.jpg",
     heroAlt: "Silaba",
     cover: { src: "/images/stories/silaba/cover.jpg", alt: "The three performers of Silaba, Erik Sjøholm with a guitar in the middle, in front of a blue wooden boat standing on end in the grass", width: 2000, height: 1333 },
-    about: [],
+    about: [
+      "Silaba in the Luganda language means invisible, but it can also mean “I can’t see”. We’re sitting in a boat together with Naomi Namutebi (UG), Betal Özay (TU) and Erik Sjøholm (FIN), heading towards an island called Atlantis. Is this a dream?",
+      "In this storytelling journey the line of truth is blurred between raw personal stories and twisted mythological stories. In between the stories a guitar chord rings, voices join to sing, and when we arrive at the dock a transformation has taken place.",
+    ],   // DRAFT for Erik: Erik's own Silaba text, lightly tightened
+
     credits: [
       { role: "With", name: "Naomi Namutebi, Betal Özay and Erik Sjøholm" },
       { role: "Directed by", name: "Raphael Rodan" },
@@ -695,7 +700,7 @@ export const SHOW_PAGES: ShowPage[] = [
     bookingSubject: "Silaba",
     archive: true,
     placeholder: true,
-    placeholderFields: ["tagline", "lead", "about", "rider", "tourText"],
+    placeholderFields: ["lead", "rider", "tourText"],
   },
 ];
 
