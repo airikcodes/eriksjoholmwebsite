@@ -42,12 +42,12 @@ export default async function About({
     <main className="min-h-screen" style={{ background: "var(--page-solid)", color: "var(--color-ink-primary)", ['--banner-h' as string]: HERO_BANNER_H } as React.CSSProperties}>
 
       {/* Fixed background */}
-      <link rel="preload" as="image" href="/images/banners/about.jpg" fetchPriority="high" />
+      <link rel="preload" as="image" href="/images/banners/about-hero.jpg" fetchPriority="high" />
       <div className="page-photo-wrap" style={{ position: "fixed", inset: 0, zIndex: 0 }}>
         <div className="page-photo" style={{
           position: "absolute", inset: 0,
-          backgroundImage: "url(/images/banners/about.jpg)",
-          backgroundSize: "cover", backgroundPosition: "50% 40%",
+          backgroundImage: "url(/images/banners/about-hero.jpg)",
+          backgroundSize: "cover", backgroundPosition: "50% 30%",   // DRAFT for Erik: Erik with a fellow storyteller in the dunes (replaces the old solo portrait banner)
           opacity: 'calc(0.08 * var(--ghost-k))',
           filter: 'var(--ghost-filter)',
           mixBlendMode: 'var(--ghost-blend)' as React.CSSProperties['mixBlendMode'],
