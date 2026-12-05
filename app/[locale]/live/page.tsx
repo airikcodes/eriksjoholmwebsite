@@ -79,7 +79,7 @@ export default async function LivePage({
   }));
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)' }}>
+    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: 'clamp(20rem, 66.55vw, 100svh)' } as React.CSSProperties}>
       {eventsJsonLd.map((e) => (
         <script
           key={e['@id']}
@@ -89,11 +89,11 @@ export default async function LivePage({
       ))}
 
       {/* Fixed background */}
-      <link rel="preload" as="image" href="/images/banners/live.jpg" fetchPriority="high" />
+      <link rel="preload" as="image" href="/images/banners/tour-hero.jpg" fetchPriority="high" />
       <div className="page-photo-wrap" style={{ position: "fixed", inset: 0, zIndex: 0 }}>
         <div className="page-photo" style={{
           position:           'absolute', inset: 0,
-          backgroundImage:    'url(/images/banners/live.jpg)',
+          backgroundImage:    'url(/images/banners/tour-hero.jpg)',
           backgroundSize:     'cover',
           backgroundPosition: "50% 50%",
           opacity:            'calc(0.08 * var(--ghost-k))',
