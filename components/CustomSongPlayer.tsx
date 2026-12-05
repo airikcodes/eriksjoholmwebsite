@@ -3,9 +3,10 @@ import type { FeaturedCustomSong } from '@/data/customSongs';
 interface Props {
   songs: FeaturedCustomSong[];
   playlistUrl: string;
+  moreLabel?: string;
 }
 
-export default function CustomSongPlayer({ songs, playlistUrl }: Props) {
+export default function CustomSongPlayer({ songs, playlistUrl, moreLabel = 'Hear more examples' }: Props) {
   return (
     <div>
       <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', marginBottom: '2.5rem' }}>
@@ -74,7 +75,7 @@ export default function CustomSongPlayer({ songs, playlistUrl }: Props) {
         }}
         className="hover:text-[color:var(--accent-ink)] hover:border-[#C8922A] transition-colors duration-200"
       >
-        Hear more examples
+        {moreLabel}
       </a>
     </div>
   );

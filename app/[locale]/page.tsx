@@ -42,7 +42,7 @@ export default async function Home({
   // Released covers for the accordion: same data and grouping as /works, released albums, EPs and singles with a cover.
   const released = buildLibrary(notes, {
     concertTitle: t.home.portal.titles.concert, concertMeta: t.library.concertMeta,
-    storiesTitle: t.home.portal.titles.stories, storiesMeta: t.library.storiesMeta,
+    storiesTitle: t.home.portal.titles.stories, storiesMeta: t.library.storiesMeta, locale,
   }).filter((e) => e.cover && !e.ongoing && !e.upcoming && (e.kind === "album" || e.kind === "ep" || e.kind === "single"));
   const toAcc = (e: (typeof released)[number]): AccEntry => ({ id: e.id, title: e.title, meta: e.meta, cover: e.cover!, href: e.href });
   const accGroups: AccGroup[] = groupEntries(released).map((g) => ({

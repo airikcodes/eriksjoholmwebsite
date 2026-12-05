@@ -27,7 +27,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const notes = await getNotes();
   const all = buildLibrary(notes, {
     concertTitle: t.home.portal.titles.concert, concertMeta: lib.concertMeta,
-    storiesTitle: t.home.portal.titles.stories, storiesMeta: lib.storiesMeta,
+    storiesTitle: t.home.portal.titles.stories, storiesMeta: lib.storiesMeta, locale,
   }).filter((e) => e.kind === "album" || e.kind === "ep" || e.kind === "single");
 
   // newest first: upcoming group, then years newest -> oldest (same ordering as the live page)
@@ -48,7 +48,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         <p style={P}>{t.songs.forYou.desc}</p>
         <Link href={`/${locale}#custom-song`} style={AMBER}>{t.songs.forYou.cta}</Link>
       </div>
-      <div><CustomSongPlayer songs={featuredCustomSongs} playlistUrl={CUSTOM_SONGS_PLAYLIST_URL} /></div>
+      <div><CustomSongPlayer songs={featuredCustomSongs} playlistUrl={CUSTOM_SONGS_PLAYLIST_URL} moreLabel={t.ui.songs.moreExamples} /></div>
     </div>
   );
   const license = (

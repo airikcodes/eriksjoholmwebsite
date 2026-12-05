@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } f
 import SongConcierge, { type SongConciergeProps } from "./SongConcierge";
 import AlbumAccordion, { type AccGroup } from "./AlbumAccordion";
 import { CONCERT_FORMATS } from "@/data/concertFormats";
+import { useUI } from "./UIProvider";
 import ShowWindow, { ALL_SHOW_IDS, SHOW_TAGS, matchShows, type ShowTexts } from "./ShowWindow";
 
 /* One section, three tabs (Songs, Concerts, Storytelling; Concerts is a link to its page). The concierge (heading, tabs, typed field, chips) is shared and follows the active tab:
@@ -25,6 +26,8 @@ export default function SongsStories({ concierge, acc, shows, labels }: {
   shows: { texts: ShowTexts; quote?: { quote: string; name: string; place: string }; allLabel: string; lessLabel: string };
   labels: SongsStoriesLabels;
 }) {
+  const uiFormats = useUI().concerts.formats as Record<string, string>;
+  const fmtDesc = (id: string) => uiFormats[id];
   const [tab, setTab] = useState<Tab>("songs");
   const [order, setOrder] = useState<string[] | null>(null);   // filtered / reordered story ids (null = all, default order)
   const [noMatch, setNoMatch] = useState(false);
@@ -169,7 +172,7 @@ button.conc-fmt { display: flex; flex-direction: column; gap: 0.8rem; padding: 1
                 {CONCERT_FORMATS.map((f) => (
                   <button key={f.id} type="button" className="conc-cover conc-fmt" onClick={() => pickFormat(f.id)}>
                     <strong>{f.name}</strong>
-                    {f.description && <span>{f.description}</span>}
+                    {(fmtDesc(f.id) ?? f.description) && <span>{fmtDesc(f.id) ?? f.description}</span>}
                   </button>
                 ))}
               </div>

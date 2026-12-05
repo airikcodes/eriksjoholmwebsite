@@ -8,6 +8,7 @@ import LyricsTranslations from '@/components/LyricsTranslations';
 import AlbumBg from '@/components/AlbumBg';
 import Link from 'next/link';
 import { works, albums, getWork, type Work } from '@/data/works';
+import { localizeMeta } from '@/lib/meta-i18n';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
 import { PROSE_BOX } from '@/lib/layout';
 
@@ -207,7 +208,7 @@ export default async function WorkPage({
                     color:         'var(--color-ink-meta)',
                     marginTop:     '0.9rem',
                   }}>
-                    {work.meta}
+                    {localizeMeta(work.meta, locale)}
                   </p>
                 )}
 
@@ -620,7 +621,7 @@ export default async function WorkPage({
                       color:         'var(--color-ink-meta)',
                       marginTop:     '0.4rem',
                     }}>
-                      {albumWork.meta}
+                      {localizeMeta(albumWork.meta, locale)}
                     </p>
                   )}
                   <p style={{

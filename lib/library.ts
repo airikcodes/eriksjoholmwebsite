@@ -6,6 +6,8 @@ import type { Note } from '@/lib/notes';
  * Built from the existing data (works.ts + notes) so nothing is entered twice.
  */
 
+import { localizeMeta } from './meta-i18n';
+
 export type LibraryKind = 'album' | 'ep' | 'single' | 'storytelling' | 'story';
 
 export const STORYTELLER_URL = 'https://storyteller.eriksjoholm.com';
@@ -67,7 +69,7 @@ function fromWork(w: Work): LibraryEntry | null {
 
 export function buildLibrary(
   notes: Note[],
-  labels: { concertTitle: string; concertMeta: string; storiesTitle: string; storiesMeta: string },
+  labels: { concertTitle: string; concertMeta: string; storiesTitle: string; storiesMeta: string; locale?: string },
 ): LibraryEntry[] {
   const seen = new Set<string>();
   const entries: LibraryEntry[] = [];
@@ -107,7 +109,7 @@ export function buildLibrary(
     order:   KIND_ORDER.story,
   });
 
-  return entries;
+  return labels.locale ? entries.map((e) => ({ ...e, meta: localizeMeta(e.meta, labels.locale!) })) : entries;
 }
 
 export const FILTERS = ['all', 'albums', 'eps', 'singles', 'storytelling', 'stories'] as const;
