@@ -43,3 +43,21 @@ export const CONCERT_FORMATS: ConcertFormat[] = [
       { src: '/images/concerts/band/band-03.jpg', w: 1333, h: 2000, alt: 'Erik Sjøholm with guitar at a venue gig with his band' },
     ] },
 ];
+
+/* Concert concepts (occasions) shown as posters under the format list on the Concerts page.
+   Names and texts are in the dictionaries (ui.concerts.concepts.<id>), all DRAFT for Erik.
+   works = which formats can play it. songs = optional song list: shown only when it has entries (none supplied yet, so none shown).
+   photo = a photo not used elsewhere on the page; missing photo = the poster shows a typographic fallback (NEEDS PHOTO: wedding). */
+export type ConcertConcept = { id: string; works: string[]; songs?: string[]; photo?: ConcertPhoto & { pos: string } };
+
+export const CONCERT_CONCEPTS: ConcertConcept[] = [
+  { id: 'christmas', works: ['troubadour', 'duo', 'trio', 'band'],   // DRAFT for Erik
+    photo: { src: '/images/live/web/02-amsterdam-spotlight.jpg', w: 1600, h: 1066, pos: '52% 50%', alt: 'Erik Sjøholm singing with guitar in warm red light' } }, // DRAFT for Erik: warm indoor shot as a stand-in until a candle-lit or winter photo exists
+  { id: 'valentines', works: ['troubadour', 'duo'],   // DRAFT for Erik
+    photo: { src: '/images/concerts/troubadour/troubadour-03.jpg', w: 2000, h: 1333, pos: '40% 50%', alt: 'Erik Sjøholm with guitar in a single warm light on a dark stage' } },
+  { id: 'livingroom', works: ['troubadour', 'duo'],   // DRAFT for Erik
+    photo: { src: '/images/concerts/troubadour/troubadour-07.jpg', w: 1500, h: 2000, pos: '50% 40%', alt: 'Erik Sjøholm singing and playing guitar in front of a bookshelf, black and white' } },
+  { id: 'garden', works: ['troubadour', 'duo', 'trio'],   // DRAFT for Erik
+    photo: { src: '/images/concerts/duo/duo-01.jpg', w: 1328, h: 2000, pos: '55% 22%', alt: 'Erik Sjøholm with guitar and a percussionist at an outdoor summer concert' } },
+  { id: 'wedding', works: ['troubadour', 'duo', 'trio', 'band'] },   // DRAFT for Erik. NEEDS PHOTO
+];

@@ -21,7 +21,9 @@ const TYPE_EVENT = "book:type";   // fired by the landing concierge tabs (compon
 // Sheet strings (sub, placeholders, step 2, tab labels ...) come from dictionaries ui.booking (via useUI)
 
 export default function BookingConversation({ c, heading }: { c: BookCopy; heading: string }) {
-  const NEW = useUI().booking;
+  const UI = useUI();
+  const NEW = UI.booking;
+  const conceptNames = useRef(UI.concerts.concepts);   // read once on mount for the ?concept= prefill
   const r = c.req;
   const [tab, setTab] = useState<Tab>("concert");
   const [open, setOpen] = useState(false);
@@ -79,10 +81,21 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
       show(t, focus);
     };
     const onHash = () => fromHash(true);
+    /* Prefill from the Concerts page: ?concept=<christmas|valentines|livingroom|garden|wedding> and/or ?format=<troubadour|duo|trio|band>.
+       The message starts with a summary such as "Duo, Christmas concert"; the format select is preselected by the #book-concert-<format> hash (and here). */
+    const q = new URLSearchParams(window.location.search);
+    const cn = conceptNames.current?.[q.get("concept") ?? ""]?.name;
+    const fq = CONCERT_FORMATS.find((f) => f.id === q.get("format"));
+    if (cn || fq) {
+      const summary = [fq ? fq.name.replace(/^Erik Sjøholm\s+/, "") : "", cn ?? ""].filter(Boolean).join(", ");
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- mount state set from the URL
+      setTab("concert"); if (fq) setFmt(fq.name);
+      if (bigRef.current && !bigRef.current.value) bigRef.current.value = `${summary}\n`;
+      dismissed.current = false; setOpen(true);
+    }
     fromHash(false);
     // Landing concierge tabs and their deep links (#concerts, #stories) only preselect the type here; they scroll to the concierge, not to this form.
     const h0 = window.location.hash;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- mount/prop-sync state set; moving it would change timing or cause a hydration flash
     if (h0 === "#concerts") setTab("concert"); else if (h0 === "#stories" || h0 === "#shows") setTab("story");
     const onType = (e: Event) => { const v = (e as CustomEvent<string>).detail; if (v === "concert" || v === "story") setTab(v); };
     window.addEventListener("hashchange", onHash);

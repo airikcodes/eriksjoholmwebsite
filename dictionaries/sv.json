@@ -579,7 +579,33 @@
       "close": "Stäng",
       "prevPhotos": "Föregående bilder",
       "nextPhotos": "Nästa bilder",
-      "regionFallback": "Konsertformat"
+      "regionFallback": "Konsertformat",
+      "formatsHeading": "Fyra format",
+      "conceptsHeading": "Konserter för tillfället",
+      "worksAs": "Fungerar som",
+      "bookConcert": "Boka den här konserten",
+      "concepts": {
+        "christmas": {
+          "name": "Julkonsert",
+          "text": "En lugen kväll med levande ljus och vinter- och julsånger, för kyrkor, företagsfester eller en mysig lokal."
+        },
+        "valentines": {
+          "name": "Alla hjärtans dag-konsert",
+          "text": "En intim kväll med kärlekslåtar för par, restauranger och små scener."
+        },
+        "livingroom": {
+          "name": "Vardagsrumskonsert",
+          "text": "Musiken kommer hem till dig: en liten, nära konsert för vänner och grannar."
+        },
+        "garden": {
+          "name": "Sommarkväll i trädgården",
+          "text": "Musik i sommarkvällens långa ljus, i en trädgård, på en innergård eller en terrass."
+        },
+        "wedding": {
+          "name": "Bröllopsspelning",
+          "text": "Musik till ert bröllop, till vigseln, minglet eller kvällsfesten."
+        }
+      }
     },
     "booking": {
       "sub": "En föreställning för dina gäster, eller en låt åt någon speciell.",

@@ -3,7 +3,7 @@ import { pageMeta } from '@/lib/page-meta';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import NextPage from '@/components/NextPage';
-import ConcertCards from '@/components/ConcertCards';
+import ConcertList from '@/components/ConcertList';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
 import { HERO_BANNER_H } from '@/lib/layout';
 import HeroTitle from '@/components/HeroTitle';
@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 /* The formats people can book. Names, descriptions and photos live in data/concertFormats.ts.
-   Four poster cards (components/ConcertCards.tsx) open one detail panel (description, photo row, book button). Button wording is existing copy (live.getInTouch). */
+   Format list with Book links, then five concept posters (components/ConcertList.tsx). Button wording of the contact block is existing copy (live.getInTouch). */
 
 export default async function ConcertsPage({
   params,
@@ -52,9 +52,9 @@ export default async function ConcertsPage({
             <p className="hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)' }}>{t.ui.concerts.subtitle}</p>
           </div>
 
-          {/* ── Format poster cards: each opens one detail panel below the cards (components/ConcertCards.tsx) ── */}
-          <div style={{ paddingTop: '2rem', paddingBottom: '4rem' }}>
-            <ConcertCards locale={locale} />
+          {/* ── Format list + concept posters (components/ConcertList.tsx) ── */}
+          <div style={{ paddingTop: '2rem' }}>
+            <ConcertList locale={locale} ui={t.ui.concerts} />
           </div>
 
           {/* The set: said once, for all four formats */}

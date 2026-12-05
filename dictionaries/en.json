@@ -578,7 +578,33 @@
       "close": "Close",
       "prevPhotos": "Previous photos",
       "nextPhotos": "Next photos",
-      "regionFallback": "Concert format"
+      "regionFallback": "Concert format",
+      "formatsHeading": "Four formats",
+      "conceptsHeading": "Concerts for the occasion",
+      "worksAs": "Works as",
+      "bookConcert": "Book this concert",
+      "concepts": {
+        "christmas": {
+          "name": "Christmas concert",
+          "text": "A calm, candle-lit evening of winter and Christmas songs, for churches, company parties or a cosy venue."
+        },
+        "valentines": {
+          "name": "Valentine's concert",
+          "text": "An intimate evening of love songs for couples, restaurants and small venues."
+        },
+        "livingroom": {
+          "name": "Living room concert",
+          "text": "The music comes to your home: a small, close concert for friends and neighbours."
+        },
+        "garden": {
+          "name": "Summer garden evening",
+          "text": "Music in the long light of a summer evening, in a garden, a courtyard or on a terrace."
+        },
+        "wedding": {
+          "name": "Wedding gig",
+          "text": "Music for your wedding, for the ceremony, the drinks reception or the evening party."
+        }
+      }
     },
     "booking": {
       "sub": "A show for your guests, or a song for someone special.",

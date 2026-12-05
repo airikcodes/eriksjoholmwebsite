@@ -579,7 +579,33 @@
       "close": "Schliessen",
       "prevPhotos": "Vorherige Fotos",
       "nextPhotos": "Nächste Fotos",
-      "regionFallback": "Konzertformat"
+      "regionFallback": "Konzertformat",
+      "formatsHeading": "Vier Formate",
+      "conceptsHeading": "Konzerte für den Anlass",
+      "worksAs": "Möglich als",
+      "bookConcert": "Dieses Konzert buchen",
+      "concepts": {
+        "christmas": {
+          "name": "Weihnachtskonzert",
+          "text": "Ein ruhiger Abend bei Kerzenschein mit Winter- und Weihnachtsliedern, für Kirchen, Firmenfeiern oder einen gemütlichen Saal."
+        },
+        "valentines": {
+          "name": "Valentinstagskonzert",
+          "text": "Ein intimer Abend mit Liebesliedern für Paare, Restaurants und kleine Bühnen."
+        },
+        "livingroom": {
+          "name": "Wohnzimmerkonzert",
+          "text": "Die Musik kommt zu Ihnen nach Hause: ein kleines, nahes Konzert für Freunde und Nachbarn."
+        },
+        "garden": {
+          "name": "Sommerabend im Garten",
+          "text": "Musik im langen Licht eines Sommerabends, in einem Garten, einem Innenhof oder auf einer Terrasse."
+        },
+        "wedding": {
+          "name": "Hochzeitsauftritt",
+          "text": "Musik für Ihre Hochzeit, für die Trauung, den Empfang oder die Feier am Abend."
+        }
+      }
     },
     "booking": {
       "sub": "Eine Show für deine Gäste oder ein Song für jemand Besonderen.",

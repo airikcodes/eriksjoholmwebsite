@@ -579,7 +579,33 @@
       "close": "Fermer",
       "prevPhotos": "Photos précédentes",
       "nextPhotos": "Photos suivantes",
-      "regionFallback": "Formule de concert"
+      "regionFallback": "Formule de concert",
+      "formatsHeading": "Quatre formats",
+      "conceptsHeading": "Des concerts pour l'occasion",
+      "worksAs": "Possible en",
+      "bookConcert": "Réserver ce concert",
+      "concepts": {
+        "christmas": {
+          "name": "Concert de Noël",
+          "text": "Une soirée calme à la lueur des bougies, avec des chansons d'hiver et de Noël, pour des églises, des fêtes d'entreprise ou une salle chaleureuse."
+        },
+        "valentines": {
+          "name": "Concert de la Saint-Valentin",
+          "text": "Une soirée intime de chansons d'amour pour les couples, les restaurants et les petites salles."
+        },
+        "livingroom": {
+          "name": "Concert au salon",
+          "text": "La musique vient chez toi : un petit concert tout proche pour tes amis et tes voisins."
+        },
+        "garden": {
+          "name": "Soirée d'été au jardin",
+          "text": "De la musique dans la longue lumière d'un soir d'été, dans un jardin, une cour ou sur une terrasse."
+        },
+        "wedding": {
+          "name": "Concert de mariage",
+          "text": "De la musique pour ton mariage, pour la cérémonie, le vin d'honneur ou la soirée."
+        }
+      }
     },
     "booking": {
       "sub": "Un spectacle pour tes invités, ou une chanson pour quelqu’un de spécial.",

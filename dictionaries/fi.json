@@ -579,7 +579,33 @@
       "close": "Sulje",
       "prevPhotos": "Edelliset kuvat",
       "nextPhotos": "Seuraavat kuvat",
-      "regionFallback": "Konserttikokoonpano"
+      "regionFallback": "Konserttikokoonpano",
+      "formatsHeading": "Neljä kokoonpanoa",
+      "conceptsHeading": "Konsertteja tilaisuuteen",
+      "worksAs": "Toimii kokoonpanolla",
+      "bookConcert": "Varaa tämä konsertti",
+      "concepts": {
+        "christmas": {
+          "name": "Joulukonsertti",
+          "text": "Rauhallinen kynttilänvalon ilta talvi- ja joululauluineen kirkkoihin, yritysjuhliin tai tunnelmalliseen tilaan."
+        },
+        "valentines": {
+          "name": "Ystävänpäiväkonsertti",
+          "text": "Intiimi ilta rakkauslauluja pareille, ravintoloihin ja pienille lavoille."
+        },
+        "livingroom": {
+          "name": "Olohuonekonsertti",
+          "text": "Musiikki tulee kotiisi: pieni, lähellä oleva konsertti ystäville ja naapureille."
+        },
+        "garden": {
+          "name": "Kesäilta puutarhassa",
+          "text": "Musiikkia kesäillan pitkässä valossa puutarhassa, sisäpihalla tai terassilla."
+        },
+        "wedding": {
+          "name": "Hääkeikka",
+          "text": "Musiikkia häihisi, vihkiseremoniaan, cocktailtilaisuuteen tai iltajuhlaan."
+        }
+      }
     },
     "booking": {
       "sub": "Esitys vieraillesi tai laulu jollekulle erityiselle.",

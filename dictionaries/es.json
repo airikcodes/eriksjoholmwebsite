@@ -579,7 +579,33 @@
       "close": "Cerrar",
       "prevPhotos": "Fotos anteriores",
       "nextPhotos": "Fotos siguientes",
-      "regionFallback": "Formato de concierto"
+      "regionFallback": "Formato de concierto",
+      "formatsHeading": "Cuatro formatos",
+      "conceptsHeading": "Conciertos para la ocasión",
+      "worksAs": "Funciona como",
+      "bookConcert": "Reservar este concierto",
+      "concepts": {
+        "christmas": {
+          "name": "Concierto de Navidad",
+          "text": "Una velada tranquila a la luz de las velas con canciones de invierno y de Navidad, para iglesias, fiestas de empresa o un local acogedor."
+        },
+        "valentines": {
+          "name": "Concierto de San Valentín",
+          "text": "Una velada íntima de canciones de amor para parejas, restaurantes y salas pequeñas."
+        },
+        "livingroom": {
+          "name": "Concierto en el salón",
+          "text": "La música llega a tu casa: un concierto pequeño y cercano para amigos y vecinos."
+        },
+        "garden": {
+          "name": "Tarde de verano en el jardín",
+          "text": "Música en la luz larga de una tarde de verano, en un jardín, un patio o una terraza."
+        },
+        "wedding": {
+          "name": "Actuación de boda",
+          "text": "Música para tu boda, para la ceremonia, el aperitivo o la fiesta de la noche."
+        }
+      }
     },
     "booking": {
       "sub": "Un espectáculo para tus invitados, o una canción para alguien especial.",

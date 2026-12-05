@@ -579,7 +579,33 @@
       "close": "Chiudi",
       "prevPhotos": "Foto precedenti",
       "nextPhotos": "Foto successive",
-      "regionFallback": "Formazione per concerti"
+      "regionFallback": "Formazione per concerti",
+      "formatsHeading": "Quattro formazioni",
+      "conceptsHeading": "Concerti per l'occasione",
+      "worksAs": "Funziona come",
+      "bookConcert": "Prenota questo concerto",
+      "concepts": {
+        "christmas": {
+          "name": "Concerto di Natale",
+          "text": "Una serata calma a lume di candela con canzoni d'inverno e di Natale, per chiese, feste aziendali o un locale accogliente."
+        },
+        "valentines": {
+          "name": "Concerto di San Valentino",
+          "text": "Una serata intima di canzoni d'amore per coppie, ristoranti e piccoli locali."
+        },
+        "livingroom": {
+          "name": "Concerto in salotto",
+          "text": "La musica viene a casa tua: un piccolo concerto da vicino per amici e vicini."
+        },
+        "garden": {
+          "name": "Serata d'estate in giardino",
+          "text": "Musica nella luce lunga di una sera d'estate, in un giardino, in un cortile o su una terrazza."
+        },
+        "wedding": {
+          "name": "Concerto di nozze",
+          "text": "Musica per il tuo matrimonio, per la cerimonia, l'aperitivo o la festa serale."
+        }
+      }
     },
     "booking": {
       "sub": "Uno spettacolo per i tuoi ospiti, o una canzone per qualcuno di speciale.",
