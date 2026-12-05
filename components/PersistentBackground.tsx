@@ -363,7 +363,7 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
 
   return (
     <>
-      <div className="bg-slideshow">
+      <div className="bg-slideshow" style={{ overflow: "clip" }}>
 
         {/* ── Layer 1: image slideshow ───────────────────────────────────────
             Always visible. Cycles until the video layer takes over.
