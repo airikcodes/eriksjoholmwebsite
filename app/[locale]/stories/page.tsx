@@ -34,8 +34,7 @@ export default async function StoriesPage({ params }: { params: Promise<{ locale
   const [desc2Before, desc2After] = cs.desc2.split(NOTES_LINK_TEXT);
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)' }}>
-      {/* Top photo band (light theme; a faint ghost in dark) */}
+    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: 'clamp(20rem, 66.55vw, 100svh)' } as React.CSSProperties}>
       <link rel="preload" as="image" href="/images/stories/whistler/cover.jpg" fetchPriority="high" />
       <div className="page-photo-wrap" style={{ position: "fixed", inset: 0, zIndex: 0 }}>
         <div className="page-photo" style={{
