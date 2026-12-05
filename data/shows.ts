@@ -681,7 +681,7 @@ export const SHOW_PAGES: ShowPage[] = [
     heroAlt: "Silaba",
     cover: { src: "/images/stories/silaba/cover.jpg", alt: "The three performers of Silaba, Erik Sjøholm with a guitar in the middle, in front of a blue wooden boat standing on end in the grass", width: 2000, height: 1333 },
     about: [
-      "Silaba in the Luganda language means invisible, but it can also mean “I can’t see”. We’re sitting in a boat together with Naomi Namutebi (UG), Betal Özay (TU) and Erik Sjøholm (FIN), heading towards an island called Atlantis. Is this a dream?",
+      "Silaba in the Luganda language means invisible, but it can also mean “I can’t see”. We’re sitting in a boat together with Naomi Namutebi (UG), Betal Özay (TR) and Erik Sjøholm (FIN), heading towards an island called Atlantis. Is this a dream?",
       "In this storytelling journey the line of truth is blurred between raw personal stories and twisted mythological stories. In between the stories a guitar chord rings, voices join to sing, and when we arrive at the dock a transformation has taken place.",
     ],   // DRAFT for Erik: Erik's own Silaba text, lightly tightened
 
