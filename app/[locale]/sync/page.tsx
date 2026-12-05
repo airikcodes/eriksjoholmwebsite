@@ -1,31 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from '@/lib/page-meta';
 import { notFound } from "next/navigation";
 import SyncCatalog from "@/components/SyncCatalog";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
 import { PROSE_BOX, HERO_BANNER_H } from '@/lib/layout';
 import HeroTitle from '@/components/HeroTitle';
 
-export const metadata: Metadata = {
-  title: "Sync Licensing — Erik Sjøholm",
-  description:
-    "Original music available for film, TV, advertising, and other media. One-stop licensing — single agreement clears master and publishing rights.",
-  alternates: { canonical: "https://sync.eriksjoholm.com" },
-  openGraph: {
-    title: "Sync Licensing — Erik Sjøholm",
-    description:
-      "Original music for film, TV, advertising, and other media. One-stop licensing, single agreement.",
-    url: "https://sync.eriksjoholm.com",
-    images: [{ url: "/images/portrait.jpg", width: 800, height: 800, alt: "Erik Sjøholm" }],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Sync Licensing — Erik Sjøholm",
-    description:
-      "Original music for film, TV, advertising, and other media. One-stop licensing.",
-    images: ["/images/portrait.jpg"],
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return pageMeta(locale, 'sync', { canonical: 'https://sync.eriksjoholm.com', twitter: true });
+}
 
 export default async function Sync({
   params,

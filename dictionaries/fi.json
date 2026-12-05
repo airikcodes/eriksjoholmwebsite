@@ -1,12 +1,14 @@
 {
   "nav": {
     "about": "Tietoja",
-    "songs": "Laulut", "stories": "Tarinat",
+    "songs": "Laulut",
+    "stories": "Tarinankerronta",
     "live": "Kiertue",
     "notes": "Muistiinpanot",
     "shop": "Kauppa",
     "contact": "Yhteystiedot",
-    "audioPlayer": "Audiosoitin"
+    "audioPlayer": "Audiosoitin",
+    "concerts": "Konsertit"
   },
   "home": {
     "footer": {
@@ -56,10 +58,14 @@
     "title": "Mitä polkua kuljemme?",
     "subtitle": "Tutustu biiseihini ja tarinoihini.",
     "tabSongs": "Biisit",
-    "tabStories": "Tarinat",
-    "tabsLabel": "Biisit tai tarinat",
+    "tabStories": "Tarinankerronta",
+    "tabsLabel": "Biisit, tarinankerronta tai konsertit",
     "storyPrompt": "Hei, mitä tarinaa haluaisit kuulla tänä iltana?",
-    "storyChips": {"surprise": "Yllätä minut", "english": "Englanniksi", "families": "Perheille"},
+    "storyChips": {
+      "surprise": "Yllätä minut",
+      "english": "Englanniksi",
+      "families": "Perheille"
+    },
     "storyNoMatch": "Ei täsmällistä osumaa, tässä kaikki tarinat.",
     "storyShowAll": "Näytä kaikki tarinat",
     "heading": "Hei, mitä haluaisit kuulla tänä iltana?",
@@ -113,7 +119,7 @@
     },
     "forYou": {
       "eyebrow": "Jotain henkilökohtaista",
-      "title": "Songs For You",
+      "title": "Lauluja sinulle",
       "desc": "Laulu kirjoitettuna tyhjästä jollekin, jota rakastat. Häät, merkkipaalut, hetket, jotka ansaitsevat oman musiikkinsa. Jokainen on kirjoitettu vain sinulle.",
       "cta": "Aloita keskustelu"
     },
@@ -172,7 +178,7 @@
       }
     ],
     "commission": "Tilaustyö",
-    "songsForYouTitle": "Songs For You",
+    "songsForYouTitle": "Lauluja sinulle",
     "songsForYouDesc": "Laulu kirjoitettuna jollekin, jota rakastat, hetkelle, joka ansaitsee oman musiikkinsa. Häät, merkkipaalut, merkitykselliset ihmiset. Jokainen kirjoitetaan tyhjästä, vain sinulle.",
     "toBegin": "Aloittaaksesi keskustelun:",
     "forProfessionals": "Ammattilaisille",
@@ -229,7 +235,7 @@
       }
     ],
     "fundingNote": "Tätä tarinankerrontakonserttia on osittain rahoittanut Svenska Kulturfonden.",
-    "booking": "Booking",
+    "booking": "Varaukset",
     "forProgrammers": "Ohjelmoijille & festivaaleille",
     "theShowLabel": "Esitys",
     "showSpecs": [
@@ -261,7 +267,7 @@
         "desc": "PA-järjestelmä lauluäänelle ja akustiselle kitaralle"
       },
       {
-        "term": "Tech rider",
+        "term": "Tekninen raideri",
         "desc": "Täydellinen tech rider ja presskansio saatavilla pyydettäessä"
       }
     ],
@@ -369,7 +375,7 @@
     "storiesMeta": "Muistiinpanoja tien päältä"
   },
   "book": {
-    "showsHeading": "Pyydä esitys tai laulu",
+    "showsHeading": "Suunnitellaan tapahtumasi",
     "showsAll": "Kaikki live-esitykset",
     "showsLess": "Näytä vähemmän",
     "carouselLabel": "Kuvia keikoilta",
@@ -379,12 +385,12 @@
     "eventLabel": "Millainen tapahtuma?",
     "eventPh": "Valitse tapahtuman tyyppi",
     "mythsText": "Muinaisia pohjoismaisia myyttejä, kerrottuina ja laulettuina. Yksi ihminen, yksi kitara ja tarinoista kasvaneet laulut.",
-    "foxText": "Tarinoita ja lauluja pohjoisesta, kerrottuina ja laulettuina. Tehty Alden Biesenin tarinankerrontafestivaalille Belgiassa.",
+    "foxText": "Tarinoita ja lauluja pohjoisesta, kerrottuina ja laulettuina. Tehty yhdessä Nick Hennesseyn kanssa Alden Biesenin tarinankerrontafestivaalille Belgiassa.",
     "glennText": "Tarinakonsertti asioista, joista emme puhu. Kerrottu ja laulettu englanniksi, kestää noin tunnin.",
     "donkeyText": "Vanhan testamentin tarinoita ilman uskontoa, sekoitettuna henkilökohtaiseen tarinaan. Kerrotaan Raphael Rodanin kanssa, live-musiikilla, englanniksi.",
     "whistlerText": "Tarinaesitys Raphael Rodanin kanssa, musiikilla, jonka Erik on kirjoittanut ja esittää livenä. Noin tunnin mittainen, englanniksi.",
-    "onlyYouText": "Tarinaesitys, joka on tehty yhdessä Pleun van Vlietin kanssa, live-musiikilla. Esitettiin ensimmäisen kerran Amsterdamissa.",
-    "freedombirdText": "The Bird That Would Not Stop Singing: kaksikielinen saksa–englanti-tarinakonsertti lapsille ja perheille, rakennettu ikivanhan kansansadun ympärille. Mukana Kathleen Rappolt.",
+    "onlyYouText": "Musiikillinen tarinaesitys tositarinan pohjalta, tehty yhdessä Pleun van Vlietin kanssa. Hollanniksi tai englanniksi; esitettiin ensimmäisen kerran ulkona Amsterdamissa.",
+    "freedombirdText": "The Bird That Would Not Stop Singing: kaksikielinen saksa–englanti-tarinakonsertti lapsille ja perheille. Mukana Kathleen Rappolt.",
     "luckText": "Tarinaesitys Kathleen Rappoltin kanssa, saksaksi ja englanniksi, kaipuusta ja lapsen toiveesta.",
     "eyebrow": "Tiedustelu",
     "heading": "Tiedustele omaa biisiä tai live-esitystä",
@@ -466,24 +472,31 @@
     "language": "Kieli",
     "stage": "Lava",
     "lighting": "Valaistus",
-    "sound": "Ääni"
+    "sound": "Ääni",
+    "songs": "Biisit",
+    "credits": "Tekijät",
+    "practical": "Käytännön asiat",
+    "photos": "Kuvat",
+    "video": "Video",
+    "performedAt": "Esityspaikat",
+    "audience": "Yleisö"
   },
   "homeIntro": {
     "a": "Olen laulaja-lauluntekijä ja tarinankertoja Pohjanmaalta, Suomen ruotsinkieliseltä rannikolta. Kirjoitan lauluja, joilla ei ole kiire — musiikkia todellisista hetkistä, hiljaa eletyistä ja syvästi koetuista. Lauluja ja puhuttua kerrontaa, kudottuna yhteen.",
     "b": "Laulaja-lauluntekijänä ja tarinankertojana olen esiintynyt eri puolilla Eurooppaa, Ruotsin Arbogast-festivaalilta Amsterdam Storytelling Festivalille. Konserttimuotoni GLENN kutoo yhteen omia lauluja ja puhuttua kerrontaa: jokainen laulu ansaitsee paikkansa huoneessa ennen kuin se soitetaan.",
     "readMore": "Lue lisää",
     "slide": "Dia {n} / {total}",
-    "cover": "Lue tarinani",
-    "coverMore": "Here’s mine →",
+    "cover": "Mikä on sinun intohimoprojektisi?",
+    "coverMore": "Tässä omani",
     "story": [
-      "Olin viisivuotias ensimmäisellä keikallani. Siskoni lauloi, isäni soitti kitaraa, minä soitin rumpuja, ja laulut olivat omiamme.",
+      "Polkuni alkoi viisivuotiaana, ensimmäisellä keikallani. Siskoni lauloi, isäni soitti kitaraa, minä soitin rumpuja, ja laulut olivat omiamme.",
       "Olen kirjoittanut lauluja siitä lähtien, siitä mitä pinnan alla todella tapahtuu, siitä mikä liikuttaa meitä.",
       "Laulu on tarina, jossa on paljon aukkoja. Voit täyttää ne itse tai kuulla koko tarinan sen tekijältä.",
       "Joitakin asioita on vaikea sanoa sanoilla. Siksi tarinankerrontakonserteissamme, yksin tai ystävien kanssa lavalla, tarina vaihtuu lauluksi tärkeimmissä kohdissa ja jatkuu sitten eteenpäin.",
       "Sinä tuot yleisön, me tuomme tarinat ja laulut. Ota yhteyttä.",
-      "Tai ehkä sinulla on laulun idea, lahja jollekulle? Kirjoitan myös tilauslauluja.",
+      "Ehkä laulu voisi olla osa projektiasi? Lahja jollekulle, jota rakastat, tai teema jollekin, mitä rakennat? Kirjoitan myös tilauslauluja.",
       "Minulla on myös kappalekatalogi synkronointilisensointiin. Haluatko yhden elokuvaasi? Ota yhteyttä.",
-      "Mikä se sitten onkin, kerro, mitä sinulla on mielessä."
+      "Mikä projektisi onkin, kuulisin siitä mielelläni."
     ],
     "links": {
       "show": "Pyydä esitys",
@@ -492,8 +505,164 @@
       "about": "Lisää minusta",
       "concerts": "Konserteista",
       "story": "Lue tarina",
-      "storyFull": "Lue koko tarina"
+      "storyFull": "Lue koko tarina",
+      "contact": "Ota yhteyttä"
     },
     "_status": "unapproved translation (Erik has not reviewed)"
+  },
+  "ui": {
+    "menu": {
+      "index": "Hakemisto",
+      "home": "Etusivu",
+      "homeSub": "aloitussivu",
+      "open": "Valikko",
+      "close": "Sulje valikko",
+      "dialog": "Navigointi",
+      "main": "Päänavigointi",
+      "langSelector": "Kielivalinta",
+      "langClose": "Sulje kielivalinta",
+      "switchTo": "Vaihda kieli: {lang}",
+      "langCurrent": "Kieli: {lang}. Paina vaihtaaksesi."
+    },
+    "subs": {
+      "about": "tarina tähän asti",
+      "songs": "biisit, tilausbiisit, lisensointi",
+      "concerts": "trubaduuri, duo, trio, bändi",
+      "stories": "tarinankerrontakonsertit",
+      "live": "esiintymiset ja päivämäärät",
+      "notes": "päiväkirjamerkinnät",
+      "shop": "fanituotteet ja printit",
+      "contact": "ota yhteyttä",
+      "audioPlayer": "kuuntele kappale"
+    },
+    "next": "Seuraava",
+    "tagline": "Tarinankertoja ja lauluntekijä",
+    "songs": {
+      "nextSource": "Seuraava lähde",
+      "offers": {
+        "listen": {
+          "label": "Kuuntele",
+          "sub": "Albumit, EP:t ja singlet",
+          "body": "Uusi single, albumit, EP:t ja aiemmat singlet.",
+          "intro": "Uusin julkaisu ensin, sitten albumit, EP:t ja singlet."
+        },
+        "custom": {
+          "label": "Oma biisi",
+          "sub": "Kirjoitettu yhdelle ihmiselle",
+          "body": "Tilaa laulu ihmiselle, hetkelle tai tarinalle.",
+          "intro": "Kuule, miltä henkilökohtainen laulu kuulostaa, ja aloita sitten keskustelu."
+        },
+        "license": {
+          "label": "Lisenssi",
+          "sub": "Elokuva, tv, mainokset ja pelit",
+          "body": "Alkuperäisiä lauluja elokuviin, tv:hen, mainoksiin ja peleihin.",
+          "intro": "Alkuperäisiä lauluja elokuviin, tv:hen, mainoksiin ja peleihin, yhdellä yksinkertaisella sopimuksella."
+        }
+      }
+    },
+    "concerts": {
+      "subtitle": "Neljä tapaa tuoda musiikki sinun lavallesi.",
+      "setHeading": "Setti",
+      "setText": "Setti koostuu enimmäkseen omista biiseistäni, silloin tällöin mukana klassikko lauluntekijöiltä, joita ihailen, kuten Paul Simon, Bob Dylan tai Bruce Springsteen.",
+      "formats": {
+        "troubadour": "Vain minä, akustinen kitara ja omat biisini. Intiimi, joustava ja sopii lähes minne tahansa.",
+        "duo": "Minä laulamassa ja soittamassa kitaraa, mukana toinen muusikko pianolla, rummuilla tai kitaralla. Täyteläisempi kuin soolona, mutta silti lähellä.",
+        "trio": "Laulu ja kitara sekä rummut tai lyömäsoittimet ja basso. Lämmin, eteenpäin vievä soundi lavoille ja festivaaleille.",
+        "band": "Täysi bändi, jossa on neljä tai useampi soittaja: rummut, basso, koskettimet ja kitara. Puhaltimet ja jouset voivat tulla mukaan, kun lava sallii."
+      },
+      "bookFormat": "Varaa tämä kokoonpano",
+      "close": "Sulje",
+      "prevPhotos": "Edelliset kuvat",
+      "nextPhotos": "Seuraavat kuvat",
+      "regionFallback": "Konserttikokoonpano"
+    },
+    "booking": {
+      "sub": "Esitys vieraillesi tai laulu jollekulle erityiselle.",
+      "phLive": "Kerro tapahtumastasi…",
+      "phSong": "Kerro laulun ideasta tai siitä, kenelle se on…",
+      "step2": "Vain muutama tieto, jotta voin vastata kunnolla.",
+      "next": "Jatka",
+      "other": "Jotain muuta",
+      "hide": "Piilota tiedot",
+      "show": "Näytä tiedot",
+      "tabConcert": "Konsertti",
+      "tabStory": "Tarinaesitys",
+      "format": "Mikä kokoonpano?"
+    },
+    "live": {
+      "pastShows": "Menneet esitykset",
+      "noUpcoming": "Ei tulevia esityksiä juuri nyt",
+      "festivalPage": "Festivaalin sivu",
+      "tickets": "Liput"
+    },
+    "stories": {
+      "windowLabel": "Tarinaesitykset",
+      "fromStudio": "Studiosta"
+    },
+    "shop": {
+      "sub": "Ota jotain tästä mukaasi. Fanituotteita ja printtejä.",
+      "cart": "Ostoskori",
+      "yourCart": "Ostoskorisi",
+      "openCart": "Avaa ostoskori",
+      "closeCart": "Sulje ostoskori",
+      "remove": "Poista",
+      "removeItem": "Poista tuote",
+      "subtotal": "Välisumma",
+      "checkout": "Kassalle",
+      "soldOut": "Loppuunmyyty",
+      "addToBag": "Lisää koriin",
+      "empty": "Täällä ei ole vielä mitään.",
+      "qty": "Määrä {n}",
+      "added": "Lisätty"
+    },
+    "works": {
+      "notify": "Haluatko tietää, kun {title} julkaistaan? Tilaa uutiskirje, niin kuulet ensimmäisenä."
+    },
+    "notFound": {
+      "title": "Sivua ei löytynyt.",
+      "back": "Takaisin alkuun"
+    },
+    "meta": {
+      "home": {
+        "long": "Lauluntekijä ja tarinankertoja Pohjanmaalta, Suomesta, asuu Luzernissa, Sveitsissä. Lauluja todellisista hetkistä, hiljaa eletyistä ja syvästi tunnetuista.",
+        "short": "Lauluntekijä ja tarinankertoja Suomesta, asuu Luzernissa, Sveitsissä."
+      },
+      "about": {
+        "long": "Lauluntekijä ja tarinankertoja Pohjanmaalta, Suomen ruotsinkieliseltä rannikolta, asuu Luzernissa, Sveitsissä. Vaikuttajina Lennon, Buckley, Mitchell ja Rice.",
+        "short": "Lauluntekijä Pohjanmaalta, Suomesta, asuu Luzernissa, Sveitsissä."
+      },
+      "songs": {
+        "long": "Erik Sjøholmin albumit, EP:t ja singlet.",
+        "short": "Erik Sjøholmin albumit, EP:t ja singlet."
+      },
+      "concerts": {
+        "long": "Varaa Erik Sjøholm konsertteihin: soolotrubaduuri, duo, trio tai täysi bändi festivaaleille, esityspaikoille ja yksityistilaisuuksiin.",
+        "short": "Varaa Erik Sjøholm konsertteihin: trubaduuri, duo, trio tai täysi bändi."
+      },
+      "stories": {
+        "long": "Erik Sjøholmin tarinankerrontakonsertit ja -esitykset.",
+        "short": "Erik Sjøholmin tarinankerrontakonsertit ja -esitykset."
+      },
+      "live": {
+        "long": "Erik Sjøholmin tulevat konsertit, tarinaesitykset ja menneet lavat ympäri Eurooppaa.",
+        "short": "Konsertit, tarinaesitykset ja live-esiintymiset."
+      },
+      "notes": {
+        "long": "Taiteellinen matkapäiväkirja: tarinoita laulujen takaa, ajatuksia matkan varrelta, runoja ja äänitysmuistiinpanoja. Erik Sjøholm.",
+        "short": "Taiteellinen matkapäiväkirja: tarinoita laulujen takaa, ajatuksia matkan varrelta, runoja ja äänitysmuistiinpanoja."
+      },
+      "shop": {
+        "long": "Ota jotain tästä mukaasi. Kangaskassi Erik Sjøholmilta.",
+        "short": "Ota jotain tästä mukaasi."
+      },
+      "contact": {
+        "long": "Ota yhteyttä Erik Sjøholmiin keikkavarauksissa, yhteistyössä, lehdistöasioissa tai tilauslauluissa. Asuu Luzernissa, esiintyy ympäri Eurooppaa.",
+        "short": "Ota yhteyttä Erik Sjøholmiin keikkavarauksissa, yhteistyössä, lehdistöasioissa tai tilauslauluissa."
+      },
+      "sync": {
+        "long": "Alkuperäistä musiikkia elokuviin, tv:hen, mainontaan ja muuhun mediaan. Lisensointi yhdestä paikasta: yksi sopimus kattaa master- ja kustannusoikeudet.",
+        "short": "Alkuperäistä musiikkia elokuviin, tv:hen, mainontaan ja muuhun mediaan. Yksi sopimus."
+      }
+    }
   }
 }

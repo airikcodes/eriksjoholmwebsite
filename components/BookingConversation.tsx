@@ -2,10 +2,11 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import type { BookCopy } from "@/components/BookingForm";
 import { CONCERT_FORMATS } from "@/data/concertFormats";
+import { useUI } from "@/components/UIProvider";
 
 /* PREVIEW (not on staging): the request section in the concierge style: big serif heading, one light line, the same pill toggle,
    ONE large rounded field with a send arrow, chips under it; name / email / details slide in as a second step.
-   Same mailto behaviour and #live-performance / #custom-song hash behaviour as BookingForm. English-only new strings: see translation_todo.md. */
+   Same mailto behaviour and #live-performance / #custom-song hash behaviour as BookingForm. Strings: dictionaries ui.booking. */
 type Tab = "concert" | "story" | "song";
 const TABS: Tab[] = ["concert", "story", "song"];
 const CONCERT_NAMES = CONCERT_FORMATS.map((f) => f.name);
@@ -17,21 +18,10 @@ const PIECE_SLUGS: Record<string, string> = {   // #book-storytelling-<slug> (fr
 };
 const PICK_EVENT = "book:pick";
 const TYPE_EVENT = "book:type";   // fired by the landing concierge tabs (components/SongsStories.tsx): detail "concert" | "story"
-const NEW = {
-  sub: "A show for your guests, or a song for someone special.",
-  phLive: "Tell me about your event…",
-  phSong: "Tell me about the song idea, or who it’s for…",
-  step2: "Just a few details, so I can reply properly.",
-  next: "Continue",
-  other: "Something else",
-  hide: "Hide details",
-  show: "Show details",
-  tabConcert: "Concert",
-  tabStory: "Storytelling show",
-  format: "Which format?",
-};
+// Sheet strings (sub, placeholders, step 2, tab labels ...) come from dictionaries ui.booking (via useUI)
 
 export default function BookingConversation({ c, heading }: { c: BookCopy; heading: string }) {
+  const NEW = useUI().booking;
   const r = c.req;
   const [tab, setTab] = useState<Tab>("concert");
   const [open, setOpen] = useState(false);
@@ -197,6 +187,14 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
         </div>
       </form>
       <style>{`
+/* responsive (2026-12-05): the segmented toggles never exceed the column on phones */
+@media (max-width:640px){
+.ss-tabs{max-width:100%}
+.ss-tabs .ss-tab{min-width:0;flex:1 1 auto;padding:0 .8rem;letter-spacing:.06em;white-space:nowrap}
+.ss-tabs.ss-tabs-eq{grid-auto-columns:minmax(0,auto);width:fit-content}
+.ss-tabs.ss-tabs-eq .ss-tab::after{display:none}
+}
+@media (max-width:380px){.ss-tabs .ss-tab{padding:0 .55rem;letter-spacing:.03em}}
         @media (min-width:700px){.bkc-sub{white-space:nowrap}}
         .bkc-form{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;border-radius:0 !important}
         .bkc-chips8{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}

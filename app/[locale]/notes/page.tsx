@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/page-meta';
 import { notFound } from 'next/navigation';
 import NextPage from '@/components/NextPage';
 import NoteCard from '@/components/NoteCard';
@@ -10,24 +11,10 @@ import HeroTitle from '@/components/HeroTitle';
 
 export const revalidate = false; // static — revalidated only on redeploy
 
-export const metadata: Metadata = {
-  title: 'Notes — Erik Sjøholm',
-  description:
-    'An artistic travelogue — stories behind songs, reflections from the road, poems, and recording notes. By Erik Sjøholm.',
-  alternates: { canonical: 'https://eriksjoholm.com/notes' },
-  openGraph: {
-    title: 'Notes — Erik Sjøholm',
-    description: 'An artistic travelogue — stories behind songs, reflections from the road, poems, and recording notes.',
-    url: 'https://eriksjoholm.com/notes',
-    images: [{ url: '/images/portrait.jpg', width: 800, height: 800, alt: 'Erik Sjøholm' }],
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Notes — Erik Sjøholm',
-    images: ['/images/portrait.jpg'],
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return pageMeta(locale, 'notes', { canonical: 'https://eriksjoholm.com/notes', twitter: true });
+}
 
 export default async function NotesIndex({
   params,

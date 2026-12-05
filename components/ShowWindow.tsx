@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SHOW_BYLINES } from "@/data/showBylines";
+import { useUI } from "@/components/UIProvider";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 // The three shows Erik focuses on, as cards at the top of the Book section.
@@ -58,6 +59,7 @@ export const BOOK_PICK_EVENT = "book:pick";
 export type ShowTexts = { glenn: string; fox: string; myths: string; donkey: string; whistler: string; onlyyou: string; freedombird: string; luck: string };
 
 export default function ShowWindow({ texts, quote, allLabel, lessLabel, order = null, status = null, pickHref, startOpen = false, showHrefs }: { texts: ShowTexts; quote?: { quote: string; name: string; place: string }; allLabel: string; lessLabel: string; pickHref?: string; startOpen?: boolean; showHrefs?: Record<string, string>; order?: readonly string[] | null; status?: ReactNode }) {
+  const ui = useUI().stories;
   const list = order ? order.map((id) => shows.find((x) => x.id === id)).filter((x): x is (typeof shows)[number] => !!x) : [...shows];
   const orderKey = list.map((x) => x.id).join(",");
   // Collapsed: the first three shows (one row), cut crisply; the toggle sits 2rem below. Phones (carousel) simply hide the rest.
@@ -120,7 +122,7 @@ export default function ShowWindow({ texts, quote, allLabel, lessLabel, order = 
   }
 
   return (
-    <aside className="conc-window" aria-label="Storytelling shows" data-open={open ? "true" : "false"} ref={asideRef}>
+    <aside className="conc-window" aria-label={ui.windowLabel} data-open={open ? "true" : "false"} ref={asideRef}>
       {status}
       <div id={panelId} className="sw-clip" style={open ? (full ? { height: full } : undefined) : (pv !== null ? { height: pv } : undefined)}>
       <div className="sw-inner" ref={innerRef}>

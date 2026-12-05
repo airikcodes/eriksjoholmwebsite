@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from '@/lib/page-meta';
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import NextPage from '@/components/NextPage';
@@ -7,26 +8,10 @@ import { getDictionary, hasLocale } from "@/lib/dictionaries";
 import { PROSE_BOX, HERO_BANNER_H } from '@/lib/layout';
 import HeroTitle from '@/components/HeroTitle';
 
-export const metadata: Metadata = {
-  title: "About — Erik Sjøholm",
-  description:
-    "Singer-songwriter and storyteller from Ostrobothnia, the Swedish-speaking coast of Finland, based in Luzern, Switzerland. Shaped by Lennon, Buckley, Mitchell, and Rice.",
-  alternates: { canonical: "https://eriksjoholm.com/about" },
-  openGraph: {
-    title: "About — Erik Sjøholm",
-    description:
-      "Singer-songwriter from Ostrobothnia, Finland, based in Luzern, Switzerland.",
-    url: "https://eriksjoholm.com/about",
-    images: [{ url: "/images/portrait.jpg", width: 800, height: 800, alt: "Erik Sjøholm" }],
-    type: "profile",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "About — Erik Sjøholm",
-    description: "Singer-songwriter from Ostrobothnia, Finland, based in Luzern, Switzerland.",
-    images: ["/images/portrait.jpg"],
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return pageMeta(locale, 'about', { canonical: 'https://eriksjoholm.com/about', ogType: 'profile', twitter: true });
+}
 
 export default async function About({
   params,

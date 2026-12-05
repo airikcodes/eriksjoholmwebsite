@@ -1,31 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from '@/lib/page-meta';
 import { notFound } from "next/navigation";
 import NextPage from '@/components/NextPage';
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
 import { PROSE_BOX, HERO_BANNER_H } from '@/lib/layout';
 import HeroTitle from '@/components/HeroTitle';
 
-export const metadata: Metadata = {
-  title: "Contact — Erik Sjøholm",
-  description:
-    "Reach Erik Sjøholm for booking, collaboration, press, or commissioned songs. Based in Luzern, performing across Europe.",
-  alternates: { canonical: "https://eriksjoholm.com/contact" },
-  openGraph: {
-    title: "Contact — Erik Sjøholm",
-    description:
-      "Reach Erik Sjøholm for booking, collaboration, press, or commissioned songs.",
-    url: "https://eriksjoholm.com/contact",
-    images: [{ url: "/images/portrait.jpg", width: 800, height: 800, alt: "Erik Sjøholm" }],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Contact — Erik Sjøholm",
-    description:
-      "Reach Erik Sjøholm for booking, collaboration, press, or commissioned songs.",
-    images: ["/images/portrait.jpg"],
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return pageMeta(locale, 'contact', { canonical: 'https://eriksjoholm.com/contact', twitter: true });
+}
 
 const social = [
   { label: "Instagram", href: "https://www.instagram.com/eriksjoholmofficial",        hover: "hover:text-[color:var(--color-ink-primary)]" },

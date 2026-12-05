@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/page-meta';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import NextPage from '@/components/NextPage';
@@ -8,36 +9,20 @@ import { getDictionary, hasLocale } from '@/lib/dictionaries';
 import { PROSE_BOX, HERO_BANNER_H } from '@/lib/layout';
 import HeroTitle from '@/components/HeroTitle';
 
-export const metadata: Metadata = {
-  title: 'Tour — Erik Sjøholm',
-  description:
-    'Upcoming concerts, storytelling performances, and past stages across Europe by Erik Sjøholm.',
-  alternates: { canonical: 'https://eriksjoholm.com/live' },
-  openGraph: {
-    title: 'Tour — Erik Sjøholm',
-    description: 'Concerts, storytelling performances, and live appearances.',
-    url: 'https://eriksjoholm.com/live',
-    images: [{ url: '/images/portrait.jpg', width: 800, height: 800, alt: 'Erik Sjøholm' }],
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Tour — Erik Sjøholm',
-    images: ['/images/portrait.jpg'],
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return pageMeta(locale, 'live', { canonical: 'https://eriksjoholm.com/live', twitter: true });
+}
 
-function formatDate(iso: string): string {
+function formatDate(iso: string, locale: string): string {
   const d = new Date(iso);
-  return d.toLocaleDateString('en', { day: 'numeric', month: 'long', year: 'numeric' });
+  return d.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
 /* Upcoming / past is decided from today's date (Europe/Zurich) every time the page is built; revalidating hourly keeps it fresh without any manual edit. */
 export const revalidate = 3600;
 
-/* English-only strings for now (also listed in Claude outputs/translation_todo.md) */
-const STR_PAST_SHOWS = 'Past shows';
-const STR_NO_UPCOMING = 'No upcoming shows right now';
+/* Section labels, "Tickets" and "Festival page": dictionaries ui.live */
 
 export default async function LivePage({
   params,
@@ -137,7 +122,7 @@ export default async function LivePage({
                     marginBottom: '1.5rem',
                   }}
                 >
-                  {STR_NO_UPCOMING}
+                  {t.ui.live.noUpcoming}
                 </p>
                 <p style={{
                   fontFamily: 'var(--font-inter)',
@@ -202,7 +187,7 @@ export default async function LivePage({
                           letterSpacing: '0.08em',
                           marginBottom: event.ticketUrl ? '0.5rem' : 0,
                         }}>
-                          {formatDate(event.date)}{event.time ? ` · ${event.time}` : ''}
+                          {formatDate(event.date, locale)}{event.time ? ` · ${event.time}` : ''}
                         </p>
                       )}
                       {event.ticketUrl && (
@@ -221,7 +206,7 @@ export default async function LivePage({
                           }}
                           className="hover:text-[color:var(--accent-ink)] hover:border-[#C8922A] transition-colors duration-200"
                         >
-                          Tickets
+                          {t.ui.live.tickets}
                         </a>
                       )}
                       {event.eventUrl && (
@@ -242,7 +227,7 @@ export default async function LivePage({
                           }}
                           className="hover:text-[color:var(--accent-ink)] hover:border-[#C8922A] transition-colors duration-200"
                         >
-                          Festival page
+                          {t.ui.live.festivalPage}
                         </a>
                       )}
                     </div>
@@ -329,7 +314,7 @@ export default async function LivePage({
                 fontFamily: 'var(--font-inter)', fontSize: '0.7rem', letterSpacing: '0.35em', textTransform: 'uppercase',
                 color: 'var(--color-ink-meta)', marginBottom: '2rem',
               }}>
-                {STR_PAST_SHOWS}
+                {t.ui.live.pastShows}
               </p>
               <ul>
                 {[...pastDated, ...pastEvents].map((event: LiveEvent, i, arr) => (
@@ -350,13 +335,13 @@ export default async function LivePage({
                     </div>
                     <div className="mt-2 sm:mt-0 sm:text-right flex-shrink-0">
                       <p style={{ fontFamily: 'var(--font-inter)', fontSize: event.date ? '0.62rem' : '0.72rem', color: event.date ? 'var(--color-ink-meta)' : 'var(--color-ink-body)', letterSpacing: '0.08em', marginBottom: event.date && event.eventUrl ? '0.5rem' : 0 }}>
-                        {event.date ? formatDate(event.date) : `${event.city}, ${event.country}`}
+                        {event.date ? formatDate(event.date, locale) : `${event.city}, ${event.country}`}
                       </p>
                       {event.date && event.eventUrl && (
                         <a href={event.eventUrl} target="_blank" rel="noopener noreferrer"
                           style={{ fontFamily: 'var(--font-inter)', fontSize: '0.66rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--color-ink-meta)', borderBottom: '1px solid rgba(var(--meta-rgb),0.3)', paddingBottom: '2px' }}
                           className="hover:text-[color:var(--accent-ink)] hover:border-[#C8922A] transition-colors duration-200">
-                          Festival page
+                          {t.ui.live.festivalPage}
                         </a>
                       )}
                     </div>

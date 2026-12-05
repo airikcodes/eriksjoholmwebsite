@@ -4,21 +4,9 @@ import { useState, useEffect, useRef } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { LOCALE_CODES as LOCALES, DEFAULT_LOCALE } from '@/lib/locales';
+import { useUI, fmt } from '@/components/UIProvider';
 
-const SUBTITLES: Record<string, string> = {
-  '/about':        'the story so far',
-  '/songs':        'songs, custom songs, licensing',
-  '/concerts':     'troubadour, duo, trio, band', // DRAFT for Erik
-  '/stories':      'storytelling concerts',
-  '/live':         'shows and dates',
-  '/notes':        'journal entries',
-  '/shop':         'merch and prints',
-  '/contact':      'get in touch',
-  '/audio-player': 'hear a track',
-};
-
-const HOME_LABEL = 'Home';                 // English only for now (translation_todo.md)
-const HOME_SUBTITLE = 'the landing page';
+// Menu subtitles, home label and aria-labels come from dictionaries/<locale>.json -> ui.menu / ui.subs (via useUI)
 
 // Ordered list of nav paths — defines the 01-08 folio numbering
 const NAV_PATHS = ['/about', '/songs', '/concerts', '/stories', '/live', '/notes', '/shop', '/contact'];
@@ -53,6 +41,11 @@ interface NavSection { label: string; anchor: string; }
 interface NavItem    { label: string; href: string; sections?: NavSection[]; }
 
 export default function TopBar({ navItems }: { navItems: NavItem[] }) {
+  const ui        = useUI();
+  const SUBTITLES: Record<string, string> = {
+    '/about': ui.subs.about, '/songs': ui.subs.songs, '/concerts': ui.subs.concerts, '/stories': ui.subs.stories, '/live': ui.subs.live,
+    '/notes': ui.subs.notes, '/shop': ui.subs.shop, '/contact': ui.subs.contact, '/audio-player': ui.subs.audioPlayer,
+  };
   const pathname  = usePathname();
   const router    = useRouter();
   const current   = getLocale(pathname);
@@ -259,7 +252,7 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
           ref={toggleRef}
           className="menu-toggle-btn hamburger"
           onClick={() => (open ? close() : toggleOverlay())}
-          aria-label={open ? 'Close menu' : 'Menu'}
+          aria-label={open ? ui.menu.close : ui.menu.open}
           aria-expanded={open}
           aria-controls="nav-overlay"
           data-open={open ? "true" : "false"}
@@ -284,7 +277,7 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
         ref={overlayRef}
         role="dialog"
         aria-modal="true"
-        aria-label="Navigation"
+        aria-label={ui.menu.dialog}
         style={{
           position:             'fixed',
           inset:                0,
@@ -316,11 +309,11 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
             marginBottom:  '2rem',
             userSelect:    'none',
           }}>
-            Index
+            {ui.menu.index}
           </p>
 
           {/* ── Nav entries ───────────────────────────────────────────────── */}
-          <nav aria-label="Main navigation">
+          <nav aria-label={ui.menu.main}>
             {/* Top hairline */}
             <div style={{ height: '1px', background: 'rgba(var(--fg-rgb),0.07)' }} />
 
@@ -338,13 +331,13 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
                     className="font-[family-name:var(--font-cormorant)] font-normal"
                     style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)', letterSpacing: '0.02em', color: hoveredEntry === -1 || isHome ? 'var(--color-ink-primary)' : 'rgba(var(--ink-rgb),0.78)', lineHeight: 1.15, transition: 'color 150ms ease', flexShrink: 0 }}
                   >
-                    {HOME_LABEL}
+                    {ui.menu.home}
                   </span>
                   <span style={{ flex: 1, display: 'block', borderBottom: `1px dotted ${hoveredEntry === -1 ? 'rgba(200,146,42,0.4)' : 'rgba(var(--muted-rgb),0.2)'}`, margin: '0 0.85rem 0.3em', transition: 'border-color 150ms ease' }} />
                   <span style={{ fontFamily: 'var(--font-inter)', fontSize: '0.72rem', letterSpacing: '0.1em', color: hoveredEntry === -1 ? 'rgba(200,146,42,0.75)' : 'rgba(var(--muted-rgb),0.3)', lineHeight: 1, paddingBottom: '0.15em', flexShrink: 0, transition: 'color 150ms ease' }}>00</span>
                 </div>
                 <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.67rem', fontStyle: 'italic', letterSpacing: '0.01em', color: hoveredEntry === -1 ? 'rgba(var(--muted-rgb),0.8)' : 'rgba(var(--muted-rgb),0.38)', marginTop: '0.3rem', transition: 'color 150ms ease' }}>
-                  {HOME_SUBTITLE}
+                  {ui.menu.homeSub}
                 </p>
               </Link>
               <div style={{ height: '1px', background: 'rgba(var(--fg-rgb),0.07)' }} />
@@ -526,14 +519,14 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
               <div
                 ref={langExpandRef}
                 role="group"
-                aria-label="Language selector"
+                aria-label={ui.menu.langSelector}
                 style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap', alignItems: 'center' }}
               >
                 {LOCALES.map((l) => (
                   <button
                     key={l}
                     onClick={() => switchLocale(l)}
-                    aria-label={`Switch to ${l.toUpperCase()}`}
+                    aria-label={fmt(ui.menu.switchTo, { lang: l.toUpperCase() })}
                     aria-current={l === current ? 'true' : undefined}
                     tabIndex={open ? 0 : -1}
                     style={{
@@ -558,7 +551,7 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
                 <button
                   onClick={() => setLangOpen(false)}
                   tabIndex={open ? 0 : -1}
-                  aria-label="Close language picker"
+                  aria-label={ui.menu.langClose}
                   style={{
                     background: 'none',
                     border:     'none',
@@ -577,7 +570,7 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
               <button
                 onClick={() => setLangOpen(true)}
                 tabIndex={open ? 0 : -1}
-                aria-label={`Language: ${current.toUpperCase()}. Press to change.`}
+                aria-label={fmt(ui.menu.langCurrent, { lang: current.toUpperCase() })}
                 aria-expanded={langOpen}
                 aria-haspopup="true"
                 style={{

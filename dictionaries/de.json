@@ -1,12 +1,14 @@
 {
   "nav": {
     "about": "Über mich",
-    "songs": "Songs", "stories": "Geschichten",
+    "songs": "Songs",
+    "stories": "Storytelling",
     "live": "Tour",
     "notes": "Notizen",
     "shop": "Shop",
     "contact": "Kontakt",
-    "audioPlayer": "Audioplayer"
+    "audioPlayer": "Audioplayer",
+    "concerts": "Konzerte"
   },
   "home": {
     "footer": {
@@ -56,10 +58,14 @@
     "title": "Welchen Weg gehen wir?",
     "subtitle": "Entdecke meine Songs und Geschichten.",
     "tabSongs": "Songs",
-    "tabStories": "Geschichten",
-    "tabsLabel": "Songs oder Geschichten",
+    "tabStories": "Storytelling",
+    "tabsLabel": "Songs, Storytelling oder Konzerte",
     "storyPrompt": "Hey, auf welche Geschichte hast du heute Abend Lust?",
-    "storyChips": {"surprise": "Überrasch mich", "english": "Auf Englisch", "families": "Für Familien"},
+    "storyChips": {
+      "surprise": "Überrasch mich",
+      "english": "Auf Englisch",
+      "families": "Für Familien"
+    },
     "storyNoMatch": "Kein genauer Treffer, hier sind alle Geschichten.",
     "storyShowAll": "Alle Geschichten zeigen",
     "heading": "Hey, worauf hast du heute Abend Lust?",
@@ -79,8 +85,8 @@
     },
     "timeReplace": "heute Abend",
     "playPreview": "Vorschau abspielen",
-    "closePreview": "Vorschau schließen",
-    "dismiss": "Schließen",
+    "closePreview": "Vorschau schliessen",
+    "dismiss": "Schliessen",
     "noMatch": "Dazu finde ich nichts Passendes — hier sind drei Einstiege."
   },
   "about": {
@@ -113,7 +119,7 @@
     },
     "forYou": {
       "eyebrow": "Etwas Persönliches",
-      "title": "Songs For You",
+      "title": "Songs für dich",
       "desc": "Ein Lied, das von Grund auf neu für jemanden geschrieben wird, den du liebst. Hochzeiten, besondere Momente, Augenblicke, die ihre eigene Musik verdienen. Jedes Lied ist nur für dich.",
       "cta": "Ein Gespräch beginnen"
     },
@@ -172,7 +178,7 @@
       }
     ],
     "commission": "Auftragsarbeit",
-    "songsForYouTitle": "Songs For You",
+    "songsForYouTitle": "Songs für dich",
     "songsForYouDesc": "Ein Lied für jemanden, den du liebst — für einen Moment, der seine eigene Musik verdient. Hochzeiten, Meilensteine, Menschen, die zählen. Jedes Lied wird von Grund auf neu geschrieben, nur für dich.",
     "toBegin": "Um ein Gespräch zu beginnen:",
     "forProfessionals": "Für Fachleute",
@@ -184,10 +190,10 @@
   },
   "storyteller": {
     "eyebrow": "Ein Storytelling-Konzert",
-    "heroBio": "Ein Storytelling-Konzert, das an dem Tag entstand, als Erik Sjøholm auf die Welt kam — und sein Onkel Glenn sie verließ.",
+    "heroBio": "Ein Storytelling-Konzert, das an dem Tag entstand, als Erik Sjøholm auf die Welt kam — und sein Onkel Glenn sie verliess.",
     "watchTrailer": "Trailer ansehen",
     "theShow": "Die Show",
-    "showDesc1": "Stell dir eine Welt vor, die in Schnee gebettet ist, wo Licht und Dunkelheit am Rand der Stille tanzen. Dort wurde Erik Sjøholm geboren — und genau an diesem Tag nahm sich sein Onkel Glenn das Leben und hinterließ ein Erbe aus Trauer, Fragen und unausgesprochenen Geschichten.",
+    "showDesc1": "Stell dir eine Welt vor, die in Schnee gebettet ist, wo Licht und Dunkelheit am Rand der Stille tanzen. Dort wurde Erik Sjøholm geboren — und genau an diesem Tag nahm sich sein Onkel Glenn das Leben und hinterliess ein Erbe aus Trauer, Fragen und unausgesprochenen Geschichten.",
     "showDesc2": "In diesem Storytelling-Konzert gräbt Erik unter Schnee und Eis und fördert Fragmente der unausgesprochenen Mythologie seiner Familie zutage. Durch rohe persönliche Geschichten und eigene Lieder — in der Tradition von Damien Rice, Glen Hansard und Jeff Buckley — nimmt er das Publikum mit auf eine Reise ins Herz von Verlust, Selbstentdeckung und der Suche nach Sinn.",
     "themes": [
       {
@@ -249,7 +255,7 @@
     "stageRequirements": "Bühnenanforderungen",
     "stageSpecs": [
       {
-        "term": "Bühnengröße",
+        "term": "Bühnengrösse",
         "desc": "Mindestens 4m × 4m"
       },
       {
@@ -303,7 +309,7 @@
     ],
     "getInTouch": "Kontakt aufnehmen",
     "sendABrief": "Eine Anfrage schicken.",
-    "contactDesc": "Ob du eine bestimmte Szene, eine Stimmungsreferenz hast oder einfach den Katalog erkunden möchtest — direkt anfragen. Individuelle Angebote für alle Projektgrößen.",
+    "contactDesc": "Ob du eine bestimmte Szene, eine Stimmungsreferenz hast oder einfach den Katalog erkunden möchtest — direkt anfragen. Individuelle Angebote für alle Projektgrössen.",
     "referenceLabel": "Referenzpunkte",
     "referenceArtists": "Damien Rice, José González, Ólafur Arnalds, Bon Iver — melodisch, atmosphärisch, gemacht, um unter dem Bild zu liegen."
   },
@@ -369,7 +375,7 @@
     "storiesMeta": "Notizen von unterwegs"
   },
   "book": {
-    "showsHeading": "Show oder Song anfragen",
+    "showsHeading": "Lass uns deine Veranstaltung planen",
     "showsAll": "Alle Live-Auftritte",
     "showsLess": "Weniger anzeigen",
     "carouselLabel": "Fotos von Live-Auftritten",
@@ -379,12 +385,12 @@
     "eventLabel": "Welche Art von Veranstaltung?",
     "eventPh": "Veranstaltungsart wählen",
     "mythsText": "Alte nordische Mythen, neu erzählt und gesungen. Eine Person, eine Gitarre und die Lieder, die aus den Geschichten gewachsen sind.",
-    "foxText": "Geschichten und Lieder aus dem Norden, erzählt und gesungen. Entstanden für das Erzählfestival Alden Biesen in Belgien.",
+    "foxText": "Geschichten und Lieder aus dem Norden, erzählt und gesungen. Entstanden mit Nick Hennessey für das Erzählfestival Alden Biesen in Belgien.",
     "glennText": "Ein Erzählkonzert über die Dinge, über die wir nicht sprechen. Erzählt und gesungen auf Englisch, etwa eine Stunde lang.",
     "donkeyText": "Geschichten aus dem Alten Testament ohne die Religion, gemischt mit persönlicher Geschichte. Erzählt mit Raphael Rodan, mit Live-Musik, auf Englisch.",
     "whistlerText": "Eine Erzählshow mit Raphael Rodan, mit Musik, die von Erik geschrieben und live gespielt wird. Etwa eine Stunde, auf Englisch.",
-    "onlyYouText": "Eine Erzählperformance, entstanden mit Pleun van Vliet, mit Live-Musik. Erstmals in Amsterdam aufgeführt.",
-    "freedombirdText": "The Bird That Would Not Stop Singing: ein zweisprachiges deutsch–englisches Erzählkonzert für Kinder und Familien, aufgebaut um ein uraltes Volksmärchen. Mit Kathleen Rappolt.",
+    "onlyYouText": "Eine musikalische Erzählshow nach einer wahren Geschichte, entstanden mit Pleun van Vliet. Auf Niederländisch oder Englisch; erstmals im Freien in Amsterdam aufgeführt.",
+    "freedombirdText": "The Bird That Would Not Stop Singing: ein zweisprachiges deutsch–englisches Erzählkonzert für Kinder und Familien. Mit Kathleen Rappolt.",
     "luckText": "Eine Erzählshow mit Kathleen Rappolt, auf Deutsch und Englisch, über Sehnsucht und den Wunsch nach einem Kind.",
     "eyebrow": "Anfrage",
     "heading": "Einen eigenen Song oder einen Live-Auftritt anfragen",
@@ -466,24 +472,31 @@
     "language": "Sprache",
     "stage": "Bühne",
     "lighting": "Licht",
-    "sound": "Ton"
+    "sound": "Ton",
+    "songs": "Songs",
+    "credits": "Mitwirkende",
+    "practical": "Praktisches",
+    "photos": "Fotos",
+    "video": "Video",
+    "performedAt": "Aufgeführt bei",
+    "audience": "Publikum"
   },
   "homeIntro": {
     "a": "Ich bin Singer-Songwriter und Geschichtenerzähler aus Österbotten, der schwedischsprachigen Küste Finnlands. Ich schreibe Lieder, die sich nicht hetzen — Musik aus echten Momenten, still gelebt und tief gefühlt. Lieder und gesprochene Erzählung, miteinander verwoben.",
     "b": "Als Singer-Songwriter und Geschichtenerzähler bin ich in ganz Europa aufgetreten, vom Arbogast Festival in Schweden bis zum Amsterdam Storytelling Festival. Mein Konzertformat GLENN verwebt eigene Lieder mit erzähltem Wort: Jedes Lied verdient sich seinen Platz im Raum, bevor es gespielt wird.",
     "readMore": "Mehr erfahren",
     "slide": "Folie {n} von {total}",
-    "cover": "Lies meine Geschichte",
-    "coverMore": "Here’s mine →",
+    "cover": "Was ist dein persönliches Herzensprojekt?",
+    "coverMore": "Hier ist meins",
     "story": [
-      "Ich war fünf bei meinem ersten Gig. Meine Schwester hat gesungen, mein Vater Gitarre gespielt, ich habe Schlagzeug gespielt, und die Lieder waren unsere eigenen.",
+      "Mein Weg begann, als ich fünf war, bei meinem ersten Gig. Meine Schwester hat gesungen, mein Vater Gitarre gespielt, ich habe Schlagzeug gespielt, und die Lieder waren unsere eigenen.",
       "Seitdem schreibe ich Lieder, über das, was darunter wirklich vor sich geht, über das, was uns bewegt.",
       "Ein Lied ist eine Geschichte mit vielen Lücken. Du kannst sie selbst füllen oder die ganze Geschichte vom Autor hören.",
-      "Manche Dinge lassen sich schwer in Worte fassen. Deshalb fließt in unseren Storytelling-Konzerten, solo oder mit Freunden auf der Bühne, die Geschichte in den wichtigsten Momenten in ein Lied und geht danach weiter.",
+      "Manche Dinge lassen sich schwer in Worte fassen. Deshalb fliesst in unseren Storytelling-Konzerten, solo oder mit Freunden auf der Bühne, die Geschichte in den wichtigsten Momenten in ein Lied und geht danach weiter.",
       "Du bringst das Publikum, wir bringen die Geschichten und die Lieder. Melde dich.",
-      "Oder hast du vielleicht eine Songidee, ein Geschenk für jemanden? Ich schreibe auch Songs nach Maß.",
-      "Ich habe außerdem einen Katalog mit Songs für Sync-Lizenzierung. Du willst einen in deinem Film? Melde dich.",
-      "Was auch immer es ist: Erzähl mir, was dir vorschwebt."
+      "Vielleicht kann ein Song Teil deines Projekts werden? Ein Geschenk für jemanden, den du liebst, oder ein Thema für etwas, das du aufbaust? Ich schreibe auch Songs nach Mass.",
+      "Ich habe ausserdem einen Katalog mit Songs für Sync-Lizenzierung. Du willst einen in deinem Film? Melde dich.",
+      "Was auch immer dein Projekt ist, ich würde gern davon hören."
     ],
     "links": {
       "show": "Show anfragen",
@@ -492,8 +505,164 @@
       "about": "Mehr über mich",
       "concerts": "Über die Konzerte",
       "story": "Lies die Geschichte",
-      "storyFull": "Lies die ganze Geschichte"
+      "storyFull": "Lies die ganze Geschichte",
+      "contact": "Melde dich"
     },
     "_status": "unapproved translation (Erik has not reviewed)"
+  },
+  "ui": {
+    "menu": {
+      "index": "Index",
+      "home": "Start",
+      "homeSub": "die Startseite",
+      "open": "Menü",
+      "close": "Menü schliessen",
+      "dialog": "Navigation",
+      "main": "Hauptnavigation",
+      "langSelector": "Sprachauswahl",
+      "langClose": "Sprachauswahl schliessen",
+      "switchTo": "Wechseln zu {lang}",
+      "langCurrent": "Sprache: {lang}. Drücken zum Ändern."
+    },
+    "subs": {
+      "about": "die Geschichte bisher",
+      "songs": "Songs, Songs nach Mass, Lizenzierung",
+      "concerts": "Troubadour, Duo, Trio, Band",
+      "stories": "Erzählkonzerte",
+      "live": "Auftritte und Termine",
+      "notes": "Tagebucheinträge",
+      "shop": "Merch und Drucke",
+      "contact": "melde dich",
+      "audioPlayer": "einen Track anhören"
+    },
+    "next": "Weiter",
+    "tagline": "Geschichtenerzähler und Songwriter",
+    "songs": {
+      "nextSource": "Nächste Quelle",
+      "offers": {
+        "listen": {
+          "label": "Hören",
+          "sub": "Alben, EPs und Singles",
+          "body": "Neue Single, Alben, EPs und frühere Singles.",
+          "intro": "Die neueste Veröffentlichung zuerst, dann Alben, EPs und Singles."
+        },
+        "custom": {
+          "label": "Eigener Song",
+          "sub": "Für einen einzigen Menschen geschrieben",
+          "body": "Beauftrage einen Song für eine Person, einen Moment oder eine Geschichte.",
+          "intro": "Hör, wie ein persönlicher Song klingt, und beginn dann ein Gespräch."
+        },
+        "license": {
+          "label": "Lizenz",
+          "sub": "Film, TV, Werbung und Games",
+          "body": "Eigene Songs für Film, TV, Werbung und Games.",
+          "intro": "Eigene Songs für Film, TV, Werbung und Games, in einer einfachen Vereinbarung."
+        }
+      }
+    },
+    "concerts": {
+      "subtitle": "Vier Wege, die Musik auf deine Bühne zu bringen.",
+      "setHeading": "Das Set",
+      "setText": "Das Set besteht meist aus meinen eigenen Liedern, ab und zu mit einem Klassiker von Songwritern, zu denen ich aufschaue, wie Paul Simon, Bob Dylan oder Bruce Springsteen.",
+      "formats": {
+        "troubadour": "Nur ich, eine Akustikgitarre und meine Songs. Intim, flexibel, und es funktioniert fast überall.",
+        "duo": "Ich an Gesang und Gitarre, dazu ein zweiter Musiker an Klavier, Schlagzeug oder Gitarre. Voller als solo, aber immer noch nah.",
+        "trio": "Gesang und Gitarre mit Schlagzeug oder Perkussion und Bass. Ein warmer, treibender Sound für Bühnen und Festivals.",
+        "band": "Eine volle Band mit vier oder mehr Leuten, mit Schlagzeug, Bass, Keyboards und Gitarre. Bläser und Streicher können dazukommen, wenn die Bühne es zulässt."
+      },
+      "bookFormat": "Dieses Format buchen",
+      "close": "Schliessen",
+      "prevPhotos": "Vorherige Fotos",
+      "nextPhotos": "Nächste Fotos",
+      "regionFallback": "Konzertformat"
+    },
+    "booking": {
+      "sub": "Eine Show für deine Gäste oder ein Song für jemand Besonderen.",
+      "phLive": "Erzähl mir von deiner Veranstaltung…",
+      "phSong": "Erzähl mir von der Songidee oder für wen sie ist…",
+      "step2": "Nur ein paar Angaben, damit ich dir richtig antworten kann.",
+      "next": "Weiter",
+      "other": "Etwas anderes",
+      "hide": "Details ausblenden",
+      "show": "Details anzeigen",
+      "tabConcert": "Konzert",
+      "tabStory": "Erzählshow",
+      "format": "Welches Format?"
+    },
+    "live": {
+      "pastShows": "Vergangene Auftritte",
+      "noUpcoming": "Zurzeit keine kommenden Auftritte",
+      "festivalPage": "Festivalseite",
+      "tickets": "Tickets"
+    },
+    "stories": {
+      "windowLabel": "Erzählshows",
+      "fromStudio": "Aus dem Studio"
+    },
+    "shop": {
+      "sub": "Nimm etwas davon mit. Merch und Drucke.",
+      "cart": "Warenkorb",
+      "yourCart": "Dein Warenkorb",
+      "openCart": "Warenkorb öffnen",
+      "closeCart": "Warenkorb schliessen",
+      "remove": "Entfernen",
+      "removeItem": "Artikel entfernen",
+      "subtotal": "Zwischensumme",
+      "checkout": "Zur Kasse",
+      "soldOut": "Ausverkauft",
+      "addToBag": "In den Warenkorb",
+      "empty": "Noch nichts hier.",
+      "qty": "Menge {n}",
+      "added": "Hinzugefügt"
+    },
+    "works": {
+      "notify": "Möchtest du erfahren, wann {title} erscheint? Abonniere, dann erfährst du es zuerst."
+    },
+    "notFound": {
+      "title": "Diese Seite wurde nicht gefunden.",
+      "back": "Zurück zum Anfang"
+    },
+    "meta": {
+      "home": {
+        "long": "Singer-Songwriter und Geschichtenerzähler aus Österbotten, Finnland, wohnhaft in Luzern, Schweiz. Lieder aus echten Momenten, still gelebt und tief gefühlt.",
+        "short": "Singer-Songwriter und Geschichtenerzähler aus Finnland, wohnhaft in Luzern, Schweiz."
+      },
+      "about": {
+        "long": "Singer-Songwriter und Geschichtenerzähler aus Österbotten, der schwedischsprachigen Küste Finnlands, wohnhaft in Luzern, Schweiz. Geprägt von Lennon, Buckley, Mitchell und Rice.",
+        "short": "Singer-Songwriter aus Österbotten, Finnland, wohnhaft in Luzern, Schweiz."
+      },
+      "songs": {
+        "long": "Alben, EPs und Singles von Erik Sjøholm.",
+        "short": "Alben, EPs und Singles von Erik Sjøholm."
+      },
+      "concerts": {
+        "long": "Erik Sjøholm für Konzerte buchen: solo als Troubadour, im Duo, Trio oder mit voller Band, für Festivals, Säle und private Anlässe.",
+        "short": "Erik Sjøholm für Konzerte buchen: Troubadour, Duo, Trio oder volle Band."
+      },
+      "stories": {
+        "long": "Erzählkonzerte und Shows von Erik Sjøholm.",
+        "short": "Erzählkonzerte und Shows von Erik Sjøholm."
+      },
+      "live": {
+        "long": "Kommende Konzerte, Erzählauftritte und vergangene Bühnen in ganz Europa von Erik Sjøholm.",
+        "short": "Konzerte, Erzählauftritte und Live-Auftritte."
+      },
+      "notes": {
+        "long": "Ein künstlerisches Reisetagebuch: Geschichten hinter Songs, Gedanken von unterwegs, Gedichte und Aufnahmenotizen. Von Erik Sjøholm.",
+        "short": "Ein künstlerisches Reisetagebuch: Geschichten hinter Songs, Gedanken von unterwegs, Gedichte und Aufnahmenotizen."
+      },
+      "shop": {
+        "long": "Nimm etwas davon mit. Eine Tragetasche von Erik Sjøholm.",
+        "short": "Nimm etwas davon mit."
+      },
+      "contact": {
+        "long": "Erik Sjøholm erreichen für Buchungen, Zusammenarbeit, Presse oder Auftragssongs. Wohnhaft in Luzern, auf Bühnen in ganz Europa.",
+        "short": "Erik Sjøholm erreichen für Buchungen, Zusammenarbeit, Presse oder Auftragssongs."
+      },
+      "sync": {
+        "long": "Originalmusik für Film, TV, Werbung und andere Medien. One-Stop-Lizenzierung: eine einzige Vereinbarung klärt Master- und Verlagsrechte.",
+        "short": "Originalmusik für Film, TV, Werbung und andere Medien. One-Stop-Lizenzierung, eine einzige Vereinbarung."
+      }
+    }
   }
 }

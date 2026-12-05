@@ -1,12 +1,14 @@
 {
   "nav": {
     "about": "About",
-    "songs": "Songs", "stories": "Storytelling",
+    "songs": "Songs",
+    "stories": "Storytelling",
     "live": "Tour",
     "notes": "Notes",
     "shop": "Shop",
     "contact": "Contact",
-    "audioPlayer": "Audio Player"
+    "audioPlayer": "Audio Player",
+    "concerts": "Concerts"
   },
   "home": {
     "footer": {
@@ -59,7 +61,11 @@
     "tabStories": "Storytelling",
     "tabsLabel": "Songs, storytelling or concerts",
     "storyPrompt": "Hey, what story are you in the mood for tonight?",
-    "storyChips": {"surprise": "Surprise me", "english": "In English", "families": "For families"},
+    "storyChips": {
+      "surprise": "Surprise me",
+      "english": "In English",
+      "families": "For families"
+    },
     "storyNoMatch": "No exact match, here are all the stories.",
     "storyShowAll": "Show all stories",
     "heading": "Hey, what are you in the mood for tonight?",
@@ -501,6 +507,161 @@
       "story": "Read the story",
       "storyFull": "Read the full story",
       "contact": "Get in touch"
+    }
+  },
+  "ui": {
+    "menu": {
+      "index": "Index",
+      "home": "Home",
+      "homeSub": "the landing page",
+      "open": "Menu",
+      "close": "Close menu",
+      "dialog": "Navigation",
+      "main": "Main navigation",
+      "langSelector": "Language selector",
+      "langClose": "Close language picker",
+      "switchTo": "Switch to {lang}",
+      "langCurrent": "Language: {lang}. Press to change."
+    },
+    "subs": {
+      "about": "the story so far",
+      "songs": "songs, custom songs, licensing",
+      "concerts": "troubadour, duo, trio, band",
+      "stories": "storytelling concerts",
+      "live": "shows and dates",
+      "notes": "journal entries",
+      "shop": "merch and prints",
+      "contact": "get in touch",
+      "audioPlayer": "hear a track"
+    },
+    "next": "Next",
+    "tagline": "Storyteller & songwriter",
+    "songs": {
+      "nextSource": "Next source",
+      "offers": {
+        "listen": {
+          "label": "Listen",
+          "sub": "Albums, EPs and singles",
+          "body": "New single, albums, EPs and earlier singles.",
+          "intro": "The newest release first, then albums, EPs and singles."
+        },
+        "custom": {
+          "label": "Custom song",
+          "sub": "Written for one person",
+          "body": "Commission a song for a person, a moment or a story.",
+          "intro": "Hear what a personal song sounds like, then start a conversation."
+        },
+        "license": {
+          "label": "License",
+          "sub": "Film, TV, ads and games",
+          "body": "Original songs for film, TV, ads and games.",
+          "intro": "Original songs for film, TV, ads and games, in one simple agreement."
+        }
+      }
+    },
+    "concerts": {
+      "subtitle": "Four ways to bring the music to your stage.",
+      "setHeading": "The set",
+      "setText": "The set is mostly my own songs, now and then with a classic by songwriters I look up to, like Paul Simon, Bob Dylan or Bruce Springsteen.",
+      "formats": {
+        "troubadour": "Just me, an acoustic guitar and my songs. Intimate, flexible, and it works almost anywhere.",
+        "duo": "Me on vocals and guitar with a second musician on piano, drums or guitar. Fuller than solo, but still close.",
+        "trio": "Vocals and guitar with drums or percussion and bass. A warm, driving sound for stages and festivals.",
+        "band": "A full band of four or more, with drums, bass, keyboards and guitar. Horns and strings can join when the stage allows."
+      },
+      "bookFormat": "Book this format",
+      "close": "Close",
+      "prevPhotos": "Previous photos",
+      "nextPhotos": "Next photos",
+      "regionFallback": "Concert format"
+    },
+    "booking": {
+      "sub": "A show for your guests, or a song for someone special.",
+      "phLive": "Tell me about your event…",
+      "phSong": "Tell me about the song idea, or who it’s for…",
+      "step2": "Just a few details, so I can reply properly.",
+      "next": "Continue",
+      "other": "Something else",
+      "hide": "Hide details",
+      "show": "Show details",
+      "tabConcert": "Concert",
+      "tabStory": "Storytelling show",
+      "format": "Which format?"
+    },
+    "live": {
+      "pastShows": "Past shows",
+      "noUpcoming": "No upcoming shows right now",
+      "festivalPage": "Festival page",
+      "tickets": "Tickets"
+    },
+    "stories": {
+      "windowLabel": "Storytelling shows",
+      "fromStudio": "From the Studio"
+    },
+    "shop": {
+      "sub": "Carry something of it. Merch and prints.",
+      "cart": "Shopping cart",
+      "yourCart": "Your cart",
+      "openCart": "Open cart",
+      "closeCart": "Close cart",
+      "remove": "Remove",
+      "removeItem": "Remove item",
+      "subtotal": "Subtotal",
+      "checkout": "Checkout",
+      "soldOut": "Sold out",
+      "addToBag": "Add to bag",
+      "empty": "Nothing here yet.",
+      "qty": "Qty {n}",
+      "added": "Added"
+    },
+    "works": {
+      "notify": "Want to be notified when {title} is released? Subscribe to hear first."
+    },
+    "notFound": {
+      "title": "This page could not be found.",
+      "back": "Back to the start"
+    },
+    "meta": {
+      "home": {
+        "long": "Singer-songwriter and storyteller from Ostrobothnia, Finland, based in Luzern, Switzerland. Songs built from real moments, lived quietly and felt deeply.",
+        "short": "Singer-songwriter and storyteller from Finland, based in Luzern, Switzerland."
+      },
+      "about": {
+        "long": "Singer-songwriter and storyteller from Ostrobothnia, the Swedish-speaking coast of Finland, based in Luzern, Switzerland. Shaped by Lennon, Buckley, Mitchell, and Rice.",
+        "short": "Singer-songwriter from Ostrobothnia, Finland, based in Luzern, Switzerland."
+      },
+      "songs": {
+        "long": "Albums, EPs and singles by Erik Sjøholm.",
+        "short": "Albums, EPs and singles by Erik Sjøholm."
+      },
+      "concerts": {
+        "long": "Book Erik Sjøholm for concerts: solo troubadour, duo, trio or full band, for festivals, venues and private events.",
+        "short": "Book Erik Sjøholm for concerts: solo troubadour, duo, trio or full band."
+      },
+      "stories": {
+        "long": "Storytelling concerts and shows by Erik Sjøholm.",
+        "short": "Storytelling concerts and shows by Erik Sjøholm."
+      },
+      "live": {
+        "long": "Upcoming concerts, storytelling performances, and past stages across Europe by Erik Sjøholm.",
+        "short": "Concerts, storytelling performances, and live appearances."
+      },
+      "notes": {
+        "long": "An artistic travelogue — stories behind songs, reflections from the road, poems, and recording notes. By Erik Sjøholm.",
+        "short": "An artistic travelogue — stories behind songs, reflections from the road, poems, and recording notes."
+      },
+      "shop": {
+        "long": "Carry something of it. A tote bag from Erik Sjøholm.",
+        "short": "Carry something of it."
+      },
+      "contact": {
+        "long": "Reach Erik Sjøholm for booking, collaboration, press, or commissioned songs. Based in Luzern, performing across Europe.",
+        "short": "Reach Erik Sjøholm for booking, collaboration, press, or commissioned songs."
+      },
+      "sync": {
+        "long": "Original music available for film, TV, advertising, and other media. One-stop licensing — single agreement clears master and publishing rights.",
+        "short": "Original music for film, TV, advertising, and other media. One-stop licensing, single agreement."
+      }
     }
   }
 }

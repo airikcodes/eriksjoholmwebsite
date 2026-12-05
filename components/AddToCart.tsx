@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useCart } from './CartProvider';
+import { useUI } from '@/components/UIProvider';
 import { addToCart } from '@/app/actions/cart';
 import type { FWVariant } from '@/lib/fourthwall';
 
@@ -14,6 +15,7 @@ function isAvailable(variant: FWVariant): boolean {
 
 export default function AddToCart({ variants }: { variants: FWVariant[] }) {
   const { setCart, openCart } = useCart();
+  const ui = useUI().shop;
   const available = variants.filter(isAvailable);
   const [selectedId, setSelectedId] = useState(available[0]?.id ?? variants[0]?.id ?? '');
   const [status, setStatus] = useState<'idle' | 'loading' | 'added'>('idle');
@@ -110,12 +112,12 @@ export default function AddToCart({ variants }: { variants: FWVariant[] }) {
         }}
       >
         {!canAdd
-          ? 'Sold out'
+          ? ui.soldOut
           : status === 'loading'
           ? '…'
           : status === 'added'
-          ? 'Added'
-          : 'Add to bag'}
+          ? ui.added
+          : ui.addToBag}
       </button>
     </div>
   );

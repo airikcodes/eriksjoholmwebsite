@@ -2,6 +2,7 @@ import GliderReveal from "@/components/GliderReveal";
 import GliderVideo from "@/components/GliderVideo";
 import Image from "next/image";
 import type { Metadata } from "next";
+import { homeMeta } from '@/lib/page-meta';
 import { notFound } from "next/navigation";
 import SongsStories from "@/components/SongsStories";
 import HeroLanguages from "@/components/HeroLanguages";
@@ -19,29 +20,11 @@ import ScrollReveal from "@/components/ScrollReveal";
 import BeehiivForm from "@/components/BeehiivForm";
 import { getNotes } from "@/lib/notes";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
-import { CONCERTS_LABEL } from "@/data/concertFormats";
 
-export const metadata: Metadata = {
-  title: "ERIK SJØHOLM",
-  description:
-    "Singer-songwriter and storyteller from Ostrobothnia, Finland, based in Luzern, Switzerland. Songs built from real moments, lived quietly and felt deeply.",
-  alternates: { canonical: "https://eriksjoholm.com" },
-  openGraph: {
-    title: "Erik Sjøholm",
-    description:
-      "Singer-songwriter and storyteller from Finland, based in Luzern, Switzerland.",
-    url: "https://eriksjoholm.com",
-    images: [{ url: "/images/portrait.jpg", width: 800, height: 800, alt: "Erik Sjøholm" }],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Erik Sjøholm",
-    description:
-      "Singer-songwriter and storyteller from Finland, based in Luzern, Switzerland.",
-    images: ["/images/portrait.jpg"],
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return homeMeta(locale);
+}
 
 // Photo above the mailing list. Swap by changing this one constant: paragliders-clouds-cutout-pair.webp (two paragliders on transparent, current). Previous versions are in the revert comment in the JSX below.
 const CONTACT_PHOTO = { src: "/images/contact/paragliders-clouds-cutout-pair.webp", alt: "Two paragliders in the sky", width: 508, height: 820 };
@@ -80,7 +63,7 @@ export default async function Home({
         <div className="hero-copy-pos">
           <div className="hero-copy hero-copy--center">
             <HeroName />
-            <p className="hero-kicker hero-tagline">Storyteller &amp; songwriter</p>
+            <p className="hero-kicker hero-tagline">{t.ui.tagline}</p>
             <HeroLanguages />
           </div>
         </div>
@@ -118,7 +101,7 @@ export default async function Home({
               quote: FEATURED_QUOTE, allLabel: t.book.showsAll, lessLabel: t.book.showsLess,
             }}
             labels={{
-              tabSongs: t.concierge.tabSongs, tabStories: t.concierge.tabStories, tabConcerts: CONCERTS_LABEL, concertsHref: locale === DEFAULT_LOCALE ? "/concerts" : `/${locale}/concerts`, tabsLabel: t.concierge.tabsLabel,
+              tabSongs: t.concierge.tabSongs, tabStories: t.concierge.tabStories, tabConcerts: t.nav.concerts, concertsHref: locale === DEFAULT_LOCALE ? "/concerts" : `/${locale}/concerts`, tabsLabel: t.concierge.tabsLabel,
               storyPrompt: t.concierge.storyPrompt, storyChips: t.concierge.storyChips,
               storyNoMatch: t.concierge.storyNoMatch, storyShowAll: t.concierge.storyShowAll,
             }}

@@ -1,31 +1,17 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/page-meta';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import NextPage from '@/components/NextPage';
 import ConcertCards from '@/components/ConcertCards';
-import { CONCERTS_LABEL, CONCERTS_SUBTITLE, CONCERTS_DESCRIPTION } from '@/data/concertFormats';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
 import { HERO_BANNER_H } from '@/lib/layout';
 import HeroTitle from '@/components/HeroTitle';
 
-export const metadata: Metadata = {
-  title: `${CONCERTS_LABEL} — Erik Sjøholm`,
-  description: CONCERTS_DESCRIPTION,
-  alternates: { canonical: 'https://eriksjoholm.com/concerts' },
-  openGraph: {
-    title: `${CONCERTS_LABEL} — Erik Sjøholm`,
-    description: CONCERTS_DESCRIPTION,
-    url: 'https://eriksjoholm.com/concerts',
-    images: [{ url: '/images/live/web/04-mezrab-band.jpg', width: 1600, height: 1066, alt: 'Erik Sjøholm on stage' }],
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: `${CONCERTS_LABEL} — Erik Sjøholm`,
-    description: CONCERTS_DESCRIPTION,
-    images: ['/images/live/web/04-mezrab-band.jpg'],
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return pageMeta(locale, 'concerts', { canonical: 'https://eriksjoholm.com/concerts', twitter: true, image: { url: '/images/live/web/04-mezrab-band.jpg', width: 1600, height: 1066, alt: 'Erik Sjøholm on stage' } });
+}
 
 /* The formats people can book. Names, descriptions and photos live in data/concertFormats.ts.
    Four poster cards (components/ConcertCards.tsx) open one detail panel (description, photo row, book button). Button wording is existing copy (live.getInTouch). */
@@ -62,8 +48,8 @@ export default async function ConcertsPage({
 
           {/* ── Hero ── */}
           <div style={{ maxWidth: '720px', paddingTop: '5.5rem', paddingBottom: '1rem' }}>
-            <HeroTitle>{CONCERTS_LABEL}</HeroTitle>
-            <p className="hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)' }}>{CONCERTS_SUBTITLE}</p>
+            <HeroTitle>{t.nav.concerts}</HeroTitle>
+            <p className="hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)' }}>{t.ui.concerts.subtitle}</p>
           </div>
 
           {/* ── Format poster cards: each opens one detail panel below the cards (components/ConcertCards.tsx) ── */}
@@ -73,10 +59,10 @@ export default async function ConcertsPage({
 
           {/* The set: said once, for all four formats */}
           <div style={{ paddingBottom: '3rem' }}>
-            <h2 className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: 'clamp(1.6rem, 4vw, 2.4rem)', color: 'var(--color-ink-primary)', lineHeight: 1.1 }}>The set</h2>
+            <h2 className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: 'clamp(1.6rem, 4vw, 2.4rem)', color: 'var(--color-ink-primary)', lineHeight: 1.1 }}>{t.ui.concerts.setHeading}</h2>
             <p style={{ fontFamily: 'var(--font-inter)', fontSize: '1rem', color: 'var(--color-ink-body)', lineHeight: 1.9, maxWidth: '50ch', marginTop: '0.9rem' }}>
               {/* DRAFT for Erik: wording */}
-              The set is mostly my own songs, now and then with a classic by songwriters I look up to, like Paul Simon, Bob Dylan or Bruce Springsteen.
+              {t.ui.concerts.setText}
             </p>
           </div>
 

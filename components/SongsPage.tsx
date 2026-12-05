@@ -1,5 +1,6 @@
 "use client";
 
+import { useUI } from "@/components/UIProvider";
 // Songs page: three equal offers (Listen / Custom song / License) over the catalogue. Panels open from the offer cards or from #custom-song / #license.
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
@@ -90,6 +91,7 @@ export default function SongsPage(p: {
   offerBodies: Record<Offer, string>;
   offerIntros: Record<Offer, string>;
 }) {
+  const nextSource = useUI().songs.nextSource;
   const [open, setOpen] = useState<Offer>(p.initial);
   useEffect(() => {
     const fromHash = () => {
@@ -148,7 +150,7 @@ export default function SongsPage(p: {
         <div className="amp" style={{ ["--a" as string]: ANGLE[open] }}>   {/* source selector: exactly one panel is always open; lamp, knob and display all follow it */}
           <div className="amp-dial">
             {order.map((k) => (<span key={k} className="amp-tick" data-on={open === k} aria-hidden="true" style={{ ["--t" as string]: ANGLE[k] }} />))}
-            <button type="button" className="amp-knob" aria-label="Next source" onClick={() => setOpen(order[(order.indexOf(open) + 1) % order.length])}><span className="amp-pointer" aria-hidden="true" /></button>
+            <button type="button" className="amp-knob" aria-label={nextSource} onClick={() => setOpen(order[(order.indexOf(open) + 1) % order.length])}><span className="amp-pointer" aria-hidden="true" /></button>
           </div>
           <div className="amp-keys" role="tablist" aria-label={p.title} onKeyDown={(ev) => {
             const i = order.indexOf(open);

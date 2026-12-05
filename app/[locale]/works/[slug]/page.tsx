@@ -732,7 +732,7 @@ export default async function WorkPage({
               variant="work"
               locale={locale}
               overrideBody={isUpcoming
-                ? `Want to be notified when ${work.title} is released? Subscribe to hear first.`
+                ? t.ui.works.notify.replace('{title}', work.title)
                 : undefined}
             />
           </div>

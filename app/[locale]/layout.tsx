@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import TopBar from '@/components/TopBar';
 import { getDictionary } from '@/lib/dictionaries';
-import { CONCERTS_LABEL } from '@/data/concertFormats';
+import { UIProvider } from '@/components/UIProvider';
 
 const locales = ['en', 'de', 'es', 'sv', 'fi', 'it', 'fr', 'pt'];
 
@@ -23,7 +23,7 @@ export default async function LocaleLayout({
   const navItems = [
     { label: t.nav.about,   href: '/about'   },
     { label: t.nav.songs,   href: '/songs'   },   // the Songs page shows its three offers itself (no sub-entries here)
-    { label: CONCERTS_LABEL, href: '/concerts' },
+    { label: t.nav.concerts, href: '/concerts' },
     { label: t.nav.stories, href: '/stories' },
     { label: t.nav.live,    href: '/live'    },
     { label: t.nav.notes,   href: '/notes'   },
@@ -32,9 +32,9 @@ export default async function LocaleLayout({
   ];
 
   return (
-    <>
+    <UIProvider ui={t.ui}>
       <TopBar navItems={navItems} />
       {children}
-    </>
+    </UIProvider>
   );
 }

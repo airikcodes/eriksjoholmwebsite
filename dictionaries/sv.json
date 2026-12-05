@@ -1,12 +1,14 @@
 {
   "nav": {
     "about": "Om mig",
-    "songs": "Sånger", "stories": "Berättelser",
+    "songs": "Sånger",
+    "stories": "Berättande",
     "live": "Turné",
     "notes": "Anteckningar",
     "shop": "Butik",
     "contact": "Kontakt",
-    "audioPlayer": "Ljudspelare"
+    "audioPlayer": "Ljudspelare",
+    "concerts": "Konserter"
   },
   "home": {
     "footer": {
@@ -56,10 +58,14 @@
     "title": "Vilken stig ska vi gå?",
     "subtitle": "Upptäck mina låtar och berättelser.",
     "tabSongs": "Låtar",
-    "tabStories": "Berättelser",
-    "tabsLabel": "Låtar eller berättelser",
+    "tabStories": "Berättande",
+    "tabsLabel": "Låtar, berättande eller konserter",
     "storyPrompt": "Hej, vilken berättelse har du lust att höra i kväll?",
-    "storyChips": {"surprise": "Överraska mig", "english": "På engelska", "families": "För familjer"},
+    "storyChips": {
+      "surprise": "Överraska mig",
+      "english": "På engelska",
+      "families": "För familjer"
+    },
     "storyNoMatch": "Ingen exakt träff, här är alla berättelser.",
     "storyShowAll": "Visa alla berättelser",
     "heading": "Hej, vad har du lust att höra i kväll?",
@@ -113,7 +119,7 @@
     },
     "forYou": {
       "eyebrow": "Något personligt",
-      "title": "Songs For You",
+      "title": "Låtar åt dig",
       "desc": "En låt skriven från grunden för någon du älskar. Bröllop, milstolpar, ögonblick som förtjänar sin egen musik. Varje låt är skriven bara för dig.",
       "cta": "Inled ett samtal"
     },
@@ -172,7 +178,7 @@
       }
     ],
     "commission": "Beställning",
-    "songsForYouTitle": "Songs For You",
+    "songsForYouTitle": "Låtar åt dig",
     "songsForYouDesc": "En låt skriven för någon du älskar, för ett ögonblick som förtjänar sin egen musik. Bröllop, milstolpar, människor som betyder något. Varje låt skrivs från grunden, bara för dig.",
     "toBegin": "För att inleda ett samtal:",
     "forProfessionals": "För proffs",
@@ -261,7 +267,7 @@
         "desc": "PA-system för sång och akustisk gitarr"
       },
       {
-        "term": "Tech rider",
+        "term": "Teknisk rider",
         "desc": "Fullständig tech rider och presskitt tillgängligt på begäran"
       }
     ],
@@ -369,7 +375,7 @@
     "storiesMeta": "Anteckningar från vägen"
   },
   "book": {
-    "showsHeading": "Beställ en föreställning eller en låt",
+    "showsHeading": "Låt oss planera ditt evenemang",
     "showsAll": "Alla liveframträdanden",
     "showsLess": "Visa mindre",
     "carouselLabel": "Bilder från liveframträdanden",
@@ -379,12 +385,12 @@
     "eventLabel": "Vilken typ av event?",
     "eventPh": "Välj typ av event",
     "mythsText": "Gamla nordiska myter, berättade och sjungna. En person, en gitarr och sånger som växte fram ur berättelserna.",
-    "foxText": "Sagor och sånger från norr, berättade och sjungna. Skapad för berättarfestivalen Alden Biesen i Belgien.",
+    "foxText": "Sagor och sånger från norr, berättade och sjungna. Skapad tillsammans med Nick Hennessey för berättarfestivalen Alden Biesen i Belgien.",
     "glennText": "En berättarkonsert om det vi inte talar om. Berättad och sjungen på engelska, ungefär en timme lång.",
     "donkeyText": "Gamla testamentets berättelser utan religionen, blandade med personliga berättelser. Berättad tillsammans med Raphael Rodan, med levande musik, på engelska.",
     "whistlerText": "En berättarföreställning med Raphael Rodan, med musik skriven och framförd live av Erik. Ungefär en timme, på engelska.",
-    "onlyYouText": "En berättarföreställning skapad tillsammans med Pleun van Vliet, med levande musik. Först framförd i Amsterdam.",
-    "freedombirdText": "The Bird That Would Not Stop Singing: en tvåspråkig tysk–engelsk berättarkonsert för barn och familjer, byggd kring en urgammal folksaga. Med Kathleen Rappolt.",
+    "onlyYouText": "En musikalisk berättarföreställning baserad på en sann historia, skapad tillsammans med Pleun van Vliet. På nederländska eller engelska; först framförd utomhus i Amsterdam.",
+    "freedombirdText": "The Bird That Would Not Stop Singing: en tvåspråkig tysk–engelsk berättarkonsert för barn och familjer. Med Kathleen Rappolt.",
     "luckText": "En berättarföreställning med Kathleen Rappolt, på tyska och engelska, om längtan och önskan om ett barn.",
     "eyebrow": "Förfrågan",
     "heading": "Beställ en egen låt eller ett liveframträdande",
@@ -466,24 +472,31 @@
     "language": "Språk",
     "stage": "Scen",
     "lighting": "Ljus",
-    "sound": "Ljud"
+    "sound": "Ljud",
+    "songs": "Låtar",
+    "credits": "Medverkande",
+    "practical": "Praktiskt",
+    "photos": "Bilder",
+    "video": "Video",
+    "performedAt": "Spelad på",
+    "audience": "Publik"
   },
   "homeIntro": {
     "a": "Jag är singer-songwriter och berättare från Österbotten, Finlands svenskspråkiga kust. Jag skriver låtar som inte har bråttom — musik byggd av verkliga ögonblick, levda i stillhet och kända på djupet. Sånger och talad berättelse, vävda samman.",
     "b": "Som singer-songwriter och berättare har jag uppträtt runt om i Europa, från Arbogast Festival i Sverige till Amsterdam Storytelling Festival. Mitt konsertformat GLENN väver originallåtar med talad berättelse: varje låt förtjänar sin plats i rummet innan den spelas.",
     "readMore": "Läs mer",
     "slide": "Bild {n} av {total}",
-    "cover": "Läs min berättelse",
-    "coverMore": "Here’s mine →",
+    "cover": "Vad är ditt personliga hjärteprojekt?",
+    "coverMore": "Här är mitt",
     "story": [
-      "Jag var fem år på min första spelning. Min syster sjöng, min pappa spelade gitarr, jag spelade trummor, och låtarna var våra egna.",
+      "Min väg började när jag var fem, på min första spelning. Min syster sjöng, min pappa spelade gitarr, jag spelade trummor, och låtarna var våra egna.",
       "Jag har skrivit låtar sedan dess, om vad som egentligen pågår under ytan, om det som rör oss.",
       "En låt är en berättelse med många luckor. Du kan fylla i dem själv, eller höra hela berättelsen av författaren.",
       "Vissa saker är svåra att säga med ord. Så i våra berättarkonserter, ensam eller med vänner på scen, flyter berättelsen över i en låt i de stunder som betyder mest, och fortsätter sedan.",
       "Du tar med publiken, vi tar med berättelserna och låtarna. Hör av dig.",
-      "Eller har du kanske en låtidé, en present du vill ge någon? Jag skriver skräddarsydda låtar också.",
+      "Kanske kan en låt bli en del av ditt projekt? En present till någon du älskar, eller ett tema för något du bygger? Jag skriver också låtar på beställning.",
       "Jag har också en katalog med låtar för synkronisering. Vill du ha en i din film? Hör av dig.",
-      "Vad det än är, berätta vad du har i åtanke."
+      "Vad ditt projekt än är, skulle jag gärna höra om det."
     ],
     "links": {
       "show": "Beställ en föreställning",
@@ -492,8 +505,164 @@
       "about": "Mer om mig",
       "concerts": "Om konserterna",
       "story": "Läs berättelsen",
-      "storyFull": "Läs hela berättelsen"
+      "storyFull": "Läs hela berättelsen",
+      "contact": "Hör av dig"
     },
     "_status": "unapproved translation (Erik has not reviewed)"
+  },
+  "ui": {
+    "menu": {
+      "index": "Index",
+      "home": "Hem",
+      "homeSub": "startsidan",
+      "open": "Meny",
+      "close": "Stäng menyn",
+      "dialog": "Navigering",
+      "main": "Huvudnavigering",
+      "langSelector": "Språkval",
+      "langClose": "Stäng språkvalet",
+      "switchTo": "Byt till {lang}",
+      "langCurrent": "Språk: {lang}. Tryck för att byta."
+    },
+    "subs": {
+      "about": "historien hittills",
+      "songs": "låtar, beställningslåtar, licensiering",
+      "concerts": "trubadur, duo, trio, band",
+      "stories": "berättarkonserter",
+      "live": "framträdanden och datum",
+      "notes": "dagboksinlägg",
+      "shop": "merch och tryck",
+      "contact": "hör av dig",
+      "audioPlayer": "lyssna på en låt"
+    },
+    "next": "Nästa",
+    "tagline": "Berättare och låtskrivare",
+    "songs": {
+      "nextSource": "Nästa källa",
+      "offers": {
+        "listen": {
+          "label": "Lyssna",
+          "sub": "Album, EP och singlar",
+          "body": "Ny singel, album, EP och tidigare singlar.",
+          "intro": "Den senaste utgåvan först, sedan album, EP och singlar."
+        },
+        "custom": {
+          "label": "Egen låt",
+          "sub": "Skriven för en enda människa",
+          "body": "Beställ en låt åt en person, ett ögonblick eller en berättelse.",
+          "intro": "Hör hur en personlig låt låter, och starta sedan ett samtal."
+        },
+        "license": {
+          "label": "Licens",
+          "sub": "Film, tv, reklam och spel",
+          "body": "Originallåtar för film, tv, reklam och spel.",
+          "intro": "Originallåtar för film, tv, reklam och spel, i ett enkelt avtal."
+        }
+      }
+    },
+    "concerts": {
+      "subtitle": "Fyra sätt att ta musiken till din scen.",
+      "setHeading": "Repertoaren",
+      "setText": "Repertoaren består mest av mina egna låtar, ibland med en klassiker av låtskrivare jag ser upp till, som Paul Simon, Bob Dylan eller Bruce Springsteen.",
+      "formats": {
+        "troubadour": "Bara jag, en akustisk gitarr och mina låtar. Intimt, flexibelt och fungerar nästan var som helst.",
+        "duo": "Jag på sång och gitarr, med en andra musiker på piano, trummor eller gitarr. Fylligare än solo, men fortfarande nära.",
+        "trio": "Sång och gitarr med trummor eller slagverk och bas. Ett varmt, drivande sound för scener och festivaler.",
+        "band": "Ett fullt band på fyra eller fler, med trummor, bas, keyboards och gitarr. Blås och stråkar kan vara med när scenen tillåter."
+      },
+      "bookFormat": "Boka det här formatet",
+      "close": "Stäng",
+      "prevPhotos": "Föregående bilder",
+      "nextPhotos": "Nästa bilder",
+      "regionFallback": "Konsertformat"
+    },
+    "booking": {
+      "sub": "En föreställning för dina gäster, eller en låt åt någon speciell.",
+      "phLive": "Berätta om ditt evenemang…",
+      "phSong": "Berätta om låtidén, eller vem den är till…",
+      "step2": "Bara några detaljer, så att jag kan svara ordentligt.",
+      "next": "Fortsätt",
+      "other": "Något annat",
+      "hide": "Dölj detaljer",
+      "show": "Visa detaljer",
+      "tabConcert": "Konsert",
+      "tabStory": "Berättarshow",
+      "format": "Vilket format?"
+    },
+    "live": {
+      "pastShows": "Tidigare framträdanden",
+      "noUpcoming": "Inga kommande framträdanden just nu",
+      "festivalPage": "Festivalsida",
+      "tickets": "Biljetter"
+    },
+    "stories": {
+      "windowLabel": "Berättarföreställningar",
+      "fromStudio": "Från studion"
+    },
+    "shop": {
+      "sub": "Bär något av det med dig. Merch och tryck.",
+      "cart": "Varukorg",
+      "yourCart": "Din varukorg",
+      "openCart": "Öppna varukorgen",
+      "closeCart": "Stäng varukorgen",
+      "remove": "Ta bort",
+      "removeItem": "Ta bort vara",
+      "subtotal": "Delsumma",
+      "checkout": "Till kassan",
+      "soldOut": "Slutsåld",
+      "addToBag": "Lägg i korgen",
+      "empty": "Inget här ännu.",
+      "qty": "Antal {n}",
+      "added": "Tillagd"
+    },
+    "works": {
+      "notify": "Vill du få veta när {title} släpps? Prenumerera, så får du veta först."
+    },
+    "notFound": {
+      "title": "Sidan hittades inte.",
+      "back": "Tillbaka till början"
+    },
+    "meta": {
+      "home": {
+        "long": "Singer-songwriter och berättare från Österbotten i Finland, bosatt i Luzern i Schweiz. Låtar byggda av verkliga ögonblick, levda i tysthet och djupt kända.",
+        "short": "Singer-songwriter och berättare från Finland, bosatt i Luzern i Schweiz."
+      },
+      "about": {
+        "long": "Singer-songwriter och berättare från Österbotten, Finlands svenskspråkiga kust, bosatt i Luzern i Schweiz. Formad av Lennon, Buckley, Mitchell och Rice.",
+        "short": "Singer-songwriter från Österbotten i Finland, bosatt i Luzern i Schweiz."
+      },
+      "songs": {
+        "long": "Album, EP och singlar av Erik Sjøholm.",
+        "short": "Album, EP och singlar av Erik Sjøholm."
+      },
+      "concerts": {
+        "long": "Boka Erik Sjøholm för konserter: ensam trubadur, duo, trio eller fullt band, för festivaler, scener och privata tillställningar.",
+        "short": "Boka Erik Sjøholm för konserter: trubadur, duo, trio eller fullt band."
+      },
+      "stories": {
+        "long": "Berättarkonserter och föreställningar av Erik Sjøholm.",
+        "short": "Berättarkonserter och föreställningar av Erik Sjøholm."
+      },
+      "live": {
+        "long": "Kommande konserter, berättarföreställningar och tidigare scener runt om i Europa med Erik Sjøholm.",
+        "short": "Konserter, berättarföreställningar och framträdanden."
+      },
+      "notes": {
+        "long": "En konstnärlig reseskildring: berättelser bakom låtarna, tankar från vägen, dikter och inspelningsanteckningar. Av Erik Sjøholm.",
+        "short": "En konstnärlig reseskildring: berättelser bakom låtarna, tankar från vägen, dikter och inspelningsanteckningar."
+      },
+      "shop": {
+        "long": "Bär något av det med dig. En tygkasse från Erik Sjøholm.",
+        "short": "Bär något av det med dig."
+      },
+      "contact": {
+        "long": "Kontakta Erik Sjøholm för bokningar, samarbeten, press eller beställda låtar. Bosatt i Luzern, uppträder över hela Europa.",
+        "short": "Kontakta Erik Sjøholm för bokningar, samarbeten, press eller beställda låtar."
+      },
+      "sync": {
+        "long": "Originalmusik för film, tv, reklam och andra medier. Licensiering på ett ställe: ett enda avtal klarerar både master- och förlagsrättigheter.",
+        "short": "Originalmusik för film, tv, reklam och andra medier. Licensiering på ett ställe, ett enda avtal."
+      }
+    }
   }
 }

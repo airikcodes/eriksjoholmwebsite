@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { CONCERT_FORMATS } from "@/data/concertFormats";
+import { useUI } from "@/components/UIProvider";
 
 /* Poster cards for the four concert formats (same card style as Storytelling, components/ShowWindow.tsx).
    A card is the way in: it opens ONE detail panel below the cards (one at a time, closed by default).
@@ -14,10 +15,7 @@ import { CONCERT_FORMATS } from "@/data/concertFormats";
 const CARD: React.CSSProperties = { aspectRatio: "800 / 1192", background: "#16130f", containerType: "inline-size" };
 const titleStyle = (t: string): React.CSSProperties => ({ whiteSpace: "nowrap", fontSize: `min(clamp(1.25rem, 2.1vw, 1.7rem), calc((100cqw - 2.2rem) / ${(t.length * 0.48).toFixed(2)}))` });
 
-export const BOOK_LABEL = "Book this format";
-export const CLOSE_LABEL = "Close";
-export const PREV_LABEL = "Previous photos";
-export const NEXT_LABEL = "Next photos";
+// Button labels, region label and format descriptions: dictionaries ui.concerts (via useUI)
 
 const CSS = `
 .cc-fan { --cc-gap: clamp(1.8rem, 4vw, 2.8rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--cc-gap) clamp(1.1rem, 2.5vw, 2rem); align-items: start; width: 100%; }
@@ -46,6 +44,8 @@ const CSS = `
 `;
 
 export default function ConcertCards({ locale }: { locale: string }) {
+  const ui = useUI().concerts;
+  const descOf = (id: string, fallback?: string) => (ui.formats as Record<string, string>)[id] ?? fallback;
   const [open, setOpen] = useState<string | null>(null);
   const [shown, setShown] = useState<string | null>(null);   // content stays while the panel closes
   const [edge, setEdge] = useState({ start: true, end: false });
@@ -95,14 +95,14 @@ export default function ConcertCards({ locale }: { locale: string }) {
   const f = CONCERT_FORMATS.find((x) => x.id === shown);
 
   const renderPanel = (row: number) => (
-      <div id={`cc-panel-${row}`} ref={(el) => { clipRefs.current[row] = el; }} className="cc-clip" data-open={open && rowOf(shown) === row ? "true" : "false"} role="region" aria-label={f && rowOf(shown) === row ? f.name : "Concert format"}>
+      <div id={`cc-panel-${row}`} ref={(el) => { clipRefs.current[row] = el; }} className="cc-clip" data-open={open && rowOf(shown) === row ? "true" : "false"} role="region" aria-label={f && rowOf(shown) === row ? f.name : ui.regionFallback}>
         <div>
           {f && rowOf(shown) === row && (
             <div className="cc-panel">
-              <button type="button" className="cc-x" aria-label={CLOSE_LABEL} onClick={() => setOpen(null)}>&times;</button>
+              <button type="button" className="cc-x" aria-label={ui.close} onClick={() => setOpen(null)}>&times;</button>
               <h2 className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: "clamp(1.8rem, 4vw, 2.6rem)", color: "var(--color-ink-primary)", lineHeight: 1.1, paddingRight: "3rem" }}>{f.name}</h2>
-              {f.description && (
-                <p style={{ fontFamily: "var(--font-inter)", fontSize: "1rem", color: "var(--color-ink-body)", lineHeight: 1.9, maxWidth: "50ch", marginTop: "0.9rem" }}>{f.description}</p>
+              {descOf(f.id, f.description) && (
+                <p style={{ fontFamily: "var(--font-inter)", fontSize: "1rem", color: "var(--color-ink-body)", lineHeight: 1.9, maxWidth: "50ch", marginTop: "0.9rem" }}>{descOf(f.id, f.description)}</p>
               )}
               {/* DRAFT for Erik: trio photos pending, so the Trio panel has no gallery (description + book button only) */}
               {f.photos.length > 0 && (
@@ -112,8 +112,8 @@ export default function ConcertCards({ locale }: { locale: string }) {
                       <Image key={p.src} src={p.src} alt={p.alt} width={p.w} height={p.h} sizes="(min-width: 901px) 400px, 70vw" onLoad={measure} />
                     ))}
                   </div>
-                  <button type="button" className="cc-nav cc-prev" aria-label={PREV_LABEL} hidden={edge.start} onClick={() => page(-1)}>&#8592;</button>
-                  <button type="button" className="cc-nav cc-next" aria-label={NEXT_LABEL} hidden={edge.end} onClick={() => page(1)}>&#8594;</button>
+                  <button type="button" className="cc-nav cc-prev" aria-label={ui.prevPhotos} hidden={edge.start} onClick={() => page(-1)}>&#8592;</button>
+                  <button type="button" className="cc-nav cc-next" aria-label={ui.nextPhotos} hidden={edge.end} onClick={() => page(1)}>&#8594;</button>
                 </div>
               )}
               <div style={{ marginTop: "2rem" }}>
@@ -122,7 +122,7 @@ export default function ConcertCards({ locale }: { locale: string }) {
                   style={{ display: "inline-block", fontFamily: "var(--font-inter)", fontSize: "0.75rem", letterSpacing: "0.25em", textTransform: "uppercase", color: "var(--accent-ink)", border: "1px solid var(--accent-ink)", padding: "0.95rem 2rem" }}
                   className="hover:bg-[color:var(--accent-ink)] hover:text-[color:var(--page-solid)] transition-colors duration-200"
                 >
-                  {BOOK_LABEL}
+                  {ui.bookFormat}
                 </Link>
               </div>
             </div>
@@ -151,7 +151,7 @@ export default function ConcertCards({ locale }: { locale: string }) {
               ) : null /* DRAFT for Erik: trio photos pending (card stays a dark card until Erik supplies pictures) */}
               <span className="conc-ov" aria-hidden="true"><strong style={titleStyle(c.name)}>{c.name}</strong></span>
             </button>
-            {c.description && <p className="conc-tag">{c.description}</p>}
+            {descOf(c.id, c.description) && <p className="conc-tag">{descOf(c.id, c.description)}</p>}
           </article>
           {i === 2 && renderPanel(0)}
           </Fragment>

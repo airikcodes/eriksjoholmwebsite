@@ -1,5 +1,6 @@
 'use client';
 
+import { useUI } from '@/components/UIProvider';
 import { useState, useTransition } from 'react';
 import { useCart } from './CartProvider';
 import { removeFromCart, checkoutUrl } from '@/app/actions/cart';
@@ -9,6 +10,7 @@ function fmt(value: number, currency: string): string {
 }
 
 export default function CartDrawer() {
+  const ui = useUI().shop;
   const { cart, isOpen, closeCart, setCart } = useCart();
   const [isPending, startTransition] = useTransition();
   const [checkingOut, setCheckingOut] = useState(false);
@@ -56,7 +58,7 @@ export default function CartDrawer() {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Shopping cart"
+        aria-label={ui.cart}
         style={{
           position: 'fixed',
           top: 0,
@@ -87,11 +89,11 @@ export default function CartDrawer() {
             textTransform: 'uppercase',
             color: 'var(--color-ink-meta)',
           }}>
-            Your cart
+            {ui.yourCart}
           </p>
           <button
             onClick={closeCart}
-            aria-label="Close cart"
+            aria-label={ui.closeCart}
             style={{
               background: 'none',
               border: 'none',
@@ -120,7 +122,7 @@ export default function CartDrawer() {
               color: 'var(--color-ink-body)',
               paddingTop: '2rem',
             }}>
-              Nothing here yet.
+              {ui.empty}
             </p>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
@@ -173,7 +175,7 @@ export default function CartDrawer() {
                         color: 'var(--color-ink-body)',
                         marginBottom: '0.5rem',
                       }}>
-                        {label} · Qty {item.quantity}
+                        {label} · {ui.qty.replace('{n}', String(item.quantity))}
                       </p>
                       <p style={{
                         fontFamily: 'var(--font-inter)',
@@ -186,7 +188,7 @@ export default function CartDrawer() {
                     <button
                       onClick={() => handleRemove(variant.id)}
                       disabled={isPending}
-                      aria-label="Remove item"
+                      aria-label={ui.removeItem}
                       style={{
                         background: 'none',
                         border: 'none',
@@ -205,7 +207,7 @@ export default function CartDrawer() {
                       onMouseEnter={(e) => { if (!isPending) e.currentTarget.style.color = 'var(--color-ink-primary)'; }}
                       onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--color-ink-meta)')}
                     >
-                      Remove
+                      {ui.remove}
                     </button>
                   </div>
                 );
@@ -233,7 +235,7 @@ export default function CartDrawer() {
                 textTransform: 'uppercase',
                 color: 'var(--color-ink-meta)',
               }}>
-                Subtotal
+                {ui.subtotal}
               </span>
               <span style={{
                 fontFamily: 'var(--font-cormorant, Georgia, serif)',
@@ -272,7 +274,7 @@ export default function CartDrawer() {
                 e.currentTarget.style.color = '#C8922A';
               }}
             >
-              {checkingOut ? '…' : 'Checkout'}
+              {checkingOut ? '…' : ui.checkout}
             </button>
           </div>
         )}

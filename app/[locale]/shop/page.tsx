@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/page-meta';
 import { notFound } from 'next/navigation';
 import NextPage from '@/components/NextPage';
 import ProductCard from '@/components/ProductCard';
@@ -9,18 +10,10 @@ import HeroTitle from '@/components/HeroTitle';
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: 'Shop — Erik Sjøholm',
-  description: 'Carry something of it. A tote bag from Erik Sjøholm.',
-  alternates: { canonical: 'https://eriksjoholm.com/shop' },
-  openGraph: {
-    title: 'Shop — Erik Sjøholm',
-    description: 'Carry something of it.',
-    url: 'https://eriksjoholm.com/shop',
-    images: [{ url: '/images/portrait.jpg', width: 800, height: 800, alt: 'Erik Sjøholm' }],
-    type: 'website',
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return pageMeta(locale, 'shop', { canonical: 'https://eriksjoholm.com/shop' });
+}
 
 export default async function ShopPage({
   params,
@@ -56,7 +49,7 @@ export default async function ShopPage({
           {/* ── Hero ── */}
           <div style={{ paddingTop: '5.5rem', paddingBottom: '1rem' }}>
             <HeroTitle>{t.nav.shop}</HeroTitle>
-            <p className="hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)' }}>Carry something of it. Merch and prints.</p>
+            <p className="hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)' }}>{t.ui.shop.sub}</p>
           </div>
 
           {/* ── Product grid ── */}

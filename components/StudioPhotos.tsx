@@ -1,8 +1,11 @@
 'use client';
 
+import { useUI } from '@/components/UIProvider';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 export default function StudioPhotos({ photos }: { photos: string[] }) {
+  const ui = useUI().stories;
+  const cui = useUI().concerts;
   const [open, setOpen] = useState(true);
   const [edges, setEdges] = useState({ atStart: true, atEnd: false });
   const [progress, setProgress] = useState(0);
@@ -170,7 +173,7 @@ export default function StudioPhotos({ photos }: { photos: string[] }) {
           color:         open ? 'var(--color-ink-body)' : 'var(--color-ink-meta)',
           transition:    'color 200ms ease',
         }}>
-          From the Studio
+          {ui.fromStudio}
         </span>
 
         <span style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
@@ -229,7 +232,7 @@ export default function StudioPhotos({ photos }: { photos: string[] }) {
 
             {/* Desktop-only nav arrows; drag/swipe always works too */}
             <button
-              aria-label="Previous photos"
+              aria-label={cui.prevPhotos}
               onClick={() => scrollByAmount(-1)}
               disabled={edges.atStart}
               className="studio-photo-nav studio-photo-nav-prev"
@@ -239,7 +242,7 @@ export default function StudioPhotos({ photos }: { photos: string[] }) {
               </svg>
             </button>
             <button
-              aria-label="Next photos"
+              aria-label={cui.nextPhotos}
               onClick={() => scrollByAmount(1)}
               disabled={edges.atEnd}
               className="studio-photo-nav studio-photo-nav-next"

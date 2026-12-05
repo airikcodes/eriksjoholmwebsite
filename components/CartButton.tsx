@@ -1,14 +1,16 @@
 'use client';
 
 import { useCart } from './CartProvider';
+import { useUI } from '@/components/UIProvider';
 
 export default function CartButton() {
+  const ui = useUI().shop;
   const { itemCount, openCart } = useCart();
 
   return (
     <button
       onClick={openCart}
-      aria-label="Open cart"
+      aria-label={ui.openCart}
       style={{
         background: 'none',
         border: 'none',

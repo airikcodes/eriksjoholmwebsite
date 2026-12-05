@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from '@/lib/page-meta';
 import { notFound, redirect } from "next/navigation";
 import SongsPage from "@/components/SongsPage";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
@@ -10,18 +11,10 @@ import KeepInTouch from "@/components/KeepInTouch";
 import CustomSongPlayer from "@/components/CustomSongPlayer";
 import { featuredCustomSongs, CUSTOM_SONGS_PLAYLIST_URL } from "@/data/customSongs";
 
-export const metadata: Metadata = {
-  title: "Songs — Erik Sjøholm",
-  description: "Albums, EPs and singles by Erik Sjøholm.",
-  alternates: { canonical: "https://eriksjoholm.com/songs" },
-  openGraph: {
-    title: "Songs — Erik Sjøholm",
-    description: "Albums, EPs and singles by Erik Sjøholm.",
-    url: "https://eriksjoholm.com/songs",
-    images: [{ url: "/images/portrait.jpg", width: 800, height: 800, alt: "Erik Sjøholm" }],
-    type: "website",
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return pageMeta(locale, 'songs', { canonical: 'https://eriksjoholm.com/songs' });
+}
 
 export default async function Page({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ type?: string }> }) {
   const { locale } = await params;
@@ -30,6 +23,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   if (type === "storytelling" || type === "stories") redirect(`/${locale}/stories`);   // old filter links: any other ?type= just shows the page
   const t = await getDictionary(locale);
   const lib = t.library;
+  const ofr = t.ui.songs.offers;
   const notes = await getNotes();
   const all = buildLibrary(notes, {
     concertTitle: t.home.portal.titles.concert, concertMeta: lib.concertMeta,
@@ -92,11 +86,11 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       showLess={t.releasedMusic.close}
       spotifyLabel={t.songs.fullCatalogueSpotify}
       tidalLabel={t.songs.fullCatalogueTidal}
-      offers={{ listen: "Listen", custom: "Custom song", license: "License" }}
-      // DRAFT for Erik: card subtitles are English only for now (see Claude outputs/translation_todo.md)
-      offerSubs={{ listen: "Albums, EPs and singles", custom: "Written for one person", license: "Film, TV, ads and games" }}
-      offerBodies={{ listen: "New single, albums, EPs and earlier singles.", custom: "Commission a song for a person, a moment or a story.", license: "Original songs for film, TV, ads and games." }}
-      offerIntros={{ listen: "The newest release first, then albums, EPs and singles.", custom: "Hear what a personal song sounds like, then start a conversation.", license: "Original songs for film, TV, ads and games, in one simple agreement." }}
+      // Offer labels, card subtitles, bodies and panel intros: dictionaries ui.songs.offers
+      offers={{ listen: ofr.listen.label, custom: ofr.custom.label, license: ofr.license.label }}
+      offerSubs={{ listen: ofr.listen.sub, custom: ofr.custom.sub, license: ofr.license.sub }}
+      offerBodies={{ listen: ofr.listen.body, custom: ofr.custom.body, license: ofr.license.body }}
+      offerIntros={{ listen: ofr.listen.intro, custom: ofr.custom.intro, license: ofr.license.intro }}
     />
   );
 }

@@ -1,12 +1,14 @@
 {
   "nav": {
     "about": "À propos",
-    "songs": "Chansons", "stories": "Histoires",
+    "songs": "Chansons",
+    "stories": "Conte",
     "live": "Tournée",
     "notes": "Notes",
     "shop": "Boutique",
     "contact": "Contact",
-    "audioPlayer": "Lecteur audio"
+    "audioPlayer": "Lecteur audio",
+    "concerts": "Concerts"
   },
   "home": {
     "footer": {
@@ -56,10 +58,14 @@
     "title": "Quel chemin prenons-nous ?",
     "subtitle": "Découvre mes chansons et mes histoires.",
     "tabSongs": "Chansons",
-    "tabStories": "Histoires",
-    "tabsLabel": "Chansons ou histoires",
+    "tabStories": "Conte",
+    "tabsLabel": "Chansons, conte ou concerts",
     "storyPrompt": "Salut, tu as envie de quelle histoire ce soir ?",
-    "storyChips": {"surprise": "Surprends-moi", "english": "En anglais", "families": "En famille"},
+    "storyChips": {
+      "surprise": "Surprends-moi",
+      "english": "En anglais",
+      "families": "En famille"
+    },
     "storyNoMatch": "Pas de correspondance exacte, voici toutes les histoires.",
     "storyShowAll": "Voir toutes les histoires",
     "heading": "Salut, tu as envie de quoi ce soir ?",
@@ -113,7 +119,7 @@
     },
     "forYou": {
       "eyebrow": "Quelque chose de personnel",
-      "title": "Songs For You",
+      "title": "Des chansons pour vous",
       "desc": "Une chanson écrite de zéro pour quelqu'un que vous aimez. Mariages, étapes importantes, moments qui méritent leur propre musique. Chacune est écrite pour vous seul.",
       "cta": "Commencer une conversation"
     },
@@ -172,7 +178,7 @@
       }
     ],
     "commission": "Commande",
-    "songsForYouTitle": "Songs For You",
+    "songsForYouTitle": "Des chansons pour vous",
     "songsForYouDesc": "Une chanson écrite pour quelqu'un que vous aimez, pour un moment qui mérite sa propre musique. Mariages, étapes importantes, personnes qui comptent. Chacune est écrite de zéro, rien que pour vous.",
     "toBegin": "Pour commencer une conversation:",
     "forProfessionals": "Pour les professionnels",
@@ -369,7 +375,7 @@
     "storiesMeta": "Notes de la route"
   },
   "book": {
-    "showsHeading": "Demander un spectacle ou une chanson",
+    "showsHeading": "Planifions votre événement",
     "showsAll": "Tous les spectacles live",
     "showsLess": "Voir moins",
     "carouselLabel": "Photos de concerts",
@@ -379,12 +385,12 @@
     "eventLabel": "Quel type d'événement ?",
     "eventPh": "Choisissez un type d'événement",
     "mythsText": "Anciens mythes nordiques, racontés et chantés. Une personne, une guitare et les chansons nées des histoires.",
-    "foxText": "Contes et chansons du nord, racontés et chantés. Créé pour le festival de contes Alden Biesen, en Belgique.",
+    "foxText": "Contes et chansons du nord, racontés et chantés. Créé avec Nick Hennessey pour le festival de contes Alden Biesen, en Belgique.",
     "glennText": "Un concert-conte sur ce dont nous ne parlons pas. Raconté et chanté en anglais, d'environ une heure.",
     "donkeyText": "Des récits de l'Ancien Testament sans la religion, mêlés à une histoire personnelle. Raconté avec Raphael Rodan, avec de la musique en direct, en anglais.",
     "whistlerText": "Un spectacle de contes avec Raphael Rodan, avec une musique écrite et jouée en direct par Erik. Environ une heure, en anglais.",
-    "onlyYouText": "Une performance de contes créée avec Pleun van Vliet, avec de la musique en direct. Présentée pour la première fois à Amsterdam.",
-    "freedombirdText": "The Bird That Would Not Stop Singing : un concert-conte bilingue allemand–anglais pour enfants et familles, construit autour d'un très ancien conte populaire. Avec Kathleen Rappolt.",
+    "onlyYouText": "Un spectacle de contes musical inspiré d’une histoire vraie, créé avec Pleun van Vliet. En néerlandais ou en anglais ; présenté pour la première fois en plein air à Amsterdam.",
+    "freedombirdText": "The Bird That Would Not Stop Singing : un concert-conte bilingue allemand–anglais pour enfants et familles. Avec Kathleen Rappolt.",
     "luckText": "Un spectacle de contes avec Kathleen Rappolt, en allemand et en anglais, sur le manque et le désir d'avoir un enfant.",
     "eyebrow": "Demande",
     "heading": "Demandez une chanson sur mesure ou une performance live",
@@ -466,24 +472,31 @@
     "language": "Langue",
     "stage": "Scène",
     "lighting": "Éclairage",
-    "sound": "Son"
+    "sound": "Son",
+    "songs": "Chansons",
+    "credits": "Générique",
+    "practical": "Infos pratiques",
+    "photos": "Photos",
+    "video": "Vidéo",
+    "performedAt": "Joué à",
+    "audience": "Public"
   },
   "homeIntro": {
     "a": "Je suis auteur-compositeur-interprète et conteur, originaire d’Ostrobotnie, la côte finlandaise de langue suédoise. J’écris des chansons qui ne se pressent pas — une musique bâtie sur des moments vrais, vécus en silence et ressentis profondément. Des chansons et du récit parlé, tissés ensemble.",
     "b": "Auteur-compositeur-interprète et conteur, je me suis produit dans toute l’Europe, de l’Arbogast Festival en Suède à l’Amsterdam Storytelling Festival. Mon format de concert GLENN tisse des chansons originales avec du récit parlé : chaque chanson mérite sa place dans la salle avant d’être jouée.",
     "readMore": "En savoir plus",
     "slide": "Diapositive {n} sur {total}",
-    "cover": "Lisez mon histoire",
-    "coverMore": "Here’s mine →",
+    "cover": "Quel est votre projet qui vous tient à cœur ?",
+    "coverMore": "Voici le mien",
     "story": [
-      "J’avais cinq ans à mon premier concert. Ma sœur chantait, mon père jouait de la guitare, je jouais de la batterie, et les chansons étaient les nôtres.",
+      "Mon chemin a commencé à cinq ans, lors de mon premier concert. Ma sœur chantait, mon père jouait de la guitare, je jouais de la batterie, et les chansons étaient les nôtres.",
       "J’écris des chansons depuis, sur ce qui se passe vraiment sous la surface, sur ce qui nous anime.",
       "Une chanson est une histoire pleine de blancs. Vous pouvez les combler vous-même, ou entendre l’histoire en entier de la bouche de l’auteur.",
       "Certaines choses sont difficiles à dire avec des mots. Alors, dans nos concerts de conte, en solo ou avec des amis sur scène, l’histoire glisse vers une chanson aux moments qui comptent le plus, puis continue.",
       "Vous apportez le public, nous apportons les histoires et les chansons. Contactez-nous.",
-      "Ou peut-être avez-vous une idée de chanson, un cadeau à offrir à quelqu’un ? J’écris aussi des chansons sur mesure.",
+      "Une chanson pourrait peut-être faire partie de votre projet ? Un cadeau pour quelqu’un que vous aimez, ou un thème pour quelque chose que vous construisez ? J’écris aussi des chansons sur mesure.",
       "J’ai aussi un catalogue de chansons pour la synchronisation. Vous en voulez une dans votre film ? Contactez-moi.",
-      "Quoi qu’il en soit, dites-moi ce que vous avez en tête."
+      "Quel que soit votre projet, j’aimerais beaucoup en entendre parler."
     ],
     "links": {
       "show": "Demander un spectacle",
@@ -492,8 +505,164 @@
       "about": "En savoir plus sur moi",
       "concerts": "À propos des concerts",
       "story": "Lisez l'histoire",
-      "storyFull": "Lisez l'histoire complète"
+      "storyFull": "Lisez l'histoire complète",
+      "contact": "Écrivez-moi"
     },
     "_status": "unapproved translation (Erik has not reviewed)"
+  },
+  "ui": {
+    "menu": {
+      "index": "Index",
+      "home": "Accueil",
+      "homeSub": "la page d’accueil",
+      "open": "Menu",
+      "close": "Fermer le menu",
+      "dialog": "Navigation",
+      "main": "Navigation principale",
+      "langSelector": "Choix de la langue",
+      "langClose": "Fermer le choix de la langue",
+      "switchTo": "Passer en {lang}",
+      "langCurrent": "Langue : {lang}. Appuyez pour changer."
+    },
+    "subs": {
+      "about": "l’histoire jusqu’ici",
+      "songs": "chansons, chansons sur mesure, licences",
+      "concerts": "troubadour, duo, trio, groupe",
+      "stories": "concerts de conte",
+      "live": "spectacles et dates",
+      "notes": "pages de journal",
+      "shop": "merch et tirages",
+      "contact": "écrivez-moi",
+      "audioPlayer": "écouter un morceau"
+    },
+    "next": "Suivant",
+    "tagline": "Conteur et auteur-compositeur",
+    "songs": {
+      "nextSource": "Source suivante",
+      "offers": {
+        "listen": {
+          "label": "Écouter",
+          "sub": "Albums, EP et singles",
+          "body": "Nouveau single, albums, EP et singles précédents.",
+          "intro": "La sortie la plus récente d’abord, puis albums, EP et singles."
+        },
+        "custom": {
+          "label": "Sur mesure",
+          "sub": "Écrite pour une seule personne",
+          "body": "Commandez une chanson pour une personne, un moment ou une histoire.",
+          "intro": "Écoutez à quoi ressemble une chanson personnelle, puis lançons la conversation."
+        },
+        "license": {
+          "label": "Licence",
+          "sub": "Cinéma, télé, pub et jeux",
+          "body": "Chansons originales pour le cinéma, la télé, la pub et les jeux.",
+          "intro": "Chansons originales pour le cinéma, la télé, la pub et les jeux, en un seul accord simple."
+        }
+      }
+    },
+    "concerts": {
+      "subtitle": "Quatre façons d’amener la musique sur votre scène.",
+      "setHeading": "Le programme",
+      "setText": "Le programme est surtout fait de mes propres chansons, avec de temps en temps un classique d’auteurs-compositeurs que j’admire, comme Paul Simon, Bob Dylan ou Bruce Springsteen.",
+      "formats": {
+        "troubadour": "Juste moi, une guitare acoustique et mes chansons. Intime, souple, et ça marche presque partout.",
+        "duo": "Moi au chant et à la guitare, avec un second musicien au piano, à la batterie ou à la guitare. Plus étoffé qu’en solo, mais toujours proche.",
+        "trio": "Chant et guitare avec batterie ou percussions et basse. Un son chaleureux et entraînant pour les scènes et les festivals.",
+        "band": "Un groupe complet de quatre musiciens ou plus, avec batterie, basse, claviers et guitare. Des cuivres et des cordes peuvent nous rejoindre quand la scène le permet."
+      },
+      "bookFormat": "Réserver cette formule",
+      "close": "Fermer",
+      "prevPhotos": "Photos précédentes",
+      "nextPhotos": "Photos suivantes",
+      "regionFallback": "Formule de concert"
+    },
+    "booking": {
+      "sub": "Un spectacle pour vos invités, ou une chanson pour quelqu’un de spécial.",
+      "phLive": "Parlez-moi de votre événement…",
+      "phSong": "Parlez-moi de l’idée de la chanson, ou de la personne à qui elle est destinée…",
+      "step2": "Juste quelques détails, pour que je puisse bien vous répondre.",
+      "next": "Continuer",
+      "other": "Autre chose",
+      "hide": "Masquer les détails",
+      "show": "Afficher les détails",
+      "tabConcert": "Concert",
+      "tabStory": "Spectacle conté",
+      "format": "Quelle formule ?"
+    },
+    "live": {
+      "pastShows": "Spectacles passés",
+      "noUpcoming": "Aucun spectacle à venir pour le moment",
+      "festivalPage": "Page du festival",
+      "tickets": "Billets"
+    },
+    "stories": {
+      "windowLabel": "Spectacles de contes",
+      "fromStudio": "Depuis le studio"
+    },
+    "shop": {
+      "sub": "Emportez-en un peu avec vous. Merch et tirages.",
+      "cart": "Panier",
+      "yourCart": "Votre panier",
+      "openCart": "Ouvrir le panier",
+      "closeCart": "Fermer le panier",
+      "remove": "Retirer",
+      "removeItem": "Retirer l’article",
+      "subtotal": "Sous-total",
+      "checkout": "Commander",
+      "soldOut": "Épuisé",
+      "addToBag": "Ajouter au panier",
+      "empty": "Rien ici pour l’instant.",
+      "qty": "Qté {n}",
+      "added": "Ajouté"
+    },
+    "works": {
+      "notify": "Vous voulez savoir quand {title} sortira ? Abonnez-vous pour l’apprendre en premier."
+    },
+    "notFound": {
+      "title": "Cette page est introuvable.",
+      "back": "Retour au début"
+    },
+    "meta": {
+      "home": {
+        "long": "Auteur-compositeur-interprète et conteur originaire d’Ostrobotnie, en Finlande, installé à Luzern, en Suisse. Des chansons nées de moments vrais, vécus en silence et ressentis profondément.",
+        "short": "Auteur-compositeur-interprète et conteur originaire de Finlande, installé à Luzern, en Suisse."
+      },
+      "about": {
+        "long": "Auteur-compositeur-interprète et conteur d’Ostrobotnie, la côte finlandaise de langue suédoise, installé à Luzern, en Suisse. Marqué par Lennon, Buckley, Mitchell et Rice.",
+        "short": "Auteur-compositeur-interprète d’Ostrobotnie, en Finlande, installé à Luzern, en Suisse."
+      },
+      "songs": {
+        "long": "Albums, EP et singles d’Erik Sjøholm.",
+        "short": "Albums, EP et singles d’Erik Sjøholm."
+      },
+      "concerts": {
+        "long": "Réservez Erik Sjøholm pour des concerts : troubadour en solo, duo, trio ou groupe complet, pour festivals, salles et événements privés.",
+        "short": "Réservez Erik Sjøholm pour des concerts : troubadour, duo, trio ou groupe complet."
+      },
+      "stories": {
+        "long": "Concerts de conte et spectacles d’Erik Sjøholm.",
+        "short": "Concerts de conte et spectacles d’Erik Sjøholm."
+      },
+      "live": {
+        "long": "Prochains concerts, spectacles de conte et scènes passées à travers l’Europe avec Erik Sjøholm.",
+        "short": "Concerts, spectacles de conte et apparitions en direct."
+      },
+      "notes": {
+        "long": "Un carnet de voyage artistique : les histoires derrière les chansons, des réflexions de la route, des poèmes et des notes d’enregistrement. Par Erik Sjøholm.",
+        "short": "Un carnet de voyage artistique : les histoires derrière les chansons, des réflexions de la route, des poèmes et des notes d’enregistrement."
+      },
+      "shop": {
+        "long": "Emportez-en un peu avec vous. Un tote bag d’Erik Sjøholm.",
+        "short": "Emportez-en un peu avec vous."
+      },
+      "contact": {
+        "long": "Contactez Erik Sjøholm pour des réservations, collaborations, la presse ou des chansons sur commande. Installé à Luzern, en tournée à travers l’Europe.",
+        "short": "Contactez Erik Sjøholm pour des réservations, collaborations, la presse ou des chansons sur commande."
+      },
+      "sync": {
+        "long": "Musique originale pour le cinéma, la télé, la publicité et d’autres médias. Licence en guichet unique : un seul accord couvre les droits master et d’édition.",
+        "short": "Musique originale pour le cinéma, la télé, la publicité et d’autres médias. Licence en guichet unique, un seul accord."
+      }
+    }
   }
 }

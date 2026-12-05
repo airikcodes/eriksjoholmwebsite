@@ -1,12 +1,14 @@
 {
   "nav": {
     "about": "Sobre mim",
-    "songs": "Canções", "stories": "Histórias",
+    "songs": "Canções",
+    "stories": "Contação",
     "live": "Digressão",
     "notes": "Notas",
     "shop": "Loja",
     "contact": "Contato",
-    "audioPlayer": "Leitor de áudio"
+    "audioPlayer": "Leitor de áudio",
+    "concerts": "Concertos"
   },
   "home": {
     "footer": {
@@ -56,10 +58,14 @@
     "title": "Que caminho vamos seguir?",
     "subtitle": "Descobre as minhas músicas e histórias.",
     "tabSongs": "Músicas",
-    "tabStories": "Histórias",
-    "tabsLabel": "Músicas ou histórias",
+    "tabStories": "Contação",
+    "tabsLabel": "Músicas, contação ou concertos",
     "storyPrompt": "Olá, que história te apetece esta noite?",
-    "storyChips": {"surprise": "Surpreende-me", "english": "Em inglês", "families": "Para famílias"},
+    "storyChips": {
+      "surprise": "Surpreende-me",
+      "english": "Em inglês",
+      "families": "Para famílias"
+    },
     "storyNoMatch": "Sem correspondência exata, aqui estão todas as histórias.",
     "storyShowAll": "Mostrar todas as histórias",
     "heading": "Olá, o que te apetece esta noite?",
@@ -113,7 +119,7 @@
     },
     "forYou": {
       "eyebrow": "Algo pessoal",
-      "title": "Songs For You",
+      "title": "Canções para ti",
       "desc": "Uma música escrita do zero para alguém que você ama. Casamentos, marcos importantes, momentos que merecem sua própria música. Cada uma é escrita só para você.",
       "cta": "Iniciar uma conversa"
     },
@@ -172,7 +178,7 @@
       }
     ],
     "commission": "Encomenda",
-    "songsForYouTitle": "Songs For You",
+    "songsForYouTitle": "Canções para ti",
     "songsForYouDesc": "Uma música escrita para alguém que você ama, para um momento que merece sua própria música. Casamentos, marcos, pessoas que importam. Cada uma é escrita do zero, só para você.",
     "toBegin": "Para iniciar uma conversa:",
     "forProfessionals": "Para profissionais",
@@ -229,7 +235,7 @@
       }
     ],
     "fundingNote": "Este concerto narrativo foi parcialmente financiado pelo Svenska Kulturfonden.",
-    "booking": "Booking",
+    "booking": "Contratação",
     "forProgrammers": "Para programadores & festivais",
     "theShowLabel": "O espetáculo",
     "showSpecs": [
@@ -261,7 +267,7 @@
         "desc": "Sistema PA para voz e violão"
       },
       {
-        "term": "Tech rider",
+        "term": "Rider técnico",
         "desc": "Tech rider completo e kit de imprensa disponíveis mediante solicitação"
       }
     ],
@@ -369,7 +375,7 @@
     "storiesMeta": "Notas da estrada"
   },
   "book": {
-    "showsHeading": "Pedir um espetáculo ou uma canção",
+    "showsHeading": "Vamos planear o teu evento",
     "showsAll": "Todas as atuações ao vivo",
     "showsLess": "Mostrar menos",
     "carouselLabel": "Fotos de espetáculos ao vivo",
@@ -379,12 +385,12 @@
     "eventLabel": "Que tipo de evento?",
     "eventPh": "Escolha o tipo de evento",
     "mythsText": "Antigos mitos nórdicos, recontados e cantados. Uma pessoa, uma guitarra e as canções que nasceram das histórias.",
-    "foxText": "Histórias e canções do norte, contadas e cantadas. Criado para o festival de contadores de histórias Alden Biesen, na Bélgica.",
+    "foxText": "Histórias e canções do norte, contadas e cantadas. Criado com Nick Hennessey para o festival de contadores de histórias Alden Biesen, na Bélgica.",
     "glennText": "Um concerto de histórias sobre as coisas de que não falamos. Contado e cantado em inglês, com cerca de uma hora de duração.",
     "donkeyText": "Histórias do Antigo Testamento sem a religião, misturadas com uma história pessoal. Contado com Raphael Rodan, com música ao vivo, em inglês.",
     "whistlerText": "Um espetáculo de contar histórias com Raphael Rodan, com música escrita e tocada ao vivo por Erik. Cerca de uma hora, em inglês.",
-    "onlyYouText": "Uma performance de contar histórias criada com Pleun van Vliet, com música ao vivo. Apresentada pela primeira vez em Amesterdão.",
-    "freedombirdText": "The Bird That Would Not Stop Singing: um concerto de histórias bilingue, em alemão e inglês, para crianças e famílias, construído em torno de um conto popular antiquíssimo. Com Kathleen Rappolt.",
+    "onlyYouText": "Um espetáculo musical de contar histórias baseado numa história verdadeira, criado com Pleun van Vliet. Em neerlandês ou inglês; apresentado pela primeira vez ao ar livre em Amesterdão.",
+    "freedombirdText": "The Bird That Would Not Stop Singing: um concerto de histórias bilingue, em alemão e inglês, para crianças e famílias. Com Kathleen Rappolt.",
     "luckText": "Um espetáculo de contar histórias com Kathleen Rappolt, em alemão e inglês, sobre o anseio e o desejo de ter um filho.",
     "eyebrow": "Pedido",
     "heading": "Peça uma música à medida ou uma atuação ao vivo",
@@ -466,24 +472,31 @@
     "language": "Idioma",
     "stage": "Palco",
     "lighting": "Iluminação",
-    "sound": "Som"
+    "sound": "Som",
+    "songs": "Canções",
+    "credits": "Créditos",
+    "practical": "Informações úteis",
+    "photos": "Fotos",
+    "video": "Vídeo",
+    "performedAt": "Apresentado em",
+    "audience": "Público"
   },
   "homeIntro": {
     "a": "Sou cantautor e contador de histórias da Ostrobótnia, a costa sueco-falante da Finlândia. Escrevo canções que não têm pressa — música feita de momentos reais, vividos em silêncio e sentidos com profundidade. Canções e narração falada, tecidas em conjunto.",
     "b": "Como cantautor e contador de histórias, atuei por toda a Europa, do Arbogast Festival, na Suécia, ao Amsterdam Storytelling Festival. O meu formato de concerto GLENN entrelaça canções originais com narração falada: cada canção merece o seu lugar na sala antes de ser tocada.",
     "readMore": "Saber mais",
     "slide": "Slide {n} de {total}",
-    "cover": "Lê a minha história",
-    "coverMore": "Here’s mine →",
+    "cover": "Qual é o teu projeto do coração?",
+    "coverMore": "Este é o meu",
     "story": [
-      "Tinha cinco anos no meu primeiro concerto. A minha irmã cantava, o meu pai tocava guitarra, eu tocava bateria, e as canções eram nossas.",
+      "O meu caminho começou aos cinco anos, no meu primeiro concerto. A minha irmã cantava, o meu pai tocava guitarra, eu tocava bateria, e as canções eram nossas.",
       "Desde então escrevo canções, sobre o que realmente se passa por baixo da superfície, sobre o que nos move.",
       "Uma canção é uma história com muitas lacunas. Podes preenchê-las tu mesmo, ou ouvir a história completa do autor.",
       "Há coisas difíceis de dizer com palavras. Por isso, nos nossos concertos de contação de histórias, a solo ou com amigos em palco, a história passa para uma canção nos momentos que mais importam, e depois continua.",
       "Tu trazes o público, nós trazemos as histórias e as canções. Fala connosco.",
-      "Ou talvez tenhas uma ideia para uma canção, uma prenda para dar a alguém? Também escrevo canções por medida.",
+      "Talvez uma canção possa fazer parte do teu projeto? Uma prenda para alguém que amas, ou um tema para algo que estás a construir? Também escrevo canções por medida.",
       "Tenho também um catálogo de canções para licenciamento de sincronização. Queres uma no teu filme? Entra em contacto.",
-      "Seja o que for, diz-me o que tens em mente."
+      "Seja qual for o teu projeto, adorava ouvir falar dele."
     ],
     "links": {
       "show": "Pedir um espetáculo",
@@ -492,8 +505,164 @@
       "about": "Mais sobre mim",
       "concerts": "Sobre os concertos",
       "story": "Lê a história",
-      "storyFull": "Lê a história completa"
+      "storyFull": "Lê a história completa",
+      "contact": "Entra em contacto"
     },
     "_status": "unapproved translation (Erik has not reviewed)"
+  },
+  "ui": {
+    "menu": {
+      "index": "Índice",
+      "home": "Início",
+      "homeSub": "a página inicial",
+      "open": "Menu",
+      "close": "Fechar o menu",
+      "dialog": "Navegação",
+      "main": "Navegação principal",
+      "langSelector": "Seletor de idioma",
+      "langClose": "Fechar o seletor de idioma",
+      "switchTo": "Mudar para {lang}",
+      "langCurrent": "Idioma: {lang}. Prime para mudar."
+    },
+    "subs": {
+      "about": "a história até agora",
+      "songs": "canções, canções por medida, licenciamento",
+      "concerts": "trovador, duo, trio, banda",
+      "stories": "concertos de contação de histórias",
+      "live": "espetáculos e datas",
+      "notes": "páginas de diário",
+      "shop": "merch e impressões",
+      "contact": "entra em contacto",
+      "audioPlayer": "ouvir uma faixa"
+    },
+    "next": "Seguinte",
+    "tagline": "Contador de histórias e compositor",
+    "songs": {
+      "nextSource": "Fonte seguinte",
+      "offers": {
+        "listen": {
+          "label": "Ouvir",
+          "sub": "Álbuns, EPs e singles",
+          "body": "Novo single, álbuns, EPs e singles anteriores.",
+          "intro": "O lançamento mais recente primeiro, depois álbuns, EPs e singles."
+        },
+        "custom": {
+          "label": "À medida",
+          "sub": "Escrita para uma só pessoa",
+          "body": "Encomenda uma canção para uma pessoa, um momento ou uma história.",
+          "intro": "Ouve como soa uma canção pessoal e depois começamos a conversar."
+        },
+        "license": {
+          "label": "Licença",
+          "sub": "Cinema, TV, publicidade e jogos",
+          "body": "Canções originais para cinema, TV, publicidade e jogos.",
+          "intro": "Canções originais para cinema, TV, publicidade e jogos, num acordo simples."
+        }
+      }
+    },
+    "concerts": {
+      "subtitle": "Quatro maneiras de levar a música ao teu palco.",
+      "setHeading": "O alinhamento",
+      "setText": "O alinhamento é sobretudo de canções minhas, de vez em quando com um clássico de compositores que admiro, como Paul Simon, Bob Dylan ou Bruce Springsteen.",
+      "formats": {
+        "troubadour": "Só eu, uma guitarra acústica e as minhas canções. Íntimo, flexível, e funciona quase em qualquer lado.",
+        "duo": "Eu na voz e na guitarra, com um segundo músico no piano, na bateria ou na guitarra. Mais cheio do que a solo, mas ainda próximo.",
+        "trio": "Voz e guitarra com bateria ou percussão e baixo. Um som quente e envolvente para palcos e festivais.",
+        "band": "Uma banda completa de quatro ou mais músicos, com bateria, baixo, teclados e guitarra. Metais e cordas podem juntar-se quando o palco o permite."
+      },
+      "bookFormat": "Reservar este formato",
+      "close": "Fechar",
+      "prevPhotos": "Fotos anteriores",
+      "nextPhotos": "Fotos seguintes",
+      "regionFallback": "Formato de concerto"
+    },
+    "booking": {
+      "sub": "Um espetáculo para os teus convidados, ou uma canção para alguém especial.",
+      "phLive": "Fala-me do teu evento…",
+      "phSong": "Fala-me da ideia da canção, ou de quem é…",
+      "step2": "Só alguns detalhes, para eu poder responder-te como deve ser.",
+      "next": "Continuar",
+      "other": "Outra coisa",
+      "hide": "Ocultar detalhes",
+      "show": "Mostrar detalhes",
+      "tabConcert": "Concerto",
+      "tabStory": "Contação",
+      "format": "Que formato?"
+    },
+    "live": {
+      "pastShows": "Espetáculos passados",
+      "noUpcoming": "De momento não há espetáculos agendados",
+      "festivalPage": "Página do festival",
+      "tickets": "Bilhetes"
+    },
+    "stories": {
+      "windowLabel": "Espetáculos de contação",
+      "fromStudio": "Do estúdio"
+    },
+    "shop": {
+      "sub": "Leva um pouco disto contigo. Merch e impressões.",
+      "cart": "Carrinho",
+      "yourCart": "O teu carrinho",
+      "openCart": "Abrir o carrinho",
+      "closeCart": "Fechar o carrinho",
+      "remove": "Remover",
+      "removeItem": "Remover artigo",
+      "subtotal": "Subtotal",
+      "checkout": "Finalizar compra",
+      "soldOut": "Esgotado",
+      "addToBag": "Adicionar ao carrinho",
+      "empty": "Ainda não há nada aqui.",
+      "qty": "Qtd. {n}",
+      "added": "Adicionado"
+    },
+    "works": {
+      "notify": "Queres saber quando {title} sai? Subscreve para seres o primeiro a saber."
+    },
+    "notFound": {
+      "title": "Não foi possível encontrar esta página.",
+      "back": "Voltar ao início"
+    },
+    "meta": {
+      "home": {
+        "long": "Cantor-compositor e contador de histórias da Ostrobótnia, na Finlândia, radicado em Luzern, na Suíça. Canções feitas de momentos reais, vividos em silêncio e sentidos fundo.",
+        "short": "Cantor-compositor e contador de histórias da Finlândia, radicado em Luzern, na Suíça."
+      },
+      "about": {
+        "long": "Cantor-compositor e contador de histórias da Ostrobótnia, a costa finlandesa de língua sueca, radicado em Luzern, na Suíça. Marcado por Lennon, Buckley, Mitchell e Rice.",
+        "short": "Cantor-compositor da Ostrobótnia, na Finlândia, radicado em Luzern, na Suíça."
+      },
+      "songs": {
+        "long": "Álbuns, EPs e singles de Erik Sjøholm.",
+        "short": "Álbuns, EPs e singles de Erik Sjøholm."
+      },
+      "concerts": {
+        "long": "Contrata Erik Sjøholm para concertos: trovador a solo, duo, trio ou banda completa, para festivais, salas e eventos privados.",
+        "short": "Contrata Erik Sjøholm para concertos: trovador, duo, trio ou banda completa."
+      },
+      "stories": {
+        "long": "Concertos de contação de histórias e espetáculos de Erik Sjøholm.",
+        "short": "Concertos de contação de histórias e espetáculos de Erik Sjøholm."
+      },
+      "live": {
+        "long": "Próximos concertos, espetáculos de contação e palcos passados por toda a Europa com Erik Sjøholm.",
+        "short": "Concertos, espetáculos de contação e aparições ao vivo."
+      },
+      "notes": {
+        "long": "Um diário de viagem artístico: histórias por detrás das canções, reflexões da estrada, poemas e notas de gravação. Por Erik Sjøholm.",
+        "short": "Um diário de viagem artístico: histórias por detrás das canções, reflexões da estrada, poemas e notas de gravação."
+      },
+      "shop": {
+        "long": "Leva um pouco disto contigo. Uma tote bag de Erik Sjøholm.",
+        "short": "Leva um pouco disto contigo."
+      },
+      "contact": {
+        "long": "Contacta Erik Sjøholm para reservas, colaborações, imprensa ou canções por encomenda. Radicado em Luzern, atua por toda a Europa.",
+        "short": "Contacta Erik Sjøholm para reservas, colaborações, imprensa ou canções por encomenda."
+      },
+      "sync": {
+        "long": "Música original para cinema, TV, publicidade e outros meios. Licenciamento num só passo: um único acordo cobre os direitos master e de edição.",
+        "short": "Música original para cinema, TV, publicidade e outros meios. Licenciamento num só passo, um único acordo."
+      }
+    }
   }
 }

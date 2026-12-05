@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/page-meta';
 import { notFound } from 'next/navigation';
 import NextPage from '@/components/NextPage';
 import KeepInTouch from '@/components/KeepInTouch';
@@ -9,18 +10,10 @@ import { getDictionary, hasLocale } from '@/lib/dictionaries';
 import { WIDE_BOX, HERO_BANNER_H } from '@/lib/layout';
 import HeroTitle from '@/components/HeroTitle';
 
-export const metadata: Metadata = {
-  title: 'Storytelling — Erik Sjøholm',
-  description: 'Storytelling concerts and shows by Erik Sjøholm.',
-  alternates: { canonical: 'https://eriksjoholm.com/stories' },
-  openGraph: {
-    title: 'Storytelling — Erik Sjøholm',
-    description: 'Storytelling concerts and shows by Erik Sjøholm.',
-    url: 'https://eriksjoholm.com/stories',
-    images: [{ url: '/images/portrait.jpg', width: 800, height: 800, alt: 'Erik Sjøholm' }],
-    type: 'website',
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return pageMeta(locale, 'stories', { canonical: 'https://eriksjoholm.com/stories' });
+}
 
 export default async function StoriesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
