@@ -17,7 +17,7 @@ const VIDEO = "/videos/songs-banner.mp4";   // 30 s seamless loop (fades from/to
 // DRAFT for Erik: public/images/songs/hero.jpg (festival photo) is kept on disk but no longer used; swap it back into the hero if the vinyl clip is not wanted
 
 const CSS = `
-html[data-theme="light"] .hero-title.sv2-title{top:calc(var(--banner-h) - 2rem);transform:translateY(-100%);font-size:clamp(3rem,8vw,5.5rem)!important}
+html[data-theme="light"] .hero-title.sv2-title{top:calc(var(--banner-h) - 2rem);transform:translateY(-100%);font-size:clamp(2rem,min(8vw,12svh),5.5rem)!important}
 .sv2-wrap{max-width:1100px;margin:0 auto;padding:0 1.5rem}
 .sv2-link{font-family:var(--font-inter);font-size:0.75rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--color-ink-meta);text-decoration:none;border-bottom:1px solid rgba(var(--meta-rgb),.3);padding-bottom:2px;transition:color 200ms}
 .sv2-link:hover{color:var(--accent-ink)}

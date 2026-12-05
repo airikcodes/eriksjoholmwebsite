@@ -35,5 +35,5 @@ export const PROSE_BOX: CSSProperties = {
   width: "100%",
 };
 
-/** Hero banner height shared by every inner page (the Storytelling page value). Set as ['--banner-h'] on <main>. */
-export const HERO_BANNER_H = "clamp(20rem, 66.55vw, 100svh)";
+/** Hero banner height shared by every inner page: two thirds of the viewport at any size, the rest shows the start of the content. Set as ['--banner-h'] on <main>. */
+export const HERO_BANNER_H = "66.67svh";

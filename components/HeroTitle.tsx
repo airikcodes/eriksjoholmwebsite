@@ -8,7 +8,7 @@ import { useLayoutEffect, type ReactNode } from "react";
 // Order in the banner: title first, subtitle (.hero-sub) directly under it. The whole block is anchored at the bottom offset (banner bottom - 2rem):
 // the subtitle's bottom edge sits there and the title sits above it by the subtitle's measured height (+ a small gap), so pages without a subtitle keep the title at the old spot.
 export const HERO_TITLE_CSS = `
-html[data-theme="light"] .hero-title.hero-title-std{top:calc(var(--banner-h) - 2rem - var(--hero-sub-h,0px) - var(--hero-sub-gap,0px))!important;transform:translateY(-100%);font-size:clamp(3rem,8vw,5.5rem)!important;line-height:.95;letter-spacing:.02em;max-width:min(1100px,calc(100vw - 3rem))}
+html[data-theme="light"] .hero-title.hero-title-std{top:calc(var(--banner-h) - 2rem - var(--hero-sub-h,0px) - var(--hero-sub-gap,0px))!important;transform:translateY(-100%);font-size:clamp(2rem,min(8vw,12svh),5.5rem)!important;line-height:.95;letter-spacing:.02em;max-width:min(1100px,calc(100vw - 3rem))}
 html[data-theme="light"] .hero-sub{top:calc(var(--banner-h) - 2rem)!important;transform:translateY(-100%)}
 `;
 

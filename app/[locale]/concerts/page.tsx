@@ -51,7 +51,7 @@ export default async function ConcertsPage({
         <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 1.5rem' }}>
 
           {/* ── Hero ── */}
-          <div style={{ maxWidth: '720px', paddingTop: '5.5rem', paddingBottom: '1rem' }}>
+          <div style={{ maxWidth: '720px', paddingTop: 'clamp(0rem, 6svh, 5.5rem)', paddingBottom: '0.5rem' }}>
             <HeroTitle>{t.nav.concerts}</HeroTitle>
             <p className="hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)' }}>{t.ui.concerts.subtitle}</p>
           </div>
