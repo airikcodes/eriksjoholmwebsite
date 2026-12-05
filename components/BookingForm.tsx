@@ -29,7 +29,7 @@ export type BookCopy = {
 type Tab = "live" | "song";
 
 const TO = "erik@eriksjoholm.com";
-const PIECES = ["GLENN", "The Donkey's Jaw", "Freedombird", "Fox Fire", "Myths Unplugged", "The Whistler of Dreams", "Only You", "A Touch of Luck"];
+const PIECES = ["GLENN", "The Donkey's Jaw", "Freedombird", "Fox Fire", "Myths Unplugged", "The Whistler of Dreams", "Only You", "By The Touch Of A Lucky Coin"];
 const PICK_EVENT = "book:pick"; // fired by the show cards (ShowWindow)
 
 // No mail server is set up for this site, so the enquiry opens the visitor's own

@@ -5,7 +5,7 @@
 // `placeholderFields` is still to be written. Remove `placeholder` (and fill those fields) when the real text is in.
 // Source for GLENN: storyteller.eriksjoholm.com (content only; the page itself is built natively here).
 
-export type ShowPhoto = { src: string; alt: string };
+export type ShowPhoto = { src: string; alt: string; width?: number; height?: number };   // width/height: the real pixel size of the file
 export type ShowRiderRow = { label: "format" | "duration" | "language" | "stage" | "lighting" | "sound"; value: string };
 export type ShowLocale = "sv" | "de" | "fi" | "pt" | "it" | "fr" | "es";
 
@@ -42,12 +42,15 @@ export type ShowPage = {
   bookingSubject: string;       // used as the mailto subject (stays in English)
   placeholder?: boolean;
   placeholderFields?: string[]; // what still needs real content (placeholder pages only)
+  cover?: { src: string; alt: string; width: number; height: number };   // shown whole at the top of the page
+  songs?: { title: string; note?: string }[];
+  songsNote?: string;
+  credits?: { role: string; name: string }[];
+  audience?: string;            // one line, shown in the practical block
+  secondVideo?: { youtubeId: string; title: string };
+  archive?: boolean;            // archive page: no booking block, not in the Stories list or the booking sheet
   i18n?: Partial<Record<ShowLocale, ShowCopy>>;
 };
-
-const PLACEHOLDER_DESCRIPTION = "Show description coming soon. This text is a placeholder.";
-const PLACEHOLDER_BOOKING = "Booking details coming soon. This text is a placeholder.";
-const PLACEHOLDER_FIELDS = ["kind", "tagline", "intro", "facts", "lead", "about", "trailerYoutubeId", "quotes", "tourText", "venues", "photos", "rider", "riderNote", "bookingHeading", "bookingText"];
 
 export const SHOW_PAGES: ShowPage[] = [
   {
@@ -72,7 +75,7 @@ export const SHOW_PAGES: ShowPage[] = [
       { text: "It was really impressive. Your voice as well as the show are so beautiful. I\u2019m truly speechless.", name: "Femke, T\u00fcssenland Festival, Zwolle" },
       { text: "Your show was the best end of this day. Thank you for your courage and your honesty. Your beautiful songs touched my heart.", name: "Evelyn, W\u00e4hringe Wohnzimmer, Vienna" },
     ],
-    tourText: "Erik trained at Amsterdam\u2019s Mezrab Storytelling School (2020\u201321) and has performed at festivals in eight countries. Most recently: GLENN at Erz\u00e4hlb\u00fchne, Berlin, October 2025.",
+    tourText: "Erik trained at Amsterdam\u2019s Mezrab Storytelling School (2020\u201321) and has performed at festivals in ten countries. Most recently: GLENN at Erz\u00e4hlb\u00fchne, Berlin, October 2025.",
     venues: [
       "Amsterdam Storytelling Festival", "Storying Festival, Zagreb", "Tumanyan International Storytelling Festival, Armenia",
       "Tussenland Storytelling Festival, Zwolle", "Story Oase, Berlin", "Oerol Festival", "Berättarfestivalen, Skellefteå",
@@ -82,6 +85,7 @@ export const SHOW_PAGES: ShowPage[] = [
       { src: "/images/shows/glenn/amsterdam-silaba.jpg", alt: "Performing at the Amsterdam Storytelling Festival" },
       { src: "/images/shows/glenn/mezrab.jpg", alt: "Performing with guitar to a seated audience at Mezrab, Amsterdam" },
       { src: "/images/shows/glenn/croatia-storying.jpg", alt: "Performing at the Storying festival in Croatia" },
+      { src: "/images/stories/glenn/one-pager.jpg", alt: "GLENN one-page presentation: title, short description and credits", width: 1414, height: 2000 },   // DRAFT for Erik: it shows a phone number, email and the old address eriksjoholm.com/glenn
     ],
     rider: [
       { label: "format", value: "Solo performance, one performer on stage" },
@@ -347,121 +351,328 @@ export const SHOW_PAGES: ShowPage[] = [
   {
     slug: "donkey",
     title: "The Donkey's Jaw",
+    kind: "Storytelling with live music",
+    tagline: "What kind of stories did you grow up with?",
+    intro: "Raphael Rodan takes the Old Testament tales of Cain and Abel, Samson and Delilah and King Saul, strips them of religion and holds them up against his own life. Erik plays and sings alongside.",
+    facts: "Duo · 60 minutes · English",
     captionKey: "donkeyText",   // the real caption line, from dictionaries book.donkeyText (translated)
     heroImage: "/images/shows/show-donkey-duo.jpg",
     heroAlt: "The Donkey's Jaw",
-    placeholder: true,
-    placeholderFields: PLACEHOLDER_FIELDS,
-    about: [PLACEHOLDER_DESCRIPTION],
+    cover: { src: "/images/stories/donkey/cover.jpg", alt: "Raphael Rodan in a white shirt with an eaten apple on the chest, Erik Sjøholm behind his shoulder, in front of a dark door", width: 2000, height: 1414 },
+    lead: "\"For me, these were the stories where God is the bad guy and women have no place but as a rib covering a man's lungs: the notorious stories of the Old Testament.\"",
+    about: [
+      "Raphael Rodan tells about growing up in modern Israel, falling in love with his first girlfriend, being jealous of his brother and being rejected by his father. Moving between salty humour and moments of great depth, he uses the old tales to think aloud with the audience about things that matter as much today as they did thousands of years ago.",
+      "\"I couldn't help but see how these stories repeat themselves, old stories camouflaged in new costumes… just like the forbidden fruit of knowledge from the garden of Eden that is sitting in the middle of your iPhone.\"",
+      "Erik Sjøholm accompanies the telling with guitar and song, with a hint of Leonard Cohen in the air.",
+    ],
+    credits: [
+      { role: "Performed by", name: "Raphael Rodan and Erik Sjøholm" },
+      { role: "Directed by", name: "Titus Tiel Groenestege" },
+      { role: "Written by", name: "Raphael Rodan" },
+      { role: "Additional writer", name: "Sahand Sahebdivani" },
+      { role: "Music by", name: "Erik Sjøholm" },
+    ],
+    trailerYoutubeId: "meNqJzh1ubg",
+    trailerTitle: "The Donkey's Jaw — part 1",   // the YouTube title is "The Donkey's Jaw - Raphael Rodan & Erik Sjøholm | Part 1"
+    secondVideo: { youtubeId: "BinzcI3u7yc", title: "The Donkey's Jaw — the whole show, at Mezrab, Amsterdam" },
     quotes: [],
-    venues: [],
-    photos: [],
-    rider: [],
-    bookingText: PLACEHOLDER_BOOKING,
+    tourText: "Performed since 2021 in the Netherlands, Croatia, Ireland, Hungary and Germany.",
+    venues: ["Bostheater, Amsterdam (2021)", "Mezrab, Amsterdam (2021)", "Amsterdam Storytelling Festival (2021)", "STORYing Festival, Zagreb (2022)", "Tussenland, Zwolle (2022)", "Dún Laoghaire Storytelling Festival (2023)", "Pannon Storyfest, Hungary (2023)", "OASE Storytelling Festival, Berlin (2024)"],
+    photos: [
+      { src: "/images/stories/donkey/stage-0.jpg", alt: "Erik Sjøholm with guitar and Raphael Rodan, gesturing as he tells, side by side on a dark stage", width: 2000, height: 1333 },
+      { src: "/images/stories/donkey/stage-1.jpg", alt: "Erik Sjøholm playing guitar in the background while Raphael Rodan looks out at the audience", width: 2000, height: 1333 },
+      { src: "/images/stories/donkey/stage-2.jpg", alt: "Raphael Rodan leaning forward on a stool with open arms, Erik Sjøholm playing guitar behind him in blue light", width: 2000, height: 1333 },
+      { src: "/images/stories/donkey/stage-3.jpg", alt: "Raphael Rodan smiling on stage next to Erik Sjøholm with his guitar", width: 2000, height: 1333 },
+      { src: "/images/stories/donkey/show-image.jpg", alt: "Black-and-white photo of Erik Sjøholm singing with guitar beside Raphael Rodan", width: 2000, height: 1250 },
+    ],
+    rider: [
+      { label: "format", value: "Two performers: a storyteller and a musician" },
+      { label: "duration", value: "60 minutes" },
+      { label: "language", value: "English" },
+    ],
+    bookingHeading: "Bring The Donkey's Jaw to your stage.",
+    bookingText: "Write with your venue, dates and audience.",
     bookingEmail: "erik@eriksjoholm.com",
     bookingSubject: "Booking enquiry: The Donkey's Jaw",
   },
   {
     slug: "freedombird",
     title: "Freedombird",
+    kind: "A bilingual storytelling concert for children and families",
+    tagline: "You can silence a singer. You cannot silence the song.",
+    intro: "The Bird That Would Not Stop Singing: stories in German and English, live songs, and a refrain without words that the whole room ends up singing. With Kathleen Rappolt.",
+    facts: "Duo · About 60 minutes · German and English · Ages 8+",
     captionKey: "freedombirdText",   // the real caption line, from dictionaries book.freedombirdText (translated)
     heroImage: "/images/shows/show-freedombird.jpg",
     heroAlt: "Freedombird",
-    placeholder: true,
-    placeholderFields: PLACEHOLDER_FIELDS,
-    about: [PLACEHOLDER_DESCRIPTION],
+    cover: { src: "/images/shows/show-freedombird.jpg", alt: "A golden feather dissolving into small birds: artwork for Freedombird", width: 800, height: 1192 },
+    lead: "A hunter hears a golden bird singing high in a tree, and its song is a taunt: na-na-na-na-na-na.",
+    about: [
+      "He shoots it, and the song goes on. He cooks it, and the song rises out of the pot. He buries it, and the song comes up through the earth. At last he shuts what is left in a box and throws it in the river. Far downstream, children find the box and open it, and golden birds fly up, all singing the same song.",
+      "Around this tale Kathleen Rappolt tells of her feather collection, where every feather has its own tale, and of the merchant and the parrot. Erik tells a true one from his childhood summers on a skerry in Finland: a gull with a ring on its leg that turned out to spend every winter in Brussels, a father who ringed birds, and a boy who dreamed of flying and later did, as a paraglider pilot.",   // DRAFT for Erik
+      "The two languages are not translated line by line. Kathleen tells in German, Erik sings and tells in English, and the na-na-na refrain belongs to no language at all. By the end the audience are the birds.",
+      "After \"The Freedom Bird\" as told by David Holt, who heard it from a boy in Chiang Mai, Thailand, in 1971.",
+    ],
+    songs: [
+      { title: "Auf einem Baum ein Kuckuck saß", note: "Traditional German song about a hunter and a singing bird. Opens and closes the show." },   // DRAFT for Erik: title (Kuckuck / Vogel)
+      { title: "Play Dead", note: "After the parrot's tale. Everyone plays dead, then flies up on one, two, three." },
+      { title: "Higher And Higher", note: "After Erik's own tale. Everyone sings the refrain: round and around, higher and higher." },
+      { title: "Freedom Bird", note: "When the birds fly out of the box: \"I am the freedom bird, no one can silence me.\"" },
+    ],
+    credits: [
+      { role: "Storytelling (German)", name: "Kathleen Rappolt" },
+      { role: "Songs, music and storytelling (English)", name: "Erik Sjøholm" },
+    ],
+    audience: "Children and families, ages 8 and up. Younger siblings and adults can follow along.",
     quotes: [],
+    tourText: "First performed as the closing show of the International Children's Book Festival at DAI Heidelberg, 11 October 2026.",
     venues: [],
     photos: [],
-    rider: [],
-    bookingText: PLACEHOLDER_BOOKING,
+    rider: [
+      { label: "format", value: "Two performers: a storyteller and a singer with guitar" },
+      { label: "duration", value: "About 60 minutes" },
+      { label: "language", value: "German and English" },
+      { label: "stage", value: "A room with good acoustics and a clear view of the stage, that can go properly quiet" },
+      { label: "sound", value: "All music is live and acoustic; the audience's voices are part of it" },
+    ],
+    bookingHeading: "Bring Freedombird to your stage.",
+    bookingText: "Write with your venue, dates and audience.",
     bookingEmail: "erik@eriksjoholm.com",
     bookingSubject: "Booking enquiry: Freedombird",
   },
   {
     slug: "fox",
     title: "Fox Fire",
+    kind: "Storytelling with live music",
+    tagline: "Songs and stories from the North",
+    intro: "The Finnish tales of Väinämöinen, who was born old and sang the world into being. Told and sung with a guitar, and with memories of a childhood home on the Ostrobothnian coast, where the stories passed from father to son.",
+    facts: "Erik's part: 50 minutes · English",
     captionKey: "foxText",   // the real caption line, from dictionaries book.foxText (translated)
     heroImage: "/images/shows/show-fox.jpg",
     heroAlt: "Fox Fire",
-    placeholder: true,
-    placeholderFields: PLACEHOLDER_FIELDS,
-    about: [PLACEHOLDER_DESCRIPTION],
+    cover: { src: "/images/stories/fox/cover.jpg", alt: "Blue-toned photo of a man in a striped sweater holding a small child on his lap, with the title Fox Fire at the bottom", width: 1274, height: 1900 },   // DRAFT for Erik: cover has baked Swedish title and "Sjöholm" with ö; swap for a text-free version
+    lead: "My father said: to write a song, you need to know the origin of what you are singing about.",   // DRAFT for Erik: shortened from the script line
+    about: [
+      "Then he started telling about Väinämöinen, the eternal singer. The tales follow one another: the seeds of life, the singing contest with Joukahainen, Aino, the giant Antero Vipunen, the bear stone and the first kantele.",
+      "Erik also looks at the myths with today's eyes. When Aino is promised away as the prize in a singing contest, he stops and tells her side: she chooses the lake over the marriage.",
+      "The evening ends with what his father handed on: a guitar, a few chords, and a language written in blood and bone.",
+      "Fox Fire was created in 2024 with the storyteller Nick Hennessey, on commission from the Alden Biesen storytelling festival in Belgium, as an evening in two parts of 50 minutes.",
+    ],
+    songs: [
+      { title: "The Seeds Of Life", note: "Väinämöinen sings plants and forest onto a barren land." },
+      { title: "Freedom", note: "Aino's song from the bottom of the lake." },
+      { title: "The Origin Of Love", note: "The giant Antero Vipunen's answer to Väinämöinen's question." },
+      { title: "Great Big Bear", note: "A song to the bear and the Great Bear, about the ancestors." },
+      { title: "Song Of Belonging", note: "The first note of the kantele, and a song about roots." },
+      { title: "Strandlek", note: "A recurring theme about the roles our own time hands us." },   // DRAFT for Erik: credit (not Erik's own song?)
+    ],
+    credits: [
+      { role: "Created by", name: "Erik Sjøholm and Nick Hennessey" },
+      { role: "Commissioned by", name: "Alden Biesen storytelling festival, Belgium (2024)" },
+    ],
     quotes: [],
+    tourText: "Performed at the Alden Biesen storytelling festival in Belgium, 2024.",
     venues: [],
     photos: [],
-    rider: [],
-    bookingText: PLACEHOLDER_BOOKING,
+    rider: [
+      { label: "format", value: "One teller, one guitar" },
+      { label: "duration", value: "50 minutes (Erik's part)" },
+      { label: "language", value: "English" },
+      { label: "stage", value: "A clear performance area with the audience close, and a room that can go quiet" },
+      { label: "sound", value: "Amplification for voice and guitar" },
+    ],
+    bookingHeading: "Bring Fox Fire to your stage.",
+    bookingText: "Write with your venue, dates and audience.",
     bookingEmail: "erik@eriksjoholm.com",
     bookingSubject: "Booking enquiry: Fox Fire",
   },
   {
     slug: "myths",
     title: "Myths Unplugged",
+    kind: "A storytelling concert by Erik Sjøholm",
+    tagline: "Nordic mythology, told and sung",
+    intro: "One person, one guitar and seven songs. The Norse myths of fate, the world tree and Odin's runes, woven together with Erik's own story.",
+    facts: "Solo · About 50 minutes · Swedish or English",
     captionKey: "mythsText",   // the real caption line, from dictionaries book.mythsText (translated)
     heroImage: "/images/shows/show-myths.jpg",
     heroAlt: "Myths Unplugged",
-    placeholder: true,
-    placeholderFields: PLACEHOLDER_FIELDS,
-    about: [PLACEHOLDER_DESCRIPTION],
+    cover: { src: "/images/stories/myths/cover.jpg", alt: "Red-toned portrait of Erik Sjøholm standing by a large tree, with the title Myths Unplugged at the bottom", width: 1274, height: 1900 },   // DRAFT for Erik: cover has baked Swedish title and "Sjöholm" with ö; swap for a text-free version
+    lead: "The three Norns, the sisters of fate, are the most powerful storytellers there have ever been: they decide when one person is born and another dies.",
+    about: [
+      "Urd, Verdandi and Skuld write every person's fate. Erik tells how the world is made from fire and ice, how Odin, Vili and Ve raise the world tree Yggdrasil and breathe life into two pieces of driftwood, and how Odin hangs nine nights in the tree to learn the runes.",
+      "His own life is woven in: the first time he tried to write a song, three days in front of a blank page, and the question of how to live when you know that time runs out.",
+      "The audience is part of it. Erik asks for names and where people live, and everyone gets to imagine their own name written in the Book of Fate. The songs arrive in the middle of the telling, where words stop being enough.",
+    ],
+    songs: [
+      { title: "Elden", note: "The opening song: a silent old man at the campfire, and a book that never ends." },
+      { title: "Hela världen kretsar kring oss", note: "A child who is sure the axis of the world stands in their own village." },
+      { title: "Under snötäcket", note: "Erik's first song, written at the window on a snowy evening." },
+      { title: "Bakom våra murar", note: "About the walls we build around us, and the longing to see and be seen." },
+      { title: "Sanden i min hand", note: "About time running out, and how to live a life." },
+      { title: "För att leva, måste vi dö", note: "The closing song: every life has a beginning, a middle and an end." },
+      { title: "Rådarens hamn", note: "About the rå, a being from folk belief that watches over a place." },   // DRAFT for Erik: not in the script; keep?
+    ],
+    credits: [{ role: "Stories, songs and performance", name: "Erik Sjøholm" }],
     quotes: [],
+    tourText: "First performed at the Alden Biesen storytelling festival in Belgium, 2024.",
     venues: [],
     photos: [],
-    rider: [],
-    bookingText: PLACEHOLDER_BOOKING,
+    rider: [
+      { label: "format", value: "Solo: storytelling and song, one person on stage" },
+      { label: "duration", value: "About 50 minutes" },
+      { label: "language", value: "Swedish or English" },
+      { label: "stage", value: "A free floor or stage area, with the audience sitting close" },
+      { label: "sound", value: "Good sound for voice and guitar" },
+    ],
+    bookingHeading: "Bring Myths Unplugged to your stage.",
+    bookingText: "Write with your venue, dates and audience.",
     bookingEmail: "erik@eriksjoholm.com",
     bookingSubject: "Booking enquiry: Myths Unplugged",
   },
   {
     slug: "whistler",
     title: "The Whistler of Dreams",
+    kind: "Storytelling with live music",
+    tagline: "The story of Joseph, without the religion",   // DRAFT for Erik
+    intro: "Raphael Rodan tells the Old Testament tale of Joseph against his own experience of being rejected by his father. The music is written and performed live by Erik.",
+    facts: "Duo · 60 minutes · English",
     captionKey: "whistlerText",   // the real caption line, from dictionaries book.whistlerText (translated)
     heroImage: "/images/shows/show-whistler-photo.jpg",
     heroAlt: "The Whistler of Dreams",
-    placeholder: true,
-    placeholderFields: PLACEHOLDER_FIELDS,
-    about: [PLACEHOLDER_DESCRIPTION],
+    cover: { src: "/images/stories/whistler/cover.jpg", alt: "Erik Sjøholm in a striped poncho and Raphael Rodan standing in tall dune grass", width: 2000, height: 1331 },
+    lead: "\"I couldn't help but see how these stories repeat themselves, old stories camouflaged in new costumes.\"",
+    about: [
+      "\"…just like the forbidden fruit of knowledge from the garden of Eden that is sitting in the middle of your iPhone.\" As outrageous as these tales may sound to modern ears, is there hidden wisdom to be found in them?",
+      "Moving between salty humour and moments of great depth, Raphael Rodan uses the old tale to think aloud with the audience about things that are as relevant today as they were thousands of years ago. Erik Sjøholm sings and plays alongside.",
+    ],
+    credits: [
+      { role: "Storytelling and script", name: "Raphael Rodan" },
+      { role: "Music written and performed by", name: "Erik Sjøholm" },
+      { role: "Directed by", name: "Titus Tiel Groenestege" },
+    ],
     quotes: [],
-    venues: [],
-    photos: [],
-    rider: [],
-    bookingText: PLACEHOLDER_BOOKING,
+    tourText: "",
+    venues: ["Mezrab, Amsterdam (2022)", "STORYing Festival, Zagreb (2023)", "Dún Laoghaire Storytelling Festival (2023)"],
+    photos: [
+      { src: "/images/stories/whistler/dunes-close.jpg", alt: "Raphael Rodan in a leather jacket and Erik Sjøholm in a striped poncho, close up in the dune grass", width: 2000, height: 1331 },
+      { src: "/images/stories/whistler/dunes-portrait.jpg", alt: "Erik Sjøholm standing in the dune grass, Raphael Rodan sitting on the sand in front of him", width: 1331, height: 2000 },
+      { src: "/images/stories/whistler/dunes-wide.jpg", alt: "The two performers walking away through a wide field of dune grass under a pale sky", width: 2000, height: 1331 },
+    ],
+    rider: [
+      { label: "format", value: "Two performers: a storyteller and a musician" },
+      { label: "duration", value: "60 minutes" },
+      { label: "language", value: "English" },
+    ],
+    bookingHeading: "Bring The Whistler of Dreams to your stage.",
+    bookingText: "Write with your venue, dates and audience.",
     bookingEmail: "erik@eriksjoholm.com",
     bookingSubject: "Booking enquiry: The Whistler of Dreams",
   },
   {
     slug: "onlyyou",
     title: "Only You",
+    kind: "A storytelling show with live music",
+    intro: "A musical storytelling show, based on a true story, by storyteller Pleun van Vliet and musician Erik Sjøholm.",
+    facts: "Duo · 45 minutes · Dutch or English",
     captionKey: "onlyYouText",   // the real caption line, from dictionaries book.onlyYouText (translated)
     heroImage: "/images/shows/show-onlyyou.jpg",
     heroAlt: "Only You",
-    placeholder: true,
-    placeholderFields: PLACEHOLDER_FIELDS,
-    about: [PLACEHOLDER_DESCRIPTION],
+    cover: { src: "/images/stories/onlyyou/cover.jpg", alt: "Erik Sjøholm playing guitar on a path through tall grass, with Pleun van Vliet walking behind him", width: 1500, height: 2000 },
+    lead: "\"You just need one thing in life, something outside yourself, something that is not yet there. An idea that you want to explore and then: complete.\"",
+    about: [
+      "Two characters are desperately in search of a memory to die for: a tepid, middle-aged American actor whose only claim to fame is his talent for playing risk free supporting roles. And a bright, young Dutch writer, who one winter night decides to simply extinguish her brazen flame in a freezing canal just outside the window of his five-star hotel.",
+      "What will happen when these two meet? Only the concierge of the hotel knows their encounter is no accident… He will provide them with a leading role for the rest of their lives, and a memory they'll never forget.",
+      "Only You can be played in a private room or a bigger lounge, during lunch, tea or dinner, inside or outside: preferably in a closed area like a garden, veranda, courtyard or square.",
+    ],
+    credits: [
+      { role: "Concept & text", name: "Pleun van Vliet" },
+      { role: "Music & lyrics", name: "Erik Sjøholm" },
+      { role: "Stage direction", name: "Stefan van Wieringen" },
+    ],
+    audience: "Not suited for small children.",
+    trailerYoutubeId: "9-EE5wbza-A",
+    trailerTitle: "Only You — trailer",
     quotes: [],
-    venues: [],
-    photos: [],
-    rider: [],
-    bookingText: PLACEHOLDER_BOOKING,
+    tourText: "First performed on 25 September 2021 in four outdoor shows of 30–40 minutes at the J.W. Siebbeleshof in Amsterdam, on the mosaic of Hans Andreus's poem \"Liedje\". Played again at the NDSM in Amsterdam in June 2022.",
+    venues: ["J.W. Siebbeleshof, Amsterdam (2021)", "NDSM, Amsterdam (2022)"],
+    photos: [
+      { src: "/images/stories/onlyyou/square.jpg", alt: "Erik Sjøholm in a hat playing guitar on a round mosaic in a courtyard, with Pleun van Vliet seated at a table set for tea", width: 2000, height: 1333 },
+    ],
+    rider: [
+      { label: "format", value: "Two performers: a storyteller and a musician" },
+      { label: "duration", value: "45 minutes" },
+      { label: "language", value: "Dutch or English" },
+      { label: "stage", value: "Minimum stage area 2 × 3 m, inside or outside" },
+      { label: "sound", value: "No amplification needed; guests within hearing distance (max. 3–5 m)" },
+    ],
+    riderNote: "We need about 45 minutes before the show to check the space and sound, and 15 minutes after to clean up.",
+    bookingHeading: "Bring Only You to your stage.",
+    bookingText: "Write with your venue, dates and audience.",
     bookingEmail: "erik@eriksjoholm.com",
     bookingSubject: "Booking enquiry: Only You",
   },
   {
     slug: "luck",
-    title: "A Touch of Luck",
+    title: "By The Touch Of A Lucky Coin",
+    kind: "Storytelling, live music and movement",
+    tagline: "A storytelling show with live music about wishes and longing",
+    intro: "A magpie finds a golden coin, and the coin passes through the hands of characters who each carry an unspoken wish. With Kathleen Rappolt.",
+    facts: "Duo · 60 minutes · English, German or both",
     captionKey: "luckText",   // the real caption line, from dictionaries book.luckText (translated)
     heroImage: "/images/shows/show-luck.jpg",
-    heroAlt: "A Touch of Luck",
-    placeholder: true,
-    placeholderFields: PLACEHOLDER_FIELDS,
-    about: [PLACEHOLDER_DESCRIPTION],
+    heroAlt: "By The Touch Of A Lucky Coin",
+    cover: { src: "/images/stories/luck/cover.jpg", alt: "Kathleen Rappolt in a blue dress telling on a festival stage under pink light, with Erik Sjøholm on guitar beside her", width: 2000, height: 1335 },
+    lead: "\"I guess we need a touch of luck to make our dreams come true.\"",
+    about: [
+      "A woman wishes for a child. A magpie wants to fly beyond the clouds. A young captain wishes for a safe journey, and the sea king's youngest daughter dreams of love. A golden coin passes between them, and each time it changes what happens next.",
+      "The show draws on Andersen's The Little Mermaid and on the Finnish Kalevala, and mixes them with personal stories, live music and movement. It grew out of a short tale made for the Story OASE Festival in Berlin in 2024.",
+    ],
+    credits: [{ role: "By", name: "Kathleen Rappolt and Erik Sjøholm" }],
+    trailerYoutubeId: "yBnerDHX-uY",
+    trailerTitle: "By The Touch Of A Lucky Coin — trailer",
     quotes: [],
     venues: [],
-    photos: [],
-    rider: [],
-    bookingText: PLACEHOLDER_BOOKING,
+    photos: [
+      { src: "/images/stories/luck/stage-wide.jpg", alt: "Wide view of the festival tent stage at night: Kathleen Rappolt with arms spread, Erik Sjøholm playing guitar, the audience in the foreground", width: 2000, height: 1335 },
+    ],
+    rider: [
+      { label: "format", value: "Two performers: storytelling, live music and movement" },
+      { label: "duration", value: "60 minutes" },
+      { label: "language", value: "English, German or bilingual" },
+    ],
+    bookingHeading: "Bring By The Touch Of A Lucky Coin to your stage.",
+    bookingText: "Write with your venue, dates and audience.",
     bookingEmail: "erik@eriksjoholm.com",
-    bookingSubject: "Booking enquiry: A Touch of Luck",
+    bookingSubject: "Booking enquiry: By The Touch Of A Lucky Coin",
+  },
+  // Archive page: not in ShowWindow, not in the booking sheet, no booking block, noindex.
+  // DRAFT for Erik: archive page for Silaba; all text from the 2021 draft and festival programme, please read it through
+  {
+    slug: "silaba",
+    title: "Silaba",
+    kind: "A storytelling show with live music",
+    intro: "Three graduates of the Mezrab Storytelling School in one boat: Naomi Namutebi, Betal Özay and Erik Sjøholm. Silaba means \"invisible\" in Luganda; it can also mean \"I can't see\".",
+    facts: "Three performers · About an hour",
+    heroImage: "/images/stories/silaba/cover.jpg",
+    heroAlt: "Silaba",
+    cover: { src: "/images/stories/silaba/cover.jpg", alt: "The three performers of Silaba, Erik Sjøholm with a guitar in the middle, in front of a blue wooden boat standing on end in the grass", width: 2000, height: 1333 },
+    about: [],
+    credits: [
+      { role: "With", name: "Naomi Namutebi, Betal Özay and Erik Sjøholm" },
+      { role: "Directed by", name: "Raphael Rodan" },
+    ],
+    quotes: [],
+    venues: ["Oerol Festival, Terschelling (2021)", "Amsterdam Storytelling Festival, opening night (2021)"],
+    photos: [
+      { src: "/images/stories/silaba/boat-portrait.jpg", alt: "The blue boat standing on its end in the grass, Erik Sjøholm sitting in it with a guitar, the two other performers at its foot", width: 1333, height: 2000 },
+    ],
+    rider: [],
+    bookingText: "",
+    bookingEmail: "erik@eriksjoholm.com",
+    bookingSubject: "Silaba",
+    archive: true,
+    placeholder: true,
+    placeholderFields: ["tagline", "lead", "about", "rider", "tourText"],
   },
 ];
 

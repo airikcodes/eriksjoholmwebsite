@@ -10,7 +10,11 @@ type Tab = "concert" | "story" | "song";
 const TABS: Tab[] = ["concert", "story", "song"];
 const CONCERT_NAMES = CONCERT_FORMATS.map((f) => f.name);
 const TO = "erik@eriksjoholm.com";
-const PIECES = ["GLENN", "The Donkey's Jaw", "Freedombird", "Fox Fire", "Myths Unplugged", "The Whistler of Dreams", "Only You", "A Touch of Luck"];
+const PIECES = ["GLENN", "The Donkey's Jaw", "Freedombird", "Fox Fire", "Myths Unplugged", "The Whistler of Dreams", "Only You", "By The Touch Of A Lucky Coin"];
+const PIECE_SLUGS: Record<string, string> = {   // #book-storytelling-<slug> (from the show pages, data/shows.ts) → name in PIECES
+  glenn: "GLENN", donkey: "The Donkey's Jaw", freedombird: "Freedombird", fox: "Fox Fire", myths: "Myths Unplugged",
+  whistler: "The Whistler of Dreams", onlyyou: "Only You", luck: "By The Touch Of A Lucky Coin",
+};
 const PICK_EVENT = "book:pick";
 const TYPE_EVENT = "book:type";   // fired by the landing concierge tabs (components/SongsStories.tsx): detail "concert" | "story"
 const NEW = {
@@ -77,9 +81,11 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
     const fromHash = (focus: boolean) => {
       const h = window.location.hash;
       const fm = CONCERT_FORMATS.find((f) => h === `#book-concert-${f.id}`);   // #book-concert-troubadour / -duo / -trio / -band: concert type + that format preselected
-      const t: Tab | null = fm ? "concert" : h === "#custom-song" ? "song" : h === "#live-performance" || h === "#book-concert" ? "concert" : h === "#book-storytelling" ? "story" : null;
+      const sp = h.startsWith("#book-storytelling-") ? PIECE_SLUGS[h.slice("#book-storytelling-".length)] : undefined;   // #book-storytelling-myths etc.: story type + that show preselected
+      const t: Tab | null = fm ? "concert" : sp ? "story" : h === "#custom-song" ? "song" : h === "#live-performance" || h === "#book-concert" ? "concert" : h === "#book-storytelling" ? "story" : null;
       if (!t) return;
       if (fm) { setFmt(fm.name); dismissed.current = false; setOpen(true); }   // open the details so the chosen format is visible
+      if (sp) { setPiece(sp); dismissed.current = false; setOpen(true); }   // same for the chosen show
       show(t, focus);
     };
     const onHash = () => fromHash(true);

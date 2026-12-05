@@ -18,7 +18,7 @@ const shows = [
   { id: "myths", title: "Myths Unplugged", src: "/images/shows/show-myths.jpg", baked: true },
   { id: "whistler", title: "The Whistler of Dreams", src: "/images/shows/show-whistler-photo.jpg", baked: false },
   { id: "onlyyou", title: "Only You", src: "/images/shows/show-onlyyou.jpg", baked: false },
-  { id: "luck", title: "A Touch of Luck", src: "/images/shows/show-luck.jpg", baked: false },
+  { id: "luck", title: "By The Touch Of A Lucky Coin", src: "/images/shows/show-luck.jpg", baked: false },
 ] as const;
 
 // Facts taken from the captions, used by the Stories chips and search (no invented data).
@@ -122,12 +122,12 @@ export default function ShowWindow({ texts, quote, allLabel, lessLabel, order = 
             {showHrefs?.[s.id] ? (
               <Link href={showHrefs[s.id]} className={`conc-cover conc-cover--${s.id}`} aria-label={s.title} title={s.title}>
                 <Image src={s.src} alt="" width={800} height={1192} sizes="(min-width: 1240px) 380px, (min-width: 901px) 30vw, (min-width: 641px) 45vw, 62vw" />
-                {!s.baked && <span className="conc-ov" aria-hidden="true"><strong>{s.title}</strong><em>Erik Sjöholm</em></span>}
+                {!s.baked && <span className="conc-ov" aria-hidden="true"><strong>{s.title}</strong><em>Erik Sjøholm</em></span>}
               </Link>
             ) : (
             <button type="button" onClick={() => pick(s.title)} className={`conc-cover conc-cover--${s.id}`} aria-label={s.title} title={s.title}>
               <Image src={s.src} alt="" width={800} height={1192} sizes="(min-width: 1240px) 380px, (min-width: 901px) 30vw, (min-width: 641px) 45vw, 62vw" />
-              {!s.baked && <span className="conc-ov" aria-hidden="true"><strong>{s.title}</strong><em>Erik Sjöholm</em></span>}
+              {!s.baked && <span className="conc-ov" aria-hidden="true"><strong>{s.title}</strong><em>Erik Sjøholm</em></span>}
             </button>
             )}
             <p className="conc-tag">{texts[s.id]}</p>

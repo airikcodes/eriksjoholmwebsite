@@ -48,15 +48,169 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
   const mailto = `mailto:${show.bookingEmail}?subject=${encodeURIComponent(show.bookingSubject)}`;
   const bookLabel = sp.bookShow.replace('{title}', show.title);
   const caption = show.captionKey ? (t.book as unknown as Record<string, string>)[show.captionKey] : undefined;
+  const lbl = (k: string, en: string) => (sp as unknown as Record<string, string | undefined>)[k] ?? en;   // new labels: English fallback, so other locale files need no edit
+  const bookHref = `/${locale}#book-storytelling-${show.slug}`;   // home booking sheet, Storytelling show tab with this show preselected
+  // GLENN keeps its original layout and labels; pages with the newer fields (cover, songs, credits) use the newer order.
+  const modern = !!(show.cover || show.songs?.length || show.credits?.length || show.archive);
   let n = 0;
   const num = () => String(++n).padStart(2, '0');
   const hasTour = !!show.tourText || show.venues.length > 0 || show.photos.length > 0;
+  const hasShowText = !!(show.lead ?? caption) || show.about.length > 0;
+  const videos = [
+    ...(show.trailerYoutubeId ? [{ youtubeId: show.trailerYoutubeId, title: show.trailerTitle ?? show.title }] : []),
+    ...(show.secondVideo ? [show.secondVideo] : []),
+  ];
+  const coverPortrait = !!show.cover && show.cover.height > show.cover.width;
 
   const head = (n: string, label: string, id: string) => (
     <>
       <p style={EYEBROW}>{n}</p>
       <h2 id={id} className="font-[family-name:var(--font-cormorant)] font-light" style={H2}>{label}</h2>
     </>
+  );
+
+  const showSection = () => (
+    <section aria-labelledby="show" style={SECTION}>
+      {head(num(), sp.theShow, 'show')}
+      {(show.lead ?? caption) && <p className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: 'clamp(1.4rem, 3.2vw, 1.9rem)', lineHeight: 1.3, color: 'var(--color-ink-primary)', maxWidth: '36ch', margin: '0 0 1.8rem' }}>{show.lead ?? caption}</p>}
+      {show.about.map((p) => <p key={p} style={BODY}>{p}</p>)}
+    </section>
+  );
+
+  const songsSection = () => (
+    <section aria-labelledby="songs" style={SECTION}>
+      {head(num(), lbl('songs', 'Songs'), 'songs')}
+      <ol className="show-songs">
+        {show.songs!.map((s) => (
+          <li key={s.title}>
+            <p className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: 'clamp(1.25rem, 2.6vw, 1.55rem)', lineHeight: 1.3, color: 'var(--color-ink-primary)', margin: 0 }}>{s.title}</p>
+            {s.note && <p style={{ ...BODY, margin: '0.3rem 0 0' }}>{s.note}</p>}
+          </li>
+        ))}
+      </ol>
+      {show.songsNote && <p style={{ ...BODY, marginTop: '1.6rem' }}>{show.songsNote}</p>}
+    </section>
+  );
+
+  const creditsSection = () => (
+    <section aria-labelledby="credits" style={SECTION}>
+      {head(num(), lbl('credits', 'Credits'), 'credits')}
+      <dl className="show-rider">
+        {show.credits!.map((c) => (
+          <div key={c.role}>
+            <dt style={EYEBROW}>{c.role}</dt>
+            <dd style={{ ...BODY, margin: '0.35rem 0 0' }}>{c.name}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+
+  const riderSection = (label: string) => (
+    <section aria-labelledby="rider" style={SECTION}>
+      {head(num(), label, 'rider')}
+      <dl className="show-rider">
+        {show.rider.map((r) => (
+          <div key={r.label}>
+            <dt style={EYEBROW}>{riderLabel[r.label]}</dt>
+            <dd style={{ ...BODY, margin: '0.35rem 0 0' }}>{r.value}</dd>
+          </div>
+        ))}
+        {show.audience && (
+          <div>
+            <dt style={EYEBROW}>{lbl('audience', 'Audience')}</dt>
+            <dd style={{ ...BODY, margin: '0.35rem 0 0' }}>{show.audience}</dd>
+          </div>
+        )}
+      </dl>
+      {show.riderNote && <p style={{ ...BODY, marginTop: '1.6rem' }}>{show.riderNote}</p>}
+    </section>
+  );
+
+  const photoGrid = () => (
+    <div className={`show-photos show-photos--${Math.min(show.photos.length, 3)}`}>
+      {show.photos.map((p) => (
+        <Image key={p.src} src={p.src} alt={p.alt} width={p.width ?? 1600} height={p.height ?? 1200} sizes={show.photos.length === 1 ? '(min-width: 948px) 852px, 92vw' : '(min-width: 900px) 280px, 90vw'} loading="lazy" />
+      ))}
+    </div>
+  );
+
+  const photosSection = (label: string) => (
+    <section aria-labelledby="photos" style={SECTION}>
+      {head(num(), label, 'photos')}
+      {photoGrid()}
+    </section>
+  );
+
+  const videoSection = (label: string) => (
+    <section aria-labelledby="watch" style={SECTION}>
+      {head(num(), label, 'watch')}
+      <div style={{ display: 'grid', gap: '2.4rem' }}>
+        {videos.map((v) => (
+          <div key={v.youtubeId} style={{ position: 'relative', width: '100%', paddingBottom: '56.25%', borderRadius: '3px', overflow: 'hidden', background: '#000' }}>
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${v.youtubeId}`}
+              title={v.title}
+              loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
+            />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+
+  const quotesSection = () => (
+    <section aria-labelledby="praise" style={SECTION}>
+      {head(num(), sp.audiences, 'praise')}
+      <div style={{ display: 'grid', gap: '2.2rem' }}>
+        {show.quotes.map((q) => (
+          <figure key={q.name} style={{ margin: 0 }}>
+            <blockquote className="font-[family-name:var(--font-cormorant)] font-light" style={{ margin: 0, fontSize: 'clamp(1.35rem, 3vw, 1.8rem)', lineHeight: 1.35, fontStyle: 'italic', color: 'var(--color-ink-primary)', maxWidth: '40ch' }}>
+              &ldquo;{q.text}&rdquo;
+            </blockquote>
+            <figcaption style={{ ...EYEBROW, letterSpacing: '0.16em', marginTop: '0.8rem' }}>{q.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+
+  const venueList = () => (
+    <ul style={{ listStyle: 'none', margin: '1.6rem 0 2.4rem', padding: 0, display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1.4rem', fontFamily: 'var(--font-inter)', fontSize: '0.85rem', color: 'var(--color-ink-body)' }}>
+      {show.venues.map((v) => <li key={v}>{v}</li>)}
+    </ul>
+  );
+
+  const tourSection = () => (
+    <section aria-labelledby="tour" style={SECTION}>
+      {head(num(), sp.onTour, 'tour')}
+      {show.tourText && <p style={BODY}>{show.tourText}</p>}
+      {show.venues.length > 0 && venueList()}
+      {show.photos.length > 0 && photoGrid()}
+    </section>
+  );
+
+  const performedSection = () => (
+    <section aria-labelledby="tour" style={SECTION}>
+      {head(num(), lbl('performedAt', 'Performed at'), 'tour')}
+      {show.tourText && <p style={BODY}>{show.tourText}</p>}
+      {show.venues.length > 0 && venueList()}
+    </section>
+  );
+
+  const bookSection = () => (
+    <section aria-labelledby="booking" style={{ ...SECTION, paddingBottom: '9rem' }}>
+      {head(num(), sp.book, 'booking')}
+      {show.bookingHeading && <p className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: 'clamp(1.4rem, 3.2vw, 1.9rem)', lineHeight: 1.3, margin: '0 0 1rem' }}>{show.bookingHeading}</p>}
+      {show.bookingText && <p style={BODY}>{show.bookingText}</p>}
+      <p style={{ margin: '1.8rem 0 0', display: 'flex', gap: '1.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
+        <a href={bookHref} className="show-cta">{bookLabel}</a>
+        <a href={mailto} style={{ fontFamily: 'var(--font-inter)', fontSize: '0.9rem', color: 'var(--color-ink-body)' }}>{show.bookingEmail}</a>
+      </p>
+    </section>
   );
 
   return (
@@ -77,6 +231,21 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
         <div style={{ maxWidth: '900px', margin: '0 auto', padding: '0 1.5rem' }}>
           <header style={{ paddingTop: '5.5rem', paddingBottom: '3rem' }}>
             <BackNav href="/stories" label={t.nav.stories} />
+            {show.cover && (
+              <Image
+                src={show.cover.src}
+                alt={show.cover.alt}
+                width={show.cover.width}
+                height={show.cover.height}
+                sizes={`(min-width: 948px) ${coverPortrait ? Math.min(show.cover.width, 600) : Math.min(show.cover.width, 852)}px, 92vw`}
+                loading="eager"
+                fetchPriority="high"
+                className="show-cover"
+                style={coverPortrait
+                  ? { height: `min(80vh, ${show.cover.height}px)`, width: 'auto', maxWidth: '100%', objectFit: 'contain' }   // portrait: up to 80vh tall, never upscaled
+                  : { width: `min(100%, ${show.cover.width}px)`, height: 'auto' }}
+              />
+            )}
             <h1
               className="font-[family-name:var(--font-cormorant)] font-light hero-title"
               style={{ fontSize: 'clamp(3rem, 9vw, 6rem)', color: 'var(--color-ink-primary)', letterSpacing: '0.02em', lineHeight: 0.95, marginBottom: '2rem' }}
@@ -89,92 +258,35 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
             {show.intro && <p style={{ ...BODY, fontSize: '1.05rem' }}>{show.intro}</p>}
             {show.facts && <p style={{ ...EYEBROW, letterSpacing: '0.16em', marginBottom: '1.75rem' }}>{show.facts}</p>}
             <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
-              <a href="#booking" className="show-cta">{bookLabel}</a>
+              {!show.archive && <a href="#booking" className="show-cta">{bookLabel}</a>}
               {show.trailerYoutubeId && (
                 <a href="#watch" style={{ ...EYEBROW, color: 'var(--color-ink-body)', borderBottom: '1px solid rgba(var(--meta-rgb),0.35)', paddingBottom: '2px', textDecoration: 'none' }}>{sp.watchTrailer}</a>
               )}
             </div>
           </header>
 
-          <section aria-labelledby="show" style={SECTION}>
-            {head(num(), sp.theShow, 'show')}
-            <p className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: 'clamp(1.4rem, 3.2vw, 1.9rem)', lineHeight: 1.3, color: 'var(--color-ink-primary)', maxWidth: '36ch', margin: '0 0 1.8rem' }}>{show.lead ?? caption}</p>
-            {show.about.map((p) => <p key={p} style={BODY}>{p}</p>)}
-          </section>
-
-          {show.trailerYoutubeId && (
-            <section aria-labelledby="watch" style={SECTION}>
-              {head(num(), sp.trailer, 'watch')}
-              <div style={{ position: 'relative', width: '100%', paddingBottom: '56.25%', borderRadius: '3px', overflow: 'hidden', background: '#000' }}>
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${show.trailerYoutubeId}`}
-                  title={show.trailerTitle ?? show.title}
-                  loading="lazy"
-                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
-                />
-              </div>
-            </section>
+          {modern ? (
+            <>
+              {hasShowText && showSection()}
+              {!!show.songs?.length && songsSection()}
+              {!!show.credits?.length && creditsSection()}
+              {(show.rider.length > 0 || !!show.audience) && riderSection(lbl('practical', 'Practical'))}
+              {show.photos.length > 0 && photosSection(lbl('photos', 'Photos'))}
+              {videos.length > 0 && videoSection(lbl('video', 'Video'))}
+              {show.quotes.length > 0 && quotesSection()}
+              {(!!show.tourText || show.venues.length > 0) && performedSection()}
+              {!show.archive && bookSection()}
+            </>
+          ) : (
+            <>
+              {showSection()}
+              {videos.length > 0 && videoSection(sp.trailer)}
+              {show.quotes.length > 0 && quotesSection()}
+              {hasTour && tourSection()}
+              {show.rider.length > 0 && riderSection(sp.rider)}
+              {bookSection()}
+            </>
           )}
-
-          {show.quotes.length > 0 && (
-          <section aria-labelledby="praise" style={SECTION}>
-            {head(num(), sp.audiences, 'praise')}
-            <div style={{ display: 'grid', gap: '2.2rem' }}>
-              {show.quotes.map((q) => (
-                <figure key={q.name} style={{ margin: 0 }}>
-                  <blockquote className="font-[family-name:var(--font-cormorant)] font-light" style={{ margin: 0, fontSize: 'clamp(1.35rem, 3vw, 1.8rem)', lineHeight: 1.35, fontStyle: 'italic', color: 'var(--color-ink-primary)', maxWidth: '40ch' }}>
-                    &ldquo;{q.text}&rdquo;
-                  </blockquote>
-                  <figcaption style={{ ...EYEBROW, letterSpacing: '0.16em', marginTop: '0.8rem' }}>{q.name}</figcaption>
-                </figure>
-              ))}
-            </div>
-          </section>
-
-          )}
-
-          {hasTour && (
-          <section aria-labelledby="tour" style={SECTION}>
-            {head(num(), sp.onTour, 'tour')}
-            {show.tourText && <p style={BODY}>{show.tourText}</p>}
-            {show.venues.length > 0 && <ul style={{ listStyle: 'none', margin: '1.6rem 0 2.4rem', padding: 0, display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1.4rem', fontFamily: 'var(--font-inter)', fontSize: '0.85rem', color: 'var(--color-ink-body)' }}>
-              {show.venues.map((v) => <li key={v}>{v}</li>)}
-            </ul>}
-            {show.photos.length > 0 && <div className="show-photos">
-              {show.photos.map((p) => (
-                <Image key={p.src} src={p.src} alt={p.alt} width={1600} height={1200} sizes="(min-width: 900px) 280px, 90vw" loading="lazy" />
-              ))}
-            </div>}
-          </section>
-
-          )}
-
-          {show.rider.length > 0 && (
-          <section aria-labelledby="rider" style={SECTION}>
-            {head(num(), sp.rider, 'rider')}
-            <dl className="show-rider">
-              {show.rider.map((r) => (
-                <div key={r.label}>
-                  <dt style={EYEBROW}>{riderLabel[r.label]}</dt>
-                  <dd style={{ ...BODY, margin: '0.35rem 0 0' }}>{r.value}</dd>
-                </div>
-              ))}
-            </dl>
-            {show.riderNote && <p style={{ ...BODY, marginTop: '1.6rem' }}>{show.riderNote}</p>}
-          </section>
-          )}
-
-          <section aria-labelledby="booking" style={{ ...SECTION, paddingBottom: '9rem' }}>
-            {head(num(), sp.book, 'booking')}
-            {show.bookingHeading && <p className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: 'clamp(1.4rem, 3.2vw, 1.9rem)', lineHeight: 1.3, margin: '0 0 1rem' }}>{show.bookingHeading}</p>}
-            <p style={BODY}>{show.bookingText}</p>
-            <p style={{ margin: '1.8rem 0 0', display: 'flex', gap: '1.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
-              <a href={mailto} className="show-cta">{bookLabel}</a>
-              <a href={mailto} style={{ fontFamily: 'var(--font-inter)', fontSize: '0.9rem', color: 'var(--color-ink-body)' }}>{show.bookingEmail}</a>
-            </p>
-          </section>
         </div>
       </div>
     </main>
