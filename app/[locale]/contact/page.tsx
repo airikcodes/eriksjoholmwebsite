@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import NextPage from '@/components/NextPage';
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
 import { PROSE_BOX, HERO_BANNER_H } from '@/lib/layout';
+import HeroTitle from '@/components/HeroTitle';
 
 export const metadata: Metadata = {
   title: "Contact — Erik Sjøholm",
@@ -72,17 +73,7 @@ export default async function Contact({
 
           {/* ── Hero ── */}
           <div style={{ paddingTop: "5.5rem", paddingBottom: "1rem" }}>
-            <h1
-              className="font-[family-name:var(--font-cormorant)] font-light hero-title"
-              style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 3.25rem)', 
-                fontSize: "clamp(3rem, 9vw, 6rem)",
-                color: "var(--color-ink-primary)",
-                letterSpacing: "0.02em",
-                lineHeight: 0.95,
-              }}
-            >
-              {t.nav.contact}
-            </h1>
+            <HeroTitle>{t.nav.contact}</HeroTitle>
             <p className="hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)' }}>{c.title} {c.subtitle}</p>
           </div>
 

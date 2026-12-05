@@ -5,6 +5,7 @@ import BackNav from '@/components/BackNav';
 import { getShowPage, localizeShow } from '@/data/shows';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
 import { WIDE_BOX, HERO_BANNER_H } from '@/lib/layout';
+import HeroTitle from '@/components/HeroTitle';
 
 type Params = { locale: string; slug: string };
 
@@ -253,12 +254,7 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
                   : { width: `min(100%, ${show.cover.width}px)`, height: 'auto' }}
               />
             )}
-            <h1
-              className="font-[family-name:var(--font-cormorant)] font-light hero-title"
-              style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 3.25rem)',  fontSize: 'clamp(3rem, 9vw, 6rem)', color: 'var(--color-ink-primary)', letterSpacing: '0.02em', lineHeight: 0.95, marginBottom: '2rem' }}
-            >
-              {show.title}
-            </h1>
+            <HeroTitle>{show.title}</HeroTitle>
             {show.tagline && <p className="body-copy hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)',  maxWidth: '52ch', marginBottom: '1.75rem' }}>{show.tagline}</p>}
             <span className="block" style={{ width: '2rem', height: '1px', background: '#C8922A', marginBottom: '1.75rem' }} />
             {show.byline && show.byline !== 'Erik Sj\u00f8holm' && <p className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: '1.35rem', fontStyle: 'italic', color: 'var(--color-ink-primary)', margin: '0 0 0.9rem' }}>{show.byline}</p>}   {/* shows with more than one performer: everyone, main teller first */}

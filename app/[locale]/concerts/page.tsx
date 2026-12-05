@@ -6,6 +6,7 @@ import ConcertCards from '@/components/ConcertCards';
 import { CONCERTS_LABEL, CONCERTS_SUBTITLE, CONCERTS_DESCRIPTION } from '@/data/concertFormats';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
 import { HERO_BANNER_H } from '@/lib/layout';
+import HeroTitle from '@/components/HeroTitle';
 
 export const metadata: Metadata = {
   title: `${CONCERTS_LABEL} — Erik Sjøholm`,
@@ -61,17 +62,7 @@ export default async function ConcertsPage({
 
           {/* ── Hero ── */}
           <div style={{ maxWidth: '720px', paddingTop: '5.5rem', paddingBottom: '1rem' }}>
-            <h1
-              className="font-[family-name:var(--font-cormorant)] font-light hero-title"
-              style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 3.25rem)', 
-                fontSize:      'clamp(3rem, 9vw, 6rem)',
-                color:         'var(--color-ink-primary)',
-                letterSpacing: '0.02em',
-                lineHeight:    0.95,
-              }}
-            >
-              {CONCERTS_LABEL}
-            </h1>
+            <HeroTitle>{CONCERTS_LABEL}</HeroTitle>
             <p className="hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)' }}>{CONCERTS_SUBTITLE}</p>
           </div>
 

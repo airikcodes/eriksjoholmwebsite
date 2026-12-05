@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import NextPage from '@/components/NextPage';
 import RevealSection from "@/components/RevealSection";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
 import { PROSE_BOX, HERO_BANNER_H } from '@/lib/layout';
+import HeroTitle from '@/components/HeroTitle';
 
 export const metadata: Metadata = {
   title: "About — Erik Sjøholm",
@@ -65,33 +65,9 @@ export default async function About({
 
           <div style={{ paddingTop: "5.5rem" }} />
 
-          {/* ── Portrait & name ── */}
-          <div className="flex flex-col items-center text-center" style={{ paddingBottom: "2rem" }}>
-            <div style={{
-              width: "clamp(120px, 28vw, 160px)",
-              height: "clamp(120px, 28vw, 160px)",
-              borderRadius: "50%",
-              overflow: "hidden",
-              border: "1px solid rgba(200,146,42,0.25)",
-              marginBottom: "2.25rem",
-              flexShrink: 0,
-            }}>
-              <Image
-                src="/images/portrait.jpg"
-                alt="Erik Sjøholm"
-                width={160}
-                height={160}
-                priority
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
-              />
-            </div>
-            {/* Page title in the same place and style as every other inner page (large serif, white, bottom-left on the photo) */}
-            <h1
-              className="font-[family-name:var(--font-cormorant)] font-light hero-title"
-              style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 3rem)',  fontSize: "clamp(3rem, 9vw, 6rem)", color: "var(--color-ink-primary)", letterSpacing: "0.02em", lineHeight: 0.95 }}
-            >
-              {t.nav.about}
-            </h1>
+          {/* ── Page title (the banner photo already shows Erik; no separate portrait) ── */}
+          <div style={{ paddingBottom: "2rem" }}>
+            <HeroTitle>{t.nav.about}</HeroTitle>
           </div>
 
           {/* ── Bio ── */}

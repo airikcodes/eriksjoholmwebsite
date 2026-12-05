@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import SyncCatalog from "@/components/SyncCatalog";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
 import { PROSE_BOX, HERO_BANNER_H } from '@/lib/layout';
+import HeroTitle from '@/components/HeroTitle';
 
 export const metadata: Metadata = {
   title: "Sync Licensing — Erik Sjøholm",
@@ -57,17 +58,7 @@ export default async function Sync({
 
           {/* ── Hero ── */}
           <div style={{ paddingTop: "5.5rem", paddingBottom: "3rem" }}>
-            <h1
-              className="font-[family-name:var(--font-cormorant)] font-light hero-title"
-              style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 3.25rem)', 
-                fontSize: "clamp(3rem, 9vw, 6rem)",
-                color: "var(--color-ink-primary)",
-                letterSpacing: "0.02em",
-                lineHeight: 0.95,
-              }}
-            >
-              {s.title}
-            </h1>
+            <HeroTitle>{s.title}</HeroTitle>
             <p className="hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)', 
               fontFamily: "var(--font-inter)",
               fontSize: "1rem",

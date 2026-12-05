@@ -6,6 +6,7 @@ import KeepInTouch from '@/components/KeepInTouch';
 import { getNotes } from '@/lib/notes';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
 import { PROSE_BOX, HERO_BANNER_H } from '@/lib/layout';
+import HeroTitle from '@/components/HeroTitle';
 
 export const revalidate = false; // static — revalidated only on redeploy
 
@@ -62,18 +63,7 @@ export default async function NotesIndex({
 
           {/* ── Hero ── */}
           <div style={{ paddingTop: '5.5rem', paddingBottom: '1.5rem' }}>
-            <h1
-              className="font-[family-name:var(--font-cormorant)] font-light hero-title"
-              style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 3.25rem)', 
-                fontSize:     'clamp(2.8rem, 8vw, 5.5rem)',
-                color:        'var(--color-ink-primary)',
-                letterSpacing:'0.02em',
-                lineHeight:   0.95,
-                marginBottom: '1.75rem',
-              }}
-            >
-              {n.title}
-            </h1>
+            <HeroTitle>{n.title}</HeroTitle>
             <p className="hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)', 
               fontFamily: 'var(--font-inter)',
               fontSize:   '1rem',

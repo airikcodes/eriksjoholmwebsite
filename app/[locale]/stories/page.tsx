@@ -7,6 +7,7 @@ import { FEATURED_QUOTE } from '@/components/Reviews';
 import { SHOW_PAGE_SLUGS } from '@/data/shows';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
 import { WIDE_BOX, HERO_BANNER_H } from '@/lib/layout';
+import HeroTitle from '@/components/HeroTitle';
 
 export const metadata: Metadata = {
   title: 'Storytelling — Erik Sjøholm',
@@ -43,12 +44,7 @@ export default async function StoriesPage({ params }: { params: Promise<{ locale
       <div className="relative" style={{ zIndex: 1 }}>
         <div style={WIDE_BOX}>
           <header style={{ paddingTop: '5.5rem', paddingBottom: '1rem' }}>
-            <h1
-              className="font-[family-name:var(--font-cormorant)] font-light hero-title"
-              style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 3rem)',  fontSize: 'clamp(3rem, 9vw, 6rem)', color: 'var(--color-ink-primary)', letterSpacing: '0.02em', lineHeight: 0.95 }}
-            >
-              {t.nav.stories}
-            </h1>
+            <HeroTitle>{t.nav.stories}</HeroTitle>
           </header>
 
           <div className="bk-shows">
