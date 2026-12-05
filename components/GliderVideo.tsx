@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-/* The paraglider (Erik himself) as a looping cut-out video: VP9 WebM with alpha, 480x480, canopy across the top ~90% of the frame.
-   Safari (no VP9 alpha), browsers without VP9 and reduced motion get the transparent poster PNG instead. Plays only while near the viewport. */
-const SRC = "/videos/paraglider-loop.webm?v=3";
-const POSTER = "/images/paraglider-loop-poster.png?v=3";
-const SIZE = "min(70vw, 290px)";   // square frame; the canopy fills ~90% of it, so ~260 px on desktop
+/* Erik paragliding, seen as if through binoculars: the original footage in full colour, 640x640, VP9 WebM with alpha.
+   The alpha is a soft round viewport with a feathered edge, so the picture dissolves into the paper like a soft ball (no hard circle).
+   Safari (no VP9 alpha), browsers without VP9 and reduced motion get the matching poster PNG instead. Plays only while near the viewport. */
+const SRC = "/videos/paraglider-binoculars.webm?v=4";
+const POSTER = "/images/paraglider-binoculars-poster.png?v=4";
+const SIZE = "min(78vw, 360px)";   // square frame; the soft ball fills it (visible disc ~ 96%)
 const NEAR_PX = 250;
 
 export default function GliderVideo() {
@@ -31,6 +32,6 @@ export default function GliderVideo() {
   const style = { width: SIZE, height: "auto", aspectRatio: ratio, display: "block", margin: "0 auto", background: "transparent" } as const;
   return still
     // eslint-disable-next-line @next/next/no-img-element
-    ? <img src={POSTER} alt="Erik paragliding" width={480} height={480} style={style} loading="lazy" decoding="async" onLoad={(e) => { const i = e.currentTarget; if (i.naturalWidth) setRatio(`${i.naturalWidth} / ${i.naturalHeight}`); }} />
+    ? <img src={POSTER} alt="Erik paragliding" width={640} height={640} style={style} loading="lazy" decoding="async" onLoad={(e) => { const i = e.currentTarget; if (i.naturalWidth) setRatio(`${i.naturalWidth} / ${i.naturalHeight}`); }} />
     : <video ref={ref} src={SRC} poster={POSTER} muted loop playsInline preload="metadata" onLoadedMetadata={(e) => { const v = e.currentTarget; if (v.videoWidth) setRatio(`${v.videoWidth} / ${v.videoHeight}`); }} aria-label="Erik paragliding" style={style} />;
 }
