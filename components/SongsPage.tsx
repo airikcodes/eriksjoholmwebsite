@@ -96,8 +96,11 @@ export default function SongsPage(p: {
   useEffect(() => {
     const fromHash = () => {
       const h = window.location.hash;
-      if (h === "#custom-song" || h === "#songs-for-you") setOpen("custom");
-      else if (h === "#license" || h === "#sync") setOpen("license");
+      const to: Offer | null = h === "#custom-song" || h === "#songs-for-you" ? "custom" : h === "#license" || h === "#sync" ? "license" : null;
+      if (!to) return;
+      setOpen(to);
+      // the target panel is hidden in the server HTML, so the browser's own hash scroll finds nothing: bring the amplifier into view
+      for (const ms of [0, 400, 1000]) window.setTimeout(() => { if (window.location.hash === h && window.scrollY < 200) document.querySelector(".amp")?.scrollIntoView({ block: "start" }); }, ms);   // repeated: Next resets scroll to 0 after mount
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
