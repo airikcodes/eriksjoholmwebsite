@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import BackNav from '@/components/BackNav';
 import { getShowPage, localizeShow } from '@/data/shows';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
 import { WIDE_BOX, HERO_BANNER_H } from '@/lib/layout';
+import BackNav from '@/components/BackNav';
 import HeroTitle from '@/components/HeroTitle';
 
 type Params = { locale: string; slug: string };
@@ -239,7 +239,7 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
         <div style={WIDE_BOX}>
           <header style={{ paddingTop: '5.5rem', paddingBottom: '3rem' }}>
             <BackNav href="/stories" label={t.nav.stories} />
-            {show.cover && (
+            {show.cover && show.cover.src !== show.heroImage && (   /* the hero banner already shows this photo: never repeat it below */
               <Image
                 src={show.cover.src}
                 alt={show.cover.alt}
