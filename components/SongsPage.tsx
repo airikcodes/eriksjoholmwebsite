@@ -1,7 +1,7 @@
 "use client";
 
 // Songs page: three equal offers (Listen / Custom song / License) over the catalogue. Three stacked sections with a text sub-nav; anchors #listen / #custom-song / #license (old #songs-for-you and #sync kept).
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import Link from "next/link";
 import RevealSection from "@/components/RevealSection";
 import BannerVideo from "@/components/BannerVideo";
@@ -47,6 +47,7 @@ html[data-theme="light"] .hero-title.sv2-title{top:calc(var(--banner-h) - 2rem);
 .sv2-sub a[aria-current="true"]{color:var(--accent-ink);border-bottom-color:#C8922A}
 .sv2-sec{scroll-margin-top:6rem;padding-top:4.5rem}
 .sv2-sec+.sv2-sec{margin-top:4.5rem;border-top:1px solid rgba(var(--fg-rgb),0.07)}
+.sv2-sec-h:focus{outline:none}
 .sv2-sec-h{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;color:var(--color-ink-primary)}
 .sv2-sec-line{font-family:var(--font-inter);font-size:1rem;line-height:1.8;color:var(--color-ink-body);margin:.9rem 0 2.5rem;max-width:52ch}
 .sv2-prose{max-width:46rem}
@@ -73,6 +74,8 @@ export default function SongsPage(p: {
   offerIntros: Record<Offer, string>;
 }) {
   const [active, setActive] = useState<Offer>("listen");
+  const lock = useRef(false);   // true while the sub-nav scroll animation runs: the observer must not change the active link
+  const stop = useRef<(() => void) | null>(null);
   useEffect(() => {
     // Old hashes (#songs-for-you, #sync) have their own anchors; Next resets scroll after mount, so re-scroll to a hash target a few times.
     const h = window.location.hash.slice(1);
@@ -80,11 +83,54 @@ export default function SongsPage(p: {
     const timers = el ? [0, 400, 1000].map((ms) => window.setTimeout(() => { if (window.location.hash.slice(1) === h && window.scrollY < 200) el.scrollIntoView({ block: "start" }); }, ms)) : [];
     const secs = (["listen", "custom", "license"] as Offer[]).map((k) => [k, document.getElementById(ANCHOR[k])] as const).filter((x) => x[1]);
     const io = new IntersectionObserver((es) => {
+      if (lock.current) return;
       for (const e of es) if (e.isIntersecting) { const k = secs.find((x) => x[1] === e.target)?.[0]; if (k) setActive(k); }
     }, { rootMargin: "-30% 0px -60% 0px" });
     secs.forEach((x) => io.observe(x[1]!));
     return () => { timers.forEach(window.clearTimeout); io.disconnect(); };
   }, []);
+  /* Sub-nav click: an eased scroll (about 0.6 to 0.9 s) to the section heading, ~6rem below the top; URL hash updated without a jump;
+     focus moves to the heading afterwards. Uses the site's Lenis instance when present, else a rAF loop. Reduced motion: instant.
+     Any wheel / touch / key / mouse input cancels it. Deep links on load are untouched (native hash scroll + re-scroll in the effect above). */
+  const goTo = (k: Offer) => (e: MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    const h = document.getElementById(`sv2-h-${k}`);
+    if (!h) return;
+    e.preventDefault();
+    stop.current?.();
+    const from = window.scrollY;
+    const target = Math.max(0, from + h.getBoundingClientRect().top - 96);
+    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const dur = Math.min(900, Math.max(600, 450 + Math.abs(target - from) * 0.2));
+    const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number, o?: object) => void } }).__lenis;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    lock.current = true;
+    setActive(k);
+    if (window.location.hash !== `#${ANCHOR[k]}`) window.history.pushState(null, "", `#${ANCHOR[k]}`);
+    let raf = 0;
+    const evs = ["wheel", "touchstart", "keydown", "mousedown"] as const;
+    let finished = false;
+    const finish = (focus: boolean) => {
+      if (finished) return;
+      finished = true;
+      cancelAnimationFrame(raf);
+      evs.forEach((n) => window.removeEventListener(n, cancel));
+      lock.current = false; stop.current = null;
+      if (focus) h.focus({ preventScroll: true });
+    };
+    function cancel() { if (lenis) lenis.scrollTo(window.scrollY, { immediate: true }); finish(false); }
+    stop.current = cancel;
+    if (reduce) { if (lenis) lenis.scrollTo(target, { immediate: true }); else window.scrollTo(0, target); finish(true); return; }
+    evs.forEach((n) => window.addEventListener(n, cancel, { passive: true }));
+    if (lenis) { lenis.scrollTo(target, { duration: dur / 1000, easing: ease, lock: false, onComplete: () => finish(true) }); return; }
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, (now - t0) / dur);
+      window.scrollTo(0, from + (target - from) * ease(t));
+      if (t < 1) raf = requestAnimationFrame(step); else finish(true);
+    };
+    raf = requestAnimationFrame(step);
+  };
   const [allSingles, setAllSingles] = useState(false);
   const featured = p.featuredIds.map((id) => p.entries.find((e) => e.id === id)).filter(Boolean) as LibraryEntry[];
   const isFeat = (e: LibraryEntry) => featured.some((x) => x.id === e.id);
@@ -120,11 +166,11 @@ export default function SongsPage(p: {
         </header>
 
         <nav className="sv2-sub" aria-label={p.title}>
-          {order.map((k) => (<a key={k} href={`#${ANCHOR[k]}`} aria-current={active === k ? "true" : undefined}>{p.offers[k]}</a>))}
+          {order.map((k) => (<a key={k} href={`#${ANCHOR[k]}`} onClick={goTo(k)} aria-current={active === k ? "true" : undefined}>{p.offers[k]}</a>))}
         </nav>
 
         <section id="listen" className="sv2-sec" aria-labelledby="sv2-h-listen" style={{ paddingTop: "2.5rem" }}>
-          <h2 id="sv2-h-listen" className="font-[family-name:var(--font-cormorant)] font-light sv2-sec-h">{p.offers.listen}</h2>
+          <h2 id="sv2-h-listen" className="font-[family-name:var(--font-cormorant)] font-light sv2-sec-h" tabIndex={-1}>{p.offers.listen}</h2>
           <p className="sv2-sec-line">{p.offerIntros.listen}</p>
           {featured.length > 0 && (
             <div className="sv2-newest sv2-block">
@@ -191,13 +237,13 @@ export default function SongsPage(p: {
 
         <section id="custom-song" className="sv2-sec" aria-labelledby="sv2-h-custom">
           <span id="songs-for-you" aria-hidden="true" style={{ scrollMarginTop: "6rem" }} />
-          <h2 id="sv2-h-custom" className="font-[family-name:var(--font-cormorant)] font-light sv2-sec-h">{p.offers.custom}</h2>
+          <h2 id="sv2-h-custom" className="font-[family-name:var(--font-cormorant)] font-light sv2-sec-h" tabIndex={-1}>{p.offers.custom}</h2>
           <p className="sv2-sec-line">{p.offerIntros.custom}</p>
           {p.custom}
         </section>
         <section id="license" className="sv2-sec" aria-labelledby="sv2-h-license">
           <span id="sync" aria-hidden="true" style={{ scrollMarginTop: "6rem" }} />
-          <h2 id="sv2-h-license" className="font-[family-name:var(--font-cormorant)] font-light sv2-sec-h">{p.offers.license}</h2>
+          <h2 id="sv2-h-license" className="font-[family-name:var(--font-cormorant)] font-light sv2-sec-h" tabIndex={-1}>{p.offers.license}</h2>
           <p className="sv2-sec-line">{p.offerIntros.license}</p>
           {p.license}
         </section>
