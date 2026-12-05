@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { CONCERT_FORMATS } from "@/data/concertFormats";
 
 /* Poster cards for the four concert formats (same card style as Storytelling, components/ShowWindow.tsx).
@@ -20,13 +20,13 @@ export const PREV_LABEL = "Previous photos";
 export const NEXT_LABEL = "Next photos";
 
 const CSS = `
-.cc-fan { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.1rem, 2.5vw, 2rem); align-items: start; width: 100%; }
+.cc-fan { --cc-gap: clamp(1.8rem, 4vw, 2.8rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--cc-gap) clamp(1.1rem, 2.5vw, 2rem); align-items: start; width: 100%; }
 .cc-fan .conc-cover { position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: pointer; appearance: none; overflow: hidden; border-radius: 3px; color: #fff; text-align: left; box-shadow: 0 14px 34px rgba(0,0,0,0.45); transition: transform 280ms ease, box-shadow 280ms ease; }
 .cc-fan .conc-cover:hover, .cc-fan .conc-cover:focus-visible { transform: translateY(-10px); box-shadow: 0 22px 46px rgba(0,0,0,0.55); outline: none; }
 .cc-fan .conc-cover:focus-visible, .cc-fan .conc-cover[aria-expanded="true"] { box-shadow: 0 0 0 2px #E8B54D, 0 22px 46px rgba(0,0,0,0.55); }
 .cc-fan .conc-tag { max-width: 38ch; margin: 0.75rem auto 0; text-align: center; }
-.cc-clip { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 520ms cubic-bezier(.22,.8,.3,1), visibility 0s linear 520ms; }
-.cc-clip[data-open="true"] { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 520ms cubic-bezier(.22,.8,.3,1), visibility 0s; }
+.cc-clip { grid-column: 1 / -1; margin-top: calc(-1 * var(--cc-gap)); display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 520ms cubic-bezier(.22,.8,.3,1), margin-top 520ms cubic-bezier(.22,.8,.3,1), visibility 0s linear 520ms; }
+.cc-clip[data-open="true"] { grid-template-rows: 1fr; margin-top: 0; visibility: visible; transition: grid-template-rows 520ms cubic-bezier(.22,.8,.3,1), margin-top 520ms cubic-bezier(.22,.8,.3,1), visibility 0s; }
 .cc-clip > div { overflow: hidden; min-height: 0; }
 .cc-panel { position: relative; max-width: none; margin: 0; padding: 2.5rem 0 1rem; }
 .cc-x { position: absolute; top: 1.4rem; right: 0; width: 2.5rem; height: 2.5rem; border: 0; background: none; cursor: pointer; color: var(--color-ink-primary); opacity: 0.6; font-size: 1.6rem; line-height: 1; }
@@ -41,7 +41,7 @@ const CSS = `
 .cc-nav:focus-visible { box-shadow: 0 0 0 2px #E8B54D; }
 .cc-nav[hidden] { display: none; }
 .cc-prev { left: 0.5rem; } .cc-next { right: 0.5rem; }
-@media (max-width: 900px) { .cc-fan { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: clamp(1.8rem, 4vw, 2.8rem); } .cc-row img { height: 17rem; } }
+@media (max-width: 900px) { .cc-fan { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cc-row img { height: 17rem; } }
 @media (prefers-reduced-motion: reduce) { .cc-fan .conc-cover, .cc-clip, .cc-clip[data-open="true"] { transition: none; } }
 `;
 
@@ -50,11 +50,13 @@ export default function ConcertCards({ locale }: { locale: string }) {
   const [shown, setShown] = useState<string | null>(null);   // content stays while the panel closes
   const [edge, setEdge] = useState({ start: true, end: false });
   const rowRef = useRef<HTMLDivElement>(null);
-  const clipRef = useRef<HTMLDivElement>(null);
+  const clipRefs = useRef<(HTMLDivElement | null)[]>([null, null]);
+  const idRef = useRef<string | null>(null);
+  const rowOf = (id: string | null) => (CONCERT_FORMATS.findIndex((x) => x.id === id) < 3 ? 0 : 1);
 
   const scrollToPanel = useCallback(() => {
     window.setTimeout(() => {
-      const el = clipRef.current;
+      const el = clipRefs.current[rowOf(idRef.current)];
       if (!el) return;
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const target = Math.max(0, window.scrollY + el.getBoundingClientRect().top - 90);
@@ -65,7 +67,7 @@ export default function ConcertCards({ locale }: { locale: string }) {
   }, []);
 
   const openFormat = useCallback((id: string, scroll = true) => {
-    setShown(id); setOpen(id);
+    idRef.current = id; setShown(id); setOpen(id);
     if (scroll) scrollToPanel();
   }, [scrollToPanel]);
 
@@ -92,33 +94,10 @@ export default function ConcertCards({ locale }: { locale: string }) {
 
   const f = CONCERT_FORMATS.find((x) => x.id === shown);
 
-  return (
-    <div className="bk-shows">
-      <style>{CSS}</style>
-      <div className="cc-fan">
-        {CONCERT_FORMATS.map((c) => (
-          <article key={c.id} className="conc-show" aria-label={c.name}>
-            <button type="button" className={`conc-cover conc-cover--${c.id}`} style={CARD} aria-expanded={open === c.id} aria-controls="cc-panel" title={c.name} onClick={() => toggle(c.id)}>
-              {c.cover ? (
-                <Image
-                  src={c.cover.src}
-                  alt=""
-                  width={c.cover.w}
-                  height={c.cover.h}
-                  sizes="(min-width: 1240px) 290px, (min-width: 901px) 22vw, 45vw"
-                  style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: c.cover.pos }}
-                />
-              ) : null /* DRAFT for Erik: trio photos pending (card stays a dark card until Erik supplies pictures) */}
-              <span className="conc-ov" aria-hidden="true"><strong style={titleStyle(c.name)}>{c.name}</strong></span>
-            </button>
-            {c.description && <p className="conc-tag">{c.description}</p>}
-          </article>
-        ))}
-      </div>
-
-      <div id="cc-panel" ref={clipRef} className="cc-clip" data-open={open ? "true" : "false"} role="region" aria-label={f?.name ?? "Concert format"}>
+  const renderPanel = (row: number) => (
+      <div id={`cc-panel-${row}`} ref={(el) => { clipRefs.current[row] = el; }} className="cc-clip" data-open={open && rowOf(shown) === row ? "true" : "false"} role="region" aria-label={f && rowOf(shown) === row ? f.name : "Concert format"}>
         <div>
-          {f && (
+          {f && rowOf(shown) === row && (
             <div className="cc-panel">
               <button type="button" className="cc-x" aria-label={CLOSE_LABEL} onClick={() => setOpen(null)}>&times;</button>
               <h2 className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: "clamp(1.8rem, 4vw, 2.6rem)", color: "var(--color-ink-primary)", lineHeight: 1.1, paddingRight: "3rem" }}>{f.name}</h2>
@@ -149,6 +128,35 @@ export default function ConcertCards({ locale }: { locale: string }) {
             </div>
           )}
         </div>
+      </div>
+  );
+
+  return (
+    <div className="bk-shows">
+      <style>{CSS}</style>
+      <div className="cc-fan">
+        {CONCERT_FORMATS.map((c, i) => (
+          <Fragment key={c.id}>
+          <article className="conc-show" aria-label={c.name}>
+            <button type="button" className={`conc-cover conc-cover--${c.id}`} style={CARD} aria-expanded={open === c.id} aria-controls={`cc-panel-${i < 3 ? 0 : 1}`} title={c.name} onClick={() => toggle(c.id)}>
+              {c.cover ? (
+                <Image
+                  src={c.cover.src}
+                  alt=""
+                  width={c.cover.w}
+                  height={c.cover.h}
+                  sizes="(min-width: 1100px) 340px, (min-width: 901px) 30vw, 45vw"
+                  style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: c.cover.pos }}
+                />
+              ) : null /* DRAFT for Erik: trio photos pending (card stays a dark card until Erik supplies pictures) */}
+              <span className="conc-ov" aria-hidden="true"><strong style={titleStyle(c.name)}>{c.name}</strong></span>
+            </button>
+            {c.description && <p className="conc-tag">{c.description}</p>}
+          </article>
+          {i === 2 && renderPanel(0)}
+          </Fragment>
+        ))}
+        {renderPanel(1)}
       </div>
     </div>
   );
