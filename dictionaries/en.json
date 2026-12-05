@@ -580,8 +580,6 @@
       "nextPhotos": "Next photos",
       "regionFallback": "Concert format",
       "formatsHeading": "The four lineups",
-      "conceptsHeading": "Or browse ideas",
-      "worksAs": "Works as",
       "bookConcert": "Book this concert",
       "concepts": {
         "christmas": {
@@ -618,16 +616,7 @@
         }
       },
       "configHeading": "Plan your evening",
-      "configSub": "Three quick taps and I'll suggest an evening.",
-      "stepOf": "Step {n} of 3",
-      "q1": "What's the occasion?",
-      "q2": "How many guests, and where?",
-      "q3": "What should it feel like?",
-      "back": "Back",
-      "restart": "Start over",
-      "resultHeading": "Your evening",
       "changeLineup": "Change lineup",
-      "send": "Send this request",
       "occasions": {
         "christmas": "Christmas",
         "valentines": "Valentine's",
@@ -657,7 +646,13 @@
         "singalong": "songs to sing along to",
         "dancing": "songs to dance to"
       },
-      "setLine": "The set is tailored to your event: my own songs plus a few classics that fit."
+      "setLine": "The set is tailored to your event: my own songs plus a few classics that fit.",
+      "filterOccasion": "Occasion",
+      "filterGuests": "Guests",
+      "filterFeel": "Feel",
+      "clearFilters": "Clear filters",
+      "resultCount": "{n} of {total} ideas",
+      "suggested": "Suggested"
     },
     "booking": {
       "sub": "A show for your guests, or a song for someone special.",

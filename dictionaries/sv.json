@@ -581,8 +581,6 @@
       "nextPhotos": "Nästa bilder",
       "regionFallback": "Konsertformat",
       "formatsHeading": "De fyra sättningarna",
-      "conceptsHeading": "Eller bläddra bland idéer",
-      "worksAs": "Fungerar som",
       "bookConcert": "Boka den här konserten",
       "concepts": {
         "christmas": {
@@ -619,16 +617,7 @@
         }
       },
       "configHeading": "Planera din kväll",
-      "configSub": "Tre snabba tryck så föreslår jag en kväll.",
-      "stepOf": "Steg {n} av 3",
-      "q1": "Vad är tillfället?",
-      "q2": "Hur många gäster, och var?",
-      "q3": "Hur ska det kännas?",
-      "back": "Tillbaka",
-      "restart": "Börja om",
-      "resultHeading": "Din kväll",
       "changeLineup": "Byt sättning",
-      "send": "Skicka den här förfrågan",
       "occasions": {
         "christmas": "Jul",
         "valentines": "Alla hjärtans dag",
@@ -658,7 +647,13 @@
         "singalong": "låtar att sjunga med i",
         "dancing": "låtar att dansa till"
       },
-      "setLine": "Låtlistan anpassas efter ditt event: egna låtar plus några klassiker som passar."
+      "setLine": "Låtlistan anpassas efter ditt event: egna låtar plus några klassiker som passar.",
+      "filterOccasion": "Tillfälle",
+      "filterGuests": "Gäster",
+      "filterFeel": "Känsla",
+      "clearFilters": "Rensa filter",
+      "resultCount": "{n} av {total} idéer",
+      "suggested": "Förslag"
     },
     "booking": {
       "sub": "En föreställning för dina gäster, eller en låt åt någon speciell.",

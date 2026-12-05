@@ -581,8 +581,6 @@
       "nextPhotos": "Foto successive",
       "regionFallback": "Formazione per concerti",
       "formatsHeading": "Le quattro formazioni",
-      "conceptsHeading": "Oppure sfoglia le idee",
-      "worksAs": "Funziona come",
       "bookConcert": "Prenota questo concerto",
       "concepts": {
         "christmas": {
@@ -619,16 +617,7 @@
         }
       },
       "configHeading": "Pianifica la tua serata",
-      "configSub": "Tre rapidi tocchi e ti propongo una serata.",
-      "stepOf": "Passo {n} di 3",
-      "q1": "Qual è l'occasione?",
-      "q2": "Quanti ospiti, e dove?",
-      "q3": "Che atmosfera vuoi?",
-      "back": "Indietro",
-      "restart": "Ricomincia",
-      "resultHeading": "La tua serata",
       "changeLineup": "Cambia formazione",
-      "send": "Invia questa richiesta",
       "occasions": {
         "christmas": "Natale",
         "valentines": "San Valentino",
@@ -658,7 +647,13 @@
         "singalong": "canzoni da cantare insieme",
         "dancing": "canzoni da ballare"
       },
-      "setLine": "La scaletta è su misura per il tuo evento: canzoni mie e qualche classico adatto."
+      "setLine": "La scaletta è su misura per il tuo evento: canzoni mie e qualche classico adatto.",
+      "filterOccasion": "Occasione",
+      "filterGuests": "Ospiti",
+      "filterFeel": "Atmosfera",
+      "clearFilters": "Cancella i filtri",
+      "resultCount": "{n} idee su {total}",
+      "suggested": "Suggerimento"
     },
     "booking": {
       "sub": "Uno spettacolo per i tuoi ospiti, o una canzone per qualcuno di speciale.",

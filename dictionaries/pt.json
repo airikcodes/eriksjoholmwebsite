@@ -581,8 +581,6 @@
       "nextPhotos": "Fotos seguintes",
       "regionFallback": "Formato de concerto",
       "formatsHeading": "As quatro formações",
-      "conceptsHeading": "Ou explore ideias",
-      "worksAs": "Funciona como",
       "bookConcert": "Reservar este concerto",
       "concepts": {
         "christmas": {
@@ -619,16 +617,7 @@
         }
       },
       "configHeading": "Planeie a sua noite",
-      "configSub": "Três toques rápidos e sugiro-lhe uma noite.",
-      "stepOf": "Passo {n} de 3",
-      "q1": "Qual é a ocasião?",
-      "q2": "Quantos convidados, e onde?",
-      "q3": "Que ambiente deseja?",
-      "back": "Voltar",
-      "restart": "Recomeçar",
-      "resultHeading": "A sua noite",
       "changeLineup": "Mudar formação",
-      "send": "Enviar este pedido",
       "occasions": {
         "christmas": "Natal",
         "valentines": "São Valentim",
@@ -658,7 +647,13 @@
         "singalong": "canções para cantar em conjunto",
         "dancing": "canções para dançar"
       },
-      "setLine": "O repertório é adaptado ao seu evento: canções minhas e alguns clássicos que combinam."
+      "setLine": "O repertório é adaptado ao seu evento: canções minhas e alguns clássicos que combinam.",
+      "filterOccasion": "Ocasião",
+      "filterGuests": "Convidados",
+      "filterFeel": "Ambiente",
+      "clearFilters": "Limpar filtros",
+      "resultCount": "{n} de {total} ideias",
+      "suggested": "Sugestão"
     },
     "booking": {
       "sub": "Um espetáculo para os teus convidados, ou uma canção para alguém especial.",

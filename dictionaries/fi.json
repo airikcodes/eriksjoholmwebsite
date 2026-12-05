@@ -581,8 +581,6 @@
       "nextPhotos": "Seuraavat kuvat",
       "regionFallback": "Konserttikokoonpano",
       "formatsHeading": "Neljä kokoonpanoa",
-      "conceptsHeading": "Tai selaa ideoita",
-      "worksAs": "Toimii kokoonpanolla",
       "bookConcert": "Varaa tämä konsertti",
       "concepts": {
         "christmas": {
@@ -619,16 +617,7 @@
         }
       },
       "configHeading": "Suunnittele iltasi",
-      "configSub": "Kolme nopeaa napautusta, ja ehdotan illan.",
-      "stepOf": "Vaihe {n}/3",
-      "q1": "Mikä on tilaisuus?",
-      "q2": "Kuinka monta vierasta, ja missä?",
-      "q3": "Millainen tunnelman pitäisi olla?",
-      "back": "Takaisin",
-      "restart": "Aloita alusta",
-      "resultHeading": "Sinun iltasi",
       "changeLineup": "Vaihda kokoonpanoa",
-      "send": "Lähetä tämä pyyntö",
       "occasions": {
         "christmas": "Joulu",
         "valentines": "Ystävänpäivä",
@@ -658,7 +647,13 @@
         "singalong": "kappaleita mukana laulettavaksi",
         "dancing": "kappaleita tanssittavaksi"
       },
-      "setLine": "Settilista räätälöidään tapahtumaasi: omia kappaleita ja muutama sopiva klassikko."
+      "setLine": "Settilista räätälöidään tapahtumaasi: omia kappaleita ja muutama sopiva klassikko.",
+      "filterOccasion": "Tilaisuus",
+      "filterGuests": "Vieraat",
+      "filterFeel": "Tunnelma",
+      "clearFilters": "Tyhjennä suodattimet",
+      "resultCount": "{n} / {total} ideaa",
+      "suggested": "Ehdotus"
     },
     "booking": {
       "sub": "Esitys vieraillesi tai laulu jollekulle erityiselle.",

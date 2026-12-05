@@ -58,7 +58,7 @@ export default async function ConcertsPage({
             <ConcertConfigurator locale={locale} ui={t.ui.concerts} />
           </div>
           <div>
-            <ConcertList locale={locale} ui={t.ui.concerts} />
+            <ConcertList ui={t.ui.concerts} />
           </div>
 
           {/* ── Book: existing wording, links to the Contact page ── */}

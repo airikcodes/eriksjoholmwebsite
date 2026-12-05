@@ -581,8 +581,6 @@
       "nextPhotos": "Nächste Fotos",
       "regionFallback": "Konzertformat",
       "formatsHeading": "Die vier Besetzungen",
-      "conceptsHeading": "Oder stöbere in Ideen",
-      "worksAs": "Möglich als",
       "bookConcert": "Dieses Konzert buchen",
       "concepts": {
         "christmas": {
@@ -619,16 +617,7 @@
         }
       },
       "configHeading": "Plane deinen Abend",
-      "configSub": "Drei kurze Klicks, dann schlage ich einen Abend vor.",
-      "stepOf": "Schritt {n} von 3",
-      "q1": "Was ist der Anlass?",
-      "q2": "Wie viele Gäste, und wo?",
-      "q3": "Wie soll es sich anfühlen?",
-      "back": "Zurück",
-      "restart": "Neu starten",
-      "resultHeading": "Dein Abend",
       "changeLineup": "Besetzung ändern",
-      "send": "Diese Anfrage senden",
       "occasions": {
         "christmas": "Weihnachten",
         "valentines": "Valentinstag",
@@ -658,7 +647,13 @@
         "singalong": "Lieder zum Mitsingen",
         "dancing": "Lieder zum Tanzen"
       },
-      "setLine": "Das Set passt zu deinem Anlass: eigene Songs plus ein paar passende Klassiker."
+      "setLine": "Das Set passt zu deinem Anlass: eigene Songs plus ein paar passende Klassiker.",
+      "filterOccasion": "Anlass",
+      "filterGuests": "Gäste",
+      "filterFeel": "Stimmung",
+      "clearFilters": "Filter zurücksetzen",
+      "resultCount": "{n} von {total} Ideen",
+      "suggested": "Vorschlag"
     },
     "booking": {
       "sub": "Eine Show für deine Gäste oder ein Song für jemand Besonderen.",
