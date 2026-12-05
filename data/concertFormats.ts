@@ -20,9 +20,8 @@ export const CONCERT_FORMATS: ConcertFormat[] = [
     ] },
   { id: 'duo', name: 'Erik Sjøholm Duo',
     description: 'Me on vocals and guitar with a second musician on piano, drums or guitar. Fuller than solo, but still close.', // DRAFT for Erik
-    cover: { src: '/images/concerts/duo/duo-04.jpg', w: 1500, h: 2000, pos: '60% 50%', alt: 'Erik Sjøholm with a percussionist on frame drum, black and white' }, // DRAFT for Erik: confirm Erik is the seated guitarist on the right
+    cover: { src: '/images/concerts/duo/duo-02.jpg', w: 1500, h: 2000, pos: '50% 45%', alt: 'Erik Sjøholm with a percussionist on cajón, black and white' },
     photos: [
-      { src: '/images/concerts/duo/duo-04.jpg', w: 1500, h: 2000, alt: 'Erik Sjøholm with a percussionist on frame drum, black and white' },
       { src: '/images/concerts/duo/duo-02.jpg', w: 1500, h: 2000, alt: 'Erik Sjøholm with a percussionist on cajón, black and white' },
       { src: '/images/concerts/duo/duo-03.jpg', w: 2000, h: 1500, alt: 'Erik Sjøholm with a percussionist on cajón at dusk' }, // DRAFT for Erik: a child is climbing the tree behind (face not clear); drop if unwanted
     ] },
