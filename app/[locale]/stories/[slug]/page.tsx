@@ -124,6 +124,12 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
         )}
       </dl>
       {show.riderNote && <p style={{ ...BODY, marginTop: '1.6rem' }}>{show.riderNote}</p>}
+      {show.riderFigure && (
+        <figure style={{ margin: '1.8rem 0 0', maxWidth: '26rem' }}>
+          <Image src={show.riderFigure.src} alt={show.riderFigure.alt} width={show.riderFigure.width} height={show.riderFigure.height} sizes='(max-width: 640px) 90vw, 26rem' style={{ width: '100%', height: 'auto', display: 'block' }} />
+          <figcaption style={{ ...EYEBROW, marginTop: '0.6rem' }}>{show.riderFigure.caption}</figcaption>
+        </figure>
+      )}
     </section>
   );
 

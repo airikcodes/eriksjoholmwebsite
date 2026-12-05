@@ -39,6 +39,7 @@ export type ShowPage = {
   photos: ShowPhoto[];
   rider: ShowRiderRow[];
   riderNote?: string;
+  riderFigure?: { src: string; alt: string; caption: string; width: number; height: number };   // small figure under the rider rows (e.g. a stage plan)
   bookingHeading?: string;
   bookingText: string;
   bookingEmail: string;
@@ -394,9 +395,16 @@ export const SHOW_PAGES: ShowPage[] = [
       { label: "format", value: "Two performers: a storyteller and a musician" },
       { label: "duration", value: "60 minutes" },
       { label: "language", value: "English" },
+      // DRAFT for Erik: stage, lighting and sound rows are condensed from the technical rider PDF
+      { label: "stage", value: "Three black platforms in an L-shape and a red wooden chair, in front of a dark curtain" },
+      { label: "lighting", value: "A warm wash over mainly the front of the stage, for an intimate feel" },
+      { label: "sound", value: "Head mic for the storyteller; nylon-string guitar and vocals (Telefunken M80) through a TC Helicon pedal with two XLR lines to the desk; one monitor" },
     ],
+    // DRAFT for Erik: check who supplies what; the rider lists what is needed (1 head mic, 1 mic stand, 1 jack cable, 4 XLR cables, power leads, monitor)
+    riderNote: "For the venue: a head mic, a mic stand, a jack cable, four XLR cables, power leads and a monitor. The full technical rider and press kit are sent on request.",
+    riderFigure: { src: "/images/stories/donkey/stage-plan.jpg", alt: "Stage plan: a dark theatre curtain with three black platforms in an L-shape and a red wooden chair", caption: "Stage plan", width: 1400, height: 830 },
     bookingHeading: "Bring The Donkey's Jaw to your stage.",
-    bookingText: "Write with your venue, dates and audience.",
+    bookingText: "Write with your venue, dates and audience, and ask for the press kit and technical rider.",
     bookingEmail: "erik@eriksjoholm.com",
     bookingSubject: "Booking enquiry: The Donkey's Jaw",
   },
@@ -612,10 +620,11 @@ export const SHOW_PAGES: ShowPage[] = [
       { label: "format", value: "Two performers: a storyteller and a musician" },
       { label: "duration", value: "45 minutes" },
       { label: "language", value: "Dutch or English" },
-      { label: "stage", value: "Minimum stage area 2 × 3 m, inside or outside" },
+      { label: "stage", value: "A playing area of at least 2 × 3 m, inside or outside: a private room, lounge, garden, veranda, courtyard or square" },
       { label: "sound", value: "No amplification needed; guests within hearing distance (max. 3–5 m)" },
     ],
-    riderNote: "We need about 45 minutes before the show to check the space and sound, and 15 minutes after to clean up.",
+    // DRAFT for Erik: wording condensed from the show description PDF (no price, no contact data)
+    riderNote: "Good to know: it can play during lunch, tea or dinner. We need about 45 minutes before the show to check the space and sound, and 15 minutes after to clean up.",
     bookingHeading: "Bring Only You to your stage.",
     bookingText: "Write with your venue, dates and audience.",
     bookingEmail: "erik@eriksjoholm.com",
