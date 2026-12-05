@@ -82,7 +82,8 @@ export default async function Contact({
                 letterSpacing: "0.03em",
                 color: "var(--accent-ink)",
                 display: "block",
-                marginBottom: "4rem",
+                padding: "0.45rem 0",   /* 44px tap height */
+                marginBottom: "3.1rem",
               }}
             >
               erik@eriksjoholm.com
@@ -180,6 +181,8 @@ export default async function Contact({
                 fontSize: "clamp(1.1rem, 2.5vw, 1.45rem)",
                 letterSpacing: "0.03em",
                 color: "var(--accent-ink)",
+                display: "inline-block",
+                padding: "0.5rem 0",   /* 44px tap height */
               }}
             >
               erik@eriksjoholm.com
@@ -250,7 +253,7 @@ export default async function Contact({
             }}>
               {c.elsewhere}
             </p>
-            <div className="grid grid-cols-2 gap-y-2 gap-x-12" style={{ maxWidth: "28rem" }}>
+            <div className="grid grid-cols-2 gap-y-0 gap-x-12" style={{ maxWidth: "28rem" }}>
               {social.map(({ label, href, hover }) => (
                 <a
                   key={label}
@@ -263,7 +266,7 @@ export default async function Contact({
                     fontSize: "0.9rem",
                     color: "var(--color-ink-body)",
                     letterSpacing: "0.03em",
-                    padding: "0.5rem 0",
+                    padding: "0.75rem 0",
                     display: "block",
                   }}
                 >

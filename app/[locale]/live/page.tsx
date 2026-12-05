@@ -284,6 +284,8 @@ export default async function LivePage({
                   fontSize:     'clamp(1.1rem, 2.5vw, 1.45rem)',
                   letterSpacing:'0.03em',
                   color:        'var(--accent-ink)',
+                  display:      'inline-block',
+                  padding:      '0.5rem 0',   // 44px tap height
                 }}
               >
                 erik@eriksjoholm.com

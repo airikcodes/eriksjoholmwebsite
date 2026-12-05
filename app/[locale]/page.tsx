@@ -164,15 +164,15 @@ export default async function Home({
         style={{ zIndex: 2, position: "relative", minHeight: "7rem" }}
       >
         {/* Copyright */}
-        <div className="flex items-center gap-8">
-          <p style={{ fontSize: "0.5rem", letterSpacing: "0.15em", color: "var(--footer-ink)" }}>
+        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-0">
+          <p style={{ fontSize: "0.7rem", letterSpacing: "0.12em", color: "var(--footer-ink)" }}>
             © {new Date().getFullYear()} Erik Sjøholm
           </p>
           <a
             href="https://www.instagram.com/eriksjoholmofficial"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ fontSize: "0.5rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--footer-ink)", padding: "0.5rem 0", display: "block" }}
+            style={{ fontSize: "0.7rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--footer-ink)", padding: "0.95rem 0", display: "block" }}
             className="hover:text-[var(--accent-ink)] transition-colors duration-200"
           >
             @eriksjoholmofficial
