@@ -21,6 +21,7 @@ const NEW = {
   next: "Continue",
   other: "Something else",
   hide: "Hide details",
+  show: "Show details",
   tabConcert: "Concert",
   tabStory: "Storytelling show",
   format: "Which format?",
@@ -152,20 +153,15 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
         <div className={`conc-quick bkc-rv${live ? " bkc-chips8" : ""}`} style={{ ["--i" as string]: 4 }} role="group" aria-label={live ? c.eventLabel : r.occasion}>
           {chips.map((x) => <button key={x} type="button" className="conc-quick-btn" aria-pressed={cur === x} onClick={() => setCur(x)}>{x}</button>)}
         </div>
-        {!open && (
-          <div className="bkc-cuewrap">
-            <button type="button" className="bkc-cue" aria-expanded={open} aria-controls={`${uid}-more`} onClick={() => reveal(true)}>
-              <span>{NEW.step2}</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
-            </button>
-          </div>
-        )}
+        <div className="bkc-stephead">
+          <p className="bk-sub bkc-step">{NEW.step2}</p>
+          <button type="button" className="bkc-close" aria-expanded={open} aria-controls={`${uid}-more`} onClick={() => (open ? closeDetails() : reveal(true))}>
+            {open ? NEW.hide : NEW.show}
+            {!open && <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>}
+          </button>
+        </div>
         <div className="bkc-more" data-open={open} aria-hidden={!open}>
           <div id={`${uid}-more`} className="bkc-more-in bk-form bkc-details" inert={!open} onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); closeDetails(); } }}>
-            <div className="bkc-stephead">
-              <p className="bk-sub bkc-step">{NEW.step2}</p>
-              <button type="button" className="bkc-close" aria-expanded={open} aria-controls={`${uid}-more`} onClick={closeDetails}>{NEW.hide}</button>
-            </div>
             <div className="bk-grid bkc-grid" hidden={!live}>
               <div className="bk-f"><label htmlFor="bk-name">{c.name}</label><input id="bk-name" name="name" autoComplete="name" placeholder={c.namePh} required /></div>
               <div className="bk-f"><label htmlFor="bk-email">{c.email}</label><input id="bk-email" name="email" type="email" autoComplete="email" placeholder={c.emailPh} required /></div>
@@ -194,22 +190,17 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
         .bkc-form{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;border-radius:0 !important}
         .bkc-chips8{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
         .bkc-chips8 .conc-quick-btn{width:100%;padding:0 .6rem;white-space:nowrap}
-        .bkc-stephead{position:relative}
+        .bkc-stephead{position:relative;margin-top:1.1rem}.bkc-close{display:inline-flex;align-items:center;gap:.5rem}
         .bkc-close{position:absolute;right:0;top:50%;transform:translateY(-50%);background:none;border:0;padding:.5rem .25rem;min-height:44px;cursor:pointer;font-family:var(--font-inter);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#6E5316;transition:color 180ms ease}
         .bkc-close:hover{color:#1C1A17;text-decoration:underline;text-underline-offset:4px}
         .bkc-close:focus-visible{outline:2px solid #6E5316;outline-offset:3px}
-        .bkc-cuewrap{display:flex;justify-content:center;margin-top:1.1rem}
-        .bkc-cue{display:inline-flex;align-items:center;gap:.5rem;background:none;border:0;padding:.5rem .25rem;min-height:44px;cursor:pointer;font-family:var(--font-inter);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#6E5316;transition:color 180ms ease}
-        .bkc-cue svg{transition:transform 180ms ease}
-        .bkc-cue:hover{color:#1C1A17}.bkc-cue:hover svg{transform:translateY(2px)}
-        .bkc-cue:focus-visible{outline:2px solid #6E5316;outline-offset:3px}
         .bkc-big{position:relative}
         .bkc-ta{display:block;width:100%;min-height:8.5rem;resize:none;padding:1.15rem 3.4rem 1.15rem 1.35rem;font-size:1rem;line-height:1.55;letter-spacing:.02em;font-family:var(--font-inter);border-radius:1.4rem}
         .bkc-ta[hidden]{display:none}
         .bkc-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows 520ms ease,opacity 420ms ease 80ms;max-width:50rem;margin:0 auto}
         .bkc-more[data-open=true]{grid-template-rows:1fr;opacity:1}
         .bkc-more-in{overflow:hidden;min-height:0;padding-top:0}.bkc-details{background:none !important;box-shadow:none !important;outline:0 !important;border:0 !important;border-radius:0 !important;padding-left:0 !important;padding-right:0 !important;padding-bottom:0 !important}
-        .bkc-more[data-open=true] .bkc-more-in{padding-top:1.75rem}
+        .bkc-more[data-open=true] .bkc-more-in{padding-top:.25rem}
         .bkc-step{margin:0 0 1.25rem !important;font-size:clamp(1rem,2vw,1.2rem) !important}
         .bkc-grid[hidden]{display:none}
         @media (prefers-reduced-motion:reduce){.bkc-more{transition:none}}

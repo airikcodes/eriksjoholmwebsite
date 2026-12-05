@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import Link from "next/link";
 import SongConcierge, { type SongConciergeProps } from "./SongConcierge";
 import AlbumAccordion, { type AccGroup } from "./AlbumAccordion";
 import { CONCERT_FORMATS } from "@/data/concertFormats";
@@ -153,11 +152,10 @@ export default function SongsStories({ concierge, acc, shows, labels }: {
             <div role="tabpanel" id={ids.p.concerts} aria-labelledby={ids.t.concerts} hidden={tab !== "concerts"} className="ss-panel">
               <style>{`
 /* Concerts tab: one text card per format, same card behaviour as .conc-cover (lift on hover, shadow, focus ring) */
-.conc-fan--fmt { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; align-items: stretch; }
+.conc-fan--fmt { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 50rem; align-items: stretch; }   /* 2x2, same column width as the search box */
 button.conc-fmt { display: flex; flex-direction: column; gap: 0.8rem; padding: 1.5rem 1.25rem 1.6rem; background: #FFFFFF; color: #1C1A17; text-align: left; border-radius: 3px; width: 100%; }
 .conc-fmt strong { font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(1.25rem, 1.7vw, 1.6rem); line-height: 1.15; }
 .conc-fmt span { font-family: var(--font-inter); font-size: 0.9rem; line-height: 1.6; color: #4A4640; }
-.ss-go { padding-top: 2rem; }
 `}</style>
               <div className="conc-fan conc-fan--fmt">
                 {CONCERT_FORMATS.map((f) => (
@@ -167,7 +165,6 @@ button.conc-fmt { display: flex; flex-direction: column; gap: 0.8rem; padding: 1
                   </button>
                 ))}
               </div>
-              <div className="ss-go"><Link href={labels.concertsHref} className="ss-reset">{labels.tabConcerts}</Link></div>
             </div>
           </div>
         </div>
