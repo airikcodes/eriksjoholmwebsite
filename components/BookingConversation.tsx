@@ -195,6 +195,7 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
 .ss-tabs.ss-tabs-eq .ss-tab::after{display:none}
 }
 @media (max-width:380px){.ss-tabs .ss-tab{padding:0 .55rem;letter-spacing:.03em}}
+@media (max-width:640px){html[data-theme][data-home] h2.concierge-heading.concierge-heading{white-space:normal !important;text-wrap:balance;overflow-wrap:break-word}}
         @media (min-width:700px){.bkc-sub{white-space:nowrap}}
         .bkc-form{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;border-radius:0 !important}
         .bkc-chips8{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
