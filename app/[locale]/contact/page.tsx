@@ -73,7 +73,7 @@ export default async function Contact({
           <div style={{ paddingTop: "5.5rem", paddingBottom: "1rem" }}>
             <h1
               className="font-[family-name:var(--font-cormorant)] font-light hero-title"
-              style={{
+              style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 3.25rem)', 
                 fontSize: "clamp(3rem, 9vw, 6rem)",
                 color: "var(--color-ink-primary)",
                 letterSpacing: "0.02em",
@@ -82,7 +82,7 @@ export default async function Contact({
             >
               {t.nav.contact}
             </h1>
-            <p className="hero-sub">{c.title} {c.subtitle}</p>
+            <p className="hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)' }}>{c.title} {c.subtitle}</p>
           </div>
 
           {/* ── Write directly ── */}

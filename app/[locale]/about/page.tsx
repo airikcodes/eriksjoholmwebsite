@@ -87,7 +87,7 @@ export default async function About({
             {/* Page title in the same place and style as every other inner page (large serif, white, bottom-left on the photo) */}
             <h1
               className="font-[family-name:var(--font-cormorant)] font-light hero-title"
-              style={{ fontSize: "clamp(3rem, 9vw, 6rem)", color: "var(--color-ink-primary)", letterSpacing: "0.02em", lineHeight: 0.95 }}
+              style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 3rem)',  fontSize: "clamp(3rem, 9vw, 6rem)", color: "var(--color-ink-primary)", letterSpacing: "0.02em", lineHeight: 0.95 }}
             >
               {t.nav.about}
             </h1>

@@ -44,7 +44,7 @@ export default async function StoriesPage({ params }: { params: Promise<{ locale
           <header style={{ paddingTop: '5.5rem', paddingBottom: '1rem' }}>
             <h1
               className="font-[family-name:var(--font-cormorant)] font-light hero-title"
-              style={{ fontSize: 'clamp(3rem, 9vw, 6rem)', color: 'var(--color-ink-primary)', letterSpacing: '0.02em', lineHeight: 0.95 }}
+              style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 3rem)',  fontSize: 'clamp(3rem, 9vw, 6rem)', color: 'var(--color-ink-primary)', letterSpacing: '0.02em', lineHeight: 0.95 }}
             >
               {t.nav.stories}
             </h1>

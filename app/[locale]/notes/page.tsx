@@ -63,7 +63,7 @@ export default async function NotesIndex({
           <div style={{ paddingTop: '5.5rem', paddingBottom: '1.5rem' }}>
             <h1
               className="font-[family-name:var(--font-cormorant)] font-light hero-title"
-              style={{
+              style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 3.25rem)', 
                 fontSize:     'clamp(2.8rem, 8vw, 5.5rem)',
                 color:        'var(--color-ink-primary)',
                 letterSpacing:'0.02em',
@@ -73,7 +73,7 @@ export default async function NotesIndex({
             >
               {n.title}
             </h1>
-            <p className="hero-sub" style={{
+            <p className="hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)', 
               fontFamily: 'var(--font-inter)',
               fontSize:   '1rem',
               color:      'var(--color-ink-body)',

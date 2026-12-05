@@ -56,13 +56,13 @@ export default async function ConcertsPage({
       </div>
 
       <div className="relative" style={{ zIndex: 1 }}>
-        <div style={{ maxWidth: '1240px', margin: '0 auto', padding: '0 1.5rem' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 1.5rem' }}>
 
           {/* ── Hero ── */}
           <div style={{ maxWidth: '720px', paddingTop: '5.5rem', paddingBottom: '1rem' }}>
             <h1
               className="font-[family-name:var(--font-cormorant)] font-light hero-title"
-              style={{
+              style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 3.25rem)', 
                 fontSize:      'clamp(3rem, 9vw, 6rem)',
                 color:         'var(--color-ink-primary)',
                 letterSpacing: '0.02em',
@@ -71,7 +71,7 @@ export default async function ConcertsPage({
             >
               {CONCERTS_LABEL}
             </h1>
-            <p className="hero-sub">{CONCERTS_SUBTITLE}</p>
+            <p className="hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)' }}>{CONCERTS_SUBTITLE}</p>
           </div>
 
           {/* ── Format poster cards: each opens one detail panel below the cards (components/ConcertCards.tsx) ── */}
@@ -80,7 +80,7 @@ export default async function ConcertsPage({
           </div>
 
           {/* ── Book: existing wording, links to the Contact page ── */}
-          <div style={{ maxWidth: '720px', borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '5rem' }}>
+          <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '5rem' }}>
             <h2
               className="font-[family-name:var(--font-cormorant)] font-light"
               style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: 'var(--color-ink-primary)', lineHeight: 1.05, marginBottom: '1.75rem' }}
@@ -108,7 +108,7 @@ export default async function ConcertsPage({
             </Link>
           </div>
 
-          <div style={{ maxWidth: '720px' }}>
+          <div>
             <NextPage current="concerts" locale={locale} nav={t.nav} />
           </div>
         </div>

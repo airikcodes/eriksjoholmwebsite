@@ -55,7 +55,7 @@ export default async function ShopPage({
           <div style={{ paddingTop: '5.5rem', paddingBottom: '1rem' }}>
             <h1
               className="font-[family-name:var(--font-cormorant)] font-light hero-title"
-              style={{
+              style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 3.25rem)', 
                 fontSize: 'clamp(2.8rem, 8vw, 5rem)',
                 color: 'var(--color-ink-primary)',
                 letterSpacing: '0.02em',
@@ -65,7 +65,7 @@ export default async function ShopPage({
             >
               {t.nav.shop}
             </h1>
-            <p className="hero-sub">Carry something of it. Merch and prints.</p>
+            <p className="hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)' }}>Carry something of it. Merch and prints.</p>
           </div>
 
           {/* ── Product grid ── */}

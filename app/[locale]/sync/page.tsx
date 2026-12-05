@@ -58,7 +58,7 @@ export default async function Sync({
           <div style={{ paddingTop: "5.5rem", paddingBottom: "3rem" }}>
             <h1
               className="font-[family-name:var(--font-cormorant)] font-light hero-title"
-              style={{
+              style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 3.25rem)', 
                 fontSize: "clamp(3rem, 9vw, 6rem)",
                 color: "var(--color-ink-primary)",
                 letterSpacing: "0.02em",
@@ -67,7 +67,7 @@ export default async function Sync({
             >
               {s.title}
             </h1>
-            <p className="hero-sub" style={{
+            <p className="hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)', 
               fontFamily: "var(--font-inter)",
               fontSize: "1rem",
               color: "var(--color-ink-body)",

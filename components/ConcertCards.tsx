@@ -28,7 +28,7 @@ const CSS = `
 .cc-clip { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 520ms cubic-bezier(.22,.8,.3,1), visibility 0s linear 520ms; }
 .cc-clip[data-open="true"] { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 520ms cubic-bezier(.22,.8,.3,1), visibility 0s; }
 .cc-clip > div { overflow: hidden; min-height: 0; }
-.cc-panel { position: relative; max-width: 860px; margin: 0 auto; padding: 2.5rem 0 1rem; }
+.cc-panel { position: relative; max-width: none; margin: 0; padding: 2.5rem 0 1rem; }
 .cc-x { position: absolute; top: 1.4rem; right: 0; width: 2.5rem; height: 2.5rem; border: 0; background: none; cursor: pointer; color: var(--color-ink-primary); opacity: 0.6; font-size: 1.6rem; line-height: 1; }
 .cc-x:hover, .cc-x:focus-visible { opacity: 1; outline: none; }
 .cc-x:focus-visible { box-shadow: 0 0 0 2px #E8B54D; border-radius: 50%; }

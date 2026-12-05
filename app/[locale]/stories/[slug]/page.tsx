@@ -254,11 +254,11 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
             )}
             <h1
               className="font-[family-name:var(--font-cormorant)] font-light hero-title"
-              style={{ fontSize: 'clamp(3rem, 9vw, 6rem)', color: 'var(--color-ink-primary)', letterSpacing: '0.02em', lineHeight: 0.95, marginBottom: '2rem' }}
+              style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 3.25rem)',  fontSize: 'clamp(3rem, 9vw, 6rem)', color: 'var(--color-ink-primary)', letterSpacing: '0.02em', lineHeight: 0.95, marginBottom: '2rem' }}
             >
               {show.title}
             </h1>
-            {show.tagline && <p className="body-copy hero-sub" style={{ maxWidth: '52ch', marginBottom: '1.75rem' }}>{show.tagline}</p>}
+            {show.tagline && <p className="body-copy hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)',  maxWidth: '52ch', marginBottom: '1.75rem' }}>{show.tagline}</p>}
             <span className="block" style={{ width: '2rem', height: '1px', background: '#C8922A', marginBottom: '1.75rem' }} />
             {show.byline && show.byline !== 'Erik Sj\u00f8holm' && <p className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: '1.35rem', fontStyle: 'italic', color: 'var(--color-ink-primary)', margin: '0 0 0.9rem' }}>{show.byline}</p>}   {/* shows with more than one performer: everyone, main teller first */}
             {show.kind && <p style={{ ...EYEBROW, marginBottom: '1rem' }}>{show.kind}</p>}
