@@ -16,7 +16,7 @@ import {
 
 export type ConfiguratorUi = {
   configHeading: string; configSub: string; stepOf: string; q1: string; q2: string; q3: string; back: string; restart: string;
-  resultHeading: string; changeLineup: string; send: string;
+  resultHeading: string; setLine: string; changeLineup: string; send: string;
   occasions: Record<string, string>; guests: Record<string, string>; feel: Record<string, string>;
   duration: Record<string, string>; feelLine: Record<string, string>;
   concepts: Record<string, { name: string; text: string; alt?: string }>;
@@ -126,6 +126,7 @@ export default function ConcertConfigurator({ locale, ui }: { locale: string; ui
             <h3 ref={headRef} tabIndex={-1} className="cfg-title">{txt.name}</h3>
             <p className="cfg-sum">{[shortName(fmt.name), ui.duration[guests], ui.feelLine[feel]].join(" · ")}</p>
             <p className="cfg-txt">{txt.text}</p>
+            <p className="cfg-txt" style={{ marginTop: "0.5rem" }}>{ui.setLine}</p>
             <p className="cfg-lab" id="cfg-lu-l">{ui.changeLineup}</p>
             <div className="cfg-lus" role="group" aria-labelledby="cfg-lu-l">
               {CONCERT_FORMATS.filter((f) => concept.works.includes(f.id)).map((f) => (

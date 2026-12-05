@@ -568,7 +568,7 @@
     "concerts": {
       "subtitle": "Sag mir den Anlass, und ich schlage dir den Abend vor.",
       "setHeading": "Das Set",
-      "setText": "Das Set besteht meist aus meinen eigenen Liedern, ab und zu mit einem Klassiker von Songwritern, zu denen ich aufschaue, wie Paul Simon, Bob Dylan oder Bruce Springsteen.",
+      "setText": "Vor allem eigene Songs, ab und zu mit einem Klassiker von Songwritern, zu denen ich aufschaue, wie Paul Simon, Bob Dylan oder Bruce Springsteen. Das Set wird immer an den Anlass angepasst: eine Mischung aus eigenen Songs, die zum Anlass passen, und bekannten Klassikern, die ebenfalls dazu passen. So ist der Abend auf deinen Anlass zugeschnitten.",
       "formats": {
         "troubadour": "Nur ich, eine Akustikgitarre und meine Songs. Intim, flexibel, und es funktioniert fast überall.",
         "duo": "Ich an Gesang und Gitarre, dazu ein zweiter Musiker an Klavier, Schlagzeug oder Gitarre. Voller als solo, aber immer noch nah.",
@@ -657,7 +657,8 @@
         "quiet": "Geschichten zwischen den Liedern",
         "singalong": "Lieder zum Mitsingen",
         "dancing": "Lieder zum Tanzen"
-      }
+      },
+      "setLine": "Das Set passt zu deinem Anlass: eigene Songs plus ein paar passende Klassiker."
     },
     "booking": {
       "sub": "Eine Show für deine Gäste oder ein Song für jemand Besonderen.",

@@ -568,7 +568,7 @@
     "concerts": {
       "subtitle": "Dime la ocasión y te propongo la velada.",
       "setHeading": "El repertorio",
-      "setText": "El repertorio es sobre todo de canciones mías, de vez en cuando con un clásico de compositores a los que admiro, como Paul Simon, Bob Dylan o Bruce Springsteen.",
+      "setText": "Sobre todo canciones mías, de vez en cuando con un clásico de cantautores a los que admiro, como Paul Simon, Bob Dylan o Bruce Springsteen. El repertorio siempre se adapta a la ocasión: una mezcla de canciones mías que encajan con el evento y clásicos conocidos que también encajan. Así la velada está hecha a medida de tu evento.",
       "formats": {
         "troubadour": "Solo yo, una guitarra acústica y mis canciones. Íntimo, flexible, y funciona casi en cualquier sitio.",
         "duo": "Yo a la voz y la guitarra, con un segundo músico al piano, la batería o la guitarra. Más lleno que en solitario, pero aún cercano.",
@@ -657,7 +657,8 @@
         "quiet": "historias entre canciones",
         "singalong": "canciones para cantar juntos",
         "dancing": "canciones para bailar"
-      }
+      },
+      "setLine": "El repertorio se adapta a tu evento: canciones mías y algunos clásicos que encajan."
     },
     "booking": {
       "sub": "Un espectáculo para tus invitados, o una canción para alguien especial.",

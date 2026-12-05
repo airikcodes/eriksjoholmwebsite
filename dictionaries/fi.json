@@ -567,8 +567,8 @@
     },
     "concerts": {
       "subtitle": "Kerro tilaisuus, niin ehdotan illan.",
-      "setHeading": "Setti",
-      "setText": "Setti koostuu enimmäkseen omista biiseistäni, silloin tällöin mukana klassikko lauluntekijöiltä, joita ihailen, kuten Paul Simon, Bob Dylan tai Bruce Springsteen.",
+      "setHeading": "Settilista",
+      "setText": "Enimmäkseen omia kappaleita, silloin tällöin klassikko lauluntekijöiltä, joita ihailen, kuten Paul Simon, Bob Dylan tai Bruce Springsteen. Settilista sovitetaan aina tilaisuuteen: sekoitus omia kappaleitani, jotka sopivat tapahtumaan, ja tuttuja klassikoita, jotka sopivat sille myös. Näin ilta räätälöidään tapahtumaasi.",
       "formats": {
         "troubadour": "Vain minä, akustinen kitara ja omat biisini. Intiimi, joustava ja sopii lähes minne tahansa.",
         "duo": "Minä laulamassa ja soittamassa kitaraa, mukana toinen muusikko pianolla, rummuilla tai kitaralla. Täyteläisempi kuin soolona, mutta silti lähellä.",
@@ -657,7 +657,8 @@
         "quiet": "tarinoita kappaleiden välissä",
         "singalong": "kappaleita mukana laulettavaksi",
         "dancing": "kappaleita tanssittavaksi"
-      }
+      },
+      "setLine": "Settilista räätälöidään tapahtumaasi: omia kappaleita ja muutama sopiva klassikko."
     },
     "booking": {
       "sub": "Esitys vieraillesi tai laulu jollekulle erityiselle.",

@@ -61,15 +61,6 @@ export default async function ConcertsPage({
             <ConcertList locale={locale} ui={t.ui.concerts} />
           </div>
 
-          {/* The set: said once, for all four formats */}
-          <div style={{ paddingBottom: '3rem' }}>
-            <h2 className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: 'clamp(1.6rem, 4vw, 2.4rem)', color: 'var(--color-ink-primary)', lineHeight: 1.1 }}>{t.ui.concerts.setHeading}</h2>
-            <p style={{ fontFamily: 'var(--font-inter)', fontSize: '1rem', color: 'var(--color-ink-body)', lineHeight: 1.9, maxWidth: '50ch', marginTop: '0.9rem' }}>
-              {/* DRAFT for Erik: wording */}
-              {t.ui.concerts.setText}
-            </p>
-          </div>
-
           {/* ── Book: existing wording, links to the Contact page ── */}
           <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '5rem' }}>
             <h2

@@ -10,7 +10,7 @@ import { CONCERT_CONCEPTS, CONCERT_FORMATS } from "@/data/concertFormats";
    on phones a snap-scroll row. Strings: dictionaries ui.concerts. */
 
 type Ui = {
-  formatsHeading: string; conceptsHeading: string; worksAs: string; bookConcert: string;
+  formatsHeading: string; conceptsHeading: string; worksAs: string; setHeading: string; setText: string; bookConcert: string;
   formats: Record<string, string>;
   concepts: Record<string, { name: string; text: string; alt?: string }>;
 };
@@ -93,6 +93,12 @@ export default function ConcertList({ locale, ui }: { locale: string; ui: Ui }) 
           })}
         </div>
       </section>
+      <section aria-labelledby="cl-set" style={{ paddingBottom: "4rem" }}>
+        <h2 id="cl-set" className="cl-h">{ui.setHeading}</h2>
+        {/* DRAFT for Erik: Erik's own words, lightly tidied */}
+        <p style={{ fontFamily: "var(--font-inter)", fontSize: "1rem", color: "var(--color-ink-body)", lineHeight: 1.9, maxWidth: "50ch", marginTop: "0.9rem" }}>{ui.setText}</p>
+      </section>
+
       <section aria-labelledby="cl-formats" style={{ paddingBottom: "3rem" }}>
         <h2 id="cl-formats" className="cl-h">{ui.formatsHeading}</h2>
         <ul className="cl-fmts">

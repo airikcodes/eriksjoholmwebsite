@@ -567,8 +567,8 @@
     },
     "concerts": {
       "subtitle": "Berätta om tillfället så föreslår jag kvällen.",
-      "setHeading": "Repertoaren",
-      "setText": "Repertoaren består mest av mina egna låtar, ibland med en klassiker av låtskrivare jag ser upp till, som Paul Simon, Bob Dylan eller Bruce Springsteen.",
+      "setHeading": "Låtlistan",
+      "setText": "Mest egna låtar, då och då med en klassiker av låtskrivare jag ser upp till, som Paul Simon, Bob Dylan eller Bruce Springsteen. Låtlistan anpassas alltid efter tillfället: en blandning av egna låtar som passar eventet och välkända klassiker som också passar. Så kvällen skräddarsys för ditt event.",
       "formats": {
         "troubadour": "Bara jag, en akustisk gitarr och mina låtar. Intimt, flexibelt och fungerar nästan var som helst.",
         "duo": "Jag på sång och gitarr, med en andra musiker på piano, trummor eller gitarr. Fylligare än solo, men fortfarande nära.",
@@ -657,7 +657,8 @@
         "quiet": "berättelser mellan låtarna",
         "singalong": "låtar att sjunga med i",
         "dancing": "låtar att dansa till"
-      }
+      },
+      "setLine": "Låtlistan anpassas efter ditt event: egna låtar plus några klassiker som passar."
     },
     "booking": {
       "sub": "En föreställning för dina gäster, eller en låt åt någon speciell.",

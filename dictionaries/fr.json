@@ -567,8 +567,8 @@
     },
     "concerts": {
       "subtitle": "Dis-moi l'occasion, et je te propose la soirée.",
-      "setHeading": "Le programme",
-      "setText": "Le programme est surtout fait de mes propres chansons, avec de temps en temps un classique d’auteurs-compositeurs que j’admire, comme Paul Simon, Bob Dylan ou Bruce Springsteen.",
+      "setHeading": "Le répertoire",
+      "setText": "Surtout mes propres chansons, de temps en temps avec un classique d'auteurs-compositeurs que j'admire, comme Paul Simon, Bob Dylan ou Bruce Springsteen. Le répertoire est toujours adapté à l'occasion : un mélange de mes chansons qui vont avec l'événement et de classiques connus qui lui vont aussi. La soirée est donc taillée sur mesure pour ton événement.",
       "formats": {
         "troubadour": "Juste moi, une guitare acoustique et mes chansons. Intime, souple, et ça marche presque partout.",
         "duo": "Moi au chant et à la guitare, avec un second musicien au piano, à la batterie ou à la guitare. Plus étoffé qu’en solo, mais toujours proche.",
@@ -657,7 +657,8 @@
         "quiet": "des histoires entre les chansons",
         "singalong": "des chansons à chanter ensemble",
         "dancing": "des chansons pour danser"
-      }
+      },
+      "setLine": "Le répertoire est adapté à ton événement : mes chansons et quelques classiques qui s'y prêtent."
     },
     "booking": {
       "sub": "Un spectacle pour tes invités, ou une chanson pour quelqu’un de spécial.",

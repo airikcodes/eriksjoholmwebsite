@@ -568,7 +568,7 @@
     "concerts": {
       "subtitle": "Dimmi l'occasione e ti propongo la serata.",
       "setHeading": "La scaletta",
-      "setText": "La scaletta è fatta soprattutto di canzoni mie, ogni tanto con un classico di cantautori che ammiro, come Paul Simon, Bob Dylan o Bruce Springsteen.",
+      "setText": "Per lo più canzoni mie, ogni tanto con un classico di cantautori che ammiro, come Paul Simon, Bob Dylan o Bruce Springsteen. La scaletta è sempre adattata all'occasione: un mix di mie canzoni adatte all'evento e di classici conosciuti che gli si addicono. Così la serata è su misura per il tuo evento.",
       "formats": {
         "troubadour": "Solo io, una chitarra acustica e le mie canzoni. Intimo, flessibile, e funziona quasi ovunque.",
         "duo": "Io alla voce e alla chitarra con un secondo musicista al pianoforte, alla batteria o alla chitarra. Più pieno che in solo, ma ancora vicino.",
@@ -657,7 +657,8 @@
         "quiet": "storie tra una canzone e l'altra",
         "singalong": "canzoni da cantare insieme",
         "dancing": "canzoni da ballare"
-      }
+      },
+      "setLine": "La scaletta è su misura per il tuo evento: canzoni mie e qualche classico adatto."
     },
     "booking": {
       "sub": "Uno spettacolo per i tuoi ospiti, o una canzone per qualcuno di speciale.",
