@@ -61,12 +61,12 @@ export default function ConcertCards({ locale }: { locale: string }) {
     mq.addEventListener("change", upd);
     return () => mq.removeEventListener("change", upd);
   }, []);
-  const perRow = () => (twoRef.current ? 2 : 3);
-  const rowOf = (id: string | null) => (CONCERT_FORMATS.findIndex((x) => x.id === id) < perRow() ? 0 : 1);
+  const rowFor = (id: string | null, tw: boolean) => (CONCERT_FORMATS.findIndex((x) => x.id === id) < (tw ? 2 : 3) ? 0 : 1);
+  const rowOf = (id: string | null) => rowFor(id, two);
 
   const scrollToPanel = useCallback(() => {
     window.setTimeout(() => {
-      const el = clipRefs.current[rowOf(idRef.current)];
+      const el = clipRefs.current[rowFor(idRef.current, twoRef.current)];
       if (!el) return;
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const target = Math.max(0, window.scrollY + el.getBoundingClientRect().top - 90);
