@@ -12,11 +12,11 @@ export type ConcertFormat = { id: string; name: string; description?: string; co
 export const CONCERT_FORMATS: ConcertFormat[] = [
   { id: 'troubadour', name: 'Erik Sjøholm Troubadour',
     description: 'Just me, an acoustic guitar and my songs. Intimate, flexible, and it works almost anywhere.', // DRAFT for Erik
-    cover: { src: '/images/concerts/troubadour/troubadour-03.jpg', w: 2000, h: 1333, pos: '48% 50%', alt: 'Erik Sjøholm solo with guitar on a dark stage' },
+    cover: { src: '/images/concerts/troubadour/troubadour-06.jpg', w: 2000, h: 1500, pos: '68% 40%', alt: 'Erik Sjøholm singing at the microphone with guitar, black and white' }, // DRAFT for Erik: only three solo concert photos so far (storytelling-show photos removed); more candidates in Claude outputs/_concert_format_candidates/round2/
     photos: [
-      { src: '/images/concerts/troubadour/troubadour-03.jpg', w: 2000, h: 1333, alt: 'Erik Sjøholm solo with guitar on a dark stage' },
-      { src: '/images/concerts/troubadour/troubadour-04.jpg', w: 2000, h: 1333, alt: 'Erik Sjøholm solo with guitar, eyes closed in the song' },
-      { src: '/images/concerts/troubadour/troubadour-05.jpg', w: 2000, h: 1500, alt: 'Erik Sjøholm singing at the microphone with guitar, black and white' },
+      { src: '/images/concerts/troubadour/troubadour-06.jpg', w: 2000, h: 1500, alt: 'Erik Sjøholm singing at the microphone with guitar, black and white' },
+      { src: '/images/concerts/troubadour/troubadour-05.jpg', w: 2000, h: 1500, alt: 'Erik Sjøholm singing at the microphone with guitar at an outdoor concert, black and white' },
+      { src: '/images/concerts/troubadour/troubadour-09.jpg', w: 2000, h: 1333, alt: 'Erik Sjøholm with guitar at the microphone in a red-lit venue' }, // DRAFT for Erik: confirm this is a concert, not a storytelling show
     ] },
   { id: 'duo', name: 'Erik Sjøholm Duo',
     description: 'Me on vocals and guitar with a second musician on piano, drums or guitar. Fuller than solo, but still close.', // DRAFT for Erik

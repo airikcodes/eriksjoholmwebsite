@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import NextPage from '@/components/NextPage';
 import ConcertCards from '@/components/ConcertCards';
-import { CONCERTS_LABEL, CONCERTS_SUBTITLE, CONCERTS_DESCRIPTION, CONCERT_FORMATS } from '@/data/concertFormats';
+import { CONCERTS_LABEL, CONCERTS_SUBTITLE, CONCERTS_DESCRIPTION } from '@/data/concertFormats';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
 
 export const metadata: Metadata = {
@@ -27,8 +26,7 @@ export const metadata: Metadata = {
 };
 
 /* The formats people can book. Names, descriptions and photos live in data/concertFormats.ts.
-   Top: four poster cards (components/ConcertCards.tsx) that link to the booking preselect.
-   Below: each format's description plus all of its photos, shown whole (never cropped). Button wording is existing copy (live.getInTouch). */
+   Four poster cards (components/ConcertCards.tsx) open one detail panel (description, photo row, book button). Button wording is existing copy (live.getInTouch). */
 
 export default async function ConcertsPage({
   params,
@@ -76,47 +74,9 @@ export default async function ConcertsPage({
             <p className="hero-sub">{CONCERTS_SUBTITLE}</p>
           </div>
 
-          {/* ── Format poster cards: each links to the booking preselect (#book-concert-<format>) ── */}
-          <div style={{ paddingTop: '2rem', paddingBottom: '1rem' }}>
+          {/* ── Format poster cards: each opens one detail panel below the cards (components/ConcertCards.tsx) ── */}
+          <div style={{ paddingTop: '2rem', paddingBottom: '4rem' }}>
             <ConcertCards locale={locale} />
-          </div>
-
-          {/* ── Formats: description + all photos, shown whole ── */}
-          <div style={{ paddingTop: '1rem', paddingBottom: '4rem' }}>
-            <ul>
-              {CONCERT_FORMATS.map((f, i, arr) => (
-                <li key={f.id} style={{ borderBottom: i === arr.length - 1 ? 'none' : '1px solid rgba(var(--fg-rgb),0.07)', padding: '2.5rem 0' }}>
-                  <h2
-                    className="font-[family-name:var(--font-cormorant)] font-light"
-                    style={{ fontSize: 'clamp(1.6rem, 4vw, 2.4rem)', color: 'var(--color-ink-primary)', lineHeight: 1.1 }}
-                  >
-                    {f.name}
-                  </h2>
-                  {f.description && (
-                    <p style={{ fontFamily: 'var(--font-inter)', fontSize: '1rem', color: 'var(--color-ink-body)', lineHeight: 1.9, maxWidth: '50ch', marginTop: '0.9rem' }}>
-                      {f.description}
-                    </p>
-                  )}
-                  {f.photos.length > 0 && (
-                    /* Photos whole: natural aspect ratio, portraits capped at 80vh, three per row (inline styles on purpose) */
-                    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: '1rem', marginTop: '1.75rem' }}>
-                      {f.photos.map((p) => (
-                        <div key={p.src} style={{ flex: '0 0 calc((100% - 2rem) / 3)', minWidth: 0, display: 'flex', justifyContent: 'center' }}>
-                          <Image
-                            src={p.src}
-                            alt={p.alt}
-                            width={p.w}
-                            height={p.h}
-                            sizes="(min-width: 1240px) 400px, 33vw"
-                            style={{ width: 'auto', height: 'auto', maxWidth: '100%', maxHeight: '80vh', borderRadius: '3px', filter: 'none' }}
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* ── Book: existing wording, links to the Contact page ── */}
