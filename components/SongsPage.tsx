@@ -1,21 +1,17 @@
 "use client";
 
 // Songs page: three equal offers (Listen / Custom song / License) over the catalogue. Panels open from the offer cards or from #custom-song / #license.
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import RevealSection from "@/components/RevealSection";
 import type { LibraryEntry } from "@/lib/library";
 
 type Offer = "listen" | "custom" | "license";
 const SPOTIFY_ARTIST = "https://open.spotify.com/artist/1UpcgaCHBwic2IqUQ3hHdp";
 const TIDAL_ARTIST = "https://tidal.com/artist/47687355";
-const HERO = "/images/songs/hero.jpg?v=2";   // Erik with guitar, natural colour (sunny festival stage photo, dsc_0262_43639757582_o.jpg from the Artistic Estate selection)
-// Card photos for Custom song and License (Listen uses the newest cover). DRAFT for Erik: custom = shop.jpg crop, license = studio shot Casita_LF_6576 (window light, guitar)
-const OFFER_IMG: Record<"custom" | "license", { src: string; pos: string }> = {
-  custom: { src: "/images/songs/custom.jpg", pos: "46% 35%" },
-  license: { src: "/images/songs/license.jpg", pos: "50% 50%" },
-};
+const POSTER = "/images/songs/vinyl-poster.jpg";   // still from the vinyl clip: fallback + reduced motion
+const VIDEO = "/videos/songs-vinyl.mp4";   // 9 s seamless loop (1 s crossfade) cut from Pexels clip 13087440, 1920 px, no audio
+// DRAFT for Erik: public/images/songs/hero.jpg (festival photo) is kept on disk but no longer used; swap it back into the hero if the vinyl clip is not wanted
 
 const CSS = `
 html[data-theme="light"] .hero-title.sv2-title{top:calc(var(--banner-h) - 2rem);transform:translateY(-100%);font-size:clamp(3rem,8vw,5.5rem)!important}
@@ -42,27 +38,25 @@ html[data-theme="light"] .hero-title.sv2-title{top:calc(var(--banner-h) - 2rem);
 .sv2-single:hover .sv2-cover,.sv2-single:focus-visible .sv2-cover{transform:translateY(-3px)}
 .sv2-cap{position:absolute;left:0;right:0;bottom:0;padding:1.8rem .55rem .5rem;border-radius:0 0 2px 2px;background:linear-gradient(to top,rgba(13,11,9,.88),rgba(13,11,9,0));color:#f3ece0;font-family:var(--font-cormorant);font-size:.95rem;line-height:1.1;opacity:0;transition:opacity 220ms ease;pointer-events:none}
 .sv2-single:hover .sv2-cap,.sv2-single:focus-visible .sv2-cap{opacity:1}
-/* three photo portal cards (same language as the Storytelling show cards: photo fills the card, title on a bottom gradient) */
-.sv2-offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.2vw,1.75rem);padding-top:2.5rem}
-.sv2-offer{position:relative;display:block;width:100%;aspect-ratio:1 / 1.08;padding:0;border:0;background:#16130f;color:#fff;text-align:left;cursor:pointer;overflow:hidden;border-radius:3px;container-type:inline-size;box-shadow:0 12px 30px rgba(28,26,23,.26);transition:transform 280ms ease,box-shadow 280ms ease,opacity 280ms ease,filter 280ms ease}
-.sv2-offer-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 600ms ease}
-.sv2-offer:hover .sv2-offer-img{transform:scale(1.035)}
-.sv2-offer-ov{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:.3rem;padding:4.5rem 1.4rem 1.3rem;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.5) 55%,rgba(0,0,0,0))}
-.sv2-offer-label{font-family:var(--font-cormorant),'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(1.9rem,9cqw,2.6rem);line-height:1.02;letter-spacing:.01em;text-shadow:0 1px 14px rgba(0,0,0,.35)}
-.sv2-offer-sub{font-family:var(--font-cormorant),'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(.98rem,4.6cqw,1.15rem);line-height:1.25;opacity:.9}
-.sv2-offer::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:#C8922A;transform:scaleX(0);transform-origin:left;transition:transform 320ms ease}
-.sv2-offer-dot{position:absolute;top:.9rem;right:.9rem;width:2rem;height:2rem;border-radius:50%;background:rgba(0,0,0,.38);display:flex;align-items:center;justify-content:center;transition:transform 260ms ease,background 260ms ease}
-.sv2-offer-dot svg{display:block}
-.sv2-offers[data-has-open="true"] .sv2-offer[aria-expanded="false"]{opacity:.66;filter:saturate(.8)}
-.sv2-offer:hover,.sv2-offer:focus-visible{transform:translateY(-6px);box-shadow:0 20px 42px rgba(28,26,23,.34);opacity:1!important;filter:none!important}
-.sv2-offer[aria-expanded="true"]{transform:translateY(-6px);box-shadow:0 0 0 2px #C8922A,0 22px 46px rgba(28,26,23,.34)}
-.sv2-offer[aria-expanded="true"]::after{transform:scaleX(1)}
-.sv2-offer[aria-expanded="true"] .sv2-offer-dot{background:#C8922A;transform:rotate(180deg)}
+/* three plain text cards, same style as the portfolio site cards */
+.sv2-offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.2vw,1.75rem);padding-top:3rem}
+.sv2-offer{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;width:100%;padding:2.6rem 1.6rem 2.4rem;background:#fff;color:var(--color-ink-primary);border:1px solid #e4e0d8;border-radius:4px;cursor:pointer;overflow:hidden;box-shadow:0 6px 18px rgba(28,26,23,.07);transition:transform 240ms ease,box-shadow 240ms ease,border-color 240ms ease}
+.sv2-offer::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#C8922A;transform:scaleY(0);transform-origin:top;transition:transform 240ms ease}
+.sv2-offer:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(28,26,23,.11)}
+.sv2-offer[aria-expanded="true"]{transform:translateY(-3px);border-color:#C8922A;box-shadow:0 12px 26px rgba(28,26,23,.11)}
+.sv2-offer[aria-expanded="true"]::before{transform:scaleY(1)}
+.sv2-offer-eyebrow{font-family:var(--font-inter);font-size:.62rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--color-ink-meta);line-height:1.6}
+.sv2-offer-label{font-family:var(--font-inter),system-ui,sans-serif;font-weight:800;font-size:clamp(1.45rem,2.6vw,2.1rem);white-space:nowrap;line-height:1;letter-spacing:.005em;text-transform:uppercase;margin-top:1.1rem;color:var(--color-ink-primary)}
+.sv2-offer-rule{display:block;width:2.2rem;height:2px;background:var(--color-ink-primary);margin:1.4rem 0 1.3rem}
+.sv2-offer-body{font-family:var(--font-inter);font-size:.9rem;line-height:1.7;color:var(--color-ink-body);max-width:24ch}
+.sv2-offer-dot{margin-top:1.5rem;color:var(--color-ink-meta);transition:transform 240ms ease,color 240ms ease;display:flex}
+.sv2-offer[aria-expanded="true"] .sv2-offer-dot{transform:rotate(180deg);color:#C8922A}
+.sv2-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%}
 .sv2-panel{padding-top:5rem;padding-bottom:1rem}
 .sv2-prose{max-width:46rem}
 .sv2-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4.5rem;align-items:start}
-@media (max-width:900px){.sv2-newest,.sv2-two{grid-template-columns:1fr}.sv2-two{gap:3rem}.sv2-offers{grid-template-columns:1fr}.sv2-offer{aspect-ratio:16 / 10}.sv2-offer-ov{padding-top:3.5rem}.sv2-albums{grid-template-columns:repeat(3,minmax(0,1fr))}.sv2-all-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.sv2-panel{padding-top:3.5rem}.sv2-block{padding-bottom:3.5rem}}
-@media (prefers-reduced-motion:reduce){.sv2-cover,.sv2-offer,.sv2-offer-img,.sv2-offer::after{transition:none}.sv2-offer:hover,.sv2-offer[aria-expanded="true"]{transform:none}.sv2-offer:hover .sv2-offer-img,.sv2-album:hover .sv2-cover,.sv2-single:hover .sv2-cover{transform:none}}
+@media (max-width:900px){.sv2-newest,.sv2-two{grid-template-columns:1fr}.sv2-two{gap:3rem}.sv2-offers{grid-template-columns:1fr}.sv2-offer{padding:2rem 1.4rem 1.9rem}.sv2-albums{grid-template-columns:repeat(3,minmax(0,1fr))}.sv2-all-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.sv2-panel{padding-top:3.5rem}.sv2-block{padding-bottom:3.5rem}}
+@media (prefers-reduced-motion:reduce){.sv2-cover,.sv2-offer,.sv2-offer::before{transition:none}.sv2-offer:hover,.sv2-offer[aria-expanded="true"]{transform:none}.sv2-album:hover .sv2-cover,.sv2-single:hover .sv2-cover{transform:none}}
 `;
 
 function Cover({ e, className = "" }: { e: LibraryEntry; className?: string }) {
@@ -81,6 +75,7 @@ export default function SongsPage(p: {
   spotifyLabel: string; tidalLabel: string;
   offers: Record<Offer, string>;
   offerSubs: Record<Offer, string>;
+  offerBodies: Record<Offer, string>;
 }) {
   const [open, setOpen] = useState<Offer>(p.initial);
   useEffect(() => {
@@ -94,6 +89,15 @@ export default function SongsPage(p: {
     return () => window.removeEventListener("hashchange", fromHash);
   }, []);
   const [allSingles, setAllSingles] = useState(false);
+  const [still, setStill] = useState(false);   // reduced motion: poster only
+  const vref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setStill(true); return; }
+    const v = vref.current;
+    const vis = () => { if (!v) return; if (document.hidden) v.pause(); else v.play().catch(() => {}); };
+    document.addEventListener("visibilitychange", vis);
+    return () => document.removeEventListener("visibilitychange", vis);
+  }, []);
 
   const featured = p.featuredIds.map((id) => p.entries.find((e) => e.id === id)).filter(Boolean) as LibraryEntry[];
   const isFeat = (e: LibraryEntry) => featured.some((x) => x.id === e.id);
@@ -105,20 +109,19 @@ export default function SongsPage(p: {
   const metaLine = (e: LibraryEntry) => [p.kindLabel[e.kind as "album" | "ep" | "single"], e.upcoming ? p.soon : null, e.meta].filter(Boolean).join(" · ");
   const yearOf = (e: LibraryEntry) => (e.upcoming ? p.soon : e.year ?? "");
   const order: Offer[] = ["listen", "custom", "license"];
-  const listenCover = featured[0]?.cover ?? "";
 
   return (
     <main className="min-h-screen" style={{ background: "var(--page-solid)", color: "var(--color-ink-primary)", ["--banner-h" as string]: "clamp(20rem, 34vw, 30rem)" }}>
       <style>{CSS}</style>
-      <link rel="preload" as="image" href={HERO} fetchPriority="high" />
-      {/* Photo hero in the same system as Stories/Concerts: fixed wrap that globals.css turns into the banner band (--banner-h) */}
+      <link rel="preload" as="image" href={POSTER} fetchPriority="high" />
+      {/* Hero in the same system as Stories/Concerts: fixed wrap that globals.css turns into the banner band (--banner-h). Vinyl clip over its poster. */}
       <div className="page-photo-wrap" style={{ position: "fixed", inset: 0, zIndex: 0 }}>
         <div className="page-photo" aria-hidden="true" style={{
           position: "absolute", inset: 0,
-          backgroundImage: `url(${HERO})`, backgroundSize: "cover", backgroundPosition: "50% 33%",   // DRAFT for Erik: dsc_0262 sunny festival, colour, guitar; swap file in public/images/songs/hero.jpg if you prefer another
-          backgroundColor: "#14100C",
+          backgroundImage: `url(${POSTER})`, backgroundSize: "cover", backgroundPosition: "50% 56%", backgroundColor: "#14100C",
           opacity: "calc(0.06 * var(--ghost-k))", filter: "var(--ghost-filter)", mixBlendMode: "var(--ghost-blend)" as React.CSSProperties["mixBlendMode"],
         }} />
+        {!still && <video ref={vref} className="sv2-hero-video" src={VIDEO} poster={POSTER} muted loop playsInline autoPlay preload="auto" aria-hidden="true" tabIndex={-1} />}
       </div>
       <div className="relative" style={{ zIndex: 1 }}>
       <div className="sv2-wrap">
@@ -128,20 +131,15 @@ export default function SongsPage(p: {
           </h1>
         </header>
 
-        <nav className="sv2-offers" aria-label={p.title} data-has-open="true">
+        <nav className="sv2-offers" aria-label={p.title}>
           {order.map((k) => (
             <button key={k} type="button" className="sv2-offer" aria-expanded={open === k} aria-controls={`sv2-panel-${k}`} onClick={() => setOpen(k)}>
-              {k === "listen" && listenCover ? (
-                <img className="sv2-offer-img" src={listenCover} alt="" style={{ objectPosition: "50% 30%" }} />   /* cover art is white: the bottom gradient carries the title */
-              ) : k !== "listen" ? (
-                <Image className="sv2-offer-img" src={OFFER_IMG[k].src} alt="" fill sizes="(min-width: 901px) 360px, 100vw" style={{ objectPosition: OFFER_IMG[k].pos }} />
-              ) : null}
-              <span className="sv2-offer-ov">
-                <span className="sv2-offer-label">{p.offers[k]}</span>
-                <span className="sv2-offer-sub">{p.offerSubs[k]}</span>
-              </span>
+              <span className="sv2-offer-eyebrow">{p.offerSubs[k]}</span>
+              <span className="sv2-offer-label">{p.offers[k]}</span>
+              <span className="sv2-offer-rule" aria-hidden="true" />
+              <span className="sv2-offer-body">{p.offerBodies[k]}</span>
               <span className="sv2-offer-dot" aria-hidden="true">
-                <svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 6l5 5 5-5" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                <svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </span>
             </button>
           ))}

@@ -96,7 +96,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       tidalLabel={t.songs.fullCatalogueTidal}
       offers={{ listen: "Listen", custom: "Custom song", license: "License" }}
       // DRAFT for Erik: card subtitles are English only for now (see Claude outputs/translation_todo.md)
-      offerSubs={{ listen: "Albums, EPs and singles", custom: "A song written for one person", license: "Original music for film, TV and ads" }}
+      offerSubs={{ listen: "Albums, EPs and singles", custom: "Written for one person", license: "Film, TV, ads and games" }}
+      offerBodies={{ listen: "New single, albums, EPs and earlier singles.", custom: "Commission a song for a person, a moment or a story.", license: "Original songs for film, TV, ads and games." }}
     />
   );
 }
