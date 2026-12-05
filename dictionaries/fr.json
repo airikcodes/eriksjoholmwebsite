@@ -17,7 +17,7 @@
     },
     "portal": {
       "eyebrow": "La Bibliothèque",
-      "heading": "Découvrez les œuvres",
+      "heading": "Découvre les œuvres",
       "intro": "Albums, EP, un concert de conte, singles et histoires",
       "kinds": {
         "album": "Album",
@@ -94,7 +94,7 @@
     "bio1": "Erik Sjøholm est un auteur-compositeur-interprète et conteur d'Ostrobotnie — la côte finlandaise de langue suédoise — installé aujourd'hui à Luzern, en Suisse. Il écrit des chansons qui ne sont pas pressées — une musique construite à partir de moments réels, vécus doucement et ressentis profondément.",
     "bio2": "Façonné par John Lennon, Jeff Buckley, Joni Mitchell et Damien Rice, son univers sonore porte le poids d'une histoire qu'on a déjà entendue mais qu'on n'arrive pas tout à fait à situer. Des chansons sur l'amour, la perte, la distance et le retour — et la ligne ténue entre tout cela. Il écrit en anglais et en suédois, parfois les deux dans le même souffle.",
     "bio3": "Il s'est produit à travers l'Europe — du Arbogast Festival en Suède à Mezrab et l'Amsterdam Storytelling Festival aux Pays-Bas, jusqu'aux soirées de narration en Croatie et en Finlande. Son format de concert GLENN entremêle chansons originales et récits parlés : chaque chanson mérite sa place dans la salle avant d'être jouée.",
-    "pullQuote": "Je pense que vous méritez d'être respecté et aimé pour ce que vous êtes.",
+    "pullQuote": "Je pense que tu mérites d'être respecté et aimé pour ce que tu es.",
     "findTheWork": "Découvrir le travail",
     "listen": "Écouter",
     "follow": "Suivre",
@@ -119,8 +119,8 @@
     },
     "forYou": {
       "eyebrow": "Quelque chose de personnel",
-      "title": "Des chansons pour vous",
-      "desc": "Une chanson écrite de zéro pour quelqu'un que vous aimez. Mariages, étapes importantes, moments qui méritent leur propre musique. Chacune est écrite pour vous seul.",
+      "title": "Des chansons pour toi",
+      "desc": "Une chanson écrite de zéro pour quelqu'un que tu aimes. Mariages, étapes importantes, moments qui méritent leur propre musique. Chacune est écrite rien que pour toi.",
       "cta": "Commencer une conversation"
     },
     "notes": {
@@ -149,8 +149,8 @@
     "pastStages": "Scènes passées",
     "getInTouch": {
       "label": "Prendre contact",
-      "heading": "Vous voulez Erik à votre événement?",
-      "desc": "Pour les concerts, festivals et événements privés — contactez directement.",
+      "heading": "Tu veux Erik pour ton événement ?",
+      "desc": "Pour les concerts, festivals et événements privés — contacte-moi directement.",
       "contactPage": "Page de contact"
     },
     "subtitle": "Concerts, festivals et soirées de contes"
@@ -178,8 +178,8 @@
       }
     ],
     "commission": "Commande",
-    "songsForYouTitle": "Des chansons pour vous",
-    "songsForYouDesc": "Une chanson écrite pour quelqu'un que vous aimez, pour un moment qui mérite sa propre musique. Mariages, étapes importantes, personnes qui comptent. Chacune est écrite de zéro, rien que pour vous.",
+    "songsForYouTitle": "Des chansons pour toi",
+    "songsForYouDesc": "Une chanson écrite pour quelqu'un que tu aimes, pour un moment qui mérite sa propre musique. Mariages, étapes importantes, personnes qui comptent. Chacune est écrite de zéro, rien que pour toi.",
     "toBegin": "Pour commencer une conversation:",
     "forProfessionals": "Pour les professionnels",
     "glennLink": "GLENN — Le concert de narration",
@@ -193,8 +193,8 @@
     "heroBio": "Un concert de narration né le jour où Erik Sjøholm est venu au monde — et où son oncle Glenn l'a quitté.",
     "watchTrailer": "Voir la bande-annonce",
     "theShow": "Le spectacle",
-    "showDesc1": "Imaginez un monde enveloppé de neige, où lumière et obscurité dansent au bord du silence. C'est là qu'Erik Sjøholm est né — et ce jour-là même, son oncle Glenn a mis fin à ses jours, laissant un héritage de deuil, de questions et d'histoires non dites.",
-    "showDesc2": "Dans ce concert de narration, Erik creuse sous la neige et la glace, mettant au jour des fragments de la mythologie silencieuse de sa famille. À travers des récits personnels bruts et des chansons originales — dans la tradition de Damien Rice, Glen Hansard et Jeff Buckley — il vous emmène dans un voyage au cœur de la perte, de la découverte de soi et de la quête de sens.",
+    "showDesc1": "Imagine un monde enveloppé de neige, où lumière et obscurité dansent au bord du silence. C'est là qu'Erik Sjøholm est né — et ce jour-là même, son oncle Glenn a mis fin à ses jours, laissant un héritage de deuil, de questions et d'histoires non dites.",
+    "showDesc2": "Dans ce concert de narration, Erik creuse sous la neige et la glace, mettant au jour des fragments de la mythologie silencieuse de sa famille. À travers des récits personnels bruts et des chansons originales — dans la tradition de Damien Rice, Glen Hansard et Jeff Buckley — il t'emmène dans un voyage au cœur de la perte, de la découverte de soi et de la quête de sens.",
     "themes": [
       {
         "title": "Deuil et perte",
@@ -275,7 +275,7 @@
     "seeTheShowDesc": "Les prochaines dates et événements sont annoncés sur Notes — la newsletter d'Erik.",
     "subscribeBtn": "S'abonner à Notes",
     "bookGlenn": "Réserver GLENN",
-    "bookGlennDesc": "Pour discuter des disponibilités, des honoraires et des exigences techniques, contactez directement.",
+    "bookGlennDesc": "Pour discuter des disponibilités, des honoraires et des exigences techniques, contacte-moi directement.",
     "getInTouch": "Prendre contact"
   },
   "sync": {
@@ -284,7 +284,7 @@
     "intro": "Chansons originales et instrumentaux pour le cinéma, la télévision, la publicité et les médias interactifs. La plupart des titres sont one-stop — une seule licence couvre les droits master et éditoriaux.",
     "catalogueLabel": "Catalogue",
     "openOnDisco": "Ouvrir sur Disco",
-    "whatYouGet": "Ce que vous obtenez",
+    "whatYouGet": "Ce que tu obtiens",
     "specs": [
       {
         "label": "Format",
@@ -304,12 +304,12 @@
       {
         "label": "Livraison",
         "title": "Stems sur demande",
-        "desc": "Stems propres et instrumentaux disponibles pour la plupart des titres. Envoyez votre brief."
+        "desc": "Stems propres et instrumentaux disponibles pour la plupart des titres. Envoie ton brief."
       }
     ],
     "getInTouch": "Prendre contact",
     "sendABrief": "Envoyer un brief.",
-    "contactDesc": "Que vous ayez une scène précise, une référence d'ambiance ou souhaitiez simplement explorer le catalogue — contactez directement. Devis personnalisés pour tous les formats de projets.",
+    "contactDesc": "Que tu aies une scène précise, une référence d'ambiance ou que tu veuilles simplement explorer le catalogue — contacte-moi directement. Devis personnalisés pour tous les formats de projets.",
     "referenceLabel": "Points de repère",
     "referenceArtists": "Damien Rice, José González, Ólafur Arnalds, Bon Iver — mélodique, atmosphérique, conçu pour accompagner l'image."
   },
@@ -319,7 +319,7 @@
     "description": "Un carnet de voyage artistique — des histoires derrière les chansons, des réflexions de la route, des poèmes, des notes d'enregistrement et de petites réflexions sur la vie.",
     "subscribeLabel": "S'abonner",
     "archiveLabel": "Tous les numéros",
-    "noPostsYet": "Rien ici pour l'instant — revenez bientôt.",
+    "noPostsYet": "Rien ici pour l'instant — reviens bientôt.",
     "backToNotes": "Toutes les notes",
     "subscribeDesc": "Chaque lettre dans ta boîte. Pas de calendrier, pas de bruit — juste le travail.",
     "readMore": "Lire"
@@ -375,7 +375,7 @@
     "storiesMeta": "Notes de la route"
   },
   "book": {
-    "showsHeading": "Planifions votre événement",
+    "showsHeading": "Planifions ton événement",
     "showsAll": "Tous les spectacles live",
     "showsLess": "Voir moins",
     "carouselLabel": "Photos de concerts",
@@ -383,7 +383,7 @@
     "carouselNext": "Photo suivante",
     "carouselDot": "Photo {n} sur {total}",
     "eventLabel": "Quel type d'événement ?",
-    "eventPh": "Choisissez un type d'événement",
+    "eventPh": "Choisis un type d'événement",
     "mythsText": "Anciens mythes nordiques, racontés et chantés. Une personne, une guitare et les chansons nées des histoires.",
     "foxText": "Contes et chansons du nord, racontés et chantés. Créé avec Nick Hennessey pour le festival de contes Alden Biesen, en Belgique.",
     "glennText": "Un concert-conte sur ce dont nous ne parlons pas. Raconté et chanté en anglais, d'environ une heure.",
@@ -393,7 +393,7 @@
     "freedombirdText": "The Bird That Would Not Stop Singing : un concert-conte bilingue allemand–anglais pour enfants et familles. Avec Kathleen Rappolt.",
     "luckText": "Un spectacle de contes avec Kathleen Rappolt, en allemand et en anglais, sur le manque et le désir d'avoir un enfant.",
     "eyebrow": "Demande",
-    "heading": "Demandez une chanson sur mesure ou une performance live",
+    "heading": "Demande une chanson sur mesure ou une performance live",
     "chips": [
       "Associations",
       "Conférences",
@@ -409,7 +409,7 @@
     "org": "Organisation",
     "orgPh": "Association, entreprise, école, particulier …",
     "email": "E-mail",
-    "emailPh": "vous@exemple.com",
+    "emailPh": "toi@exemple.com",
     "piece": "Quel spectacle ?",
     "unsure": "Pas encore sûr",
     "req": {
@@ -420,7 +420,7 @@
       "songTitle": "Demande de chanson sur mesure",
       "songSubject": "Demande de chanson sur mesure",
       "occasion": "Quelle est l'occasion ?",
-      "occasionPh": "Choisissez l'occasion",
+      "occasionPh": "Choisis l'occasion",
       "occasions": [
         "Mariage",
         "Anniversaire de naissance",
@@ -432,10 +432,10 @@
       ],
       "forWhom": "Pour qui est la chanson ?",
       "forWhomPh": "Un prénom, ou quelques mots sur la personne",
-      "story": "Parlez-moi de cette personne ou de l'histoire derrière",
+      "story": "Parle-moi de cette personne ou de l'histoire derrière",
       "storyPh": "Que devrait savoir la chanson sur la personne ou le moment ?",
       "lang": "Langue",
-      "langPh": "Choisissez la langue",
+      "langPh": "Choisis la langue",
       "langs": [
         "English",
         "Svenska",
@@ -444,7 +444,7 @@
         "Español"
       ],
       "langOther": "Autre",
-      "needBy": "Pour quand en avez-vous besoin ?",
+      "needBy": "Pour quand en as-tu besoin ?",
       "needByPh": "p. ex. une date, ou « pas de hâte »",
       "extra": "Autre chose ? (facultatif)",
       "extraPh": "Tout ce qui peut aider"
@@ -454,9 +454,9 @@
     "about": "De quoi parle la rencontre ?",
     "aboutPh": "Quelques lignes sur le groupe et l'occasion",
     "submit": "Envoyer la demande",
-    "hint": "Ouvre votre messagerie avec le message prêt.",
+    "hint": "Ouvre ta messagerie avec le message prêt.",
     "subject": "Demande de réservation",
-    "error": "Merci d'indiquer votre nom et votre e-mail."
+    "error": "Merci d'indiquer ton nom et ton e-mail."
   },
   "showPage": {
     "theShow": "Le spectacle",
@@ -466,6 +466,8 @@
     "rider": "Rider",
     "book": "Réserver",
     "bookShow": "Réserver {title}",
+    "notTouring": "Ce spectacle n'est pas en tournée en ce moment.",
+    "notTouringLink": "Écris-moi si ça t'intéresse.",
     "watchTrailer": "Voir la bande-annonce",
     "format": "Format",
     "duration": "Durée",
@@ -486,17 +488,17 @@
     "b": "Auteur-compositeur-interprète et conteur, je me suis produit dans toute l’Europe, de l’Arbogast Festival en Suède à l’Amsterdam Storytelling Festival. Mon format de concert GLENN tisse des chansons originales avec du récit parlé : chaque chanson mérite sa place dans la salle avant d’être jouée.",
     "readMore": "En savoir plus",
     "slide": "Diapositive {n} sur {total}",
-    "cover": "Quel est votre projet qui vous tient à cœur ?",
+    "cover": "Quel est ton projet qui te tient à cœur ?",
     "coverMore": "Voici le mien",
     "story": [
       "Mon chemin a commencé à cinq ans, lors de mon premier concert. Ma sœur chantait, mon père jouait de la guitare, je jouais de la batterie, et les chansons étaient les nôtres.",
       "J’écris des chansons depuis, sur ce qui se passe vraiment sous la surface, sur ce qui nous anime.",
-      "Une chanson est une histoire pleine de blancs. Vous pouvez les combler vous-même, ou entendre l’histoire en entier de la bouche de l’auteur.",
+      "Une chanson est une histoire pleine de blancs. Tu peux les combler toi-même, ou entendre l’histoire en entier de la bouche de l’auteur.",
       "Certaines choses sont difficiles à dire avec des mots. Alors, dans nos concerts de conte, en solo ou avec des amis sur scène, l’histoire glisse vers une chanson aux moments qui comptent le plus, puis continue.",
-      "Vous apportez le public, nous apportons les histoires et les chansons. Contactez-nous.",
-      "Une chanson pourrait peut-être faire partie de votre projet ? Un cadeau pour quelqu’un que vous aimez, ou un thème pour quelque chose que vous construisez ? J’écris aussi des chansons sur mesure.",
-      "J’ai aussi un catalogue de chansons pour la synchronisation. Vous en voulez une dans votre film ? Contactez-moi.",
-      "Quel que soit votre projet, j’aimerais beaucoup en entendre parler."
+      "Tu apportes le public, nous apportons les histoires et les chansons. Contacte-nous.",
+      "Une chanson pourrait peut-être faire partie de ton projet ? Un cadeau pour quelqu’un que tu aimes, ou un thème pour quelque chose que tu construis ? J’écris aussi des chansons sur mesure.",
+      "J’ai aussi un catalogue de chansons pour la synchronisation. Tu en veux une dans ton film ? Contacte-moi.",
+      "Quel que soit ton projet, j’aimerais beaucoup en entendre parler."
     ],
     "links": {
       "show": "Demander un spectacle",
@@ -504,9 +506,9 @@
       "sync": "Licence de synchronisation",
       "about": "En savoir plus sur moi",
       "concerts": "À propos des concerts",
-      "story": "Lisez l'histoire",
-      "storyFull": "Lisez l'histoire complète",
-      "contact": "Écrivez-moi"
+      "story": "Lis l'histoire",
+      "storyFull": "Lis l'histoire complète",
+      "contact": "Écris-moi"
     },
     "_status": "unapproved translation (Erik has not reviewed)"
   },
@@ -522,7 +524,7 @@
       "langSelector": "Choix de la langue",
       "langClose": "Fermer le choix de la langue",
       "switchTo": "Passer en {lang}",
-      "langCurrent": "Langue : {lang}. Appuyez pour changer."
+      "langCurrent": "Langue : {lang}. Appuie pour changer."
     },
     "subs": {
       "about": "l’histoire jusqu’ici",
@@ -532,7 +534,7 @@
       "live": "spectacles et dates",
       "notes": "pages de journal",
       "shop": "merch et tirages",
-      "contact": "écrivez-moi",
+      "contact": "écris-moi",
       "audioPlayer": "écouter un morceau"
     },
     "next": "Suivant",
@@ -549,8 +551,8 @@
         "custom": {
           "label": "Sur mesure",
           "sub": "Écrite pour une seule personne",
-          "body": "Commandez une chanson pour une personne, un moment ou une histoire.",
-          "intro": "Écoutez à quoi ressemble une chanson personnelle, puis lançons la conversation."
+          "body": "Commande une chanson pour une personne, un moment ou une histoire.",
+          "intro": "Écoute à quoi ressemble une chanson personnelle, puis lançons la conversation."
         },
         "license": {
           "label": "Licence",
@@ -562,7 +564,7 @@
       "moreExamples": "Écouter d'autres exemples"
     },
     "concerts": {
-      "subtitle": "Quatre façons d’amener la musique sur votre scène.",
+      "subtitle": "Quatre façons d’amener la musique sur ta scène.",
       "setHeading": "Le programme",
       "setText": "Le programme est surtout fait de mes propres chansons, avec de temps en temps un classique d’auteurs-compositeurs que j’admire, comme Paul Simon, Bob Dylan ou Bruce Springsteen.",
       "formats": {
@@ -578,10 +580,10 @@
       "regionFallback": "Formule de concert"
     },
     "booking": {
-      "sub": "Un spectacle pour vos invités, ou une chanson pour quelqu’un de spécial.",
-      "phLive": "Parlez-moi de votre événement…",
-      "phSong": "Parlez-moi de l’idée de la chanson, ou de la personne à qui elle est destinée…",
-      "step2": "Juste quelques détails, pour que je puisse bien vous répondre.",
+      "sub": "Un spectacle pour tes invités, ou une chanson pour quelqu’un de spécial.",
+      "phLive": "Parle-moi de ton événement…",
+      "phSong": "Parle-moi de l’idée de la chanson, ou de la personne à qui elle est destinée…",
+      "step2": "Juste quelques détails, pour que je puisse bien te répondre.",
       "next": "Continuer",
       "other": "Autre chose",
       "hide": "Masquer les détails",
@@ -598,10 +600,11 @@
     },
     "stories": {
       "windowLabel": "Spectacles de contes",
+      "notActive": "Spectacle non actif",
       "fromStudio": "Depuis le studio"
     },
     "shop": {
-      "sub": "Emportez-en un peu avec vous. Merch et tirages.",
+      "sub": "Emporte-en un peu avec toi. Merch et tirages.",
       "cart": "Panier",
       "yourCart": "Votre panier",
       "openCart": "Ouvrir le panier",
@@ -617,7 +620,7 @@
       "added": "Ajouté"
     },
     "works": {
-      "notify": "Vous voulez savoir quand {title} sortira ? Abonnez-vous pour l’apprendre en premier."
+      "notify": "Tu veux savoir quand {title} sortira ? Abonne-toi pour l’apprendre en premier."
     },
     "notFound": {
       "title": "Cette page est introuvable.",
@@ -637,8 +640,8 @@
         "short": "Albums, EP et singles d’Erik Sjøholm."
       },
       "concerts": {
-        "long": "Réservez Erik Sjøholm pour des concerts : troubadour en solo, duo, trio ou groupe complet, pour festivals, salles et événements privés.",
-        "short": "Réservez Erik Sjøholm pour des concerts : troubadour, duo, trio ou groupe complet."
+        "long": "Réserve Erik Sjøholm pour des concerts : troubadour en solo, duo, trio ou groupe complet, pour festivals, salles et événements privés.",
+        "short": "Réserve Erik Sjøholm pour des concerts : troubadour, duo, trio ou groupe complet."
       },
       "stories": {
         "long": "Concerts de conte et spectacles d’Erik Sjøholm.",
@@ -653,12 +656,12 @@
         "short": "Un carnet de voyage artistique : les histoires derrière les chansons, des réflexions de la route, des poèmes et des notes d’enregistrement."
       },
       "shop": {
-        "long": "Emportez-en un peu avec vous. Un tote bag d’Erik Sjøholm.",
-        "short": "Emportez-en un peu avec vous."
+        "long": "Emporte-en un peu avec toi. Un tote bag d’Erik Sjøholm.",
+        "short": "Emporte-en un peu avec toi."
       },
       "contact": {
-        "long": "Contactez Erik Sjøholm pour des réservations, collaborations, la presse ou des chansons sur commande. Installé à Luzern, en tournée à travers l’Europe.",
-        "short": "Contactez Erik Sjøholm pour des réservations, collaborations, la presse ou des chansons sur commande."
+        "long": "Contacte Erik Sjøholm pour des réservations, collaborations, la presse ou des chansons sur commande. Installé à Luzern, en tournée à travers l’Europe.",
+        "short": "Contacte Erik Sjøholm pour des réservations, collaborations, la presse ou des chansons sur commande."
       },
       "sync": {
         "long": "Musique originale pour le cinéma, la télé, la publicité et d’autres médias. Licence en guichet unique : un seul accord couvre les droits master et d’édition.",

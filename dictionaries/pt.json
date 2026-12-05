@@ -2,11 +2,11 @@
   "nav": {
     "about": "Sobre mim",
     "songs": "Canções",
-    "stories": "Contação",
+    "stories": "Narração",
     "live": "Digressão",
     "notes": "Notas",
     "shop": "Loja",
-    "contact": "Contato",
+    "contact": "Contacto",
     "audioPlayer": "Leitor de áudio",
     "concerts": "Concertos"
   },
@@ -17,8 +17,8 @@
     },
     "portal": {
       "eyebrow": "A Biblioteca",
-      "heading": "Descubra as obras",
-      "intro": "Álbuns, EPs, um concerto de contação de histórias, singles e histórias",
+      "heading": "Descobre as obras",
+      "intro": "Álbuns, EPs, um concerto de histórias, singles e histórias",
       "kinds": {
         "album": "Álbum",
         "ep": "EP",
@@ -27,7 +27,7 @@
         "notes": "Notas"
       },
       "titles": {
-        "concert": "Concerto de contação de histórias",
+        "concert": "Concerto de histórias",
         "singles": "Singles",
         "stories": "Histórias"
       },
@@ -40,7 +40,7 @@
     },
     "newsletter": {
       "eyebrow": "A lista de e-mail",
-      "heading": "Fique em contacto",
+      "heading": "Fica em contacto",
       "body": "Uma carta de vez em quando: canções novas, datas de concertos e as histórias por trás delas, a chegar suavemente à tua caixa de entrada."
     }
   },
@@ -58,8 +58,8 @@
     "title": "Que caminho vamos seguir?",
     "subtitle": "Descobre as minhas músicas e histórias.",
     "tabSongs": "Músicas",
-    "tabStories": "Contação",
-    "tabsLabel": "Músicas, contação ou concertos",
+    "tabStories": "Narração",
+    "tabsLabel": "Músicas, narração ou concertos",
     "storyPrompt": "Olá, que história te apetece esta noite?",
     "storyChips": {
       "surprise": "Surpreende-me",
@@ -91,14 +91,14 @@
   },
   "about": {
     "subtitle": "Cantor-compositor · Luzern",
-    "bio1": "Erik Sjøholm é cantor-compositor e contador de histórias da Ostrobôtnia — a costa finlandesa de língua sueca — atualmente radicado em Luzern, na Suíça. Ele escreve músicas sem pressa — música construída de momentos reais, vividos em silêncio e sentidos profundamente.",
-    "bio2": "Formado por John Lennon, Jeff Buckley, Joni Mitchell e Damien Rice, seu som carrega o peso de uma história que você já ouviu mas não consegue identificar. Músicas sobre amor, perda, distância e regresso — e a tênue linha entre tudo isso. Ele escreve em inglês e sueco, às vezes os dois no mesmo fôlego.",
-    "bio3": "Ele se apresentou por toda a Europa — do Arbogast Festival na Suécia ao Mezrab e ao Amsterdam Storytelling Festival na Holanda, até encontros de narração na Croácia e na Finlândia. Seu formato de concerto GLENN entrelaça músicas originais com narrativa falada: cada música conquista seu lugar na sala antes de ser tocada.",
-    "pullQuote": "Acho que você merece ser respeitado e amado por quem você é.",
+    "bio1": "Erik Sjøholm é cantor-compositor e contador de histórias da Ostrobótnia — a costa finlandesa de língua sueca — e vive atualmente em Luzern, na Suíça. Escreve canções sem pressa — música feita de momentos reais, vividos em silêncio e sentidos com profundidade.",
+    "bio2": "Moldado por John Lennon, Jeff Buckley, Joni Mitchell e Damien Rice, o seu som tem o peso de uma história que já ouviste mas não consegues identificar. Canções sobre amor, perda, distância e regresso — e a linha ténue entre tudo isso. Escreve em inglês e em sueco, por vezes ambos no mesmo fôlego.",
+    "bio3": "Atuou por toda a Europa — do Arbogast Festival, na Suécia, ao Mezrab e ao Amsterdam Storytelling Festival, nos Países Baixos, passando por encontros de narração na Croácia e na Finlândia. O seu formato de concerto GLENN entrelaça canções originais com narração falada: cada canção conquista o seu lugar na sala antes de ser tocada.",
+    "pullQuote": "Acho que mereces ser respeitado e amado por quem és.",
     "findTheWork": "Encontrar o trabalho",
     "listen": "Ouvir",
     "follow": "Seguir",
-    "contact": "Contato",
+    "contact": "Contacto",
     "explore": "Explorar",
     "theStoryteller": "O contador de histórias",
     "syncLicensing": "Licenciamento Sync",
@@ -107,94 +107,94 @@
   "songs": {
     "eyebrow": "Letras & histórias",
     "title": "Músicas",
-    "featuredSongs": "{n} músicas selecionadas de um catálogo com mais de 300 composições originais — com letras, a história por trás de cada uma e links para ouvir.",
+    "featuredSongs": "{n} músicas selecionadas de um catálogo com mais de 300 composições originais — com letras, a história por trás de cada uma e ligações para ouvir.",
     "fullCatalogueSpotify": "Catálogo completo no Spotify",
     "fullCatalogueTidal": "Catálogo completo no Tidal",
     "thereIsMore": "Há mais",
     "sync": {
       "eyebrow": "Música para imagem",
       "title": "Licenciamento Sync",
-      "desc": "Músicas originais disponíveis para cinema, televisão, publicidade e mídias interativas. Licenciamento one-stop — master e editorial em um único acordo.",
+      "desc": "Músicas originais disponíveis para cinema, televisão, publicidade e meios interativos. Licenciamento one-stop — master e editorial num único acordo.",
       "cta": "Ver o catálogo"
     },
     "forYou": {
       "eyebrow": "Algo pessoal",
       "title": "Canções para ti",
-      "desc": "Uma música escrita do zero para alguém que você ama. Casamentos, marcos importantes, momentos que merecem sua própria música. Cada uma é escrita só para você.",
+      "desc": "Uma canção escrita de raiz para alguém que amas. Casamentos, marcos importantes, momentos que merecem a sua própria música. Cada uma é escrita só para ti.",
       "cta": "Iniciar uma conversa"
     },
     "notes": {
       "eyebrow": "Por trás do trabalho",
       "title": "Notes",
       "desc": "Uma newsletter sobre criar — o que realmente é preciso para construir uma vida criativa. Letras antes de terminadas, histórias antes de contadas.",
-      "cta": "Assinar Notes"
+      "cta": "Subscrever Notes"
     }
   },
   "live": {
     "eyebrow": "Digressão",
-    "title": "Shows",
+    "title": "Concertos",
     "upcoming": {
       "label": "Próximos",
-      "noShows": "Nenhuma data anunciada ainda.",
-      "notesFirst": "Quando os shows forem confirmados, os assinantes do Notes serão os primeiros a saber.",
-      "subscribeBtn": "Assinar Notes",
-      "pastCount": "{count} palcos até agora, em {countries} países — o próximo ainda está sendo escrito."
+      "noShows": "Ainda sem datas anunciadas.",
+      "notesFirst": "Quando os concertos forem confirmados, os subscritores do Notes serão os primeiros a saber.",
+      "subscribeBtn": "Subscrever Notes",
+      "pastCount": "{count} palcos até agora, em {countries} países — o próximo ainda está por escrever."
     },
     "concertSeries": {
       "label": "Série de concertos",
-      "desc1": "Uma série íntima de concertos ligada à virada do ano — quatro noites, quatro estações, músicas originais escritas para o momento. Salas pequenas, escuta atenta, nenhuma setlist repetida.",
-      "desc2": "As datas são anunciadas primeiro aos assinantes do Notes.",
+      "desc1": "Uma série íntima de concertos ligada à passagem de ano — quatro noites, quatro estações, canções originais escritas para o momento. Salas pequenas, escuta atenta, nenhum alinhamento repetido.",
+      "desc2": "As datas são anunciadas primeiro aos subscritores do Notes.",
       "cta": "Entrar na lista"
     },
     "pastStages": "Palcos anteriores",
     "getInTouch": {
-      "label": "Entrar em contato",
-      "heading": "Quer Erik no seu evento?",
-      "desc": "Para shows, festivais e eventos privados — entre em contato diretamente.",
-      "contactPage": "Página de contato"
+      "label": "Entrar em contacto",
+      "heading": "Queres o Erik no teu evento?",
+      "desc": "Para concertos, festivais e eventos privados — fala diretamente comigo.",
+      "contactPage": "Página de contacto"
     },
     "subtitle": "Concertos, festivais e serões de histórias"
   },
   "contact": {
-    "title": "Vamos manter contato.",
+    "title": "Vamos manter contacto.",
     "writeDirectly": "Escrever diretamente",
     "whatThisIsAbout": "Sobre o que é",
     "topics": [
       {
-        "title": "Booking & shows ao vivo",
-        "body": "Para consultas sobre shows, festivais ou eventos de narração."
+        "title": "Reservas e concertos ao vivo",
+        "body": "Para pedidos de concertos, festivais ou eventos de narração."
       },
       {
         "title": "Colaboração",
         "body": "Coautoria, produção ou qualquer projeto criativo conjunto."
       },
       {
-        "title": "Imprensa & mídia",
-        "body": "Entrevistas, reportagens, licenciamentos ou solicitações editoriais."
+        "title": "Imprensa e media",
+        "body": "Entrevistas, reportagens, licenciamentos ou pedidos editoriais."
       },
       {
-        "title": "Tudo mais",
-        "body": "Uma palavra gentil é sempre bem-vinda."
+        "title": "Tudo o resto",
+        "body": "Uma palavra amável é sempre bem-vinda."
       }
     ],
     "commission": "Encomenda",
     "songsForYouTitle": "Canções para ti",
-    "songsForYouDesc": "Uma música escrita para alguém que você ama, para um momento que merece sua própria música. Casamentos, marcos, pessoas que importam. Cada uma é escrita do zero, só para você.",
+    "songsForYouDesc": "Uma canção escrita para alguém que amas, para um momento que merece a sua própria música. Casamentos, marcos, pessoas que importam. Cada uma é escrita de raiz, só para ti.",
     "toBegin": "Para iniciar uma conversa:",
     "forProfessionals": "Para profissionais",
     "glennLink": "GLENN — O concerto narrativo",
     "syncLink": "Licenciamento Sync",
     "portfolioLink": "Portfólio e CV",
-    "elsewhere": "Em outros lugares",
+    "elsewhere": "Noutros sítios",
     "subtitle": "Reservas, colaborações, imprensa, ou apenas uma palavra amável"
   },
   "storyteller": {
     "eyebrow": "Um concerto narrativo",
-    "heroBio": "Um concerto narrativo nascido no dia em que Erik Sjøholm veio ao mundo — e seu tio Glenn o deixou.",
+    "heroBio": "Um concerto narrativo nascido no dia em que Erik Sjøholm veio ao mundo — e o seu tio Glenn o deixou.",
     "watchTrailer": "Ver trailer",
     "theShow": "O espetáculo",
-    "showDesc1": "Imagine um mundo coberto de neve, onde luz e escuridão dançam na beira do silêncio. Foi ali que Erik Sjøholm nasceu — e naquele mesmo dia, seu tio Glenn tirou a própria vida, deixando um legado de dor, perguntas e histórias não contadas.",
-    "showDesc2": "Neste concerto narrativo, Erik escava sob a neve e o gelo, descobrindo fragmentos da mitologia não dita de sua família. Através de histórias pessoais cruas e músicas originais — na tradição de Damien Rice, Glen Hansard e Jeff Buckley — ele leva você numa jornada ao coração da perda, do autodescoberta e da busca de sentido.",
+    "showDesc1": "Imagina um mundo coberto de neve, onde luz e escuridão dançam à beira do silêncio. Foi ali que Erik Sjøholm nasceu — e nesse mesmo dia o seu tio Glenn tirou a própria vida, deixando um legado de dor, perguntas e histórias por contar.",
+    "showDesc2": "Neste concerto narrativo, Erik escava sob a neve e o gelo, trazendo à tona fragmentos da mitologia não dita da sua família. Através de histórias pessoais cruas e canções originais — na tradição de Damien Rice, Glen Hansard e Jeff Buckley — leva-te numa viagem ao coração da perda, da autodescoberta e da busca de sentido.",
     "themes": [
       {
         "title": "Luto e perda",
@@ -214,24 +214,24 @@
       }
     ],
     "audience": "Público",
-    "watch": "Assistir",
+    "watch": "Ver",
     "trailerCaption": "Apresentado no GLÖD Storytelling Festival, Vasa, Finlândia — março de 2022",
-    "theTeam": "A equipe",
+    "theTeam": "A equipa",
     "teamMembers": [
       {
         "name": "Erik Sjøholm",
         "role": "Artista & autor",
-        "bio": "Cantor-compositor e contador de histórias, Erik traz uma narrativa pessoal crua ao palco, fundindo música e storytelling de um jeito que toca o público profundamente."
+        "bio": "Cantor-compositor e contador de histórias, Erik leva ao palco uma narrativa pessoal crua, fundindo música e narração de uma forma que toca o público profundamente."
       },
       {
         "name": "Raphael Rodan",
         "role": "Coautor & diretor",
-        "bio": "Contador de histórias premiado e diretor de teatro baseado na Holanda. Seu trabalho foca em mitologia pessoal e nas histórias universais que nos conectam."
+        "bio": "Contador de histórias premiado e encenador sediado nos Países Baixos. O seu trabalho centra-se na mitologia pessoal e nas histórias universais que nos ligam."
       },
       {
         "name": "Mey Rahimi",
-        "role": "Designer visual & autora",
-        "bio": "Uma artista multidisciplinar especializada em storytelling visual e design cênico. Sua estética visual eleva a profundidade emocional do espetáculo."
+        "role": "Designer visual e autora",
+        "bio": "Uma artista multidisciplinar especializada em narrativa visual e cenografia. A sua estética visual eleva a profundidade emocional do espetáculo."
       }
     ],
     "fundingNote": "Este concerto narrativo foi parcialmente financiado pelo Svenska Kulturfonden.",
@@ -249,7 +249,7 @@
       },
       {
         "term": "Público-alvo",
-        "desc": "A partir de 16 anos, festivais de storytelling, festivais culturais, teatros, programas de saúde mental, universidades, bem-estar corporativo"
+        "desc": "A partir de 16 anos, festivais de narração, festivais culturais, teatros, programas de saúde mental, universidades, bem-estar nas empresas"
       }
     ],
     "stageRequirements": "Requisitos técnicos",
@@ -260,56 +260,56 @@
       },
       {
         "term": "Iluminação",
-        "desc": "Iluminação básica de palco com capacidade de spotlight"
+        "desc": "Iluminação básica de palco com possibilidade de foco"
       },
       {
         "term": "Sonorização",
-        "desc": "Sistema PA para voz e violão"
+        "desc": "Sistema de som para voz e guitarra"
       },
       {
         "term": "Rider técnico",
-        "desc": "Tech rider completo e kit de imprensa disponíveis mediante solicitação"
+        "desc": "Rider técnico completo e press kit disponíveis a pedido"
       }
     ],
     "seeTheShow": "Ver o espetáculo",
-    "seeTheShowDesc": "Próximas datas e eventos são anunciados no Notes — a newsletter de Erik.",
-    "subscribeBtn": "Assinar Notes",
+    "seeTheShowDesc": "As próximas datas e eventos são anunciados no Notes, a newsletter do Erik.",
+    "subscribeBtn": "Subscrever Notes",
     "bookGlenn": "Reservar GLENN",
-    "bookGlennDesc": "Para discutir disponibilidade, cachê e requisitos técnicos, entre em contato diretamente.",
-    "getInTouch": "Entrar em contato"
+    "bookGlennDesc": "Para falar de disponibilidade, cachet e requisitos técnicos, fala diretamente comigo.",
+    "getInTouch": "Entrar em contacto"
   },
   "sync": {
     "eyebrow": "Licenciamento Sync",
     "title": "Música para imagem.",
-    "intro": "Músicas originais e instrumentais para cinema, televisão, publicidade e mídias interativas. A maioria das faixas é one-stop — uma única licença cobre tanto os direitos de master quanto os editoriais.",
+    "intro": "Canções originais e instrumentais para cinema, televisão, publicidade e meios interativos. A maioria das faixas é one-stop — uma única licença cobre tanto os direitos de master como os editoriais.",
     "catalogueLabel": "Catálogo",
     "openOnDisco": "Abrir no Disco",
-    "whatYouGet": "O que você recebe",
+    "whatYouGet": "O que recebes",
     "specs": [
       {
         "label": "Formato",
         "title": "Licenciamento one-stop",
-        "desc": "Um único acordo cobre tanto os direitos de master quanto os editoriais. Sem precisar negociar com múltiplos detentores de direitos."
+        "desc": "Um único acordo cobre tanto os direitos de master como os editoriais. Sem necessidade de negociar com vários titulares de direitos."
       },
       {
         "label": "Catálogo",
         "title": "323 músicas, prontas para licenciar",
-        "desc": "Mais de mil músicas escritas até hoje; 323 estão totalmente prontas para licenciamento — marcadas por clima, andamento e uso, para que um brief seja pesquisado, não adivinhado."
+        "desc": "Mais de mil canções escritas até hoje; 323 estão totalmente prontas para licenciamento — etiquetadas por clima, andamento e utilização, para que um brief seja pesquisado, não adivinhado."
       },
       {
         "label": "Direitos",
         "title": "Registrados e documentados",
-        "desc": "PRO: Teosto (Finlândia), IPI 533999211. Dois terços do catálogo disponível são escritos e gravados apenas por Erik — os detalhes de divisão acompanham cada coautoria."
+        "desc": "PRO: Teosto (Finlândia), IPI 533999211. Dois terços do catálogo disponível são escritos e gravados apenas por Erik — os detalhes da divisão acompanham cada coautoria."
       },
       {
         "label": "Entrega",
         "title": "Stems sob demanda",
-        "desc": "Stems limpos e versões instrumentais disponíveis para a maioria das faixas. Entre em contato com seu brief."
+        "desc": "Stems limpos e versões instrumentais disponíveis para a maioria das faixas. Envia o teu brief."
       }
     ],
-    "getInTouch": "Entrar em contato",
-    "sendABrief": "Envie um brief.",
-    "contactDesc": "Seja uma cena específica, uma referência de humor ou simplesmente vontade de explorar o catálogo — entre em contato diretamente. Orçamentos personalizados para projetos de todos os tamanhos.",
+    "getInTouch": "Entrar em contacto",
+    "sendABrief": "Envia um brief.",
+    "contactDesc": "Seja uma cena específica, uma referência de ambiente ou simplesmente vontade de explorar o catálogo — fala diretamente comigo. Orçamentos personalizados para projetos de todos os tamanhos.",
     "referenceLabel": "Pontos de referência",
     "referenceArtists": "Damien Rice, José González, Ólafur Arnalds, Bon Iver — melódico, atmosférico, feito para acompanhar a imagem."
   },
@@ -319,9 +319,9 @@
     "description": "Um diário de viagem artístico — histórias por trás das canções, reflexões da estrada, poemas, notas de gravação e pequenas reflexões sobre a vida.",
     "subscribeLabel": "Subscrever",
     "archiveLabel": "Todos os números",
-    "noPostsYet": "Ainda nada aqui — volte em breve.",
+    "noPostsYet": "Ainda nada aqui — volta em breve.",
     "backToNotes": "Todas as notas",
-    "subscribeDesc": "Cada carta na sua caixa. Sem calendário, sem ruído — apenas o trabalho.",
+    "subscribeDesc": "Cada carta na tua caixa. Sem calendário, sem ruído — apenas o trabalho.",
     "readMore": "Ler"
   },
   "works": {
@@ -342,7 +342,7 @@
     "intro": "Músicas, gravações e outras obras artísticas — de um catálogo com mais de 300 composições originais."
   },
   "keepInTouch": {
-    "heading": "Manter contato",
+    "heading": "Manter contacto",
     "generic": "Junta-te à minha lista de email para notas ocasionais, novas músicas, concertos e atualizações.",
     "works": "Fica a par de novas músicas, gravações e as histórias por trás delas.",
     "work": "Fica a saber o que crio a seguir.",
@@ -358,14 +358,14 @@
   "library": {
     "eyebrow": "Biblioteca",
     "title": "A biblioteca",
-    "intro": "Tudo o que Erik Sjøholm criou, num só lugar: álbuns, EPs, singles, um concerto de contação de histórias e as histórias que os acompanham.",
+    "intro": "Tudo o que Erik Sjøholm criou, num só lugar: álbuns, EPs, singles, um concerto de histórias e as histórias que os acompanham.",
     "filterLabel": "Filtrar a biblioteca",
     "filters": {
       "all": "Tudo",
       "albums": "Álbuns",
       "eps": "EPs",
       "singles": "Singles",
-      "storytelling": "Contação",
+      "storytelling": "Narração",
       "stories": "Histórias"
     },
     "ongoing": "Em curso",
@@ -383,7 +383,7 @@
     "carouselNext": "Foto seguinte",
     "carouselDot": "Foto {n} de {total}",
     "eventLabel": "Que tipo de evento?",
-    "eventPh": "Escolha o tipo de evento",
+    "eventPh": "Escolhe o tipo de evento",
     "mythsText": "Antigos mitos nórdicos, recontados e cantados. Uma pessoa, uma guitarra e as canções que nasceram das histórias.",
     "foxText": "Histórias e canções do norte, contadas e cantadas. Criado com Nick Hennessey para o festival de contadores de histórias Alden Biesen, na Bélgica.",
     "glennText": "Um concerto de histórias sobre as coisas de que não falamos. Contado e cantado em inglês, com cerca de uma hora de duração.",
@@ -393,7 +393,7 @@
     "freedombirdText": "The Bird That Would Not Stop Singing: um concerto de histórias bilingue, em alemão e inglês, para crianças e famílias. Com Kathleen Rappolt.",
     "luckText": "Um espetáculo de contar histórias com Kathleen Rappolt, em alemão e inglês, sobre o anseio e o desejo de ter um filho.",
     "eyebrow": "Pedido",
-    "heading": "Peça uma música à medida ou uma atuação ao vivo",
+    "heading": "Pede uma canção à medida ou uma atuação ao vivo",
     "chips": [
       "Associações",
       "Conferências",
@@ -404,23 +404,23 @@
       "Eventos privados"
     ],
     "formTitle": "Pedido",
-    "name": "O seu nome",
+    "name": "O teu nome",
     "namePh": "Nome",
     "org": "Organização",
     "orgPh": "Associação, empresa, escola, particular …",
     "email": "E-mail",
-    "emailPh": "voce@exemplo.com",
+    "emailPh": "tu@exemplo.com",
     "piece": "Qual espetáculo?",
     "unsure": "Ainda não sei",
     "req": {
       "tabLive": "Atuação ao vivo",
-      "tabSong": "Música à medida",
+      "tabSong": "Canção à medida",
       "tabsLabel": "Tipo de pedido",
       "typeHead": "Tipo de pedido",
-      "songTitle": "Pedido de música à medida",
-      "songSubject": "Pedido de música à medida",
+      "songTitle": "Pedido de canção à medida",
+      "songSubject": "Pedido de canção à medida",
       "occasion": "Qual é a ocasião?",
-      "occasionPh": "Escolha a ocasião",
+      "occasionPh": "Escolhe a ocasião",
       "occasions": [
         "Casamento",
         "Aniversário",
@@ -432,10 +432,10 @@
       ],
       "forWhom": "Para quem é a música?",
       "forWhomPh": "Um nome ou algumas palavras sobre a pessoa",
-      "story": "Fale-me da pessoa ou da história por trás",
+      "story": "Fala-me da pessoa ou da história por trás",
       "storyPh": "O que deve a música saber sobre a pessoa ou o momento?",
       "lang": "Língua",
-      "langPh": "Escolha a língua",
+      "langPh": "Escolhe a língua",
       "langs": [
         "English",
         "Svenska",
@@ -444,7 +444,7 @@
         "Español"
       ],
       "langOther": "Outra",
-      "needBy": "Para quando precisa?",
+      "needBy": "Para quando precisas?",
       "needByPh": "p. ex. uma data, ou «sem pressa»",
       "extra": "Mais alguma coisa? (opcional)",
       "extraPh": "Qualquer coisa que ajude"
@@ -454,9 +454,9 @@
     "about": "Do que trata o encontro?",
     "aboutPh": "Algumas linhas sobre o grupo e a ocasião",
     "submit": "Enviar pedido",
-    "hint": "Abre o seu programa de e-mail com a mensagem pronta.",
+    "hint": "Abre o teu programa de e-mail com a mensagem pronta.",
     "subject": "Pedido de reserva",
-    "error": "Indique o nome e o e-mail."
+    "error": "Indica o teu nome e e-mail."
   },
   "showPage": {
     "theShow": "O espetáculo",
@@ -466,6 +466,8 @@
     "rider": "Rider",
     "book": "Reservar",
     "bookShow": "Reservar {title}",
+    "notTouring": "Este espetáculo não está em digressão de momento.",
+    "notTouringLink": "Escreve-me se tiveres interesse.",
     "watchTrailer": "Ver o trailer",
     "format": "Formato",
     "duration": "Duração",
@@ -598,6 +600,7 @@
     },
     "stories": {
       "windowLabel": "Espetáculos de contação",
+      "notActive": "Espetáculo não ativo",
       "fromStudio": "Do estúdio"
     },
     "shop": {

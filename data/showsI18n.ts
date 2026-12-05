@@ -109,13 +109,13 @@ export const SHOW_I18N: Record<string, Partial<Record<ShowLocale, ShowCopy>>> = 
     },
     "fr": {
       "kind": "Récit et musique live",
-      "tagline": "Quelles histoires ont bercé votre enfance ?",
+      "tagline": "Quelles histoires ont bercé ton enfance ?",
       "intro": "Raphael Rodan reprend les récits de l'Ancien Testament sur Caïn et Abel, Samson et Dalila, le roi Saül, les dépouille de toute religion et les place à côté de sa propre vie. Erik l'accompagne à la guitare et au chant.",
       "facts": "Duo · 60 minutes · en anglais",
       "lead": "« Pour moi, c'étaient des histoires où Dieu est le méchant et où les femmes n'ont d'autre place qu'une côte qui protège les poumons de l'homme : les récits les plus mal famés de l'Ancien Testament. »",
       "about": [
         "Raphael Rodan raconte son enfance dans l'Israël d'aujourd'hui, son premier amour, la jalousie envers son frère et l'abandon par son père. Entre humour piquant et moments de grande profondeur, il se sert des vieux récits pour réfléchir à voix haute avec le public à des choses qui comptent autant aujourd'hui qu'il y a des milliers d'années.",
-        "« Je ne pouvais m'empêcher de voir comment ces histoires se répètent, les vieux récits déguisés en habits neufs… comme le fruit défendu de la connaissance du jardin d'Éden, posé au milieu de votre iPhone. »",
+        "« Je ne pouvais m'empêcher de voir comment ces histoires se répètent, les vieux récits déguisés en habits neufs… comme le fruit défendu de la connaissance du jardin d'Éden, posé au milieu de ton iPhone. »",
         "Erik Sjøholm accompagne le récit à la guitare et au chant, avec un souffle de Leonard Cohen dans l'air."
       ],
       "creditRoles": [
@@ -138,8 +138,8 @@ export const SHOW_I18N: Record<string, Partial<Record<ShowLocale, ShowCopy>>> = 
       ],
       "riderNote": "Fourni par le lieu : micro-casque, pied de micro, câble jack, quatre câbles XLR, rallonges et un retour de scène. La fiche technique complète et le dossier de presse sont envoyés sur demande.",
       "figureCaption": "Plan de scène",
-      "bookingHeading": "Accueillez The Donkey's Jaw sur votre scène.",
-      "bookingText": "Écrivez-moi avec votre lieu, vos dates et votre public, et demandez le dossier de presse et la fiche technique."
+      "bookingHeading": "Accueille The Donkey's Jaw sur ta scène.",
+      "bookingText": "Écris-moi avec ton lieu, tes dates et ton public, et demande le dossier de presse et la fiche technique."
     },
     "it": {
       "kind": "Narrazione e musica dal vivo",
@@ -378,8 +378,8 @@ export const SHOW_I18N: Record<string, Partial<Record<ShowLocale, ShowCopy>>> = 
         "Chansons, musique et récit (anglais)"
       ],
       "audience": "Enfants et familles, dès 8 ans. Les plus jeunes frères et sœurs et les adultes suivent aussi.",
-      "bookingHeading": "Accueillez Freedombird sur votre scène.",
-      "bookingText": "Écrivez-moi avec votre lieu, vos dates et votre public."
+      "bookingHeading": "Accueille Freedombird sur ta scène.",
+      "bookingText": "Écris-moi avec ton lieu, tes dates et ton public."
     },
     "it": {
       "kind": "Concerto-racconto bilingue per bambini e famiglie",
@@ -622,8 +622,8 @@ export const SHOW_I18N: Record<string, Partial<Record<ShowLocale, ShowCopy>>> = 
         "Créateurs",
         "Commande de"
       ],
-      "bookingHeading": "Accueillez Fox Fire sur votre scène.",
-      "bookingText": "Écrivez-moi avec votre lieu, vos dates et votre public."
+      "bookingHeading": "Accueille Fox Fire sur ta scène.",
+      "bookingText": "Écris-moi avec ton lieu, tes dates et ton public."
     },
     "it": {
       "kind": "Narrazione e musica dal vivo",
@@ -865,8 +865,8 @@ export const SHOW_I18N: Record<string, Partial<Record<ShowLocale, ShowCopy>>> = 
       "creditRoles": [
         "Récits, chansons et interprétation"
       ],
-      "bookingHeading": "Accueillez Myths Unplugged sur votre scène.",
-      "bookingText": "Écrivez-moi avec votre lieu, vos dates et votre public."
+      "bookingHeading": "Accueille Myths Unplugged sur ta scène.",
+      "bookingText": "Écris-moi avec ton lieu, tes dates et ton public."
     },
     "it": {
       "kind": "Un concerto-racconto di Erik Sjøholm",
@@ -1048,7 +1048,7 @@ export const SHOW_I18N: Record<string, Partial<Record<ShowLocale, ShowCopy>>> = 
       "facts": "Duo · 60 minutes · en anglais",
       "lead": "« Je ne pouvais m'empêcher de voir comment ces histoires se répètent, les vieux récits déguisés en habits neufs. »",
       "about": [
-        "« …comme le fruit défendu de la connaissance du jardin d'Éden, posé au milieu de votre iPhone. » Aussi scandaleux que ces histoires paraissent à nos oreilles modernes, cachent-elles une sagesse ?",
+        "« …comme le fruit défendu de la connaissance du jardin d'Éden, posé au milieu de ton iPhone. » Aussi scandaleux que ces histoires paraissent à nos oreilles modernes, cachent-elles une sagesse ?",
         "Entre humour piquant et moments de grande profondeur, Raphael Rodan se sert du vieux récit pour réfléchir à voix haute avec le public à des choses aussi actuelles aujourd'hui qu'il y a des milliers d'années. Erik Sjøholm chante et joue avec lui."
       ],
       "riderValues": [
@@ -1061,8 +1061,8 @@ export const SHOW_I18N: Record<string, Partial<Record<ShowLocale, ShowCopy>>> = 
         "Musique écrite et jouée par",
         "Mise en scène"
       ],
-      "bookingHeading": "Accueillez The Whistler of Dreams sur votre scène.",
-      "bookingText": "Écrivez-moi avec votre lieu, vos dates et votre public."
+      "bookingHeading": "Accueille The Whistler of Dreams sur ta scène.",
+      "bookingText": "Écris-moi avec ton lieu, tes dates et ton public."
     },
     "it": {
       "kind": "Narrazione e musica dal vivo",
@@ -1248,8 +1248,8 @@ export const SHOW_I18N: Record<string, Partial<Record<ShowLocale, ShowCopy>>> = 
         "Musique et paroles",
         "Mise en scène"
       ],
-      "bookingHeading": "Accueillez Only You chez vous.",
-      "bookingText": "Écrivez-moi avec votre lieu, vos dates et votre public."
+      "bookingHeading": "Accueille Only You chez toi.",
+      "bookingText": "Écris-moi avec ton lieu, tes dates et ton public."
     },
     "it": {
       "kind": "Spettacolo di narrazione con musica dal vivo",
@@ -1425,8 +1425,8 @@ export const SHOW_I18N: Record<string, Partial<Record<ShowLocale, ShowCopy>>> = 
         "Créateurs"
       ],
       "trailerTitle": "By The Touch Of A Lucky Coin — bande-annonce",
-      "bookingHeading": "Accueillez By The Touch Of A Lucky Coin sur votre scène.",
-      "bookingText": "Écrivez-moi avec votre lieu, vos dates et votre public."
+      "bookingHeading": "Accueille By The Touch Of A Lucky Coin sur ta scène.",
+      "bookingText": "Écris-moi avec ton lieu, tes dates et ton public."
     },
     "it": {
       "kind": "Narrazione, musica dal vivo e movimento",
@@ -1622,7 +1622,7 @@ export const SHOW_I18N: Record<string, Partial<Record<ShowLocale, ShowCopy>>> = 
       ]
     },
     "pt": {
-      "tourText": "Erik estudou na Mezrab Storytelling School, em Amsterdã (2020–21), e já se apresentou em festivais em dez países. Mais recentemente: GLENN no Erzählbühne, em Berlim, em outubro de 2025.",
+      "tourText": "Erik estudou na Mezrab Storytelling School, em Amesterdão (2020–21), e já se apresentou em festivais em dez países. Mais recentemente: GLENN no Erzählbühne, em Berlim, em outubro de 2025.",
       "trailerTitle": "GLENN — trailer",
       "photoAlts": [
         "",

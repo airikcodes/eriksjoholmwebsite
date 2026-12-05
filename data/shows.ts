@@ -218,34 +218,34 @@ export const SHOW_PAGES: ShowPage[] = [
                 "tagline": "As coisas de que não falamos",
                 "intro": "Um intérprete em palco, histórias pessoais e canções originais. Um concerto a solo sobre herança, luto e o que as famílias deixam por dizer.",
                 "facts": "Concerto a solo · 60 minutos · inglês ou sueco · Maiores de 16 anos",
-                "lead": "Um concerto narrativo nascido no dia em que Erik Sjøholm veio ao mundo e seu tio Glenn o deixou.",
+                "lead": "Um concerto narrativo nascido no dia em que Erik Sjøholm veio ao mundo e o seu tio Glenn o deixou.",
                 "about": [
-                      "Imagine um mundo coberto de neve, onde luz e escuridão dançam à beira do silêncio. Foi ali que Erik nasceu, e naquele mesmo dia seu tio Glenn tirou a própria vida, deixando um legado de dor, perguntas e histórias não contadas.",
-                      "Neste concerto, Erik escava sob a neve e o gelo, trazendo à tona fragmentos da mitologia não dita de sua família. Com histórias pessoais cruas e canções originais, na tradição de Damien Rice, Glen Hansard e Jeff Buckley, ele leva você à perda, à descoberta de si e à busca de sentido.",
-                      "Escrito e dirigido em coautoria com Raphael Rodan, com design visual e coautoria de Mey Rahimi. Estreou no Amsterdam Storytelling Festival, em Amsterdã. Parcialmente financiado pelo Svenska Kulturfonden."
+                      "Imagina um mundo coberto de neve, onde luz e escuridão dançam à beira do silêncio. Foi ali que Erik nasceu, e nesse mesmo dia o seu tio Glenn tirou a própria vida, deixando um legado de dor, perguntas e histórias não contadas.",
+                      "Neste concerto, Erik escava sob a neve e o gelo, trazendo à tona fragmentos da mitologia não dita da sua família. Com histórias pessoais cruas e canções originais, na tradição de Damien Rice, Glen Hansard e Jeff Buckley, leva-te à perda, à descoberta de si e à busca de sentido.",
+                      "Escrito e dirigido em coautoria com Raphael Rodan, com design visual e coautoria de Mey Rahimi. Estreou no Amsterdam Storytelling Festival, em Amesterdão. Parcialmente financiado pelo Svenska Kulturfonden."
                 ],
                 "quotes": [
-                      "Arrepios do início ao fim. Sua abertura é um presente enorme.",
-                      "Foi realmente impressionante. Sua voz e o espetáculo são tão bonitos. Estou sem palavras.",
-                      "Seu espetáculo foi o melhor fim deste dia. Obrigado pela sua coragem e honestidade. Suas lindas canções tocaram meu coração."
+                      "Arrepios do início ao fim. A tua abertura é uma dádiva enorme.",
+                      "Foi realmente impressionante. A tua voz e o espetáculo são tão bonitos. Fiquei sem palavras.",
+                      "O teu espetáculo foi o melhor final deste dia. Obrigado pela tua coragem e honestidade. As tuas lindas canções tocaram-me o coração."
                 ],
-                "tourText": "Erik estudou na Mezrab Storytelling School, em Amsterdã (2020–21), e já se apresentou em festivais em oito países. Mais recentemente: GLENN no Erzählbühne, em Berlim, em outubro de 2025.",
+                "tourText": "Erik estudou na Mezrab Storytelling School, em Amesterdão (2020–21), e já atuou em festivais em dez países. Mais recentemente: GLENN no Erzählbühne, em Berlim, em outubro de 2025.",
                 "riderValues": [
                       "Apresentação a solo, um intérprete em palco",
                       "60 minutos",
                       "Inglês ou sueco, definido na reserva",
                       "Mínimo 3 × 3 m",
-                      "Iluminação básica de palco com possibilidade de spotlight",
-                      "Sistema PA para voz e violão"
+                      "Iluminação básica de palco com possibilidade de foco",
+                      "Sistema de som para voz e guitarra"
                 ],
-                "riderNote": "Rider técnico completo e press kit disponíveis mediante solicitação.",
-                "bookingHeading": "Leve GLENN ao seu palco.",
-                "bookingText": "Escreva com o local, as datas e o público, e peça o press kit e o rider técnico.",
+                "riderNote": "Rider técnico completo e press kit disponíveis a pedido.",
+                "bookingHeading": "Leva GLENN ao teu palco.",
+                "bookingText": "Escreve-me com o local, as datas e o público, e pede o press kit e o rider técnico.",
                 "heroAlt": "Dois rostos emergindo da escuridão — imagem promocional do concerto narrativo GLENN",
                 "photoAlts": [
-                      "Apresentação no Amsterdam Storytelling Festival",
-                      "Apresentação com violão para um público sentado no Mezrab, em Amsterdã",
-                      "Apresentação no festival Storying, na Croácia"
+                      "Atuação no Amsterdam Storytelling Festival",
+                      "Atuação com guitarra para um público sentado no Mezrab, em Amesterdão",
+                      "Atuação no festival Storying, na Croácia"
                 ]
           },
           "it": {
