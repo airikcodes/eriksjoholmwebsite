@@ -75,7 +75,7 @@ export default function SongsStories({ concierge, acc, shows, labels }: {
   }
 
   const tabs = (
-    <div className="ss-tabs" role="tablist" aria-label={labels.tabsLabel} onKeyDown={onKey}>
+    <div className="ss-tabs ss-tabs-eq" role="tablist" aria-label={labels.tabsLabel} onKeyDown={onKey}>
       {TABS.map((t) => (
         <button
           key={t}

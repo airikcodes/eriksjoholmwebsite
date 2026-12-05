@@ -2079,6 +2079,10 @@ html[data-home] .concierge-heading { margin-bottom: 1.25rem !important; }
 .ss-tab:hover { color: #1C1A17; }
 .ss-tab[aria-selected="true"] { background: #6E5316; color: #FFFFFF; }
 .ss-tab:focus-visible { outline: 2px solid #6E5316; outline-offset: 3px; }
+/* Landing toggle: three equal segments sized to the longest word ("Storytelling") */
+.ss-tabs-eq { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: max-content; }
+.ss-tabs-eq .ss-tab { min-width: 0; padding: 0 1.6rem; white-space: nowrap; }
+.ss-tabs-eq .ss-tab::after { content: "Storytelling"; display: block; height: 0; visibility: hidden; overflow: hidden; }
 .ss-panels { min-height: 44rem; }
 .ss-panel { width: 100%; margin-top: clamp(3rem, 6svh, 4.5rem); }
 .ss-panel[hidden] { display: none; }

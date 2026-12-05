@@ -2,14 +2,16 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import NextPage from '@/components/NextPage';
-import { CONCERTS_LABEL, CONCERT_FORMATS } from '@/data/concertFormats';
+import { CONCERTS_LABEL, CONCERTS_SUBTITLE, CONCERTS_DESCRIPTION, CONCERT_FORMATS } from '@/data/concertFormats';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
 
 export const metadata: Metadata = {
   title: `${CONCERTS_LABEL} — Erik Sjøholm`,
+  description: CONCERTS_DESCRIPTION,
   alternates: { canonical: 'https://eriksjoholm.com/concerts' },
   openGraph: {
     title: `${CONCERTS_LABEL} — Erik Sjøholm`,
+    description: CONCERTS_DESCRIPTION,
     url: 'https://eriksjoholm.com/concerts',
     images: [{ url: '/images/live/web/04-mezrab-band.jpg', width: 1600, height: 1066, alt: 'Erik Sjøholm on stage' }],
     type: 'website',
@@ -17,6 +19,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: `${CONCERTS_LABEL} — Erik Sjøholm`,
+    description: CONCERTS_DESCRIPTION,
     images: ['/images/live/web/04-mezrab-band.jpg'],
   },
 };
@@ -67,6 +70,7 @@ export default async function ConcertsPage({
             >
               {CONCERTS_LABEL}
             </h1>
+            <p className="hero-sub">{CONCERTS_SUBTITLE}</p>
           </div>
 
           {/* ── Formats ── */}
