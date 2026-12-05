@@ -80,6 +80,15 @@ export default async function ConcertsPage({
             <ConcertCards locale={locale} />
           </div>
 
+          {/* The set: said once, for all four formats */}
+          <div style={{ paddingBottom: '3rem' }}>
+            <h2 className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: 'clamp(1.6rem, 4vw, 2.4rem)', color: 'var(--color-ink-primary)', lineHeight: 1.1 }}>The set</h2>
+            <p style={{ fontFamily: 'var(--font-inter)', fontSize: '1rem', color: 'var(--color-ink-body)', lineHeight: 1.9, maxWidth: '50ch', marginTop: '0.9rem' }}>
+              {/* DRAFT for Erik: wording */}
+              The set is mostly my own songs, now and then with a classic by songwriters I look up to, like Paul Simon, Bob Dylan or Bruce Springsteen.
+            </p>
+          </div>
+
           {/* ── Book: existing wording, links to the Contact page ── */}
           <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '5rem' }}>
             <h2
