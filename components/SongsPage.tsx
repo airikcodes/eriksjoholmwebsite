@@ -50,8 +50,7 @@ html[data-theme="light"] .hero-title.sv2-title{top:calc(var(--banner-h) - 2rem);
 .sv2-sec-h{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;color:var(--color-ink-primary)}
 .sv2-sec-line{font-family:var(--font-inter);font-size:1rem;line-height:1.8;color:var(--color-ink-body);margin:.9rem 0 2.5rem;max-width:52ch}
 .sv2-prose{max-width:46rem}
-.sv2-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4.5rem;align-items:start}
-@media (max-width:900px){.sv2-newest,.sv2-two{grid-template-columns:1fr}.sv2-two{gap:3rem}.sv2-albums{grid-template-columns:repeat(3,minmax(0,1fr))}.sv2-all-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.sv2-block{padding-bottom:3.5rem}}
+@media (max-width:900px){.sv2-newest{grid-template-columns:1fr}.sv2-albums{grid-template-columns:repeat(3,minmax(0,1fr))}.sv2-all-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.sv2-block{padding-bottom:3.5rem}}
 @media (max-width:640px){.sv2-h{font-size:0.75rem}.sv2-year{font-size:0.75rem}.sv2-album-title{font-size:.8rem}.sv2-link,.sv2-chip{font-size:0.75rem}.sv2-link{display:inline-block;padding:.7rem 0 2px}.sv2-new{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:1.1rem}.sv2-albums{gap:.9rem}.sv2-all-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.sv2-cover{transition:none}.sv2-album:hover .sv2-cover,.sv2-single:hover .sv2-cover{transform:none}}
 `;

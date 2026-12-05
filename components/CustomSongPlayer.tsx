@@ -6,77 +6,25 @@ interface Props {
   moreLabel?: string;
 }
 
+/* Example songs as cover-art tiles, the same tile style as the album rows on the Songs page (classes .sv2-albums / .sv2-tile / .sv2-cover /
+   .sv2-album-title / .sv2-link are defined in components/SongsPage.tsx). Each tile still opens its streaming page in a new tab. */
 export default function CustomSongPlayer({ songs, playlistUrl, moreLabel = 'Hear more examples' }: Props) {
   return (
     <div>
-      <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', marginBottom: '2.5rem' }}>
-        {songs.map((song, i) => (
-          <a
-            key={song.title}
-            href={song.streamingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              display:             'grid',
-              gridTemplateColumns: '2rem 52px 1fr auto',
-              gap:                 '1.25rem',
-              alignItems:          'center',
-              padding:             '1.5rem 0',
-              borderBottom:        '1px solid rgba(var(--fg-rgb),0.06)',
-              textDecoration:      'none',
-            }}
-            className="group"
-          >
-            <span style={{
-              fontFamily:    'var(--font-inter)',
-              fontSize:      '0.75rem',
-              color:         'rgba(200,146,42,0.35)',
-              letterSpacing: '0.08em',
-            }}>
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <img
-              src={song.artworkUrl}
-              alt=""
-              width={52}
-              height={52}
-              style={{ width: 52, height: 52, objectFit: 'cover', opacity: 0.85 }}
-            />
-            <p
-              className="font-[family-name:var(--font-cormorant)] font-light group-hover:text-[color:var(--accent-ink)] transition-colors duration-200"
-              style={{
-                fontSize:      'clamp(1.1rem, 2.8vw, 1.55rem)',
-                color:         'var(--color-ink-primary)',
-                lineHeight:    1.2,
-                letterSpacing: '0.01em',
-              }}
-            >
-              {song.title}
-            </p>
-          </a>
+      <ul className="sv2-albums" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+        {songs.map((song) => (
+          <li key={song.title}>
+            <a href={song.streamingUrl} target="_blank" rel="noopener noreferrer" className="sv2-tile sv2-album">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="sv2-cover" src={song.artworkUrl} alt="" loading="lazy" />
+              <div className="sv2-album-title" style={{ whiteSpace: 'normal' }}>{song.title}</div>
+            </a>
+          </li>
         ))}
+      </ul>
+      <div style={{ marginTop: '1.6rem' }}>
+        <a className="sv2-link" href={playlistUrl} target="_blank" rel="noopener noreferrer">{moreLabel}</a>
       </div>
-
-      <a
-        href={playlistUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{
-          display:        'inline-block',
-          fontFamily:     'var(--font-inter)',
-          fontSize:       '0.75rem',
-          letterSpacing:  '0.2em',
-          textTransform:  'uppercase',
-          color:          'var(--color-ink-meta)',
-          borderBottom:   '1px solid rgba(var(--meta-rgb),0.3)',
-          paddingBottom:  '2px',
-          textDecoration: 'none',
-          marginBottom:   '2.5rem',
-        }}
-        className="hover:text-[color:var(--accent-ink)] hover:border-[#C8922A] transition-colors duration-200"
-      >
-        {moreLabel}
-      </a>
     </div>
   );
 }

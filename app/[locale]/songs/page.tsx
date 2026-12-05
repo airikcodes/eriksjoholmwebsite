@@ -38,21 +38,21 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const featuredIds = (picked.length === 2 ? picked : ordered.slice(0, 2)).map((e) => e.id);
 
   const AMBER = { border: "1px solid rgba(200,146,42,0.45)", color: "var(--accent-ink)", fontFamily: "var(--font-inter)", fontSize: "0.75rem", letterSpacing: "0.22em", textTransform: "uppercase" as const, padding: "0.8rem 1.6rem", textDecoration: "none", display: "inline-block" };
-  const H = { fontSize: "clamp(1.8rem, 3vw, 2.4rem)", lineHeight: 1.08, letterSpacing: "0.01em", marginBottom: "1.25rem", color: "var(--color-ink-primary)" };
   const P = { fontFamily: "var(--font-inter)", fontSize: "0.95rem", color: "var(--color-ink-body)", lineHeight: 1.85, marginBottom: "2rem", maxWidth: "48ch" };
+  const EYB = { display: "block", fontFamily: "var(--font-inter)", fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.3em", textTransform: "uppercase" as const, color: "#8A6A1F", marginBottom: "0.9rem" };
   const custom = (
-    <div className="sv2-two">
-      <div>
-        <h3 className="font-[family-name:var(--font-cormorant)] font-light" style={H}>{t.songs.forYou.title}</h3>
+    <>
+      <div className="sv2-prose" style={{ marginBottom: "3rem" }}>
+        <span style={EYB}>{t.songs.forYou.title}</span>
         <p style={P}>{t.songs.forYou.desc}</p>
         <Link href={`/${locale}#custom-song`} style={AMBER}>{t.songs.forYou.cta}</Link>
       </div>
-      <div><CustomSongPlayer songs={featuredCustomSongs} playlistUrl={CUSTOM_SONGS_PLAYLIST_URL} moreLabel={t.ui.songs.moreExamples} /></div>
-    </div>
+      <CustomSongPlayer songs={featuredCustomSongs} playlistUrl={CUSTOM_SONGS_PLAYLIST_URL} moreLabel={t.ui.songs.moreExamples} />
+    </>
   );
   const license = (
     <div className="sv2-prose">
-      <h3 className="font-[family-name:var(--font-cormorant)] font-light" style={H}>{t.songs.sync.title}</h3>
+      <span style={EYB}>{t.songs.sync.title}</span>
       <p style={P}>{t.songs.sync.desc}</p>
       <div style={{ display: "flex", gap: "1.5rem", flexWrap: "wrap", alignItems: "center" }}>
         <Link href="https://sync.eriksjoholm.com" style={AMBER}>{t.songs.sync.cta}</Link>
