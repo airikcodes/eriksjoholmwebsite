@@ -542,24 +542,17 @@
     "next": "Seuraava",
     "tagline": "Tarinankertoja ja lauluntekijä",
     "songs": {
-      "nextSource": "Seuraava lähde",
       "offers": {
         "listen": {
           "label": "Kuuntele",
-          "sub": "Albumit, EP:t ja singlet",
-          "body": "Uusi single, albumit, EP:t ja aiemmat singlet.",
           "intro": "Uusin julkaisu ensin, sitten albumit, EP:t ja singlet."
         },
         "custom": {
           "label": "Oma biisi",
-          "sub": "Kirjoitettu yhdelle ihmiselle",
-          "body": "Tilaa laulu ihmiselle, hetkelle tai tarinalle.",
           "intro": "Kuule, miltä henkilökohtainen laulu kuulostaa, ja aloita sitten keskustelu."
         },
         "license": {
           "label": "Lisenssi",
-          "sub": "Elokuva, tv, mainokset ja pelit",
-          "body": "Alkuperäisiä lauluja elokuviin, tv:hen, mainoksiin ja peleihin.",
           "intro": "Alkuperäisiä lauluja elokuviin, tv:hen, mainoksiin ja peleihin, yhdellä yksinkertaisella sopimuksella."
         }
       },

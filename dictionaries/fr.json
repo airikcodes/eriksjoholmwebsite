@@ -542,24 +542,17 @@
     "next": "Suivant",
     "tagline": "Conteur et auteur-compositeur",
     "songs": {
-      "nextSource": "Source suivante",
       "offers": {
         "listen": {
           "label": "Écouter",
-          "sub": "Albums, EP et singles",
-          "body": "Nouveau single, albums, EP et singles précédents.",
           "intro": "La sortie la plus récente d’abord, puis albums, EP et singles."
         },
         "custom": {
           "label": "Sur mesure",
-          "sub": "Écrite pour une seule personne",
-          "body": "Commande une chanson pour une personne, un moment ou une histoire.",
           "intro": "Écoute à quoi ressemble une chanson personnelle, puis lançons la conversation."
         },
         "license": {
           "label": "Licence",
-          "sub": "Cinéma, télé, pub et jeux",
-          "body": "Chansons originales pour le cinéma, la télé, la pub et les jeux.",
           "intro": "Chansons originales pour le cinéma, la télé, la pub et les jeux, en un seul accord simple."
         }
       },

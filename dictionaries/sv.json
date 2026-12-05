@@ -542,24 +542,17 @@
     "next": "Nästa",
     "tagline": "Berättare och låtskrivare",
     "songs": {
-      "nextSource": "Nästa källa",
       "offers": {
         "listen": {
           "label": "Lyssna",
-          "sub": "Album, EP och singlar",
-          "body": "Ny singel, album, EP och tidigare singlar.",
           "intro": "Den senaste utgåvan först, sedan album, EP och singlar."
         },
         "custom": {
           "label": "Egen låt",
-          "sub": "Skriven för en enda människa",
-          "body": "Beställ en låt åt en person, ett ögonblick eller en berättelse.",
           "intro": "Hör hur en personlig låt låter, och starta sedan ett samtal."
         },
         "license": {
           "label": "Licens",
-          "sub": "Film, tv, reklam och spel",
-          "body": "Originallåtar för film, tv, reklam och spel.",
           "intro": "Originallåtar för film, tv, reklam och spel, i ett enkelt avtal."
         }
       },

@@ -542,24 +542,17 @@
     "next": "Seguinte",
     "tagline": "Contador de histórias e compositor",
     "songs": {
-      "nextSource": "Fonte seguinte",
       "offers": {
         "listen": {
           "label": "Ouvir",
-          "sub": "Álbuns, EPs e singles",
-          "body": "Novo single, álbuns, EPs e singles anteriores.",
           "intro": "O lançamento mais recente primeiro, depois álbuns, EPs e singles."
         },
         "custom": {
           "label": "À medida",
-          "sub": "Escrita para uma só pessoa",
-          "body": "Encomenda uma canção para uma pessoa, um momento ou uma história.",
           "intro": "Ouve como soa uma canção pessoal e depois começamos a conversar."
         },
         "license": {
           "label": "Licença",
-          "sub": "Cinema, TV, publicidade e jogos",
-          "body": "Canções originais para cinema, TV, publicidade e jogos.",
           "intro": "Canções originais para cinema, TV, publicidade e jogos, num acordo simples."
         }
       },

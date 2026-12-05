@@ -1,7 +1,6 @@
 "use client";
 
-import { useUI } from "@/components/UIProvider";
-// Songs page: three equal offers (Listen / Custom song / License) over the catalogue. Panels open from the offer cards or from #custom-song / #license.
+// Songs page: three equal offers (Listen / Custom song / License) over the catalogue. Three stacked sections with a text sub-nav; anchors #listen / #custom-song / #license (old #songs-for-you and #sync kept).
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import RevealSection from "@/components/RevealSection";
@@ -10,6 +9,7 @@ import type { LibraryEntry } from "@/lib/library";
 import { HERO_BANNER_H } from '@/lib/layout';
 
 type Offer = "listen" | "custom" | "license";
+const ANCHOR: Record<Offer, string> = { listen: "listen", custom: "custom-song", license: "license" };   // /songs#listen, #custom-song, #license (old #songs-for-you and #sync have their own anchors)
 const SPOTIFY_ARTIST = "https://open.spotify.com/artist/1UpcgaCHBwic2IqUQ3hHdp";
 const TIDAL_ARTIST = "https://tidal.com/artist/47687355";
 const POSTER = "/videos/songs-banner-poster.jpg";   // still of the banner clip: fallback + reduced motion
@@ -23,7 +23,7 @@ html[data-theme="light"] .hero-title.sv2-title{top:calc(var(--banner-h) - 2rem);
 .sv2-link:hover{color:var(--accent-ink)}
 .sv2-chip{font-family:var(--font-inter);font-size:0.75rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;background:none;border:0;border-bottom:1px solid transparent;padding:.35rem 0;color:var(--color-ink-meta);cursor:pointer;transition:color 200ms,border-color 200ms}
 .sv2-chip:hover{color:var(--color-ink-primary)}
-.sv2-chip:focus-visible,.sv2-tile:focus-visible,.sv2-btn:focus-visible,.sv2-offer:focus-visible,.amp-key:focus-visible,.amp-knob:focus-visible{outline:2px solid #C8922A;outline-offset:3px}
+.sv2-chip:focus-visible,.sv2-sub a:focus-visible,.sv2-tile:focus-visible,.sv2-btn:focus-visible,.sv2-offer:focus-visible{outline:2px solid #C8922A;outline-offset:3px}
 .sv2-cover{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:0;outline:0;padding:0;background:#efe9de;border-radius:2px;box-shadow:0 1px 0 rgba(var(--fg-rgb),.06);transition:transform 260ms ease}
 .sv2-newest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5rem}
 .sv2-new{display:grid;grid-template-columns:minmax(0,170px) 1fr;gap:1.6rem;align-items:center}
@@ -41,37 +41,19 @@ html[data-theme="light"] .hero-title.sv2-title{top:calc(var(--banner-h) - 2rem);
 .sv2-single:hover .sv2-cover,.sv2-single:focus-visible .sv2-cover{transform:translateY(-3px)}
 .sv2-cap{position:absolute;left:0;right:0;bottom:0;padding:1.8rem .55rem .5rem;border-radius:0 0 2px 2px;background:linear-gradient(to top,rgba(13,11,9,.88),rgba(13,11,9,0));color:#f3ece0;font-family:var(--font-cormorant);font-size:.95rem;line-height:1.1;opacity:0;transition:opacity 220ms ease;pointer-events:none}
 .sv2-single:hover .sv2-cap,.sv2-single:focus-visible .sv2-cap{opacity:1}
-/* Amplifier front panel: the three offers are its source buttons. Original design in the language of Swiss pro audio (brushed aluminium, engraved labels, amber lamps, rotary selector, amber display). */
-.amp{position:relative;display:grid;grid-template-columns:7rem minmax(0,1fr) 11.5rem;align-items:center;gap:1.5rem;margin-top:3rem;padding:1.35rem 1.75rem 1.25rem;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0,rgba(255,255,255,.16) 1px,rgba(0,0,0,.02) 1px,rgba(0,0,0,.02) 3px),linear-gradient(180deg,#ece7dd 0%,#dcd6ca 50%,#cdc6b8 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(60,45,20,.25),0 0 0 1px rgba(70,55,30,.28),0 22px 36px -18px rgba(40,28,10,.45)}
-.amp::before,.amp::after{content:"";position:absolute;top:.65rem;width:.5rem;height:.5rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbf8f1,#a69d8d);box-shadow:inset 0 0 0 1px rgba(60,45,20,.35)}
-.amp::before{left:.8rem}.amp::after{right:.8rem}
-.amp-dial{position:relative;width:7.4rem;height:7.4rem;justify-self:center}
-.amp-tick{position:absolute;left:50%;top:0;width:2px;height:.5rem;margin-left:-1px;border-radius:1px;background:#6d6048;transform-origin:50% 3.7rem;transform:rotate(var(--t));transition:background 250ms,box-shadow 250ms}
-.amp-tick[data-on="true"]{background:#d9941b;box-shadow:0 0 .4rem rgba(255,170,40,.85)}
-.amp-knob{position:absolute;left:.9rem;top:.9rem;width:5.6rem;height:5.6rem;border-radius:50%;border:0;padding:0;cursor:pointer;background:conic-gradient(from 0deg,#f4f0e8,#b9b2a4 12%,#efeae0 25%,#a9a294 38%,#f4f0e8 50%,#b9b2a4 62%,#efeae0 75%,#a9a294 88%,#f4f0e8);box-shadow:0 6px 10px rgba(40,28,10,.4),0 0 0 1px rgba(60,45,20,.4)}
-.amp-knob::before{content:"";position:absolute;inset:.45rem;border-radius:50%;background:linear-gradient(145deg,#e8e2d6,#bcb5a7);box-shadow:inset 0 1px 1px rgba(255,255,255,.85),inset 0 -2px 3px rgba(60,45,20,.25)}
-.amp-pointer{position:absolute;left:50%;top:.55rem;width:3px;height:1.4rem;margin-left:-1.5px;border-radius:2px;background:#C8922A;box-shadow:0 0 .3rem rgba(255,170,40,.6);transform-origin:50% 2.25rem;transform:rotate(var(--a));transition:transform 460ms cubic-bezier(.3,1.35,.5,1)}
-/* source switches: the same pill toggle as the song concierge on the home page (white track, brown-gold active pill), mounted in the panel */
-.amp-keys{display:flex;align-items:center;padding:3px;border-radius:999px;background:rgba(255,255,255,.94);border:1px solid rgba(110,83,22,.4);box-shadow:inset 0 2px 5px rgba(60,45,20,.28),0 1px 0 rgba(255,255,255,.8)}
-.amp-key{position:relative;flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.1rem;padding:0 1.4rem;border:0;border-radius:999px;background:transparent;cursor:pointer;font-family:var(--font-inter);font-size:0.75rem;font-weight:400;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;color:#6E5316;transition:background 220ms,color 220ms}
-.amp-key:hover{background:rgba(110,83,22,.08)}
-.amp-key[aria-selected="true"]{background:#6E5316;color:#fff;box-shadow:0 1px 3px rgba(40,28,10,.35)}
-.amp-lamp{width:.45rem;height:.45rem;border-radius:50%;background:rgba(110,83,22,.35);transition:background 250ms,box-shadow 250ms}
-.amp-key[aria-selected="true"] .amp-lamp{background:#ffbf4a;box-shadow:0 0 .5rem .1rem rgba(255,170,40,.8)}
-.amp-disp{padding:.8rem 1rem .85rem;border-radius:2px;background:linear-gradient(180deg,#0e0b08,#1b150e);box-shadow:inset 0 0 0 1px #000,inset 0 2px 8px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.7);color:#ffbf4a;font-family:var(--font-inter);min-height:4.6rem}
-.amp-disp-top{font-size:0.75rem;letter-spacing:.3em;text-transform:uppercase;opacity:.6}
-.amp-disp-name{margin-top:.4rem;font-size:.82rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 0 .6rem rgba(255,170,40,.6)}
-.amp-disp-sub{margin-top:.35rem;font-size:0.75rem;letter-spacing:.05em;line-height:1.45;opacity:.65}
-.sv2-phead{padding:2.75rem 0 2.5rem}
-.sv2-phead-eyebrow{display:block;font-family:var(--font-inter);font-size:0.75rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#8A6A1F}
-.sv2-phead-intro{display:block;font-family:var(--font-inter);font-size:.95rem;line-height:1.7;color:var(--color-ink-body);margin-top:.6rem;max-width:52ch}
-.sv2-panel{padding-top:0;padding-bottom:1rem}
+.sv2-sub{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;padding:1.25rem 0 .5rem}
+.sv2-sub a{font-family:var(--font-inter);font-size:0.8rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--color-ink-meta);text-decoration:none;padding:.65rem 0;border-bottom:1px solid transparent;transition:color 200ms,border-color 200ms}
+.sv2-sub a:hover{color:var(--color-ink-primary)}
+.sv2-sub a[aria-current="true"]{color:var(--accent-ink);border-bottom-color:#C8922A}
+.sv2-sec{scroll-margin-top:6rem;padding-top:4.5rem}
+.sv2-sec+.sv2-sec{margin-top:4.5rem;border-top:1px solid rgba(var(--fg-rgb),0.07)}
+.sv2-sec-h{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;color:var(--color-ink-primary)}
+.sv2-sec-line{font-family:var(--font-inter);font-size:1rem;line-height:1.8;color:var(--color-ink-body);margin:.9rem 0 2.5rem;max-width:52ch}
 .sv2-prose{max-width:46rem}
 .sv2-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4.5rem;align-items:start}
-@media (max-width:900px){.sv2-newest,.sv2-two{grid-template-columns:1fr}.sv2-two{gap:3rem}.amp{grid-template-columns:1fr;gap:1rem;margin-top:2.25rem;padding:1.4rem 1rem 1.1rem}.amp-dial{display:none}.amp-key{padding:0 .4rem;gap:.35rem;font-size:0.75rem;letter-spacing:.1em;min-height:2.6rem}.amp-lamp{display:none}.amp-disp{min-height:0;padding:.7rem .9rem}.amp-disp-sub{display:none}.sv2-phead{padding:2.25rem 0 2rem}.sv2-albums{grid-template-columns:repeat(3,minmax(0,1fr))}.sv2-all-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.sv2-block{padding-bottom:3.5rem}}
-@media (max-width:640px){.amp-key{min-height:2.75rem;font-size:0.75rem;letter-spacing:.08em}.amp-disp-top{font-size:0.75rem}.amp-disp-name{font-size:.82rem}.sv2-h,.sv2-phead-eyebrow{font-size:0.75rem}.sv2-year{font-size:0.75rem}.sv2-album-title{font-size:.8rem}.sv2-link,.sv2-chip{font-size:0.75rem}.sv2-link{display:inline-block;padding:.7rem 0 2px}.sv2-new{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:1.1rem}.sv2-albums{gap:.9rem}.sv2-all-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:360px){.amp-key{padding:0 .25rem;letter-spacing:.04em;font-size:0.75rem}}
-@media (prefers-reduced-motion:reduce){.sv2-cover,.amp-key,.amp-lamp,.amp-pointer,.amp-tick{transition:none}.sv2-album:hover .sv2-cover,.sv2-single:hover .sv2-cover{transform:none}}
+@media (max-width:900px){.sv2-newest,.sv2-two{grid-template-columns:1fr}.sv2-two{gap:3rem}.sv2-albums{grid-template-columns:repeat(3,minmax(0,1fr))}.sv2-all-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.sv2-block{padding-bottom:3.5rem}}
+@media (max-width:640px){.sv2-h{font-size:0.75rem}.sv2-year{font-size:0.75rem}.sv2-album-title{font-size:.8rem}.sv2-link,.sv2-chip{font-size:0.75rem}.sv2-link{display:inline-block;padding:.7rem 0 2px}.sv2-new{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:1.1rem}.sv2-albums{gap:.9rem}.sv2-all-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.sv2-cover{transition:none}.sv2-album:hover .sv2-cover,.sv2-single:hover .sv2-cover{transform:none}}
 `;
 
 function Cover({ e, className = "" }: { e: LibraryEntry; className?: string }) {
@@ -84,29 +66,25 @@ function Cover({ e, className = "" }: { e: LibraryEntry; className?: string }) {
 
 export default function SongsPage(p: {
   entries: LibraryEntry[]; featuredIds: string[]; title: string; locale: string; footer: ReactNode;
-  initial: Offer; custom: ReactNode; license: ReactNode;
+  custom: ReactNode; license: ReactNode;
   kindLabel: { album: string; ep: string; single: string }; soon: string;
   albumsLabel: string; singlesLabel: string; showAll: string; showLess: string;
   spotifyLabel: string; tidalLabel: string;
   offers: Record<Offer, string>;
-  offerSubs: Record<Offer, string>;
-  offerBodies: Record<Offer, string>;
   offerIntros: Record<Offer, string>;
 }) {
-  const nextSource = useUI().songs.nextSource;
-  const [open, setOpen] = useState<Offer>(p.initial);
+  const [active, setActive] = useState<Offer>("listen");
   useEffect(() => {
-    const fromHash = () => {
-      const h = window.location.hash;
-      const to: Offer | null = h === "#custom-song" || h === "#songs-for-you" ? "custom" : h === "#license" || h === "#sync" ? "license" : null;
-      if (!to) return;
-      setOpen(to);
-      // the target panel is hidden in the server HTML, so the browser's own hash scroll finds nothing: bring the amplifier into view
-      for (const ms of [0, 400, 1000]) window.setTimeout(() => { if (window.location.hash === h && window.scrollY < 200) document.querySelector(".amp")?.scrollIntoView({ block: "start" }); }, ms);   // repeated: Next resets scroll to 0 after mount
-    };
-    fromHash();
-    window.addEventListener("hashchange", fromHash);
-    return () => window.removeEventListener("hashchange", fromHash);
+    // Old hashes (#songs-for-you, #sync) have their own anchors; Next resets scroll after mount, so re-scroll to a hash target a few times.
+    const h = window.location.hash.slice(1);
+    const el = h ? document.getElementById(h) : null;
+    const timers = el ? [0, 400, 1000].map((ms) => window.setTimeout(() => { if (window.location.hash.slice(1) === h && window.scrollY < 200) el.scrollIntoView({ block: "start" }); }, ms)) : [];
+    const secs = (["listen", "custom", "license"] as Offer[]).map((k) => [k, document.getElementById(ANCHOR[k])] as const).filter((x) => x[1]);
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) { const k = secs.find((x) => x[1] === e.target)?.[0]; if (k) setActive(k); }
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    secs.forEach((x) => io.observe(x[1]!));
+    return () => { timers.forEach(window.clearTimeout); io.disconnect(); };
   }, []);
   const [allSingles, setAllSingles] = useState(false);
   const featured = p.featuredIds.map((id) => p.entries.find((e) => e.id === id)).filter(Boolean) as LibraryEntry[];
@@ -119,7 +97,6 @@ export default function SongsPage(p: {
   const metaLine = (e: LibraryEntry) => [p.kindLabel[e.kind as "album" | "ep" | "single"], e.upcoming ? p.soon : null, e.meta].filter(Boolean).join(" · ");
   const yearOf = (e: LibraryEntry) => (e.upcoming ? p.soon : e.year ?? "");
   const order: Offer[] = ["listen", "custom", "license"];
-  const ANGLE: Record<Offer, string> = { listen: "-45deg", custom: "0deg", license: "45deg" };
 
   return (
     <main className="min-h-screen" style={{ background: "var(--page-solid)", color: "var(--color-ink-primary)", ["--banner-h" as string]: HERO_BANNER_H }}>
@@ -143,45 +120,22 @@ export default function SongsPage(p: {
           </h1>
         </header>
 
-        <div className="amp" style={{ ["--a" as string]: ANGLE[open] }}>   {/* source selector: exactly one panel is always open; lamp, knob and display all follow it */}
-          <div className="amp-dial">
-            {order.map((k) => (<span key={k} className="amp-tick" data-on={open === k} aria-hidden="true" style={{ ["--t" as string]: ANGLE[k] }} />))}
-            <button type="button" className="amp-knob" aria-label={nextSource} onClick={() => setOpen(order[(order.indexOf(open) + 1) % order.length])}><span className="amp-pointer" aria-hidden="true" /></button>
-          </div>
-          <div className="amp-keys" role="tablist" aria-label={p.title} onKeyDown={(ev) => {
-            const i = order.indexOf(open);
-            if (ev.key === "ArrowRight") { ev.preventDefault(); setOpen(order[(i + 1) % order.length]); }
-            else if (ev.key === "ArrowLeft") { ev.preventDefault(); setOpen(order[(i + order.length - 1) % order.length]); }
-          }}>
-            {order.map((k) => (
-              <button key={k} type="button" role="tab" className="amp-key" aria-selected={open === k} aria-controls={`sv2-panel-${k}`} tabIndex={open === k ? 0 : -1} onClick={() => setOpen(k)}>
-                <span className="amp-lamp" aria-hidden="true" />
-                {p.offers[k]}
-              </button>
-            ))}
-          </div>
-          <div className="amp-disp" aria-hidden="true">
-            <div className="amp-disp-top">Input 0{order.indexOf(open) + 1} / 03</div>
-            <div className="amp-disp-name">{p.offers[open]}</div>
-            <div className="amp-disp-sub">{p.offerSubs[open]}</div>
-          </div>
-        </div>
+        <nav className="sv2-sub" aria-label={p.title}>
+          {order.map((k) => (<a key={k} href={`#${ANCHOR[k]}`} aria-current={active === k ? "true" : undefined}>{p.offers[k]}</a>))}
+        </nav>
 
-        <div className="sv2-phead" aria-live="polite">
-          <span className="sv2-phead-eyebrow">{p.offers[open]}</span>
-          <span className="sv2-phead-intro">{p.offerIntros[open]}</span>
-        </div>
-
-        <section id="sv2-panel-listen" className="sv2-panel" hidden={open !== "listen"}>
+        <section id="listen" className="sv2-sec" aria-labelledby="sv2-h-listen" style={{ paddingTop: "2.5rem" }}>
+          <h2 id="sv2-h-listen" className="font-[family-name:var(--font-cormorant)] font-light sv2-sec-h">{p.offers.listen}</h2>
+          <p className="sv2-sec-line">{p.offerIntros.listen}</p>
           {featured.length > 0 && (
             <div className="sv2-newest sv2-block">
               {featured.map((e) => (
                 <div key={e.id} className="sv2-new">
                   <Link href={e.href} className="sv2-tile sv2-album" aria-label={e.title}><Cover e={e} /></Link>
                   <div>
-                    <h2 className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: "clamp(1.6rem, 2.6vw, 2.1rem)", lineHeight: 1.08 }}>
+                    <h3 className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: "clamp(1.6rem, 2.6vw, 2.1rem)", lineHeight: 1.08 }}>
                       <Link href={e.href} style={{ color: "inherit", textDecoration: "none" }}>{e.title}</Link>
-                    </h2>
+                    </h3>
                     <p style={{ marginTop: ".7rem", fontFamily: "var(--font-inter)", fontSize: "0.75rem", fontWeight: 500, letterSpacing: ".16em", textTransform: "uppercase", color: "var(--color-ink-meta)", lineHeight: 1.7 }}>{metaLine(e)}</p>
                     {e.spotifyUrl && (
                       <div style={{ marginTop: "1rem" }}><a className="sv2-link" href={e.spotifyUrl} target="_blank" rel="noopener noreferrer">Spotify</a></div>
@@ -194,7 +148,7 @@ export default function SongsPage(p: {
 
           {shelf.length > 0 && (
             <div className="sv2-block">
-              <h2 className="sv2-h">{p.albumsLabel}</h2>
+              <h3 className="sv2-h">{p.albumsLabel}</h3>
               <ul className="sv2-albums" style={{ listStyle: "none", margin: 0, padding: 0 }}>
                 {shelf.map((e) => (
                   <li key={e.id}>
@@ -211,7 +165,7 @@ export default function SongsPage(p: {
 
           {singlesAll.length > 0 && (
             <div className="sv2-block" style={{ paddingBottom: "3rem" }}>
-              <h2 className="sv2-h">{p.singlesLabel}</h2>
+              <h3 className="sv2-h">{p.singlesLabel}</h3>
               <ul className="sv2-all-grid" style={{ listStyle: "none", margin: 0, padding: 0 }}>
                 {singles.map((e) => (
                   <li key={e.id}>
@@ -236,8 +190,18 @@ export default function SongsPage(p: {
           </div>
         </section>
 
-        <section id="sv2-panel-custom" className="sv2-panel" hidden={open !== "custom"}>{p.custom}</section>
-        <section id="sv2-panel-license" className="sv2-panel" hidden={open !== "license"}>{p.license}</section>
+        <section id="custom-song" className="sv2-sec" aria-labelledby="sv2-h-custom">
+          <span id="songs-for-you" aria-hidden="true" style={{ scrollMarginTop: "6rem" }} />
+          <h2 id="sv2-h-custom" className="font-[family-name:var(--font-cormorant)] font-light sv2-sec-h">{p.offers.custom}</h2>
+          <p className="sv2-sec-line">{p.offerIntros.custom}</p>
+          {p.custom}
+        </section>
+        <section id="license" className="sv2-sec" aria-labelledby="sv2-h-license">
+          <span id="sync" aria-hidden="true" style={{ scrollMarginTop: "6rem" }} />
+          <h2 id="sv2-h-license" className="font-[family-name:var(--font-cormorant)] font-light sv2-sec-h">{p.offers.license}</h2>
+          <p className="sv2-sec-line">{p.offerIntros.license}</p>
+          {p.license}
+        </section>
 
         {p.footer}
       </div>

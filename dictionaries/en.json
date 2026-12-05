@@ -541,24 +541,17 @@
     "next": "Next",
     "tagline": "Storyteller & songwriter",
     "songs": {
-      "nextSource": "Next source",
       "offers": {
         "listen": {
           "label": "Listen",
-          "sub": "Albums, EPs and singles",
-          "body": "New single, albums, EPs and earlier singles.",
           "intro": "The newest release first, then albums, EPs and singles."
         },
         "custom": {
           "label": "Custom song",
-          "sub": "Written for one person",
-          "body": "Commission a song for a person, a moment or a story.",
           "intro": "Hear what a personal song sounds like, then start a conversation."
         },
         "license": {
           "label": "License",
-          "sub": "Film, TV, ads and games",
-          "body": "Original songs for film, TV, ads and games.",
           "intro": "Original songs for film, TV, ads and games, in one simple agreement."
         }
       },

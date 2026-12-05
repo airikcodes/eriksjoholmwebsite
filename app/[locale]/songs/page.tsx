@@ -40,11 +40,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const AMBER = { border: "1px solid rgba(200,146,42,0.45)", color: "var(--accent-ink)", fontFamily: "var(--font-inter)", fontSize: "0.75rem", letterSpacing: "0.22em", textTransform: "uppercase" as const, padding: "0.8rem 1.6rem", textDecoration: "none", display: "inline-block" };
   const H = { fontSize: "clamp(1.8rem, 3vw, 2.4rem)", lineHeight: 1.08, letterSpacing: "0.01em", marginBottom: "1.25rem", color: "var(--color-ink-primary)" };
   const P = { fontFamily: "var(--font-inter)", fontSize: "0.95rem", color: "var(--color-ink-body)", lineHeight: 1.85, marginBottom: "2rem", maxWidth: "48ch" };
-  const EY = { fontFamily: "var(--font-inter)", fontSize: "0.75rem", letterSpacing: "0.3em", textTransform: "uppercase" as const, color: "var(--color-ink-meta)", marginBottom: "1.1rem", fontWeight: 500 };
   const custom = (
     <div className="sv2-two">
       <div>
-        <h2 className="font-[family-name:var(--font-cormorant)] font-light" style={H}>{t.songs.forYou.title}</h2>
+        <h3 className="font-[family-name:var(--font-cormorant)] font-light" style={H}>{t.songs.forYou.title}</h3>
         <p style={P}>{t.songs.forYou.desc}</p>
         <Link href={`/${locale}#custom-song`} style={AMBER}>{t.songs.forYou.cta}</Link>
       </div>
@@ -53,7 +52,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   );
   const license = (
     <div className="sv2-prose">
-      <h2 className="font-[family-name:var(--font-cormorant)] font-light" style={H}>{t.songs.sync.title}</h2>
+      <h3 className="font-[family-name:var(--font-cormorant)] font-light" style={H}>{t.songs.sync.title}</h3>
       <p style={P}>{t.songs.sync.desc}</p>
       <div style={{ display: "flex", gap: "1.5rem", flexWrap: "wrap", alignItems: "center" }}>
         <Link href="https://sync.eriksjoholm.com" style={AMBER}>{t.songs.sync.cta}</Link>
@@ -76,7 +75,6 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       license={license}
       footer={footer}
       locale={locale}
-      initial="listen"
       title={t.nav.songs}
       kindLabel={{ album: t.home.portal.kinds.album, ep: t.home.portal.kinds.ep, single: t.home.portal.kinds.songs }}
       soon={lib.comingSoon}
@@ -86,10 +84,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       showLess={t.releasedMusic.close}
       spotifyLabel={t.songs.fullCatalogueSpotify}
       tidalLabel={t.songs.fullCatalogueTidal}
-      // Offer labels, card subtitles, bodies and panel intros: dictionaries ui.songs.offers
+      // Section headings and one-line intros: dictionaries ui.songs.offers
       offers={{ listen: ofr.listen.label, custom: ofr.custom.label, license: ofr.license.label }}
-      offerSubs={{ listen: ofr.listen.sub, custom: ofr.custom.sub, license: ofr.license.sub }}
-      offerBodies={{ listen: ofr.listen.body, custom: ofr.custom.body, license: ofr.license.body }}
       offerIntros={{ listen: ofr.listen.intro, custom: ofr.custom.intro, license: ofr.license.intro }}
     />
   );

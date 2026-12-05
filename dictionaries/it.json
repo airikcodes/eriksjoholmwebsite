@@ -542,24 +542,17 @@
     "next": "Avanti",
     "tagline": "Narratore e cantautore",
     "songs": {
-      "nextSource": "Fonte successiva",
       "offers": {
         "listen": {
           "label": "Ascolta",
-          "sub": "Album, EP e singoli",
-          "body": "Nuovo singolo, album, EP e singoli precedenti.",
           "intro": "L’uscita più recente per prima, poi album, EP e singoli."
         },
         "custom": {
           "label": "Su misura",
-          "sub": "Scritta per una sola persona",
-          "body": "Commissiona una canzone per una persona, un momento o una storia.",
           "intro": "Ascolta com’è una canzone personale, poi iniziamo a parlarne."
         },
         "license": {
           "label": "Licenza",
-          "sub": "Film, TV, pubblicità e giochi",
-          "body": "Canzoni originali per film, TV, pubblicità e giochi.",
           "intro": "Canzoni originali per film, TV, pubblicità e giochi, con un unico accordo semplice."
         }
       },

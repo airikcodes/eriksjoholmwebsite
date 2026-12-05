@@ -542,24 +542,17 @@
     "next": "Weiter",
     "tagline": "Geschichtenerzähler und Songwriter",
     "songs": {
-      "nextSource": "Nächste Quelle",
       "offers": {
         "listen": {
           "label": "Hören",
-          "sub": "Alben, EPs und Singles",
-          "body": "Neue Single, Alben, EPs und frühere Singles.",
           "intro": "Die neueste Veröffentlichung zuerst, dann Alben, EPs und Singles."
         },
         "custom": {
           "label": "Eigener Song",
-          "sub": "Für einen einzigen Menschen geschrieben",
-          "body": "Beauftrage einen Song für eine Person, einen Moment oder eine Geschichte.",
           "intro": "Hör, wie ein persönlicher Song klingt, und beginn dann ein Gespräch."
         },
         "license": {
           "label": "Lizenz",
-          "sub": "Film, TV, Werbung und Games",
-          "body": "Eigene Songs für Film, TV, Werbung und Games.",
           "intro": "Eigene Songs für Film, TV, Werbung und Games, in einer einfachen Vereinbarung."
         }
       },
