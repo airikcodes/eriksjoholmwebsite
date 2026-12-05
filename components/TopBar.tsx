@@ -8,7 +8,7 @@ import { LOCALE_CODES as LOCALES, DEFAULT_LOCALE } from '@/lib/locales';
 const SUBTITLES: Record<string, string> = {
   '/about':        'the story so far',
   '/songs':        'the song catalog',
-  '/concerts':     'formats you can book', // DRAFT for Erik
+  '/concerts':     'troubadour, duo, trio, band', // DRAFT for Erik
   '/stories':      'storytelling concerts',
   '/live':         'shows and dates',
   '/notes':        'journal entries',
