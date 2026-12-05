@@ -123,8 +123,22 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
   useEffect(() => { sunVideoRef.current = sunVideo; }, [sunVideo]);
   useEffect(() => { reducedMotionRef.current = reducedMotion; }, [reducedMotion]);
 
-  // Detect capabilities; kick off initial playback
+  // Detect capabilities; kick off initial playback. Depends on isHome: the <video> elements only exist on the
+  // home page (they are unmounted everywhere else), so coming back to the home page from another page gives
+  // brand-new, empty elements. The sources must be loaded again then, and the state reset when leaving, or the
+  // landing page shows only the stills (bug reported 2026-12-05).
   useEffect(() => {
+    if (!isHome) {
+      videoEnabled.current = false;
+      idxRef.current = 0;
+      flipRef.current = false;
+      advancing.current = false;
+      fadeFrom.current = null;
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setReady(false);
+      setFlip(false);
+      return;
+    }
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     // Deferred to the effect on purpose: matchMedia isn't available during SSR, and
     // setting this eagerly would make the client's first render disagree with the
@@ -187,7 +201,7 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
       window.removeEventListener("pointerdown", retry);
       document.removeEventListener("visibilitychange", retry);
     };
-  }, []);
+  }, [isHome]);
 
   // ── Video sequence ─────────────────────────────────────────────────────────
   // Each clip plays ONCE, straight through (no `loop`, no restart), in the order of `videos`.
