@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } f
 import Link from "next/link";
 import SongConcierge, { type SongConciergeProps } from "./SongConcierge";
 import AlbumAccordion, { type AccGroup } from "./AlbumAccordion";
+import { CONCERT_FORMATS } from "@/data/concertFormats";
 import ShowWindow, { ALL_SHOW_IDS, SHOW_TAGS, matchShows, type ShowTexts } from "./ShowWindow";
 
 /* One section, three tabs (Songs, Concerts, Storytelling; Concerts is a link to its page). The concierge (heading, tabs, typed field, chips) is shared and follows the active tab:
@@ -63,6 +64,11 @@ export default function SongsStories({ concierge, acc, shows, labels }: {
     window.addEventListener("hashchange", apply);
     return () => window.removeEventListener("hashchange", apply);
   }, []);
+
+  function pickFormat(id: string) {
+    const h = `#book-concert-${id}`;
+    if (window.location.hash === h) window.dispatchEvent(new HashChangeEvent("hashchange")); else window.location.hash = h;   // the booking sheet reads the hash (components/BookingConversation.tsx)
+  }
 
   function onKey(e: KeyboardEvent<HTMLDivElement>) {
     const i = TABS.indexOf(tab);
@@ -145,6 +151,22 @@ export default function SongsStories({ concierge, acc, shows, labels }: {
               </div>
             </div>
             <div role="tabpanel" id={ids.p.concerts} aria-labelledby={ids.t.concerts} hidden={tab !== "concerts"} className="ss-panel">
+              <style>{`
+/* Concerts tab: one text card per format, same card behaviour as .conc-cover (lift on hover, shadow, focus ring) */
+.conc-fan--fmt { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; align-items: stretch; }
+button.conc-fmt { display: flex; flex-direction: column; gap: 0.8rem; padding: 1.5rem 1.25rem 1.6rem; background: #FFFFFF; color: #1C1A17; text-align: left; border-radius: 3px; width: 100%; }
+.conc-fmt strong { font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(1.25rem, 1.7vw, 1.6rem); line-height: 1.15; }
+.conc-fmt span { font-family: var(--font-inter); font-size: 0.9rem; line-height: 1.6; color: #4A4640; }
+.ss-go { padding-top: 2rem; }
+`}</style>
+              <div className="conc-fan conc-fan--fmt">
+                {CONCERT_FORMATS.map((f) => (
+                  <button key={f.id} type="button" className="conc-cover conc-fmt" onClick={() => pickFormat(f.id)}>
+                    <strong>{f.name}</strong>
+                    {f.description && <span>{f.description}</span>}
+                  </button>
+                ))}
+              </div>
               <div className="ss-go"><Link href={labels.concertsHref} className="ss-reset">{labels.tabConcerts}</Link></div>
             </div>
           </div>

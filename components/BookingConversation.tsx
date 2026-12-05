@@ -70,8 +70,10 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
     };
     const fromHash = (focus: boolean) => {
       const h = window.location.hash;
-      const t: Tab | null = h === "#custom-song" ? "song" : h === "#live-performance" || h === "#book-concert" ? "concert" : h === "#book-storytelling" ? "story" : null;
+      const fm = CONCERT_FORMATS.find((f) => h === `#book-concert-${f.id}`);   // #book-concert-troubadour / -duo / -trio / -band: concert type + that format preselected
+      const t: Tab | null = fm ? "concert" : h === "#custom-song" ? "song" : h === "#live-performance" || h === "#book-concert" ? "concert" : h === "#book-storytelling" ? "story" : null;
       if (!t) return;
+      if (fm) { setFmt(fm.name); dismissed.current = false; setOpen(true); }   // open the details so the chosen format is visible
       show(t, focus);
     };
     const onHash = () => fromHash(true);
