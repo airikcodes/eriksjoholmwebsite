@@ -60,7 +60,7 @@ export const BOOK_PICK_EVENT = "book:pick";
 
 export type ShowTexts = { glenn: string; fox: string; myths: string; donkey: string; whistler: string; onlyyou: string; freedombird: string; luck: string; silaba?: string };
 
-export default function ShowWindow({ texts, quote, allLabel, lessLabel, order = null, status = null, pickHref, startOpen = false, showHrefs }: { texts: ShowTexts; quote?: { quote: string; name: string; place: string }; allLabel: string; lessLabel: string; pickHref?: string; startOpen?: boolean; showHrefs?: Record<string, string>; order?: readonly string[] | null; status?: ReactNode }) {
+export default function ShowWindow({ texts, allLabel, lessLabel, order = null, status = null, pickHref, startOpen = false, showHrefs }: { texts: ShowTexts; allLabel: string; lessLabel: string; pickHref?: string; startOpen?: boolean; showHrefs?: Record<string, string>; order?: readonly string[] | null; status?: ReactNode }) {
   const ui = useUI().stories;
   const photoWord = useUI().photoCredit;
   const list: ReadonlyArray<(typeof shows)[number] | typeof INACTIVE> = order ? order.map((id) => shows.find((x) => x.id === id)).filter((x): x is (typeof shows)[number] => !!x) : [...shows, ...(showHrefs?.[INACTIVE.id] ? [INACTIVE] : [])];
@@ -145,12 +145,6 @@ export default function ShowWindow({ texts, quote, allLabel, lessLabel, order = 
             </button>
             )}
             <p className="conc-tag">{s.id === INACTIVE.id ? texts.silaba : texts[s.id as keyof ShowTexts]}</p>
-            {s.id === "glenn" && quote ? (
-              <figure className="conc-quote">
-                <blockquote>&ldquo;{quote.quote}&rdquo;</blockquote>
-                <figcaption>{quote.name}, {quote.place}</figcaption>
-              </figure>
-            ) : null}
           </article>
         ))}
       </div>

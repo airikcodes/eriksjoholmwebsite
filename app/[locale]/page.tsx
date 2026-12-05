@@ -12,7 +12,6 @@ import ToldAndSung from "@/components/ToldAndSung";
 import HomeIntro from "@/components/HomeIntro";
 import { HOME_INTRO_VARIANT, HOME_INTRO_PLACEMENT } from "@/lib/home-intro";
 import { DEFAULT_LOCALE } from "@/lib/locales";
-import { FEATURED_QUOTE } from "@/components/Reviews";
 import { type AccEntry, type AccGroup } from "@/components/AlbumAccordion";
 import { buildLibrary, groupEntries } from "@/lib/library";
 import { getLatestRelease } from "@/lib/latest-release";
@@ -98,7 +97,7 @@ export default async function Home({
             acc={{ label: t.releasedMusic.toggle, allLabel: t.releasedMusic.all, closeLabel: t.releasedMusic.close, groups: accGroups }}
             shows={{
               texts: { glenn: t.book.glennText, fox: t.book.foxText, myths: t.book.mythsText, donkey: t.book.donkeyText, whistler: t.book.whistlerText, onlyyou: t.book.onlyYouText, freedombird: t.book.freedombirdText, luck: t.book.luckText },
-              quote: FEATURED_QUOTE, allLabel: t.book.showsAll, lessLabel: t.book.showsLess,
+              allLabel: t.book.showsAll, lessLabel: t.book.showsLess,
             }}
             labels={{
               tabSongs: t.concierge.tabSongs, tabStories: t.concierge.tabStories, tabConcerts: t.nav.concerts, concertsHref: locale === DEFAULT_LOCALE ? "/concerts" : `/${locale}/concerts`, tabsLabel: t.concierge.tabsLabel,

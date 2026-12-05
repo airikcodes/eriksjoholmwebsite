@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation';
 import NextPage from '@/components/NextPage';
 import KeepInTouch from '@/components/KeepInTouch';
 import ShowWindow from '@/components/ShowWindow';
-import { FEATURED_QUOTE } from '@/components/Reviews';
 import { SHOW_PAGE_SLUGS } from '@/data/shows';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
 import { WIDE_BOX, HERO_BANNER_H } from '@/lib/layout';
@@ -43,7 +42,6 @@ export default async function StoriesPage({ params }: { params: Promise<{ locale
           <div className="bk-shows">
             <ShowWindow
               texts={{ glenn: b.glennText, fox: b.foxText, myths: b.mythsText, donkey: b.donkeyText, whistler: b.whistlerText, onlyyou: b.onlyYouText, freedombird: b.freedombirdText, luck: b.luckText, silaba: b.silabaText }}
-              quote={FEATURED_QUOTE}
               allLabel={b.showsAll}
               lessLabel={b.showsLess}
               pickHref={`/${locale}#book`}

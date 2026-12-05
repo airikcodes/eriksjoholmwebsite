@@ -23,7 +23,7 @@ export type SongsStoriesLabels = {
 export default function SongsStories({ concierge, acc, shows, labels }: {
   concierge: SongConciergeProps;
   acc: { label: string; allLabel: string; closeLabel: string; groups: AccGroup[] };
-  shows: { texts: ShowTexts; quote?: { quote: string; name: string; place: string }; allLabel: string; lessLabel: string };
+  shows: { texts: ShowTexts; allLabel: string; lessLabel: string };
   labels: SongsStoriesLabels;
 }) {
   const uiFormats = useUI().concerts.formats as Record<string, string>;
@@ -150,7 +150,7 @@ export default function SongsStories({ concierge, acc, shows, labels }: {
             </div>
             <div role="tabpanel" id={ids.p.stories} aria-labelledby={ids.t.stories} hidden={tab !== "stories"} className="ss-panel">
               <div className="bk-shows">
-                <ShowWindow texts={shows.texts} quote={shows.quote} allLabel={shows.allLabel} lessLabel={shows.lessLabel} order={order} status={status} />
+                <ShowWindow texts={shows.texts} allLabel={shows.allLabel} lessLabel={shows.lessLabel} order={order} status={status} />
               </div>
             </div>
             <div role="tabpanel" id={ids.p.concerts} aria-labelledby={ids.t.concerts} hidden={tab !== "concerts"} className="ss-panel">
