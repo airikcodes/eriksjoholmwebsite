@@ -8,6 +8,7 @@ import ConcertConfigurator from '@/components/ConcertConfigurator';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
 import { HERO_BANNER_H } from '@/lib/layout';
 import HeroTitle from '@/components/HeroTitle';
+import BannerVideo from '@/components/BannerVideo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -31,17 +32,19 @@ export default async function ConcertsPage({
   return (
     <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: HERO_BANNER_H } as React.CSSProperties}>
       {/* Fixed background */}
-      <link rel="preload" as="image" href="/images/live/web/04-mezrab-band.jpg" fetchPriority="high" />
+      <link rel="preload" as="image" href="/videos/concerts-banner-poster.jpg" fetchPriority="high" />
       <div className="page-photo-wrap" style={{ position: 'fixed', inset: 0, zIndex: 0 }}>
         <div className="page-photo" style={{
           position:           'absolute', inset: 0,
-          backgroundImage:    'url(/images/live/web/04-mezrab-band.jpg)',
+          backgroundImage:    'url(/videos/concerts-banner-poster.jpg)',   // still = fallback / reduced motion
           backgroundSize:     'cover',
           backgroundPosition: '50% 50%',
           opacity:            'calc(0.08 * var(--ghost-k))',
           filter:             'var(--ghost-filter)',
           mixBlendMode:       'var(--ghost-blend)' as React.CSSProperties['mixBlendMode'],
-        }} />
+        }}>
+          <BannerVideo src="/videos/concerts-banner.mp4" poster="/videos/concerts-banner-poster.jpg" position="50% 40%" />
+        </div>
       </div>
 
       <div className="relative" style={{ zIndex: 1 }}>
