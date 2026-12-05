@@ -43,10 +43,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const picked = wanted.map((id) => ordered.find((e) => e.id === id)).filter(Boolean) as typeof ordered;
   const featuredIds = (picked.length === 2 ? picked : ordered.slice(0, 2)).map((e) => e.id);
 
-  const AMBER = { border: "1px solid rgba(200,146,42,0.45)", color: "var(--accent-ink)", fontFamily: "var(--font-inter)", fontSize: "0.68rem", letterSpacing: "0.24em", textTransform: "uppercase" as const, padding: "0.8rem 1.6rem", textDecoration: "none", display: "inline-block" };
-  const H = { fontSize: "clamp(1.6rem, 3vw, 2.2rem)", lineHeight: 1.05, letterSpacing: "0.01em", marginBottom: "1rem", color: "var(--color-ink-primary)" };
-  const P = { fontFamily: "var(--font-inter)", fontSize: "0.85rem", color: "var(--color-ink-body)", lineHeight: 1.8, marginBottom: "1.75rem", maxWidth: "44ch" };
-  const EY = { fontFamily: "var(--font-inter)", fontSize: "0.7rem", letterSpacing: "0.35em", textTransform: "uppercase" as const, color: "var(--color-ink-meta)", marginBottom: "0.9rem" };
+  const AMBER = { border: "1px solid rgba(200,146,42,0.45)", color: "var(--accent-ink)", fontFamily: "var(--font-inter)", fontSize: "0.66rem", letterSpacing: "0.22em", textTransform: "uppercase" as const, padding: "0.8rem 1.6rem", textDecoration: "none", display: "inline-block" };
+  const H = { fontSize: "clamp(1.8rem, 3vw, 2.4rem)", lineHeight: 1.08, letterSpacing: "0.01em", marginBottom: "1.25rem", color: "var(--color-ink-primary)" };
+  const P = { fontFamily: "var(--font-inter)", fontSize: "0.95rem", color: "var(--color-ink-body)", lineHeight: 1.85, marginBottom: "2rem", maxWidth: "48ch" };
+  const EY = { fontFamily: "var(--font-inter)", fontSize: "0.62rem", letterSpacing: "0.3em", textTransform: "uppercase" as const, color: "var(--color-ink-meta)", marginBottom: "1.1rem", fontWeight: 500 };
   const custom = (
     <div className="sv2-two">
       <div>
@@ -59,7 +59,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     </div>
   );
   const license = (
-    <div style={{ maxWidth: "44rem" }}>
+    <div className="sv2-prose">
       <p style={EY}>{t.songs.sync.eyebrow}</p>
       <h2 className="font-[family-name:var(--font-cormorant)] font-light" style={H}>{t.songs.sync.title}</h2>
       <p style={P}>{t.songs.sync.desc}</p>
@@ -71,7 +71,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   );
   const footer = (
     <>
-      <div style={{ paddingTop: "5rem", paddingBottom: "9rem" }}><KeepInTouch variant="works" locale={locale} /></div>
+      <div style={{ borderTop: "1px solid rgba(var(--fg-rgb),0.07)", marginTop: "5rem", paddingTop: "5rem", paddingBottom: "9rem" }}><KeepInTouch variant="works" locale={locale} /></div>
       <NextPage current="songs" locale={locale} nav={t.nav} />
     </>
   );
@@ -95,6 +95,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       spotifyLabel={t.songs.fullCatalogueSpotify}
       tidalLabel={t.songs.fullCatalogueTidal}
       offers={{ listen: "Listen", custom: "Custom song", license: "License" }}
+      // DRAFT for Erik: card subtitles are English only for now (see Claude outputs/translation_todo.md)
+      offerSubs={{ listen: "Albums, EPs and singles", custom: "A song written for one person", license: "Original music for film, TV and ads" }}
     />
   );
 }
