@@ -1941,11 +1941,12 @@ html[data-home] {
 }
 html[data-home] .ts-wrap { border-radius: 0; box-shadow: none; }
 html[data-home] .hero-section::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: #000; opacity: 0; }
-@keyframes hero-sink { to { transform: translateY(calc(var(--hero-parallax, 0.5) * 100svh)) scale(0.96); opacity: 0.35; } }
+@keyframes hero-sink { to { transform: translateY(calc(var(--hero-parallax, 0.5) * 100svh)) scale(0.96); } }
+@keyframes hero-fade { to { opacity: 0; } }   /* the name and tagline are gone before the rising ridge can reach them (the ridge closes the --hero-air gap at twice the copy's scroll speed) */
 @keyframes hero-dim { to { opacity: 0.45; } }
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) and (min-width: 641px) {
-    html[data-home] .hero-copy-pos { animation: hero-sink linear both; animation-timeline: scroll(root block); animation-range: 0 100svh; }
+    html[data-home] .hero-copy-pos { animation: hero-sink linear both, hero-fade linear both; animation-timeline: scroll(root block), scroll(root block); animation-range: 0 100svh, 0 calc(var(--hero-air) * 1.7); }
     html[data-home] .hero-section::after { animation: hero-dim linear both; animation-timeline: scroll(root block); animation-range: 0 100svh; }
   }
 }
@@ -1957,7 +1958,7 @@ html[data-home] .hero-section::after { content: ""; position: absolute; inset: 0
 
 /* ── Mountain ridge edge (replaces the straight lifted-sheet edge) ──
    Sits on top of the white layer, behind its content (z-index -1 inside .ts-wrap). Tune: --ridge-h (height), --ridge-in (share that sinks into the page), --ridge-shadow. */
-html[data-home] { --ridge-h: max(200px, 36.8vw); --ridge-in: 8%; --ridge-shadow: drop-shadow(0 -14px 20px rgba(0,0,0,0.38)) drop-shadow(0 -2px 3px rgba(0,0,0,0.35)); }
+html[data-home] { --ridge-h: min(max(200px, 36.8vw), 48svh); --hero-air: clamp(5rem, 18svh, 9rem); --ridge-in: 8%; --ridge-shadow: drop-shadow(0 -14px 20px rgba(0,0,0,0.38)) drop-shadow(0 -2px 3px rgba(0,0,0,0.35)); }
 html[data-home] .ridge { position: absolute; left: 0; right: 0; bottom: 100%; height: var(--ridge-h); z-index: -1; pointer-events: none; transform: translateY(var(--ridge-in)); clip-path: inset(-140px 0 -48px 0); }
 html[data-home] .ridge::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 3px); height: 51px; background: #FCFAF6; }
 html[data-home][data-home][data-home] .ridge img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 0; filter: var(--ridge-shadow) !important; }
@@ -1966,8 +1967,8 @@ html[data-home] #listen.ts-section { padding-top: clamp(4.5rem, 8svh, 7rem); }
 
 
 
-/* Ridge never touches the hero copy at rest: the hero grows by the part of the ridge that would otherwise reach the tagline (+4rem air); the copy stays where it was relative to the fold. Scrolling still lets the ridge rise over it. */
-html[data-home] { --ridge-extra: max(0px, calc(var(--ridge-h) * 0.92 - var(--water-h) - var(--hero-gap) + 4rem)); }
+/* Ridge never touches the hero copy at rest: the hero grows by the part of the ridge that would otherwise reach the tagline (+--hero-air of air); the copy stays where it was relative to the fold. Scrolling still lets the ridge rise over it. */
+html[data-home] { --ridge-extra: max(0px, calc(var(--ridge-h) * 0.92 - var(--water-h) - var(--hero-gap) + var(--hero-air))); }
 html[data-theme][data-home][data-home] .hero-section { min-height: calc(100svh + var(--ridge-extra)) !important; }
 html[data-home] .hero-copy-pos { bottom: calc(var(--water-h) + var(--hero-gap) + var(--ridge-extra)); }
 /* r2 */
