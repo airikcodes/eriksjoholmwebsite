@@ -20,23 +20,27 @@ export const CONCERT_FORMATS: ConcertFormat[] = [
     ] },
   { id: 'duo', name: 'Erik Sjøholm Duo',
     description: 'Me on vocals and guitar with a second musician on piano, drums or guitar. Fuller than solo, but still close.', // DRAFT for Erik
-    cover: { src: '/images/concerts/duo/duo-01.jpg', w: 1328, h: 2000, pos: '50% 50%', alt: 'Erik Sjøholm with a percussionist' },
+    cover: { src: '/images/concerts/duo/duo-04.jpg', w: 1500, h: 2000, pos: '60% 50%', alt: 'Erik Sjøholm with a percussionist on frame drum, black and white' }, // DRAFT for Erik: confirm Erik is the seated guitarist on the right
     photos: [
-      { src: '/images/concerts/duo/duo-01.jpg', w: 1328, h: 2000, alt: 'Erik Sjøholm with a percussionist on congas' },
+      { src: '/images/concerts/duo/duo-04.jpg', w: 1500, h: 2000, alt: 'Erik Sjøholm with a percussionist on frame drum, black and white' },
       { src: '/images/concerts/duo/duo-02.jpg', w: 1500, h: 2000, alt: 'Erik Sjøholm with a percussionist on cajón, black and white' },
       { src: '/images/concerts/duo/duo-03.jpg', w: 2000, h: 1500, alt: 'Erik Sjøholm with a percussionist on cajón at dusk' }, // DRAFT for Erik: a child is climbing the tree behind (face not clear); drop if unwanted
     ] },
   { id: 'trio', name: 'Erik Sjøholm Trio',
     description: 'Vocals and guitar with drums or percussion and bass. A warm, driving sound for stages and festivals.', // DRAFT for Erik
-    // DRAFT for Erik: trio photos pending (Erik will find the pictures himself; no cover, no strip until then)
-    photos: [] },
+    cover: { src: '/images/concerts/trio/trio-01.jpg', w: 960, h: 960, pos: '55% 50%', alt: 'Trio with cajón, vocals and guitar by a lake, black and white' }, // DRAFT for Erik: Pop Dean trio photos (low resolution, shown at native size only)
+    photos: [
+      { src: '/images/concerts/trio/trio-01.jpg', w: 960, h: 960, alt: 'Trio with cajón, vocals and guitar by a lake, black and white' },
+      { src: '/images/concerts/trio/trio-02.jpg', w: 638, h: 638, alt: 'Trio with guitar and cajón indoors, black and white' }, // DRAFT for Erik: a Pop Dean sign is visible on the wall; crop it out if unwanted
+    ] },
   { id: 'band', name: 'Erik Sjøholm Band',
     description: 'A full band of four or more, with drums, bass, keyboards and guitar. Horns and strings can join when the stage allows.', // DRAFT for Erik
-    cover: { src: '/images/concerts/band/band-04.jpg', w: 1328, h: 2000, pos: '50% 30%', alt: 'Erik Sjøholm singing with his band at a festival' },
+    cover: { src: '/images/concerts/band/band-01.jpg', w: 2000, h: 1500, pos: '60% 50%', alt: 'Erik Sjøholm with his full band on stage, black and white' },
     photos: [
-      { src: '/images/concerts/band/band-04.jpg', w: 1328, h: 2000, alt: 'Erik Sjøholm singing with his band at a festival' },
-      { src: '/images/concerts/band/band-03.jpg', w: 1333, h: 2000, alt: 'Erik Sjøholm with guitar at a venue gig with his band' },
-      { src: '/images/concerts/band/band-01.jpg', w: 2000, h: 1500, alt: 'Erik Sjøholm with his band on stage, black and white' },
+      { src: '/images/concerts/band/band-01.jpg', w: 2000, h: 1500, alt: 'Erik Sjøholm with his full band on stage, black and white' },
+      { src: '/images/concerts/band/band-06.jpg', w: 1328, h: 2000, alt: 'Erik Sjøholm with his band on a festival stage' },
+      { src: '/images/concerts/band/band-05.jpg', w: 2000, h: 1328, alt: 'Erik Sjøholm singing with two bandmates at a festival' },
       { src: '/images/concerts/band/band-02.jpg', w: 1600, h: 1066, alt: 'Erik Sjøholm with his band in blue stage light' },
+      { src: '/images/concerts/band/band-03.jpg', w: 1333, h: 2000, alt: 'Erik Sjøholm with guitar at a venue gig with his band' },
     ] },
 ];
