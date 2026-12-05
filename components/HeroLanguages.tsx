@@ -45,8 +45,8 @@ export default function HeroLanguages() {
   function switchLocale(next: string) {
     setOpen(false);
     if (next === current) return;
-    let base = pathname;
-    if (current !== DEFAULT_LOCALE) base = pathname.slice(current.length + 1) || '/';
+    // strip any locale prefix, also an explicit /en/ (the default locale can be typed in the URL): /en/concerts -> /concerts, never /de/en/concerts
+    const base = current === pathname.split('/')[1] ? (pathname.slice(current.length + 1) || '/') : pathname;
     const target = next === DEFAULT_LOCALE ? base : `/${next}${base === '/' ? '' : base}`;
     // eslint-disable-next-line react-hooks/immutability
     document.cookie = `NEXT_LOCALE=${next}; path=/; max-age=${365 * 24 * 60 * 60}; SameSite=Lax`;

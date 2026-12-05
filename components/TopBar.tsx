@@ -197,10 +197,7 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
   }
 
   function switchLocale(next: string) {
-    let base = pathname;
-    if (current !== DEFAULT_LOCALE) {
-      base = pathname.slice(current.length + 1) || '/';
-    }
+    const base = barePath(pathname);   // strips any locale prefix, also an explicit /en/ (the default locale can be typed in the URL)
     const target =
       next === DEFAULT_LOCALE ? base : `/${next}${base === '/' ? '' : base}`;
     document.cookie = `NEXT_LOCALE=${next}; path=/; max-age=${365 * 24 * 60 * 60}; SameSite=Lax`;
