@@ -8,21 +8,26 @@ import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 
 // The three shows Erik focuses on, as cards at the top of the Book section.
 // Clicking a card preselects that show in the enquiry form and scrolls to it (no page navigation).
 // The shows, in order: the first three are the ones on the shelf, the rest sit behind "All live performances".
-// Card images: the original photos, shown whole (object-fit: contain, centred on the dark card); no tints and no baked text,
-// so the title and byline are always live text. Byline: data/showBylines.ts (main teller first).
+// Card images fill the whole card (object-fit: cover) with a per-show focal point (pos) so faces stay in frame; no tints.
+// Exception: Lucky Coin keeps object-fit: contain because its photo has a baked-in credit line that must stay visible.
+// The title and byline are live text on a bottom gradient. Byline: data/showBylines.ts (main teller first).
 const shows = [
-  { id: "glenn", title: "GLENN", src: "/images/stories/glenn/card-bw.jpg", w: 2000, h: 1333 },              // GLENN promo photo in black and white
-  { id: "donkey", title: "The Donkey's Jaw", src: "/images/stories/donkey/cover.jpg", w: 2000, h: 1414 },
-  { id: "freedombird", title: "Freedombird", src: "/images/shows/show-freedombird.jpg", w: 800, h: 1192 },  // the feather artwork
-  { id: "fox", title: "Fox Fire", src: "/images/stories/fox/cover.jpg", w: 1500, h: 2000 },
-  { id: "myths", title: "Myths Unplugged", src: "/images/stories/myths/cover.jpg", w: 1500, h: 2000 },
-  { id: "whistler", title: "The Whistler of Dreams", src: "/images/stories/whistler/dunes-portrait.jpg", w: 1331, h: 2000 },
-  { id: "onlyyou", title: "Only You", src: "/images/stories/onlyyou/cover.jpg", w: 1500, h: 2000 },
-  { id: "luck", title: "By The Touch Of A Lucky Coin", src: "/images/stories/luck/cover.jpg", w: 2000, h: 1335 },
+  { id: "glenn", title: "GLENN", src: "/images/stories/glenn/card-bw.jpg", w: 2000, h: 1333, pos: "48% 40%" },              // GLENN promo photo in black and white
+  { id: "donkey", title: "The Donkey's Jaw", src: "/images/stories/donkey/cover.jpg", w: 2000, h: 1414, pos: "46% 30%" },
+  { id: "freedombird", title: "Freedombird", src: "/images/stories/freedombird/performance.jpg", w: 1340, h: 2000, pos: "50% 50%" },  // Kathleen Rappolt (top) and Erik (below), DAI Heidelberg 10 Oct 2026, natural colour
+  { id: "fox", title: "Fox Fire", src: "/images/stories/fox/cover.jpg", w: 1500, h: 2000, pos: "50% 15%" },
+  { id: "myths", title: "Myths Unplugged", src: "/images/stories/myths/cover.jpg", w: 1500, h: 2000, pos: "50% 15%" },
+  { id: "whistler", title: "The Whistler of Dreams", src: "/images/stories/whistler/dunes-portrait.jpg", w: 1331, h: 2000, pos: "50% 50%" },
+  { id: "onlyyou", title: "Only You", src: "/images/stories/onlyyou/cover.jpg", w: 1500, h: 2000, pos: "50% 70%" },
+  { id: "luck", title: "By The Touch Of A Lucky Coin", src: "/images/stories/luck/cover.jpg", w: 2000, h: 1335, pos: "50% 50%", fit: "contain" },   // photo has a baked-in credit line: shown whole so it stays visible
 ] as const;
-// Fixed card shape (the old cover size, 800x1192) on a dark ground; each photo sits whole and centred inside it.
-const CARD: React.CSSProperties = { aspectRatio: "800 / 1192", background: "#16130f" };
-const CARD_IMG: React.CSSProperties = { width: "100%", height: "100%", objectFit: "contain", objectPosition: "50% 50%" };
+// Fixed card shape (the old cover size, 800x1192) on a dark ground; each photo fills it, cropped around its focal point.
+// container-type lets the title size itself from the card width (cqw), so every title stays on one line.
+const CARD: React.CSSProperties = { aspectRatio: "800 / 1192", background: "#16130f", containerType: "inline-size" };
+const cardImg = (s: { pos: string; fit?: string }): React.CSSProperties => ({ width: "100%", height: "100%", objectFit: (s.fit as "contain" | undefined) ?? "cover", objectPosition: s.pos });
+// One line each: the title shrinks only as far as its length needs (0.48em per character is a safe average for Cormorant); padding is 2.2rem.
+const titleStyle = (t: string): React.CSSProperties => ({ whiteSpace: "nowrap", fontSize: `min(clamp(1.25rem, 2.1vw, 1.7rem), calc((100cqw - 2.2rem) / ${(t.length * 0.48).toFixed(2)}))` });
+const BYLINE_STYLE: React.CSSProperties = { whiteSpace: "nowrap" };
 
 // Facts taken from the captions, used by the Stories chips and search (no invented data).
 export const SHOW_TAGS: Record<string, string[]> = {
@@ -124,13 +129,13 @@ export default function ShowWindow({ texts, quote, allLabel, lessLabel, order = 
           <article key={s.id} className="conc-show" aria-label={s.title}>
             {showHrefs?.[s.id] ? (
               <Link href={showHrefs[s.id]} className={`conc-cover conc-cover--${s.id}`} aria-label={s.title} title={s.title} style={CARD}>
-                <Image src={s.src} alt="" width={s.w} height={s.h} sizes="(min-width: 1240px) 380px, (min-width: 901px) 30vw, (min-width: 641px) 45vw, 62vw" style={CARD_IMG} />
-                <span className="conc-ov" aria-hidden="true"><strong>{s.title}</strong><em>{SHOW_BYLINES[s.id] ?? "Erik Sj\u00f8holm"}</em></span>
+                <Image src={s.src} alt="" width={s.w} height={s.h} sizes="(min-width: 1240px) 380px, (min-width: 901px) 30vw, (min-width: 641px) 45vw, 62vw" style={cardImg(s)} />
+                <span className="conc-ov" aria-hidden="true"><strong style={titleStyle(s.title)}>{s.title}</strong><em style={BYLINE_STYLE}>{SHOW_BYLINES[s.id] ?? "Erik Sj\u00f8holm"}</em></span>
               </Link>
             ) : (
             <button type="button" onClick={() => pick(s.title)} className={`conc-cover conc-cover--${s.id}`} aria-label={s.title} title={s.title} style={CARD}>
-              <Image src={s.src} alt="" width={s.w} height={s.h} sizes="(min-width: 1240px) 380px, (min-width: 901px) 30vw, (min-width: 641px) 45vw, 62vw" style={CARD_IMG} />
-              <span className="conc-ov" aria-hidden="true"><strong>{s.title}</strong><em>{SHOW_BYLINES[s.id] ?? "Erik Sj\u00f8holm"}</em></span>
+              <Image src={s.src} alt="" width={s.w} height={s.h} sizes="(min-width: 1240px) 380px, (min-width: 901px) 30vw, (min-width: 641px) 45vw, 62vw" style={cardImg(s)} />
+              <span className="conc-ov" aria-hidden="true"><strong style={titleStyle(s.title)}>{s.title}</strong><em style={BYLINE_STYLE}>{SHOW_BYLINES[s.id] ?? "Erik Sj\u00f8holm"}</em></span>
             </button>
             )}
             <p className="conc-tag">{texts[s.id]}</p>
