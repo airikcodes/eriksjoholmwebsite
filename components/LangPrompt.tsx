@@ -33,7 +33,7 @@ const YES: Record<string, string> = {
 
 // Dismiss labels for screen readers (in the visitor's language)
 const DISMISS_LABEL: Record<string, string> = {
-  de: 'Sprachvorschlag schließen',
+  de: 'Sprachvorschlag schliessen',
   sv: 'Stäng språkförslag',
   es: 'Descartar sugerencia de idioma',
   fi: 'Sulje kielehdotus',

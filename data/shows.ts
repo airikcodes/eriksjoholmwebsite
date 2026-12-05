@@ -6,6 +6,7 @@
 // Source for GLENN: storyteller.eriksjoholm.com (content only; the page itself is built natively here).
 
 import { SHOW_BYLINES } from "./showBylines";
+import { SHOW_I18N } from "./showsI18n";
 
 export type ShowPhoto = { src: string; alt: string; width?: number; height?: number };   // width/height: the real pixel size of the file
 export type ShowRiderRow = { label: "format" | "duration" | "language" | "stage" | "lighting" | "sound"; value: string };
@@ -16,6 +17,7 @@ export type ShowCopy = {
   kind?: string; tagline?: string; intro?: string; facts?: string; lead?: string;
   about?: string[]; quotes?: string[]; tourText?: string; riderValues?: string[]; riderNote?: string;
   bookingHeading?: string; bookingText?: string; heroAlt?: string; photoAlts?: string[];
+  songNotes?: string[]; creditRoles?: string[]; audience?: string; trailerTitle?: string; secondVideoTitle?: string; figureCaption?: string;
 };
 
 export type ShowPage = {
@@ -146,14 +148,14 @@ export const SHOW_PAGES: ShowPage[] = [
                 "tagline": "Wovon wir nicht sprechen",
                 "intro": "Ein Künstler allein auf der Bühne, persönliche Geschichten und eigene Lieder. Ein Solokonzert über Erbe, Trauer und das, was Familien unausgesprochen lassen.",
                 "facts": "Solokonzert · 60 Minuten · Englisch oder Schwedisch · Ab 16 Jahren",
-                "lead": "Ein Storytelling-Konzert, entstanden an dem Tag, an dem Erik Sjøholm zur Welt kam und sein Onkel Glenn sie verließ.",
+                "lead": "Ein Storytelling-Konzert, entstanden an dem Tag, an dem Erik Sjøholm zur Welt kam und sein Onkel Glenn sie verliess.",
                 "about": [
-                      "Stell dir eine Welt vor, die in Schnee gebettet ist, in der Licht und Dunkelheit am Rand der Stille tanzen. Dort wurde Erik geboren, und genau an diesem Tag nahm sich sein Onkel Glenn das Leben und hinterließ ein Erbe aus Trauer, Fragen und unausgesprochenen Geschichten.",
+                      "Stell dir eine Welt vor, die in Schnee gebettet ist, in der Licht und Dunkelheit am Rand der Stille tanzen. Dort wurde Erik geboren, und genau an diesem Tag nahm sich sein Onkel Glenn das Leben und hinterliess ein Erbe aus Trauer, Fragen und unausgesprochenen Geschichten.",
                       "In diesem Konzert gräbt Erik unter Schnee und Eis und fördert Fragmente der unausgesprochenen Mythologie seiner Familie zutage. Mit rohen persönlichen Geschichten und eigenen Liedern, in der Tradition von Damien Rice, Glen Hansard und Jeff Buckley, nimmt er dich mit in Verlust, Selbstentdeckung und die Suche nach Sinn.",
                       "Gemeinsam mit Raphael Rodan geschrieben und inszeniert, mit visuellem Design und Co-Autorschaft von Mey Rahimi. Uraufgeführt beim Amsterdam Storytelling Festival in Amsterdam. Teilweise gefördert von Svenska Kulturfonden."
                 ],
                 "quotes": [
-                      "Gänsehaut von Anfang bis Ende. Deine Offenheit ist ein so großes Geschenk.",
+                      "Gänsehaut von Anfang bis Ende. Deine Offenheit ist ein so grosses Geschenk.",
                       "Es war wirklich beeindruckend. Deine Stimme und die Show sind so schön. Ich bin sprachlos.",
                       "Deine Show war das beste Ende dieses Tages. Danke für deinen Mut und deine Ehrlichkeit. Deine schönen Lieder haben mein Herz berührt."
                 ],
@@ -706,9 +708,14 @@ export function getShowPage(slug: string): ShowPage | undefined {
 
 /** The show with its copy in the visitor's language; any field without a translation keeps the English text. */
 export function localizeShow(show: ShowPage, locale: string): ShowPage {
-  const c = show.i18n?.[locale as ShowLocale];
-  if (!c) return show;
-  const same = (a: unknown[] | undefined, b: unknown[]) => !!a && a.length === b.length;
+  const own = show.i18n?.[locale as ShowLocale];
+  const extra = SHOW_I18N[show.slug]?.[locale as ShowLocale];
+  if (!own && !extra) return show;
+  const c: ShowCopy = { ...own, ...extra };
+  // photo alts merge per index: an empty string in the extra copy keeps the entry from show.i18n
+  const alts = show.photos.map((_, i) => extra?.photoAlts?.[i] || own?.photoAlts?.[i] || "");
+  const hasAlts = alts.some(Boolean);
+  const same = (a: unknown[] | undefined, b: unknown[] | undefined) => !!a && !!b && a.length === b.length;
   return {
     ...show,
     kind: c.kind ?? show.kind,
@@ -721,9 +728,15 @@ export function localizeShow(show: ShowPage, locale: string): ShowPage {
     tourText: c.tourText ?? show.tourText,
     rider: same(c.riderValues, show.rider) ? show.rider.map((r, i) => ({ ...r, value: c.riderValues![i] })) : show.rider,
     riderNote: c.riderNote ?? show.riderNote,
+    riderFigure: show.riderFigure && c.figureCaption ? { ...show.riderFigure, caption: c.figureCaption } : show.riderFigure,
     bookingHeading: c.bookingHeading ?? show.bookingHeading,
     bookingText: c.bookingText ?? show.bookingText,
     heroAlt: c.heroAlt ?? show.heroAlt,
-    photos: same(c.photoAlts, show.photos) ? show.photos.map((p, i) => ({ ...p, alt: c.photoAlts![i] })) : show.photos,
+    photos: hasAlts ? show.photos.map((p, i) => ({ ...p, alt: alts[i] || p.alt })) : show.photos,
+    songs: show.songs && same(c.songNotes, show.songs) ? show.songs.map((x, i) => ({ ...x, note: c.songNotes![i] })) : show.songs,
+    credits: show.credits && same(c.creditRoles, show.credits) ? show.credits.map((x, i) => ({ ...x, role: c.creditRoles![i] })) : show.credits,
+    audience: c.audience ?? show.audience,
+    trailerTitle: c.trailerTitle ?? show.trailerTitle,
+    secondVideo: show.secondVideo && c.secondVideoTitle ? { ...show.secondVideo, title: c.secondVideoTitle } : show.secondVideo,
   };
 }
