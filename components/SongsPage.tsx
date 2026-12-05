@@ -10,7 +10,7 @@ import type { LibraryEntry } from "@/lib/library";
 type Offer = "listen" | "custom" | "license";
 const SPOTIFY_ARTIST = "https://open.spotify.com/artist/1UpcgaCHBwic2IqUQ3hHdp";
 const TIDAL_ARTIST = "https://tidal.com/artist/47687355";
-const HERO = "/images/songs/hero.jpg";   // Erik with guitar, natural colour (from public/images/concerts/troubadour/troubadour-03.jpg)
+const HERO = "/images/songs/hero.jpg?v=2";   // Erik with guitar, natural colour (sunny festival stage photo, dsc_0262_43639757582_o.jpg from the Artistic Estate selection)
 // Card photos for Custom song and License (Listen uses the newest cover). DRAFT for Erik: custom = shop.jpg crop, license = studio shot Casita_LF_6576 (window light, guitar)
 const OFFER_IMG: Record<"custom" | "license", { src: string; pos: string }> = {
   custom: { src: "/images/songs/custom.jpg", pos: "46% 35%" },
@@ -108,14 +108,14 @@ export default function SongsPage(p: {
   const listenCover = featured[0]?.cover ?? "";
 
   return (
-    <main className="min-h-screen" style={{ background: "var(--page-solid)", color: "var(--color-ink-primary)", ["--banner-h" as string]: "clamp(18rem, 28vw, 26rem)" }}>
+    <main className="min-h-screen" style={{ background: "var(--page-solid)", color: "var(--color-ink-primary)", ["--banner-h" as string]: "clamp(20rem, 34vw, 30rem)" }}>
       <style>{CSS}</style>
       <link rel="preload" as="image" href={HERO} fetchPriority="high" />
       {/* Photo hero in the same system as Stories/Concerts: fixed wrap that globals.css turns into the banner band (--banner-h) */}
       <div className="page-photo-wrap" style={{ position: "fixed", inset: 0, zIndex: 0 }}>
         <div className="page-photo" aria-hidden="true" style={{
           position: "absolute", inset: 0,
-          backgroundImage: `url(${HERO})`, backgroundSize: "cover", backgroundPosition: "50% 28%",   // DRAFT for Erik: troubadour-03 (colour, guitar, calm); swap file in public/images/songs/hero.jpg if you prefer another
+          backgroundImage: `url(${HERO})`, backgroundSize: "cover", backgroundPosition: "50% 33%",   // DRAFT for Erik: dsc_0262 sunny festival, colour, guitar; swap file in public/images/songs/hero.jpg if you prefer another
           backgroundColor: "#14100C",
           opacity: "calc(0.06 * var(--ghost-k))", filter: "var(--ghost-filter)", mixBlendMode: "var(--ghost-blend)" as React.CSSProperties["mixBlendMode"],
         }} />
