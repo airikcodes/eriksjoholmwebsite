@@ -254,6 +254,7 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
             </h1>
             {show.tagline && <p className="body-copy hero-sub" style={{ maxWidth: '52ch', marginBottom: '1.75rem' }}>{show.tagline}</p>}
             <span className="block" style={{ width: '2rem', height: '1px', background: '#C8922A', marginBottom: '1.75rem' }} />
+            {show.byline && show.byline !== 'Erik Sj\u00f8holm' && <p className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: '1.35rem', fontStyle: 'italic', color: 'var(--color-ink-primary)', margin: '0 0 0.9rem' }}>{show.byline}</p>}   {/* shows with more than one performer: everyone, main teller first */}
             {show.kind && <p style={{ ...EYEBROW, marginBottom: '1rem' }}>{show.kind}</p>}
             {show.intro && <p style={{ ...BODY, fontSize: '1.05rem' }}>{show.intro}</p>}
             {show.facts && <p style={{ ...EYEBROW, letterSpacing: '0.16em', marginBottom: '1.75rem' }}>{show.facts}</p>}

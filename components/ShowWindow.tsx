@@ -2,24 +2,27 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { SHOW_BYLINES } from "@/data/showBylines";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 // The three shows Erik focuses on, as cards at the top of the Book section.
-// Covers: Svenska kulturfonden application (Myths Unplugged, Fox Fire) plus a GLENN cover in the same style.
 // Clicking a card preselects that show in the enquiry form and scrolls to it (no page navigation).
 // The shows, in order: the first three are the ones on the shelf, the rest sit behind "All live performances".
-// Fox Fire, Myths Unplugged and GLENN use the baked poster covers (title and name are part of the art); the others are
-// duotone/photo crops with the title and name as live text on the card.
+// Card images: the original photos, shown whole (object-fit: contain, centred on the dark card); no tints and no baked text,
+// so the title and byline are always live text. Byline: data/showBylines.ts (main teller first).
 const shows = [
-  { id: "glenn", title: "GLENN", src: "/images/shows/show-glenn.jpg", baked: true },
-  { id: "donkey", title: "The Donkey's Jaw", src: "/images/shows/show-donkey-duo.jpg", baked: false },
-  { id: "freedombird", title: "Freedombird", src: "/images/shows/show-freedombird.jpg", baked: false },
-  { id: "fox", title: "Fox Fire", src: "/images/shows/show-fox.jpg", baked: true },
-  { id: "myths", title: "Myths Unplugged", src: "/images/shows/show-myths.jpg", baked: true },
-  { id: "whistler", title: "The Whistler of Dreams", src: "/images/shows/show-whistler-photo.jpg", baked: false },
-  { id: "onlyyou", title: "Only You", src: "/images/shows/show-onlyyou.jpg", baked: false },
-  { id: "luck", title: "By The Touch Of A Lucky Coin", src: "/images/shows/show-luck.jpg", baked: false },
+  { id: "glenn", title: "GLENN", src: "/images/stories/glenn/card-bw.jpg", w: 2000, h: 1333 },              // GLENN promo photo in black and white
+  { id: "donkey", title: "The Donkey's Jaw", src: "/images/stories/donkey/cover.jpg", w: 2000, h: 1414 },
+  { id: "freedombird", title: "Freedombird", src: "/images/shows/show-freedombird.jpg", w: 800, h: 1192 },  // the feather artwork
+  { id: "fox", title: "Fox Fire", src: "/images/stories/fox/cover.jpg", w: 1500, h: 2000 },
+  { id: "myths", title: "Myths Unplugged", src: "/images/stories/myths/cover.jpg", w: 1500, h: 2000 },
+  { id: "whistler", title: "The Whistler of Dreams", src: "/images/stories/whistler/dunes-portrait.jpg", w: 1331, h: 2000 },
+  { id: "onlyyou", title: "Only You", src: "/images/stories/onlyyou/cover.jpg", w: 1500, h: 2000 },
+  { id: "luck", title: "By The Touch Of A Lucky Coin", src: "/images/stories/luck/cover.jpg", w: 2000, h: 1335 },
 ] as const;
+// Fixed card shape (the old cover size, 800x1192) on a dark ground; each photo sits whole and centred inside it.
+const CARD: React.CSSProperties = { aspectRatio: "800 / 1192", background: "#16130f" };
+const CARD_IMG: React.CSSProperties = { width: "100%", height: "100%", objectFit: "contain", objectPosition: "50% 50%" };
 
 // Facts taken from the captions, used by the Stories chips and search (no invented data).
 export const SHOW_TAGS: Record<string, string[]> = {
@@ -120,14 +123,14 @@ export default function ShowWindow({ texts, quote, allLabel, lessLabel, order = 
         {list.map((s) => (
           <article key={s.id} className="conc-show" aria-label={s.title}>
             {showHrefs?.[s.id] ? (
-              <Link href={showHrefs[s.id]} className={`conc-cover conc-cover--${s.id}`} aria-label={s.title} title={s.title}>
-                <Image src={s.src} alt="" width={800} height={1192} sizes="(min-width: 1240px) 380px, (min-width: 901px) 30vw, (min-width: 641px) 45vw, 62vw" />
-                {!s.baked && <span className="conc-ov" aria-hidden="true"><strong>{s.title}</strong><em>Erik Sjøholm</em></span>}
+              <Link href={showHrefs[s.id]} className={`conc-cover conc-cover--${s.id}`} aria-label={s.title} title={s.title} style={CARD}>
+                <Image src={s.src} alt="" width={s.w} height={s.h} sizes="(min-width: 1240px) 380px, (min-width: 901px) 30vw, (min-width: 641px) 45vw, 62vw" style={CARD_IMG} />
+                <span className="conc-ov" aria-hidden="true"><strong>{s.title}</strong><em>{SHOW_BYLINES[s.id] ?? "Erik Sj\u00f8holm"}</em></span>
               </Link>
             ) : (
-            <button type="button" onClick={() => pick(s.title)} className={`conc-cover conc-cover--${s.id}`} aria-label={s.title} title={s.title}>
-              <Image src={s.src} alt="" width={800} height={1192} sizes="(min-width: 1240px) 380px, (min-width: 901px) 30vw, (min-width: 641px) 45vw, 62vw" />
-              {!s.baked && <span className="conc-ov" aria-hidden="true"><strong>{s.title}</strong><em>Erik Sjøholm</em></span>}
+            <button type="button" onClick={() => pick(s.title)} className={`conc-cover conc-cover--${s.id}`} aria-label={s.title} title={s.title} style={CARD}>
+              <Image src={s.src} alt="" width={s.w} height={s.h} sizes="(min-width: 1240px) 380px, (min-width: 901px) 30vw, (min-width: 641px) 45vw, 62vw" style={CARD_IMG} />
+              <span className="conc-ov" aria-hidden="true"><strong>{s.title}</strong><em>{SHOW_BYLINES[s.id] ?? "Erik Sj\u00f8holm"}</em></span>
             </button>
             )}
             <p className="conc-tag">{texts[s.id]}</p>

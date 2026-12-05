@@ -36,12 +36,12 @@ export default async function StoriesPage({ params }: { params: Promise<{ locale
   return (
     <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)' }}>
       {/* Top photo band (light theme; a faint ghost in dark) */}
-      <link rel="preload" as="image" href="/images/banners/works.jpg" fetchPriority="high" />
+      <link rel="preload" as="image" href="/images/stories/whistler/cover.jpg" fetchPriority="high" />
       <div className="page-photo-wrap" style={{ position: "fixed", inset: 0, zIndex: 0 }}>
         <div className="page-photo" style={{
           position: "absolute", inset: 0,
-          backgroundImage: "url(/images/banners/works.jpg)",
-          backgroundSize: "cover", backgroundPosition: "50% 50%",
+          backgroundImage: "url(/images/stories/whistler/cover.jpg)",
+          backgroundSize: "contain", backgroundRepeat: "no-repeat", backgroundPosition: "50% 50%", backgroundColor: "#1d1b17",   // two performers in the dunes, shown whole (not the solo guitar hero of Concerts)
           opacity: 'calc(0.06 * var(--ghost-k))',
           filter: 'var(--ghost-filter)',
           mixBlendMode: 'var(--ghost-blend)' as React.CSSProperties['mixBlendMode'],

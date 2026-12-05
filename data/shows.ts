@@ -5,6 +5,8 @@
 // `placeholderFields` is still to be written. Remove `placeholder` (and fill those fields) when the real text is in.
 // Source for GLENN: storyteller.eriksjoholm.com (content only; the page itself is built natively here).
 
+import { SHOW_BYLINES } from "./showBylines";
+
 export type ShowPhoto = { src: string; alt: string; width?: number; height?: number };   // width/height: the real pixel size of the file
 export type ShowRiderRow = { label: "format" | "duration" | "language" | "stage" | "lighting" | "sound"; value: string };
 export type ShowLocale = "sv" | "de" | "fi" | "pt" | "it" | "fr" | "es";
@@ -20,6 +22,7 @@ export type ShowPage = {
   slug: string;
   title: string;
   kind?: string;                // eyebrow above the title
+  byline?: string;              // who is on the show (data/showBylines.ts): main teller first
   tagline?: string;
   intro?: string;
   facts?: string;               // one line of key facts
@@ -56,6 +59,7 @@ export const SHOW_PAGES: ShowPage[] = [
   {
     slug: "glenn",
     title: "GLENN",
+    byline: SHOW_BYLINES.glenn,
     kind: "A storytelling concert by Erik Sjøholm",
     tagline: "The Things We Don\u2019t Speak About",
     intro: "One performer, personal stories and original songs. A solo concert about inheritance, grief and what families leave unsaid.",
@@ -351,12 +355,13 @@ export const SHOW_PAGES: ShowPage[] = [
   {
     slug: "donkey",
     title: "The Donkey's Jaw",
+    byline: SHOW_BYLINES.donkey,
     kind: "Storytelling with live music",
     tagline: "What kind of stories did you grow up with?",
     intro: "Raphael Rodan takes the Old Testament tales of Cain and Abel, Samson and Delilah and King Saul, strips them of religion and holds them up against his own life. Erik plays and sings alongside.",
     facts: "Duo · 60 minutes · English",
     captionKey: "donkeyText",   // the real caption line, from dictionaries book.donkeyText (translated)
-    heroImage: "/images/shows/show-donkey-duo.jpg",
+    heroImage: "/images/stories/donkey/cover.jpg",
     heroAlt: "The Donkey's Jaw",
     cover: { src: "/images/stories/donkey/cover.jpg", alt: "Raphael Rodan in a white shirt with an eaten apple on the chest, Erik Sjøholm behind his shoulder, in front of a dark door", width: 2000, height: 1414 },
     lead: "\"For me, these were the stories where God is the bad guy and women have no place but as a rib covering a man's lungs: the notorious stories of the Old Testament.\"",
@@ -398,6 +403,7 @@ export const SHOW_PAGES: ShowPage[] = [
   {
     slug: "freedombird",
     title: "Freedombird",
+    byline: SHOW_BYLINES.freedombird,
     kind: "A bilingual storytelling concert for children and families",
     tagline: "You can silence a singer. You cannot silence the song.",
     intro: "The Bird That Would Not Stop Singing: stories in German and English, live songs, and a refrain without words that the whole room ends up singing. With Kathleen Rappolt.",
@@ -443,14 +449,15 @@ export const SHOW_PAGES: ShowPage[] = [
   {
     slug: "fox",
     title: "Fox Fire",
+    byline: SHOW_BYLINES.fox,
     kind: "Storytelling with live music",
     tagline: "Songs and stories from the North",
     intro: "The Finnish tales of Väinämöinen, who was born old and sang the world into being. Told and sung with a guitar, and with memories of a childhood home on the Ostrobothnian coast, where the stories passed from father to son.",
     facts: "Erik's part: 50 minutes · English",
     captionKey: "foxText",   // the real caption line, from dictionaries book.foxText (translated)
-    heroImage: "/images/shows/show-fox.jpg",
+    heroImage: "/images/stories/fox/cover.jpg",
     heroAlt: "Fox Fire",
-    cover: { src: "/images/stories/fox/cover.jpg", alt: "Blue-toned photo of a man in a striped sweater holding a small child on his lap, with the title Fox Fire at the bottom", width: 1274, height: 1900 },   // DRAFT for Erik: cover has baked Swedish title and "Sjöholm" with ö; swap for a text-free version
+    cover: { src: "/images/stories/fox/cover.jpg", alt: "Old black-and-white family photo: a man in a striped jumper sitting on the floor with a guitar, a small child standing at the strings", width: 1500, height: 2000 },
     lead: "My father said: to write a song, you need to know the origin of what you are singing about.",   // DRAFT for Erik: shortened from the script line
     about: [
       "Then he started telling about Väinämöinen, the eternal singer. The tales follow one another: the seeds of life, the singing contest with Joukahainen, Aino, the giant Antero Vipunen, the bear stone and the first kantele.",
@@ -489,14 +496,15 @@ export const SHOW_PAGES: ShowPage[] = [
   {
     slug: "myths",
     title: "Myths Unplugged",
+    byline: SHOW_BYLINES.myths,
     kind: "A storytelling concert by Erik Sjøholm",
     tagline: "Nordic mythology, told and sung",
     intro: "One person, one guitar and seven songs. The Norse myths of fate, the world tree and Odin's runes, woven together with Erik's own story.",
     facts: "Solo · About 50 minutes · Swedish or English",
     captionKey: "mythsText",   // the real caption line, from dictionaries book.mythsText (translated)
-    heroImage: "/images/shows/show-myths.jpg",
+    heroImage: "/images/stories/myths/cover.jpg",
     heroAlt: "Myths Unplugged",
-    cover: { src: "/images/stories/myths/cover.jpg", alt: "Red-toned portrait of Erik Sjøholm standing by a large tree, with the title Myths Unplugged at the bottom", width: 1274, height: 1900 },   // DRAFT for Erik: cover has baked Swedish title and "Sjöholm" with ö; swap for a text-free version
+    cover: { src: "/images/stories/myths/cover.jpg", alt: "Black-and-white photo of Erik Sj\u00f8holm in a coat looking back over his shoulder by a large tree, a fire glowing in the foreground", width: 1500, height: 2000 },
     lead: "The three Norns, the sisters of fate, are the most powerful storytellers there have ever been: they decide when one person is born and another dies.",
     about: [
       "Urd, Verdandi and Skuld write every person's fate. Erik tells how the world is made from fire and ice, how Odin, Vili and Ve raise the world tree Yggdrasil and breathe life into two pieces of driftwood, and how Odin hangs nine nights in the tree to learn the runes.",
@@ -532,12 +540,13 @@ export const SHOW_PAGES: ShowPage[] = [
   {
     slug: "whistler",
     title: "The Whistler of Dreams",
+    byline: SHOW_BYLINES.whistler,
     kind: "Storytelling with live music",
     tagline: "The story of Joseph, without the religion",   // DRAFT for Erik
     intro: "Raphael Rodan tells the Old Testament tale of Joseph against his own experience of being rejected by his father. The music is written and performed live by Erik.",
     facts: "Duo · 60 minutes · English",
     captionKey: "whistlerText",   // the real caption line, from dictionaries book.whistlerText (translated)
-    heroImage: "/images/shows/show-whistler-photo.jpg",
+    heroImage: "/images/stories/whistler/cover.jpg",
     heroAlt: "The Whistler of Dreams",
     cover: { src: "/images/stories/whistler/cover.jpg", alt: "Erik Sjøholm in a striped poncho and Raphael Rodan standing in tall dune grass", width: 2000, height: 1331 },
     lead: "\"I couldn't help but see how these stories repeat themselves, old stories camouflaged in new costumes.\"",
@@ -571,11 +580,12 @@ export const SHOW_PAGES: ShowPage[] = [
   {
     slug: "onlyyou",
     title: "Only You",
+    byline: SHOW_BYLINES.onlyyou,
     kind: "A storytelling show with live music",
     intro: "A musical storytelling show, based on a true story, by storyteller Pleun van Vliet and musician Erik Sjøholm.",
     facts: "Duo · 45 minutes · Dutch or English",
     captionKey: "onlyYouText",   // the real caption line, from dictionaries book.onlyYouText (translated)
-    heroImage: "/images/shows/show-onlyyou.jpg",
+    heroImage: "/images/stories/onlyyou/cover.jpg",
     heroAlt: "Only You",
     cover: { src: "/images/stories/onlyyou/cover.jpg", alt: "Erik Sjøholm playing guitar on a path through tall grass, with Pleun van Vliet walking behind him", width: 1500, height: 2000 },
     lead: "\"You just need one thing in life, something outside yourself, something that is not yet there. An idea that you want to explore and then: complete.\"",
@@ -614,12 +624,13 @@ export const SHOW_PAGES: ShowPage[] = [
   {
     slug: "luck",
     title: "By The Touch Of A Lucky Coin",
+    byline: SHOW_BYLINES.luck,
     kind: "Storytelling, live music and movement",
     tagline: "A storytelling show with live music about wishes and longing",
     intro: "A magpie finds a golden coin, and the coin passes through the hands of characters who each carry an unspoken wish. With Kathleen Rappolt.",
     facts: "Duo · 60 minutes · English, German or both",
     captionKey: "luckText",   // the real caption line, from dictionaries book.luckText (translated)
-    heroImage: "/images/shows/show-luck.jpg",
+    heroImage: "/images/stories/luck/cover.jpg",
     heroAlt: "By The Touch Of A Lucky Coin",
     cover: { src: "/images/stories/luck/cover.jpg", alt: "Kathleen Rappolt in a blue dress telling on a festival stage under pink light, with Erik Sjøholm on guitar beside her", width: 2000, height: 1335 },
     lead: "\"I guess we need a touch of luck to make our dreams come true.\"",
@@ -650,6 +661,7 @@ export const SHOW_PAGES: ShowPage[] = [
   {
     slug: "silaba",
     title: "Silaba",
+    byline: SHOW_BYLINES.silaba,
     kind: "A storytelling show with live music",
     intro: "Three graduates of the Mezrab Storytelling School in one boat: Naomi Namutebi, Betal Özay and Erik Sjøholm. Silaba means \"invisible\" in Luganda; it can also mean \"I can't see\".",
     facts: "Three performers · About an hour",

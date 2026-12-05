@@ -7,7 +7,7 @@ import { LOCALE_CODES as LOCALES, DEFAULT_LOCALE } from '@/lib/locales';
 
 const SUBTITLES: Record<string, string> = {
   '/about':        'the story so far',
-  '/songs':        'the song catalog',
+  '/songs':        'songs, custom songs, licensing',
   '/concerts':     'troubadour, duo, trio, band', // DRAFT for Erik
   '/stories':      'storytelling concerts',
   '/live':         'shows and dates',
@@ -16,6 +16,9 @@ const SUBTITLES: Record<string, string> = {
   '/contact':      'get in touch',
   '/audio-player': 'hear a track',
 };
+
+const HOME_LABEL = 'Home';                 // English only for now (translation_todo.md)
+const HOME_SUBTITLE = 'the landing page';
 
 // Ordered list of nav paths — defines the 01-08 folio numbering
 const NAV_PATHS = ['/about', '/songs', '/concerts', '/stories', '/live', '/notes', '/shop', '/contact'];
@@ -171,10 +174,9 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
     }
   }, [langOpen]);
 
-  // goHome: when the menu was opened on an inner page, closing it (X / Escape) lands on the home page.
-  // Link clicks and language switches pass false so they keep their own destination.
-  function close(goHome = !isHome) {
-    if (goHome) router.push(homeHref);
+  // The index is a pure overlay: closing it (X / Escape) keeps the visitor on the page they were on, scroll position included.
+  // Only clicking an entry navigates; an entry for the page you are already on just closes the overlay.
+  function close() {
     setOpen(false);
     setHovered(null);
     setLangOpen(false);
@@ -210,7 +212,13 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
       next === DEFAULT_LOCALE ? base : `/${next}${base === '/' ? '' : base}`;
     document.cookie = `NEXT_LOCALE=${next}; path=/; max-age=${365 * 24 * 60 * 60}; SameSite=Lax`;
     if (target === pathname) { router.refresh(); } else { router.push(target); }
-    close(false);
+    close();
+  }
+
+  // Entry clicks: the current page's own entry only closes the overlay (no reload, scroll kept).
+  function onEntry(e: React.MouseEvent, href: string) {
+    if (barePath(pathname) === href) e.preventDefault();
+    close();
   }
 
   return (
@@ -287,7 +295,7 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
           overflowY:            'auto',
           display:              'flex',
           flexDirection:        'column',
-          justifyContent:       'center',
+          justifyContent:       'safe center',   // 'safe': with the Home row the list can be taller than the screen; never clip its top
           alignItems:           'center',
           padding:              'clamp(4rem, 8vh, 5rem) clamp(2.5rem, 8vw, 5rem)',
           opacity:              open ? 1 : 0,
@@ -316,6 +324,32 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
             {/* Top hairline */}
             <div style={{ height: '1px', background: 'rgba(var(--fg-rgb),0.07)' }} />
 
+            {/* Home: row 00, before the numbered pages (01-08 stay as they are) */}
+            <div onMouseEnter={() => setHovered(-1)} onMouseLeave={() => setHovered(null)}>
+              <Link
+                href={homeHref}
+                onClick={(e) => onEntry(e, '/')}
+                aria-current={isHome ? 'page' : undefined}
+                tabIndex={open ? 0 : -1}
+                style={{ display: 'block', textDecoration: 'none', padding: 'clamp(0.85rem, 2vh, 1.15rem) 0', outline: 'none' }}
+              >
+                <div style={{ display: 'flex', alignItems: 'flex-end', width: '100%' }}>
+                  <span
+                    className="font-[family-name:var(--font-cormorant)] font-normal"
+                    style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)', letterSpacing: '0.02em', color: hoveredEntry === -1 || isHome ? 'var(--color-ink-primary)' : 'rgba(var(--ink-rgb),0.78)', lineHeight: 1.15, transition: 'color 150ms ease', flexShrink: 0 }}
+                  >
+                    {HOME_LABEL}
+                  </span>
+                  <span style={{ flex: 1, display: 'block', borderBottom: `1px dotted ${hoveredEntry === -1 ? 'rgba(200,146,42,0.4)' : 'rgba(var(--muted-rgb),0.2)'}`, margin: '0 0.85rem 0.3em', transition: 'border-color 150ms ease' }} />
+                  <span style={{ fontFamily: 'var(--font-inter)', fontSize: '0.72rem', letterSpacing: '0.1em', color: hoveredEntry === -1 ? 'rgba(200,146,42,0.75)' : 'rgba(var(--muted-rgb),0.3)', lineHeight: 1, paddingBottom: '0.15em', flexShrink: 0, transition: 'color 150ms ease' }}>00</span>
+                </div>
+                <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.67rem', fontStyle: 'italic', letterSpacing: '0.01em', color: hoveredEntry === -1 ? 'rgba(var(--muted-rgb),0.8)' : 'rgba(var(--muted-rgb),0.38)', marginTop: '0.3rem', transition: 'color 150ms ease' }}>
+                  {HOME_SUBTITLE}
+                </p>
+              </Link>
+              <div style={{ height: '1px', background: 'rgba(var(--fg-rgb),0.07)' }} />
+            </div>
+
             {navItems.map((item, i) => {
               const hot   = hoveredEntry === i;
               const isExp = expanded.has(i);
@@ -329,7 +363,8 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
                   <div style={{ display: 'flex', alignItems: 'stretch' }}>
                     <Link
                       href={item.href}
-                      onClick={() => close(false)}
+                      onClick={(e) => onEntry(e, item.href)}
+                      aria-current={barePath(pathname) === item.href ? 'page' : undefined}
                       tabIndex={open ? 0 : -1}
                       style={{
                         flex:           1,
@@ -435,7 +470,7 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
                         <Link
                           key={s.anchor}
                           href={`${item.href}#${s.anchor}`}
-                          onClick={() => close(false)}
+                          onClick={() => close()}
                           tabIndex={open ? 0 : -1}
                           className="group"
                           style={{
