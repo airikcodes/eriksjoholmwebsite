@@ -514,6 +514,7 @@
     "_status": "unapproved translation (Erik has not reviewed)"
   },
   "ui": {
+    "photoCredit": "Foto",
     "menu": {
       "index": "Index",
       "home": "Hem",

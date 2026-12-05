@@ -513,6 +513,7 @@
     }
   },
   "ui": {
+    "photoCredit": "Photo",
     "menu": {
       "index": "Index",
       "home": "Home",

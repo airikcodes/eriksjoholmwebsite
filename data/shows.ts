@@ -54,6 +54,7 @@ export type ShowPage = {
   credits?: { role: string; name: string }[];
   audience?: string;            // one line, shown in the practical block
   secondVideo?: { youtubeId: string; title: string };
+  photoCredit?: string;         // photographer, shown as "Photo: <name>" on the show page and card (Silaba: Nichon Glerum, Oerol 2021)
   archive?: boolean;            // archive page: no booking block, not in the Stories list or the booking sheet
   i18n?: Partial<Record<ShowLocale, ShowCopy>>;
 };
@@ -698,6 +699,7 @@ export const SHOW_PAGES: ShowPage[] = [
     bookingText: "",
     bookingEmail: "erik@eriksjoholm.com",
     bookingSubject: "Silaba",
+    photoCredit: "Nichon Glerum",
     archive: true,
     placeholder: true,
     placeholderFields: ["lead", "rider", "tourText"],

@@ -270,6 +270,7 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
                 <a href="#watch" style={{ ...EYEBROW, color: 'var(--color-ink-body)', borderBottom: '1px solid rgba(var(--meta-rgb),0.35)', paddingBottom: '2px', textDecoration: 'none' }}>{sp.watchTrailer}</a>
               )}
             </div>
+          {show.photoCredit && <p style={{ ...EYEBROW, fontSize: '0.75rem', letterSpacing: '0.06em', textTransform: 'none', margin: '1.25rem 0 0' }}>{t.ui.photoCredit}: {show.photoCredit}</p>}
           </header>
 
           {modern ? (
