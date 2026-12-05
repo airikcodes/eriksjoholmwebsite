@@ -59,13 +59,18 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
     const show = (t: Tab, focus: boolean) => {
       setTab(t);
      
-      requestAnimationFrame(() => {
+      const go = (force: boolean) => {
         const el = document.getElementById("shows-heading");   // scroll to the heading so heading + toggle + field are all in view
-        if (el) {
-          const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          const lenis = (window as unknown as { __lenis?: { scrollTo: (t: HTMLElement, o?: object) => void } }).__lenis;
-          if (lenis && !calm) lenis.scrollTo(el, { duration: 1.0, offset: -40 }); else el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
-        }
+        if (!el) return;
+        const top = el.getBoundingClientRect().top;
+        if (!force && top > -120 && top < 320) return;   // already there (retries after late layout shifts when arriving from another page)
+        const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const lenis = (window as unknown as { __lenis?: { scrollTo: (t: HTMLElement, o?: object) => void } }).__lenis;
+        if (lenis && !calm) lenis.scrollTo(el, { duration: 1.0, offset: -40 }); else el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+      };
+      requestAnimationFrame(() => {
+        go(true);
+        setTimeout(() => go(false), 1400); setTimeout(() => go(false), 2800);
         if (focus) requestAnimationFrame(() => (t === "song" ? bigSong.current : bigRef.current)?.focus({ preventScroll: true }));
       });
     };
