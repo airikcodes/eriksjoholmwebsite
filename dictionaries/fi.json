@@ -581,17 +581,19 @@
       "nextPhotos": "Seuraavat kuvat",
       "regionFallback": "Konserttikokoonpano",
       "formatsHeading": "Neljä kokoonpanoa",
-      "conceptsHeading": "Konsertteja tilaisuuteen",
+      "conceptsHeading": "Tai selaa ideoita",
       "worksAs": "Toimii kokoonpanolla",
       "bookConcert": "Varaa tämä konsertti",
       "concepts": {
         "christmas": {
           "name": "Joulukonsertti",
-          "text": "Rauhallinen kynttilänvalon ilta talvi- ja joululauluineen kirkkoihin, yritysjuhliin tai tunnelmalliseen tilaan."
+          "text": "Rauhallinen kynttilänvalon ilta talvi- ja joululauluineen kirkkoihin, yritysjuhliin tai tunnelmalliseen tilaan.",
+          "alt": "Lämpimästi valaistu joulukuusi vaaleanpunaisine ja kultaisine joulupalloineen"
         },
         "valentines": {
           "name": "Ystävänpäiväkonsertti",
-          "text": "Intiimi ilta rakkauslauluja pareille, ravintoloihin ja pienille lavoille."
+          "text": "Intiimi ilta rakkauslauluja pareille, ravintoloihin ja pienille lavoille.",
+          "alt": "Pariskunta suutelee rannalla punaisista terälehdistä muodostetun sydämen läpi nähtynä"
         },
         "livingroom": {
           "name": "Olohuonekonsertti",
@@ -603,8 +605,57 @@
         },
         "wedding": {
           "name": "Hääkeikka",
-          "text": "Musiikkia häihisi, vihkiseremoniaan, cocktailtilaisuuteen tai iltajuhlaan."
+          "text": "Musiikkia häihisi, vihkiseremoniaan, cocktailtilaisuuteen tai iltajuhlaan.",
+          "alt": "Pariskunta pitää kädestä ja näyttää vihkisormuksensa"
+        },
+        "company": {
+          "name": "Yritystapahtuma",
+          "text": "Musiikkia tiimitapahtumaan, illalliselle tai lanseeraukseen, tilaan ja tunnelmaan sopivaksi."
+        },
+        "other": {
+          "name": "Jotain muuta",
+          "text": "Kerro mitä mielessäsi on, niin muotoilemme illan yhdessä."
         }
+      },
+      "configHeading": "Suunnittele iltasi",
+      "configSub": "Kolme nopeaa napautusta, ja ehdotan illan.",
+      "stepOf": "Vaihe {n}/3",
+      "q1": "Mikä on tilaisuus?",
+      "q2": "Kuinka monta vierasta, ja missä?",
+      "q3": "Millainen tunnelman pitäisi olla?",
+      "back": "Takaisin",
+      "restart": "Aloita alusta",
+      "resultHeading": "Sinun iltasi",
+      "changeLineup": "Vaihda kokoonpanoa",
+      "send": "Lähetä tämä pyyntö",
+      "occasions": {
+        "christmas": "Joulu",
+        "valentines": "Ystävänpäivä",
+        "livingroom": "Olohuone",
+        "garden": "Kesäpuutarha",
+        "wedding": "Häät",
+        "company": "Yritystapahtuma",
+        "other": "Jotain muuta"
+      },
+      "guests": {
+        "small": "Kourallinen kotona",
+        "mid": "Noin 30, puutarha tai sali",
+        "large": "80 tai enemmän, keikkapaikka"
+      },
+      "feel": {
+        "quiet": "Rauhallinen ja tarinallinen",
+        "singalong": "Yhteislaulu",
+        "dancing": "Tanssi"
+      },
+      "duration": {
+        "small": "noin 75 min",
+        "mid": "noin 90 min",
+        "large": "noin 2 x 45 min"
+      },
+      "feelLine": {
+        "quiet": "tarinoita kappaleiden välissä",
+        "singalong": "kappaleita mukana laulettavaksi",
+        "dancing": "kappaleita tanssittavaksi"
       }
     },
     "booking": {

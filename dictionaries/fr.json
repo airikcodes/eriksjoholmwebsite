@@ -580,18 +580,20 @@
       "prevPhotos": "Photos précédentes",
       "nextPhotos": "Photos suivantes",
       "regionFallback": "Formule de concert",
-      "formatsHeading": "Quatre formats",
-      "conceptsHeading": "Des concerts pour l'occasion",
+      "formatsHeading": "Les quatre formations",
+      "conceptsHeading": "Ou parcours des idées",
       "worksAs": "Possible en",
       "bookConcert": "Réserver ce concert",
       "concepts": {
         "christmas": {
           "name": "Concert de Noël",
-          "text": "Une soirée calme à la lueur des bougies, avec des chansons d'hiver et de Noël, pour des églises, des fêtes d'entreprise ou une salle chaleureuse."
+          "text": "Une soirée calme à la lueur des bougies, avec des chansons d'hiver et de Noël, pour des églises, des fêtes d'entreprise ou une salle chaleureuse.",
+          "alt": "Un sapin de Noël chaleureusement éclairé, avec des boules roses et dorées"
         },
         "valentines": {
           "name": "Concert de la Saint-Valentin",
-          "text": "Une soirée intime de chansons d'amour pour les couples, les restaurants et les petites salles."
+          "text": "Une soirée intime de chansons d'amour pour les couples, les restaurants et les petites salles.",
+          "alt": "Un couple s'embrasse sur une plage, vu à travers un cœur de pétales rouges"
         },
         "livingroom": {
           "name": "Concert au salon",
@@ -603,8 +605,57 @@
         },
         "wedding": {
           "name": "Concert de mariage",
-          "text": "De la musique pour ton mariage, pour la cérémonie, le vin d'honneur ou la soirée."
+          "text": "De la musique pour ton mariage, pour la cérémonie, le vin d'honneur ou la soirée.",
+          "alt": "Un couple se tient la main et montre ses alliances"
+        },
+        "company": {
+          "name": "Événement d'entreprise",
+          "text": "De la musique pour ton événement d'équipe, ton dîner ou ton lancement, adaptée à la salle et à l'ambiance."
+        },
+        "other": {
+          "name": "Autre chose",
+          "text": "Dis-moi ce que tu as en tête et on façonne la soirée ensemble."
         }
+      },
+      "configHeading": "Prépare ta soirée",
+      "configSub": "Trois petits clics et je te propose une soirée.",
+      "stepOf": "Étape {n} sur 3",
+      "q1": "C'est pour quelle occasion ?",
+      "q2": "Combien d'invités, et où ?",
+      "q3": "Quelle ambiance ?",
+      "back": "Retour",
+      "restart": "Recommencer",
+      "resultHeading": "Ta soirée",
+      "changeLineup": "Changer de formation",
+      "send": "Envoyer cette demande",
+      "occasions": {
+        "christmas": "Noël",
+        "valentines": "Saint-Valentin",
+        "livingroom": "Salon",
+        "garden": "Jardin d'été",
+        "wedding": "Mariage",
+        "company": "Événement d'entreprise",
+        "other": "Autre chose"
+      },
+      "guests": {
+        "small": "Une poignée chez toi",
+        "mid": "Environ 30, jardin ou salle",
+        "large": "80 ou plus, salle de concert"
+      },
+      "feel": {
+        "quiet": "Calme, avec des histoires",
+        "singalong": "À chanter en chœur",
+        "dancing": "Pour danser"
+      },
+      "duration": {
+        "small": "environ 75 min",
+        "mid": "environ 90 min",
+        "large": "environ 2 x 45 min"
+      },
+      "feelLine": {
+        "quiet": "des histoires entre les chansons",
+        "singalong": "des chansons à chanter ensemble",
+        "dancing": "des chansons pour danser"
       }
     },
     "booking": {

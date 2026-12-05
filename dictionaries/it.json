@@ -580,18 +580,20 @@
       "prevPhotos": "Foto precedenti",
       "nextPhotos": "Foto successive",
       "regionFallback": "Formazione per concerti",
-      "formatsHeading": "Quattro formazioni",
-      "conceptsHeading": "Concerti per l'occasione",
+      "formatsHeading": "Le quattro formazioni",
+      "conceptsHeading": "Oppure sfoglia le idee",
       "worksAs": "Funziona come",
       "bookConcert": "Prenota questo concerto",
       "concepts": {
         "christmas": {
           "name": "Concerto di Natale",
-          "text": "Una serata calma a lume di candela con canzoni d'inverno e di Natale, per chiese, feste aziendali o un locale accogliente."
+          "text": "Una serata calma a lume di candela con canzoni d'inverno e di Natale, per chiese, feste aziendali o un locale accogliente.",
+          "alt": "Un albero di Natale illuminato da una luce calda, con palline rosa e dorate"
         },
         "valentines": {
           "name": "Concerto di San Valentino",
-          "text": "Una serata intima di canzoni d'amore per coppie, ristoranti e piccoli locali."
+          "text": "Una serata intima di canzoni d'amore per coppie, ristoranti e piccoli locali.",
+          "alt": "Una coppia si bacia su una spiaggia, vista attraverso un cuore di petali rossi"
         },
         "livingroom": {
           "name": "Concerto in salotto",
@@ -603,8 +605,57 @@
         },
         "wedding": {
           "name": "Concerto di nozze",
-          "text": "Musica per il tuo matrimonio, per la cerimonia, l'aperitivo o la festa serale."
+          "text": "Musica per il tuo matrimonio, per la cerimonia, l'aperitivo o la festa serale.",
+          "alt": "Una coppia si tiene per mano e mostra le fedi nuziali"
+        },
+        "company": {
+          "name": "Evento aziendale",
+          "text": "Musica per il vostro evento di squadra, la cena o un lancio, su misura per lo spazio e l'atmosfera."
+        },
+        "other": {
+          "name": "Qualcos'altro",
+          "text": "Dimmi cosa hai in mente e costruiamo la serata insieme."
         }
+      },
+      "configHeading": "Pianifica la tua serata",
+      "configSub": "Tre rapidi tocchi e ti propongo una serata.",
+      "stepOf": "Passo {n} di 3",
+      "q1": "Qual è l'occasione?",
+      "q2": "Quanti ospiti, e dove?",
+      "q3": "Che atmosfera vuoi?",
+      "back": "Indietro",
+      "restart": "Ricomincia",
+      "resultHeading": "La tua serata",
+      "changeLineup": "Cambia formazione",
+      "send": "Invia questa richiesta",
+      "occasions": {
+        "christmas": "Natale",
+        "valentines": "San Valentino",
+        "livingroom": "Salotto",
+        "garden": "Giardino d'estate",
+        "wedding": "Matrimonio",
+        "company": "Evento aziendale",
+        "other": "Qualcos'altro"
+      },
+      "guests": {
+        "small": "Una manciata a casa",
+        "mid": "Circa 30, giardino o sala",
+        "large": "80 o più, locale"
+      },
+      "feel": {
+        "quiet": "Tranquilla, tra storie",
+        "singalong": "Da cantare insieme",
+        "dancing": "Da ballare"
+      },
+      "duration": {
+        "small": "circa 75 min",
+        "mid": "circa 90 min",
+        "large": "circa 2 x 45 min"
+      },
+      "feelLine": {
+        "quiet": "storie tra una canzone e l'altra",
+        "singalong": "canzoni da cantare insieme",
+        "dancing": "canzoni da ballare"
       }
     },
     "booking": {

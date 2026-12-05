@@ -580,18 +580,20 @@
       "prevPhotos": "Fotos anteriores",
       "nextPhotos": "Fotos siguientes",
       "regionFallback": "Formato de concierto",
-      "formatsHeading": "Cuatro formatos",
-      "conceptsHeading": "Conciertos para la ocasión",
+      "formatsHeading": "Las cuatro formaciones",
+      "conceptsHeading": "O explora ideas",
       "worksAs": "Funciona como",
       "bookConcert": "Reservar este concierto",
       "concepts": {
         "christmas": {
           "name": "Concierto de Navidad",
-          "text": "Una velada tranquila a la luz de las velas con canciones de invierno y de Navidad, para iglesias, fiestas de empresa o un local acogedor."
+          "text": "Una velada tranquila a la luz de las velas con canciones de invierno y de Navidad, para iglesias, fiestas de empresa o un local acogedor.",
+          "alt": "Un árbol de Navidad con luz cálida y bolas rosas y doradas"
         },
         "valentines": {
           "name": "Concierto de San Valentín",
-          "text": "Una velada íntima de canciones de amor para parejas, restaurantes y salas pequeñas."
+          "text": "Una velada íntima de canciones de amor para parejas, restaurantes y salas pequeñas.",
+          "alt": "Una pareja se besa en una playa, vista a través de un corazón de pétalos rojos"
         },
         "livingroom": {
           "name": "Concierto en el salón",
@@ -603,8 +605,57 @@
         },
         "wedding": {
           "name": "Actuación de boda",
-          "text": "Música para tu boda, para la ceremonia, el aperitivo o la fiesta de la noche."
+          "text": "Música para tu boda, para la ceremonia, el aperitivo o la fiesta de la noche.",
+          "alt": "Una pareja de la mano mostrando sus alianzas"
+        },
+        "company": {
+          "name": "Evento de empresa",
+          "text": "Música para vuestro evento de equipo, cena o lanzamiento, adaptada al espacio y al ambiente."
+        },
+        "other": {
+          "name": "Otra cosa",
+          "text": "Cuéntame qué tienes en mente y damos forma a la velada juntos."
         }
+      },
+      "configHeading": "Planifica tu velada",
+      "configSub": "Tres toques rápidos y te propongo una velada.",
+      "stepOf": "Paso {n} de 3",
+      "q1": "¿Cuál es la ocasión?",
+      "q2": "¿Cuántos invitados y dónde?",
+      "q3": "¿Qué ambiente quieres?",
+      "back": "Atrás",
+      "restart": "Empezar de nuevo",
+      "resultHeading": "Tu velada",
+      "changeLineup": "Cambiar formación",
+      "send": "Enviar esta solicitud",
+      "occasions": {
+        "christmas": "Navidad",
+        "valentines": "San Valentín",
+        "livingroom": "Salón",
+        "garden": "Jardín de verano",
+        "wedding": "Boda",
+        "company": "Evento de empresa",
+        "other": "Otra cosa"
+      },
+      "guests": {
+        "small": "Un puñado en casa",
+        "mid": "Unos 30, jardín o sala",
+        "large": "80 o más, local"
+      },
+      "feel": {
+        "quiet": "Tranquilo, con historias",
+        "singalong": "Para cantar juntos",
+        "dancing": "Para bailar"
+      },
+      "duration": {
+        "small": "unos 75 min",
+        "mid": "unos 90 min",
+        "large": "unos 2 x 45 min"
+      },
+      "feelLine": {
+        "quiet": "historias entre canciones",
+        "singalong": "canciones para cantar juntos",
+        "dancing": "canciones para bailar"
       }
     },
     "booking": {

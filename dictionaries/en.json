@@ -579,18 +579,20 @@
       "prevPhotos": "Previous photos",
       "nextPhotos": "Next photos",
       "regionFallback": "Concert format",
-      "formatsHeading": "Four formats",
-      "conceptsHeading": "Concerts for the occasion",
+      "formatsHeading": "The four lineups",
+      "conceptsHeading": "Or browse ideas",
       "worksAs": "Works as",
       "bookConcert": "Book this concert",
       "concepts": {
         "christmas": {
           "name": "Christmas concert",
-          "text": "A calm, candle-lit evening of winter and Christmas songs, for churches, company parties or a cosy venue."
+          "text": "A calm, candle-lit evening of winter and Christmas songs, for churches, company parties or a cosy venue.",
+          "alt": "A warmly lit Christmas tree with pink and gold baubles"
         },
         "valentines": {
           "name": "Valentine's concert",
-          "text": "An intimate evening of love songs for couples, restaurants and small venues."
+          "text": "An intimate evening of love songs for couples, restaurants and small venues.",
+          "alt": "A couple kissing on a beach, seen through a heart of red petals"
         },
         "livingroom": {
           "name": "Living room concert",
@@ -602,8 +604,57 @@
         },
         "wedding": {
           "name": "Wedding gig",
-          "text": "Music for your wedding, for the ceremony, the drinks reception or the evening party."
+          "text": "Music for your wedding, for the ceremony, the drinks reception or the evening party.",
+          "alt": "A couple holding hands, showing their wedding rings"
+        },
+        "company": {
+          "name": "Company event",
+          "text": "Music for your team event, dinner or launch, set up to suit the room and the mood."
+        },
+        "other": {
+          "name": "Something else",
+          "text": "Tell me what you have in mind and we shape the evening together."
         }
+      },
+      "configHeading": "Plan your evening",
+      "configSub": "Three quick taps and I'll suggest an evening.",
+      "stepOf": "Step {n} of 3",
+      "q1": "What's the occasion?",
+      "q2": "How many guests, and where?",
+      "q3": "What should it feel like?",
+      "back": "Back",
+      "restart": "Start over",
+      "resultHeading": "Your evening",
+      "changeLineup": "Change lineup",
+      "send": "Send this request",
+      "occasions": {
+        "christmas": "Christmas",
+        "valentines": "Valentine's",
+        "livingroom": "Living room",
+        "garden": "Summer garden",
+        "wedding": "Wedding",
+        "company": "Company event",
+        "other": "Something else"
+      },
+      "guests": {
+        "small": "A handful at home",
+        "mid": "Around 30, garden or hall",
+        "large": "80 or more, venue"
+      },
+      "feel": {
+        "quiet": "Quiet and story-led",
+        "singalong": "Singalong",
+        "dancing": "Dancing"
+      },
+      "duration": {
+        "small": "about 75 min",
+        "mid": "about 90 min",
+        "large": "about 2 x 45 min"
+      },
+      "feelLine": {
+        "quiet": "stories between the songs",
+        "singalong": "songs to sing along to",
+        "dancing": "songs to dance to"
       }
     },
     "booking": {

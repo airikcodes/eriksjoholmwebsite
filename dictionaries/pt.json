@@ -580,18 +580,20 @@
       "prevPhotos": "Fotos anteriores",
       "nextPhotos": "Fotos seguintes",
       "regionFallback": "Formato de concerto",
-      "formatsHeading": "Quatro formatos",
-      "conceptsHeading": "Concertos para a ocasião",
+      "formatsHeading": "As quatro formações",
+      "conceptsHeading": "Ou explore ideias",
       "worksAs": "Funciona como",
       "bookConcert": "Reservar este concerto",
       "concepts": {
         "christmas": {
           "name": "Concerto de Natal",
-          "text": "Uma noite calma à luz das velas com canções de inverno e de Natal, para igrejas, festas de empresa ou uma sala acolhedora."
+          "text": "Uma noite calma à luz das velas com canções de inverno e de Natal, para igrejas, festas de empresa ou uma sala acolhedora.",
+          "alt": "Uma árvore de Natal com luz quente e bolas cor-de-rosa e douradas"
         },
         "valentines": {
           "name": "Concerto de São Valentim",
-          "text": "Uma noite íntima de canções de amor para casais, restaurantes e salas pequenas."
+          "text": "Uma noite íntima de canções de amor para casais, restaurantes e salas pequenas.",
+          "alt": "Um casal a beijar-se numa praia, visto através de um coração de pétalas vermelhas"
         },
         "livingroom": {
           "name": "Concerto na sala de estar",
@@ -603,8 +605,57 @@
         },
         "wedding": {
           "name": "Atuação de casamento",
-          "text": "Música para o seu casamento, para a cerimónia, o aperitivo ou a festa da noite."
+          "text": "Música para o seu casamento, para a cerimónia, o aperitivo ou a festa da noite.",
+          "alt": "Um casal de mãos dadas a mostrar as alianças"
+        },
+        "company": {
+          "name": "Evento de empresa",
+          "text": "Música para o evento da sua equipa, jantar ou lançamento, adaptada ao espaço e ao ambiente."
+        },
+        "other": {
+          "name": "Outra coisa",
+          "text": "Diga-me o que tem em mente e damos forma à noite em conjunto."
         }
+      },
+      "configHeading": "Planeie a sua noite",
+      "configSub": "Três toques rápidos e sugiro-lhe uma noite.",
+      "stepOf": "Passo {n} de 3",
+      "q1": "Qual é a ocasião?",
+      "q2": "Quantos convidados, e onde?",
+      "q3": "Que ambiente deseja?",
+      "back": "Voltar",
+      "restart": "Recomeçar",
+      "resultHeading": "A sua noite",
+      "changeLineup": "Mudar formação",
+      "send": "Enviar este pedido",
+      "occasions": {
+        "christmas": "Natal",
+        "valentines": "São Valentim",
+        "livingroom": "Sala de estar",
+        "garden": "Jardim de verão",
+        "wedding": "Casamento",
+        "company": "Evento de empresa",
+        "other": "Outra coisa"
+      },
+      "guests": {
+        "small": "Um punhado em casa",
+        "mid": "Cerca de 30, jardim ou sala",
+        "large": "80 ou mais, sala de espetáculos"
+      },
+      "feel": {
+        "quiet": "Calmo, com histórias",
+        "singalong": "Para cantar em conjunto",
+        "dancing": "Para dançar"
+      },
+      "duration": {
+        "small": "cerca de 75 min",
+        "mid": "cerca de 90 min",
+        "large": "cerca de 2 x 45 min"
+      },
+      "feelLine": {
+        "quiet": "histórias entre as canções",
+        "singalong": "canções para cantar em conjunto",
+        "dancing": "canções para dançar"
       }
     },
     "booking": {

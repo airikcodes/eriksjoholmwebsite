@@ -580,18 +580,20 @@
       "prevPhotos": "Vorherige Fotos",
       "nextPhotos": "Nächste Fotos",
       "regionFallback": "Konzertformat",
-      "formatsHeading": "Vier Formate",
-      "conceptsHeading": "Konzerte für den Anlass",
+      "formatsHeading": "Die vier Besetzungen",
+      "conceptsHeading": "Oder stöbere in Ideen",
       "worksAs": "Möglich als",
       "bookConcert": "Dieses Konzert buchen",
       "concepts": {
         "christmas": {
           "name": "Weihnachtskonzert",
-          "text": "Ein ruhiger Abend bei Kerzenschein mit Winter- und Weihnachtsliedern, für Kirchen, Firmenfeiern oder einen gemütlichen Saal."
+          "text": "Ein ruhiger Abend bei Kerzenschein mit Winter- und Weihnachtsliedern, für Kirchen, Firmenfeiern oder einen gemütlichen Saal.",
+          "alt": "Ein warm beleuchteter Weihnachtsbaum mit rosa und goldenen Kugeln"
         },
         "valentines": {
           "name": "Valentinstagskonzert",
-          "text": "Ein intimer Abend mit Liebesliedern für Paare, Restaurants und kleine Bühnen."
+          "text": "Ein intimer Abend mit Liebesliedern für Paare, Restaurants und kleine Bühnen.",
+          "alt": "Ein Paar küsst sich am Strand, gesehen durch ein Herz aus roten Blütenblättern"
         },
         "livingroom": {
           "name": "Wohnzimmerkonzert",
@@ -603,8 +605,57 @@
         },
         "wedding": {
           "name": "Hochzeitsauftritt",
-          "text": "Musik für Ihre Hochzeit, für die Trauung, den Empfang oder die Feier am Abend."
+          "text": "Musik für Ihre Hochzeit, für die Trauung, den Empfang oder die Feier am Abend.",
+          "alt": "Ein Paar hält Händchen und zeigt seine Eheringe"
+        },
+        "company": {
+          "name": "Firmenanlass",
+          "text": "Musik für euer Teamevent, Dinner oder eure Lancierung, passend zu Raum und Stimmung."
+        },
+        "other": {
+          "name": "Etwas anderes",
+          "text": "Erzähl mir, was dir vorschwebt, und wir gestalten den Abend gemeinsam."
         }
+      },
+      "configHeading": "Plane deinen Abend",
+      "configSub": "Drei kurze Klicks, dann schlage ich einen Abend vor.",
+      "stepOf": "Schritt {n} von 3",
+      "q1": "Was ist der Anlass?",
+      "q2": "Wie viele Gäste, und wo?",
+      "q3": "Wie soll es sich anfühlen?",
+      "back": "Zurück",
+      "restart": "Neu starten",
+      "resultHeading": "Dein Abend",
+      "changeLineup": "Besetzung ändern",
+      "send": "Diese Anfrage senden",
+      "occasions": {
+        "christmas": "Weihnachten",
+        "valentines": "Valentinstag",
+        "livingroom": "Wohnzimmer",
+        "garden": "Sommergarten",
+        "wedding": "Hochzeit",
+        "company": "Firmenanlass",
+        "other": "Etwas anderes"
+      },
+      "guests": {
+        "small": "Eine Handvoll zu Hause",
+        "mid": "Etwa 30, Garten oder Saal",
+        "large": "80 oder mehr, Veranstaltungsort"
+      },
+      "feel": {
+        "quiet": "Ruhig und erzählerisch",
+        "singalong": "Zum Mitsingen",
+        "dancing": "Zum Tanzen"
+      },
+      "duration": {
+        "small": "etwa 75 Min.",
+        "mid": "etwa 90 Min.",
+        "large": "etwa 2 x 45 Min."
+      },
+      "feelLine": {
+        "quiet": "Geschichten zwischen den Liedern",
+        "singalong": "Lieder zum Mitsingen",
+        "dancing": "Lieder zum Tanzen"
       }
     },
     "booking": {

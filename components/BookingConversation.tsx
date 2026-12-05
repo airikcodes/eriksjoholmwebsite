@@ -23,7 +23,7 @@ const TYPE_EVENT = "book:type";   // fired by the landing concierge tabs (compon
 export default function BookingConversation({ c, heading }: { c: BookCopy; heading: string }) {
   const UI = useUI();
   const NEW = UI.booking;
-  const conceptNames = useRef(UI.concerts.concepts);   // read once on mount for the ?concept= prefill
+  const concertUi = useRef(UI.concerts);   // read once on mount for the ?concept= / ?guests= / ?feel= prefill
   const r = c.req;
   const [tab, setTab] = useState<Tab>("concert");
   const [open, setOpen] = useState(false);
@@ -81,16 +81,19 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
       show(t, focus);
     };
     const onHash = () => fromHash(true);
-    /* Prefill from the Concerts page: ?concept=<christmas|valentines|livingroom|garden|wedding> and/or ?format=<troubadour|duo|trio|band>.
-       The message starts with a summary such as "Duo, Christmas concert"; the format select is preselected by the #book-concert-<format> hash (and here). */
+    /* Prefill from the Concerts page: ?concept=<christmas|valentines|livingroom|garden|wedding|company|other>, ?format=<troubadour|duo|trio|band>, ?guests=<small|mid|large>, ?feel=<quiet|singalong|dancing>.
+       The message starts with a summary such as "Duo, Christmas concert" and a second line with guests and feel; the format select is preselected by the #book-concert-<format> hash (and here). */
     const q = new URLSearchParams(window.location.search);
-    const cn = conceptNames.current?.[q.get("concept") ?? ""]?.name;
+    const cn = concertUi.current.concepts?.[q.get("concept") ?? ""]?.name;
+    const gl = (concertUi.current.guests as Record<string, string> | undefined)?.[q.get("guests") ?? ""];
+    const fl = (concertUi.current.feel as Record<string, string> | undefined)?.[q.get("feel") ?? ""];
     const fq = CONCERT_FORMATS.find((f) => f.id === q.get("format"));
-    if (cn || fq) {
+    if (cn || fq || gl || fl) {
       const summary = [fq ? fq.name.replace(/^Erik Sjøholm\s+/, "") : "", cn ?? ""].filter(Boolean).join(", ");
+      const extra = [gl, fl].filter(Boolean).join(" \u00b7 ");
       // eslint-disable-next-line react-hooks/set-state-in-effect -- mount state set from the URL
       setTab("concert"); if (fq) setFmt(fq.name);
-      if (bigRef.current && !bigRef.current.value) bigRef.current.value = `${summary}\n`;
+      if (bigRef.current && !bigRef.current.value) bigRef.current.value = `${[summary, extra].filter(Boolean).join("\n")}\n`;
       dismissed.current = false; setOpen(true);
     }
     fromHash(false);

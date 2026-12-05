@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import NextPage from '@/components/NextPage';
 import ConcertList from '@/components/ConcertList';
+import ConcertConfigurator from '@/components/ConcertConfigurator';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
 import { HERO_BANNER_H } from '@/lib/layout';
 import HeroTitle from '@/components/HeroTitle';
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 /* The formats people can book. Names, descriptions and photos live in data/concertFormats.ts.
-   Format list with Book links, then five concept posters (components/ConcertList.tsx). Button wording of the contact block is existing copy (live.getInTouch). */
+   Guided configurator (components/ConcertConfigurator.tsx), then concept posters and the four lineups (components/ConcertList.tsx). Button wording of the contact block is existing copy (live.getInTouch). */
 
 export default async function ConcertsPage({
   params,
@@ -52,8 +53,11 @@ export default async function ConcertsPage({
             <p className="hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)' }}>{t.ui.concerts.subtitle}</p>
           </div>
 
-          {/* ── Format list + concept posters (components/ConcertList.tsx) ── */}
-          <div style={{ paddingTop: '2rem' }}>
+          {/* ── Configurator, then ideas + lineups ── */}
+          <div style={{ paddingTop: '2rem', paddingBottom: '4rem' }}>
+            <ConcertConfigurator locale={locale} ui={t.ui.concerts} />
+          </div>
+          <div>
             <ConcertList locale={locale} ui={t.ui.concerts} />
           </div>
 

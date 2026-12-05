@@ -580,18 +580,20 @@
       "prevPhotos": "Föregående bilder",
       "nextPhotos": "Nästa bilder",
       "regionFallback": "Konsertformat",
-      "formatsHeading": "Fyra format",
-      "conceptsHeading": "Konserter för tillfället",
+      "formatsHeading": "De fyra sättningarna",
+      "conceptsHeading": "Eller bläddra bland idéer",
       "worksAs": "Fungerar som",
       "bookConcert": "Boka den här konserten",
       "concepts": {
         "christmas": {
           "name": "Julkonsert",
-          "text": "En lugen kväll med levande ljus och vinter- och julsånger, för kyrkor, företagsfester eller en mysig lokal."
+          "text": "En lugen kväll med levande ljus och vinter- och julsånger, för kyrkor, företagsfester eller en mysig lokal.",
+          "alt": "En varmt upplyst julgran med rosa och guldfärgade julgranskulor"
         },
         "valentines": {
           "name": "Alla hjärtans dag-konsert",
-          "text": "En intim kväll med kärlekslåtar för par, restauranger och små scener."
+          "text": "En intim kväll med kärlekslåtar för par, restauranger och små scener.",
+          "alt": "Ett par som kysser varandra på en strand, sett genom ett hjärta av röda kronblad"
         },
         "livingroom": {
           "name": "Vardagsrumskonsert",
@@ -603,8 +605,57 @@
         },
         "wedding": {
           "name": "Bröllopsspelning",
-          "text": "Musik till ert bröllop, till vigseln, minglet eller kvällsfesten."
+          "text": "Musik till ert bröllop, till vigseln, minglet eller kvällsfesten.",
+          "alt": "Ett par som håller hand och visar sina vigselringar"
+        },
+        "company": {
+          "name": "Företagsevent",
+          "text": "Musik till ert teamevent, er middag eller lansering, anpassad efter rummet och stämningen."
+        },
+        "other": {
+          "name": "Något annat",
+          "text": "Berätta vad du har i tankarna så formar vi kvällen tillsammans."
         }
+      },
+      "configHeading": "Planera din kväll",
+      "configSub": "Tre snabba tryck så föreslår jag en kväll.",
+      "stepOf": "Steg {n} av 3",
+      "q1": "Vad är tillfället?",
+      "q2": "Hur många gäster, och var?",
+      "q3": "Hur ska det kännas?",
+      "back": "Tillbaka",
+      "restart": "Börja om",
+      "resultHeading": "Din kväll",
+      "changeLineup": "Byt sättning",
+      "send": "Skicka den här förfrågan",
+      "occasions": {
+        "christmas": "Jul",
+        "valentines": "Alla hjärtans dag",
+        "livingroom": "Vardagsrum",
+        "garden": "Sommarträdgård",
+        "wedding": "Bröllop",
+        "company": "Företagsevent",
+        "other": "Något annat"
+      },
+      "guests": {
+        "small": "En handfull hemma",
+        "mid": "Cirka 30, trädgård eller sal",
+        "large": "80 eller fler, scen"
+      },
+      "feel": {
+        "quiet": "Lugnt och berättande",
+        "singalong": "Allsång",
+        "dancing": "Dans"
+      },
+      "duration": {
+        "small": "cirka 75 min",
+        "mid": "cirka 90 min",
+        "large": "cirka 2 x 45 min"
+      },
+      "feelLine": {
+        "quiet": "berättelser mellan låtarna",
+        "singalong": "låtar att sjunga med i",
+        "dancing": "låtar att dansa till"
       }
     },
     "booking": {
