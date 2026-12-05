@@ -21,7 +21,7 @@ html[data-theme="light"] .hero-title.sv2-title{top:calc(var(--banner-h) - 2rem);
 .sv2-link:hover{color:var(--accent-ink)}
 .sv2-chip{font-family:var(--font-inter);font-size:.66rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;background:none;border:0;border-bottom:1px solid transparent;padding:.35rem 0;color:var(--color-ink-meta);cursor:pointer;transition:color 200ms,border-color 200ms}
 .sv2-chip:hover{color:var(--color-ink-primary)}
-.sv2-chip:focus-visible,.sv2-tile:focus-visible,.sv2-btn:focus-visible,.sv2-offer:focus-visible{outline:2px solid #C8922A;outline-offset:3px}
+.sv2-chip:focus-visible,.sv2-tile:focus-visible,.sv2-btn:focus-visible,.sv2-offer:focus-visible,.amp-key:focus-visible,.amp-knob:focus-visible{outline:2px solid #C8922A;outline-offset:3px}
 .sv2-cover{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:0;outline:0;padding:0;background:#efe9de;border-radius:2px;box-shadow:0 1px 0 rgba(var(--fg-rgb),.06);transition:transform 260ms ease}
 .sv2-newest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5rem}
 .sv2-new{display:grid;grid-template-columns:minmax(0,170px) 1fr;gap:1.6rem;align-items:center}
@@ -39,25 +39,37 @@ html[data-theme="light"] .hero-title.sv2-title{top:calc(var(--banner-h) - 2rem);
 .sv2-single:hover .sv2-cover,.sv2-single:focus-visible .sv2-cover{transform:translateY(-3px)}
 .sv2-cap{position:absolute;left:0;right:0;bottom:0;padding:1.8rem .55rem .5rem;border-radius:0 0 2px 2px;background:linear-gradient(to top,rgba(13,11,9,.88),rgba(13,11,9,0));color:#f3ece0;font-family:var(--font-cormorant);font-size:.95rem;line-height:1.1;opacity:0;transition:opacity 220ms ease;pointer-events:none}
 .sv2-single:hover .sv2-cap,.sv2-single:focus-visible .sv2-cap{opacity:1}
-/* three plain text cards, same style as the portfolio site cards */
-.sv2-offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.2vw,1.75rem);padding-top:3rem}
-.sv2-offer{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;width:100%;padding:2.6rem 1.6rem 2.4rem;background:#fff;color:var(--color-ink-primary);border:1px solid #e4e0d8;border-radius:4px;cursor:pointer;overflow:hidden;box-shadow:0 6px 18px rgba(28,26,23,.07);transition:transform 240ms ease,box-shadow 240ms ease,border-color 240ms ease}
-.sv2-offer::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#C8922A;transform:scaleY(0);transform-origin:top;transition:transform 240ms ease}
-.sv2-offer:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(28,26,23,.11)}
-.sv2-offer[aria-expanded="true"]{transform:translateY(-3px);border-color:#C8922A;box-shadow:0 12px 26px rgba(28,26,23,.11)}
-.sv2-offer[aria-expanded="true"]::before{transform:scaleY(1)}
-.sv2-offer-eyebrow{font-family:var(--font-inter);font-size:.62rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--color-ink-meta);line-height:1.6}
-.sv2-offer-label{font-family:var(--font-inter),system-ui,sans-serif;font-weight:800;font-size:clamp(1.45rem,2.6vw,2.1rem);white-space:nowrap;line-height:1;letter-spacing:.005em;text-transform:uppercase;margin-top:1.1rem;color:var(--color-ink-primary)}
-.sv2-offer-rule{display:block;width:2.2rem;height:2px;background:var(--color-ink-primary);margin:1.4rem 0 1.3rem}
-.sv2-offer-body{font-family:var(--font-inter);font-size:.9rem;line-height:1.7;color:var(--color-ink-body);max-width:24ch}
-.sv2-offer-dot{margin-top:1.5rem;color:var(--color-ink-meta);transition:transform 240ms ease,color 240ms ease;display:flex}
-.sv2-offer[aria-expanded="true"] .sv2-offer-dot{transform:rotate(180deg);color:#C8922A}
+/* Amplifier front panel: the three offers are its source buttons. Original design in the language of Swiss pro audio (brushed aluminium, engraved labels, amber lamps, rotary selector, amber display). */
+.amp{position:relative;display:grid;grid-template-columns:7rem minmax(0,1fr) 11.5rem;align-items:center;gap:1.5rem;margin-top:3rem;padding:1.6rem 1.75rem 1.5rem;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0,rgba(255,255,255,.16) 1px,rgba(0,0,0,.02) 1px,rgba(0,0,0,.02) 3px),linear-gradient(180deg,#ece7dd 0%,#dcd6ca 50%,#cdc6b8 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(60,45,20,.25),0 0 0 1px rgba(70,55,30,.28),0 22px 36px -18px rgba(40,28,10,.45)}
+.amp::before,.amp::after{content:"";position:absolute;top:.65rem;width:.5rem;height:.5rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbf8f1,#a69d8d);box-shadow:inset 0 0 0 1px rgba(60,45,20,.35)}
+.amp::before{left:.8rem}.amp::after{right:.8rem}
+.amp-dial{position:relative;width:7.4rem;height:7.4rem;justify-self:center}
+.amp-tick{position:absolute;left:50%;top:0;width:2px;height:.5rem;margin-left:-1px;border-radius:1px;background:#6d6048;transform-origin:50% 3.7rem;transform:rotate(var(--t));transition:background 250ms,box-shadow 250ms}
+.amp-tick[data-on="true"]{background:#d9941b;box-shadow:0 0 .4rem rgba(255,170,40,.85)}
+.amp-knob{position:absolute;left:.9rem;top:.9rem;width:5.6rem;height:5.6rem;border-radius:50%;border:0;padding:0;cursor:pointer;background:conic-gradient(from 0deg,#f4f0e8,#b9b2a4 12%,#efeae0 25%,#a9a294 38%,#f4f0e8 50%,#b9b2a4 62%,#efeae0 75%,#a9a294 88%,#f4f0e8);box-shadow:0 6px 10px rgba(40,28,10,.4),0 0 0 1px rgba(60,45,20,.4)}
+.amp-knob::before{content:"";position:absolute;inset:.45rem;border-radius:50%;background:linear-gradient(145deg,#e8e2d6,#bcb5a7);box-shadow:inset 0 1px 1px rgba(255,255,255,.85),inset 0 -2px 3px rgba(60,45,20,.25)}
+.amp-pointer{position:absolute;left:50%;top:.55rem;width:3px;height:1.4rem;margin-left:-1.5px;border-radius:2px;background:#C8922A;box-shadow:0 0 .3rem rgba(255,170,40,.6);transform-origin:50% 2.25rem;transform:rotate(var(--a));transition:transform 460ms cubic-bezier(.3,1.35,.5,1)}
+.amp-keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.amp-key{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;text-align:left;padding:1.7rem 1.2rem 1rem;border:0;border-radius:3px;cursor:pointer;font:inherit;color:#2b2418;background:linear-gradient(180deg,#f3efe6,#d8d2c5);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(70,55,30,.25),0 3px 0 rgba(70,55,30,.38),0 9px 10px -4px rgba(40,28,10,.4);transition:transform 120ms,box-shadow 120ms,background 200ms}
+.amp-key:hover{background:linear-gradient(180deg,#f9f6ef,#dfd9cc)}
+.amp-key[aria-selected="true"]{transform:translateY(3px);background:linear-gradient(180deg,#c9c2b4,#d9d3c6);box-shadow:inset 0 2px 5px rgba(60,45,20,.38),inset 0 0 0 1px rgba(70,55,30,.38),0 0 0 rgba(0,0,0,0)}
+.amp-lamp{position:absolute;top:.65rem;left:1.2rem;width:.55rem;height:.55rem;border-radius:50%;background:#7b705e;box-shadow:inset 0 1px 1px rgba(0,0,0,.5);transition:background 250ms,box-shadow 250ms}
+.amp-key[aria-selected="true"] .amp-lamp{background:#ffbf4a;box-shadow:0 0 .5rem .1rem rgba(255,170,40,.8),0 0 1.4rem .3rem rgba(255,170,40,.35)}
+.amp-key-n{font-family:var(--font-inter);font-size:.56rem;font-weight:600;letter-spacing:.26em;color:#6d6048}
+.amp-key-label{font-family:var(--font-cormorant),'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(1.25rem,1.9vw,1.75rem);white-space:nowrap;line-height:1.05;color:#1f1a10;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.amp-disp{padding:.95rem 1rem 1rem;border-radius:2px;background:linear-gradient(180deg,#0e0b08,#1b150e);box-shadow:inset 0 0 0 1px #000,inset 0 2px 8px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.7);color:#ffbf4a;font-family:var(--font-inter);min-height:5.4rem}
+.amp-disp-top{font-size:.52rem;letter-spacing:.3em;text-transform:uppercase;opacity:.6}
+.amp-disp-name{margin-top:.4rem;font-size:.82rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 0 .6rem rgba(255,170,40,.6)}
+.amp-disp-sub{margin-top:.35rem;font-size:.62rem;letter-spacing:.05em;line-height:1.45;opacity:.65}
+.sv2-phead{padding:2.75rem 0 2.5rem}
+.sv2-phead-eyebrow{display:block;font-family:var(--font-inter);font-size:.62rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#8A6A1F}
+.sv2-phead-intro{display:block;font-family:var(--font-inter);font-size:.95rem;line-height:1.7;color:var(--color-ink-body);margin-top:.6rem;max-width:52ch}
 .sv2-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%}
-.sv2-panel{padding-top:5rem;padding-bottom:1rem}
+.sv2-panel{padding-top:0;padding-bottom:1rem}
 .sv2-prose{max-width:46rem}
 .sv2-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4.5rem;align-items:start}
-@media (max-width:900px){.sv2-newest,.sv2-two{grid-template-columns:1fr}.sv2-two{gap:3rem}.sv2-offers{grid-template-columns:1fr}.sv2-offer{padding:2rem 1.4rem 1.9rem}.sv2-albums{grid-template-columns:repeat(3,minmax(0,1fr))}.sv2-all-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.sv2-panel{padding-top:3.5rem}.sv2-block{padding-bottom:3.5rem}}
-@media (prefers-reduced-motion:reduce){.sv2-cover,.sv2-offer,.sv2-offer::before{transition:none}.sv2-offer:hover,.sv2-offer[aria-expanded="true"]{transform:none}.sv2-album:hover .sv2-cover,.sv2-single:hover .sv2-cover{transform:none}}
+@media (max-width:900px){.sv2-newest,.sv2-two{grid-template-columns:1fr}.sv2-two{gap:3rem}.amp{grid-template-columns:1fr;gap:1rem;margin-top:2.25rem;padding:1.4rem 1rem 1.1rem}.amp-dial{display:none}.amp-keys{gap:.5rem}.amp-key{padding:1.35rem .6rem .7rem}.amp-key-n{display:none}.amp-lamp{left:.7rem}.amp-key-label{font-size:clamp(.95rem,4.2vw,1.4rem)}.amp-disp{min-height:0;padding:.7rem .9rem}.amp-disp-sub{display:none}.sv2-phead{padding:2.25rem 0 2rem}.sv2-albums{grid-template-columns:repeat(3,minmax(0,1fr))}.sv2-all-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.sv2-block{padding-bottom:3.5rem}}
+@media (prefers-reduced-motion:reduce){.sv2-cover,.amp-key,.amp-lamp,.amp-pointer,.amp-tick{transition:none}.sv2-album:hover .sv2-cover,.sv2-single:hover .sv2-cover{transform:none}}
 `;
 
 function Cover({ e, className = "" }: { e: LibraryEntry; className?: string }) {
@@ -77,6 +89,7 @@ export default function SongsPage(p: {
   offers: Record<Offer, string>;
   offerSubs: Record<Offer, string>;
   offerBodies: Record<Offer, string>;
+  offerIntros: Record<Offer, string>;
 }) {
   const [open, setOpen] = useState<Offer>(p.initial);
   useEffect(() => {
@@ -110,6 +123,7 @@ export default function SongsPage(p: {
   const metaLine = (e: LibraryEntry) => [p.kindLabel[e.kind as "album" | "ep" | "single"], e.upcoming ? p.soon : null, e.meta].filter(Boolean).join(" · ");
   const yearOf = (e: LibraryEntry) => (e.upcoming ? p.soon : e.year ?? "");
   const order: Offer[] = ["listen", "custom", "license"];
+  const ANGLE: Record<Offer, string> = { listen: "-45deg", custom: "0deg", license: "45deg" };
 
   return (
     <main className="min-h-screen" style={{ background: "var(--page-solid)", color: "var(--color-ink-primary)", ["--banner-h" as string]: HERO_BANNER_H }}>
@@ -132,19 +146,35 @@ export default function SongsPage(p: {
           </h1>
         </header>
 
-        <nav className="sv2-offers" aria-label={p.title}>
-          {order.map((k) => (
-            <button key={k} type="button" className="sv2-offer" aria-expanded={open === k} aria-controls={`sv2-panel-${k}`} onClick={() => setOpen(k)}>
-              <span className="sv2-offer-eyebrow">{p.offerSubs[k]}</span>
-              <span className="sv2-offer-label">{p.offers[k]}</span>
-              <span className="sv2-offer-rule" aria-hidden="true" />
-              <span className="sv2-offer-body">{p.offerBodies[k]}</span>
-              <span className="sv2-offer-dot" aria-hidden="true">
-                <svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-              </span>
-            </button>
-          ))}
-        </nav>
+        <div className="amp" style={{ ["--a" as string]: ANGLE[open] }}>   {/* source selector: exactly one panel is always open; lamp, knob and display all follow it */}
+          <div className="amp-dial">
+            {order.map((k) => (<span key={k} className="amp-tick" data-on={open === k} aria-hidden="true" style={{ ["--t" as string]: ANGLE[k] }} />))}
+            <button type="button" className="amp-knob" aria-label="Next source" onClick={() => setOpen(order[(order.indexOf(open) + 1) % order.length])}><span className="amp-pointer" aria-hidden="true" /></button>
+          </div>
+          <div className="amp-keys" role="tablist" aria-label={p.title} onKeyDown={(ev) => {
+            const i = order.indexOf(open);
+            if (ev.key === "ArrowRight") { ev.preventDefault(); setOpen(order[(i + 1) % order.length]); }
+            else if (ev.key === "ArrowLeft") { ev.preventDefault(); setOpen(order[(i + order.length - 1) % order.length]); }
+          }}>
+            {order.map((k, i) => (
+              <button key={k} type="button" role="tab" className="amp-key" aria-selected={open === k} aria-controls={`sv2-panel-${k}`} tabIndex={open === k ? 0 : -1} onClick={() => setOpen(k)}>
+                <span className="amp-lamp" aria-hidden="true" />
+                <span className="amp-key-n" aria-hidden="true">0{i + 1}</span>
+                <span className="amp-key-label">{p.offers[k]}</span>
+              </button>
+            ))}
+          </div>
+          <div className="amp-disp" aria-hidden="true">
+            <div className="amp-disp-top">Input 0{order.indexOf(open) + 1} / 03</div>
+            <div className="amp-disp-name">{p.offers[open]}</div>
+            <div className="amp-disp-sub">{p.offerSubs[open]}</div>
+          </div>
+        </div>
+
+        <div className="sv2-phead" aria-live="polite">
+          <span className="sv2-phead-eyebrow">{p.offers[open]}</span>
+          <span className="sv2-phead-intro">{p.offerIntros[open]}</span>
+        </div>
 
         <section id="sv2-panel-listen" className="sv2-panel" hidden={open !== "listen"}>
           {featured.length > 0 && (

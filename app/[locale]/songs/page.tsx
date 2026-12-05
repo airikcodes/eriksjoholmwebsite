@@ -50,7 +50,6 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const custom = (
     <div className="sv2-two">
       <div>
-        <p style={EY}>{t.songs.forYou.eyebrow}</p>
         <h2 className="font-[family-name:var(--font-cormorant)] font-light" style={H}>{t.songs.forYou.title}</h2>
         <p style={P}>{t.songs.forYou.desc}</p>
         <Link href={`/${locale}#custom-song`} style={AMBER}>{t.songs.forYou.cta}</Link>
@@ -60,7 +59,6 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   );
   const license = (
     <div className="sv2-prose">
-      <p style={EY}>{t.songs.sync.eyebrow}</p>
       <h2 className="font-[family-name:var(--font-cormorant)] font-light" style={H}>{t.songs.sync.title}</h2>
       <p style={P}>{t.songs.sync.desc}</p>
       <div style={{ display: "flex", gap: "1.5rem", flexWrap: "wrap", alignItems: "center" }}>
@@ -98,6 +96,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       // DRAFT for Erik: card subtitles are English only for now (see Claude outputs/translation_todo.md)
       offerSubs={{ listen: "Albums, EPs and singles", custom: "Written for one person", license: "Film, TV, ads and games" }}
       offerBodies={{ listen: "New single, albums, EPs and earlier singles.", custom: "Commission a song for a person, a moment or a story.", license: "Original songs for film, TV, ads and games." }}
+      offerIntros={{ listen: "The newest release first, then albums, EPs and singles.", custom: "Hear what a personal song sounds like, then start a conversation.", license: "Original songs for film, TV, ads and games, in one simple agreement." }}
     />
   );
 }
