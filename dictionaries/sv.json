@@ -646,7 +646,31 @@
       "filterFeel": "Känsla",
       "clearFilters": "Rensa filter",
       "resultCount": "{n} av {total} idéer",
-      "suggested": "Förslag"
+      "suggested": "Förslag",
+      "sentence": "Jag planerar {occasion} för {guests}, med {feel}.",
+      "sentenceOcc": {
+        "christmas": "en julkonsert",
+        "valentines": "en alla hjärtans dag-kväll",
+        "livingroom": "en vardagsrumskonsert",
+        "garden": "en sommarfest i trädgården",
+        "wedding": "ett bröllop",
+        "company": "ett företagsevent"
+      },
+      "sentenceGuests": {
+        "small": "en handfull gäster hemma",
+        "mid": "ungefär 30 gäster",
+        "large": "80 gäster eller fler"
+      },
+      "sentenceFeel": {
+        "quiet": "en lugn, berättande känsla",
+        "singalong": "en allsångskänsla",
+        "dancing": "en dansant känsla"
+      },
+      "anyOcc": "vilken tillställning som helst",
+      "anyGuests": "hur många gäster som helst",
+      "anyFeel": "vilken känsla som helst",
+      "fitMany": "{n} idéer passar",
+      "fitOne": "1 idé passar"
     },
     "booking": {
       "sub": "En föreställning för dina gäster, eller en låt åt någon speciell.",

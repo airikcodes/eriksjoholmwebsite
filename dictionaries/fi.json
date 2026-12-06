@@ -646,7 +646,31 @@
       "filterFeel": "Tunnelma",
       "clearFilters": "Tyhjennä suodattimet",
       "resultCount": "{n} / {total} ideaa",
-      "suggested": "Ehdotus"
+      "suggested": "Ehdotus",
+      "sentence": "Suunnittelen tilaisuutta: {occasion}. Vieraita on {guests} ja tunnelma on {feel}.",
+      "sentenceOcc": {
+        "christmas": "joulukonsertti",
+        "valentines": "ystävänpäiväilta",
+        "livingroom": "olohuonekonsertti",
+        "garden": "kesäpuutarhajuhla",
+        "wedding": "häät",
+        "company": "yritystapahtuma"
+      },
+      "sentenceGuests": {
+        "small": "kourallinen kotona",
+        "mid": "noin 30",
+        "large": "80 tai enemmän"
+      },
+      "sentenceFeel": {
+        "quiet": "rauhallinen ja tarinallinen",
+        "singalong": "yhteislaulu",
+        "dancing": "tanssi"
+      },
+      "anyOcc": "mikä tahansa tilaisuus",
+      "anyGuests": "kuinka paljon tahansa",
+      "anyFeel": "mikä tahansa",
+      "fitMany": "{n} ideaa sopii",
+      "fitOne": "1 idea sopii"
     },
     "booking": {
       "sub": "Esitys vieraillesi tai laulu jollekulle erityiselle.",

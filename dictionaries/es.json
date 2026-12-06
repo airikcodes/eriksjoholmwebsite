@@ -646,7 +646,31 @@
       "filterFeel": "Ambiente",
       "clearFilters": "Borrar filtros",
       "resultCount": "{n} de {total} ideas",
-      "suggested": "Sugerencia"
+      "suggested": "Sugerencia",
+      "sentence": "Estoy organizando {occasion} para {guests}, con {feel}.",
+      "sentenceOcc": {
+        "christmas": "un concierto de Navidad",
+        "valentines": "una velada de San Valentín",
+        "livingroom": "un concierto en el salón",
+        "garden": "una fiesta en el jardín de verano",
+        "wedding": "una boda",
+        "company": "un evento de empresa"
+      },
+      "sentenceGuests": {
+        "small": "un puñado de invitados en casa",
+        "mid": "unos 30 invitados",
+        "large": "80 o más invitados"
+      },
+      "sentenceFeel": {
+        "quiet": "un ambiente tranquilo, con historias",
+        "singalong": "un ambiente para cantar juntos",
+        "dancing": "un ambiente para bailar"
+      },
+      "anyOcc": "cualquier ocasión",
+      "anyGuests": "cualquier número de invitados",
+      "anyFeel": "cualquier ambiente",
+      "fitMany": "{n} ideas encajan",
+      "fitOne": "1 idea encaja"
     },
     "booking": {
       "sub": "Un espectáculo para tus invitados, o una canción para alguien especial.",

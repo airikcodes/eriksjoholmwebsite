@@ -645,7 +645,31 @@
       "filterFeel": "Feel",
       "clearFilters": "Clear filters",
       "resultCount": "{n} of {total} ideas",
-      "suggested": "Suggested"
+      "suggested": "Suggested",
+      "sentence": "I'm planning {occasion} for {guests}, with {feel}.",
+      "sentenceOcc": {
+        "christmas": "a Christmas concert",
+        "valentines": "a Valentine's evening",
+        "livingroom": "a living room concert",
+        "garden": "a summer garden party",
+        "wedding": "a wedding",
+        "company": "a company event"
+      },
+      "sentenceGuests": {
+        "small": "a handful of guests at home",
+        "mid": "around 30 guests",
+        "large": "80 or more guests"
+      },
+      "sentenceFeel": {
+        "quiet": "a quiet, story-led feel",
+        "singalong": "a singalong feel",
+        "dancing": "a dancing feel"
+      },
+      "anyOcc": "any occasion",
+      "anyGuests": "any number of guests",
+      "anyFeel": "any feel",
+      "fitMany": "{n} ideas fit",
+      "fitOne": "1 idea fits"
     },
     "booking": {
       "sub": "A show for your guests, or a song for someone special.",

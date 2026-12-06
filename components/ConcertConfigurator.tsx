@@ -3,14 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import ConcertSentenceFilter, { type SentenceValue } from "@/components/ConcertSentenceFilter";
 import {
   CONCERT_CONCEPTS, CONCERT_FORMATS, CONFIG_EXTRA_CONCEPTS, CONFIG_FEELS, CONFIG_GUESTS, CONFIG_OCCASIONS, suggestLineup,
   type ConfigFeel, type ConfigGuests,
 } from "@/data/concertFormats";
 
 /* Concert filter + live results (reusable: props are locale + the dictionary block ui.concerts; not wired into the landing page).
-   One filter bar, three rows of toggle chips visible at once, everything optional:
-   Occasion (multi-select; none = all), Guests and Feel (single-select, tap again to clear).
+   One sentence filter (components/ConcertSentenceFilter.tsx), everything optional, tap a chosen option again to clear:
+   Occasion (one; none = all posters), Guests and Feel.
    Results = the concept posters, live-filtered. Guests / Feel never hide a poster; they update each visible poster's suggested lineup,
    duration and feel line (suggestLineup() in data/concertFormats.ts). "Change lineup" chips on each card override the suggestion.
    The Book button goes to /<locale>?concept=&format=&guests=&feel=#book-concert (read by components/BookingConversation.tsx).
@@ -20,6 +21,8 @@ export type ConfiguratorUi = {
   configHeading: string; filterOccasion: string; filterGuests: string; filterFeel: string; clearFilters: string; resultCount: string; suggested: string;
   setLine: string; changeLineup: string; bookConcert: string;
   occasions: Record<string, string>; guests: Record<string, string>; feel: Record<string, string>;
+  sentence: string; sentenceOcc: Record<string, string>; sentenceGuests: Record<string, string>; sentenceFeel: Record<string, string>;
+  anyOcc: string; anyGuests: string; anyFeel: string; fitMany: string; fitOne: string;
   duration: Record<string, string>; feelLine: Record<string, string>;
   concepts: Record<string, { name: string; text: string; alt?: string }>;
 };
@@ -29,15 +32,7 @@ const ORDER = CONFIG_OCCASIONS.map((id) => ALL.find((c) => c.id === id)!).filter
 const shortName = (n: string) => n.replace(/^Erik Sjøholm\s+/, "");
 
 const CSS = `
-.cf-bar { border: 1px solid rgba(var(--fg-rgb),0.12); border-radius: 6px; padding: clamp(1rem, 3vw, 1.75rem); background: rgba(var(--fg-rgb),0.03); display: grid; gap: 1.1rem; }
-.cf-row { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.5rem 1rem; align-items: start; }
-.cf-lab { font-family: var(--font-inter); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-ink-body); padding-top: 0.8rem; }
-.cf-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; border: 0; margin: 0; padding: 0; min-width: 0; }
-.cf-chip { min-height: 2.75rem; padding: 0.5rem 1.1rem; cursor: pointer; border: 1px solid rgba(var(--fg-rgb),0.25); border-radius: 999px; background: transparent; color: var(--color-ink-primary); font-family: var(--font-inter); font-size: 0.9rem; line-height: 1.3; text-align: left; transition: background-color 180ms, border-color 180ms, color 180ms; }
-.cf-chip:hover { border-color: var(--accent-ink); }
-.cf-chip[aria-pressed="true"] { border-color: var(--accent-ink); color: var(--accent-ink); background: rgba(var(--fg-rgb),0.06); }
-.cf-chip:focus-visible, .cf-link:focus-visible, .cf-sm:focus-visible { outline: none; box-shadow: 0 0 0 2px #E8B54D; }
-.cf-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; margin-top: 1.25rem; }
+.cf-meta { display: flex; align-items: center; gap: 1.25rem; min-height: 2.75rem; margin-top: 1rem; }
 .cf-count { font-family: var(--font-inter); font-size: 0.85rem; color: var(--color-ink-body); }
 .cf-link { background: none; border: 0; padding: 0.6rem 0.25rem; min-height: 2.75rem; cursor: pointer; font-family: var(--font-inter); font-size: 0.85rem; color: var(--color-ink-body); text-decoration: underline; text-underline-offset: 3px; }
 .cf-link:hover { color: var(--accent-ink); }
@@ -59,52 +54,37 @@ const CSS = `
 .cf-btn:hover, .cf-btn:focus-visible { background: var(--accent-ink); color: var(--page-solid); outline: none; }
 @media (max-width: 900px) { .cf-grid { gap: 2.5rem 1.1rem; } }
 @media (max-width: 640px) {
-  .cf-row { grid-template-columns: 1fr; }
-  .cf-lab { padding-top: 0; }
   .cf-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1.1rem; margin-left: -1.5rem; margin-right: -1.5rem; padding: 0 1.5rem 1.25rem; scrollbar-width: none; }
   .cf-grid::-webkit-scrollbar { display: none; }
   .cf-card { flex: 0 0 78%; scroll-snap-align: start; }
 }
-@media (prefers-reduced-motion: reduce) { .cf-card { animation: none; } .cf-chip, .cf-btn { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cf-card { animation: none; } .cf-btn { transition: none; } }
 `;
 
 export default function ConcertConfigurator({ locale, ui }: { locale: string; ui: ConfiguratorUi }) {
-  const [occ, setOcc] = useState<string[]>([]);
+  const [occ, setOcc] = useState<string | null>(null);
   const [guests, setGuests] = useState<ConfigGuests | null>(null);
   const [feel, setFeel] = useState<ConfigFeel | null>(null);
   const [over, setOver] = useState<Record<string, string>>({});   // per-card "Change lineup" choice
 
-  const active = occ.length > 0 || guests !== null || feel !== null;
-  const shown = occ.length ? ORDER.filter((c) => occ.includes(c.id)) : ORDER;
-  const toggleOcc = (id: string) => setOcc((o) => (o.includes(id) ? o.filter((x) => x !== id) : [...o, id]));
-  const clear = () => { setOcc([]); setGuests(null); setFeel(null); setOver({}); };
-  const count = ui.resultCount.replace("{n}", String(shown.length)).replace("{total}", String(ORDER.length));
+  const active = occ !== null || guests !== null || feel !== null;
+  const shown = occ ? ORDER.filter((c) => c.id === occ) : ORDER;
+  const clear = () => { setOcc(null); setGuests(null); setFeel(null); setOver({}); };
+  const count = active ? (shown.length === 1 ? ui.fitOne : ui.fitMany.replace("{n}", String(shown.length))) : "";
+  const value: SentenceValue = { occasion: occ, guests, feel };
+  const onFilter = (v: SentenceValue) => { setOcc(v.occasion); setGuests(v.guests as ConfigGuests | null); setFeel(v.feel as ConfigFeel | null); };
 
   return (
     <section aria-labelledby="cf-h">
       <style>{CSS}</style>
       <h2 id="cf-h" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>{ui.configHeading}</h2>
 
-      <div className="cf-bar">
-        <div className="cf-row">
-          <span className="cf-lab" id="cf-l-occ">{ui.filterOccasion}</span>
-          <div className="cf-chips" role="group" aria-labelledby="cf-l-occ">
-            {CONFIG_OCCASIONS.map((id) => <button key={id} type="button" className="cf-chip" aria-pressed={occ.includes(id)} onClick={() => toggleOcc(id)}>{ui.occasions[id]}</button>)}
-          </div>
-        </div>
-        <div className="cf-row">
-          <span className="cf-lab" id="cf-l-g">{ui.filterGuests}</span>
-          <div className="cf-chips" role="group" aria-labelledby="cf-l-g">
-            {CONFIG_GUESTS.map((id) => <button key={id} type="button" className="cf-chip" aria-pressed={guests === id} onClick={() => setGuests(guests === id ? null : id)}>{ui.guests[id]}</button>)}
-          </div>
-        </div>
-        <div className="cf-row">
-          <span className="cf-lab" id="cf-l-f">{ui.filterFeel}</span>
-          <div className="cf-chips" role="group" aria-labelledby="cf-l-f">
-            {CONFIG_FEELS.map((id) => <button key={id} type="button" className="cf-chip" aria-pressed={feel === id} onClick={() => setFeel(feel === id ? null : id)}>{ui.feel[id]}</button>)}
-          </div>
-        </div>
-      </div>
+      <ConcertSentenceFilter
+        value={value}
+        onChange={onFilter}
+        ui={ui}
+        order={{ occasion: CONFIG_OCCASIONS.filter((id) => id !== "other"), guests: CONFIG_GUESTS, feel: CONFIG_FEELS }}
+      />
 
       <div className="cf-meta">
         <span className="cf-count" role="status" aria-live="polite">{count}</span>
