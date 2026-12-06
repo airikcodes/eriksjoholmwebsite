@@ -32,13 +32,13 @@ export default async function NotesIndex({
     <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: HERO_BANNER_H } as React.CSSProperties}>
 
       {/* Fixed background */}
-      <link rel="preload" as="image" href="/images/banners/notes.jpg" fetchPriority="high" />
+      <link rel="preload" as="image" href="/images/notes/notes-banner.jpg" fetchPriority="high" />
       <div className="page-photo-wrap" style={{ position: "fixed", inset: 0, zIndex: 0 }}>
         <div className="page-photo" style={{
           position:           'absolute', inset: 0,
-          backgroundImage:    'url(/images/banners/notes.jpg)',
+          backgroundImage:    'url(/images/notes/notes-banner.jpg)',
           backgroundSize:     'cover',
-          backgroundPosition: "50% 50%",
+          backgroundPosition: "50% 52%",
           opacity:            'calc(0.06 * var(--ghost-k))',
           filter: 'var(--ghost-filter)',
           mixBlendMode: 'var(--ghost-blend)' as React.CSSProperties['mixBlendMode'],
