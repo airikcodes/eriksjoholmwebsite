@@ -1961,6 +1961,12 @@ html[data-home] .hero-section::after { content: ""; position: absolute; inset: 0
 html[data-home] { --ridge-h: min(max(200px, 36.8vw), 48svh); --hero-air: clamp(5rem, 18svh, 9rem); --ridge-in: 8%; --ridge-shadow: drop-shadow(0 -8px 14px rgba(0,0,0,0.26)) drop-shadow(0 -1px 2px rgba(0,0,0,0.3)); }
 html[data-home] .ridge { position: absolute; left: 0; right: 0; bottom: 100%; height: var(--ridge-h); z-index: -1; pointer-events: none; transform: translateY(var(--ridge-in)); clip-path: inset(-140px 0 -48px 0); }
 html[data-home] .ridge::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 3px); height: 51px; background: #FCFAF6; }
+/* 2026-12-06: the ridge photo ends in a straight cut against the cream page. A cream drift fades the foot of the photo into the page (eased gradient over the lower 40% of the ridge, with an uneven top edge from a soft SVG mask), so the mountain dissolves into the page with no horizontal seam at any width. */
+html[data-home] .ridge::before { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 40%; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(252,250,246,0) 0%, rgba(252,250,246,0) 26%, rgba(252,250,246,0.12) 40%, rgba(252,250,246,0.42) 60%, rgba(252,250,246,0.80) 82%, #FCFAF6 100%);
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'><path d='M0 20 C60 6 110 28 170 14 S270 0 330 18 S430 30 500 12 S610 0 680 16 S790 30 850 10 S950 4 1000 16 V100 H0 Z' fill='black'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'><path d='M0 20 C60 6 110 28 170 14 S270 0 330 18 S430 30 500 12 S610 0 680 16 S790 30 850 10 S950 4 1000 16 V100 H0 Z' fill='black'/></svg>");
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 html[data-home][data-home][data-home] .ridge img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 0; filter: var(--ridge-shadow) !important; }
 /* Concierge section starts clearly below the ridge's solid foot */
 html[data-home] #listen.ts-section { padding-top: clamp(4.5rem, 8svh, 7rem); }
