@@ -58,6 +58,7 @@ const CSS = `
 .cf-btn { align-self: flex-start; margin-top: 1.1rem; min-height: 3rem; display: inline-block; font-family: var(--font-inter); font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent-ink); border: 1px solid var(--accent-ink); padding: 0.95rem 1.6rem; transition: background-color 200ms, color 200ms; }
 .cf-btn:hover, .cf-btn:focus-visible { background: var(--accent-ink); color: var(--page-solid); outline: none; }
 .cf-sec { margin-top: 3.5rem; }
+@media (min-width: 901px) { .cf-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3rem 1.25rem; } .cf-grid--4 .cf-btn { padding-left: 1.1rem; padding-right: 1.1rem; letter-spacing: 0.18em; } }
 .cf-sec-h { font-family: var(--font-cormorant); font-weight: 300; font-size: clamp(1.8rem, 4.4vw, 2.8rem); line-height: 1.1; color: var(--color-ink-primary); }
 .cf-sec-p { font-family: var(--font-inter); font-size: 0.95rem; line-height: 1.75; color: var(--color-ink-body); margin-top: 0.6rem; max-width: 48ch; }
 .cf-credit { font-family: var(--font-inter); font-size: 0.65rem; letter-spacing: 0.04em; line-height: 1.4; color: var(--color-ink-meta); opacity: 0.8; margin-top: 0.4rem; }
@@ -67,7 +68,7 @@ const CSS = `
 .cf-quiet-link:focus-visible { outline: 2px solid #E8B54D; outline-offset: 3px; }
 @media (max-width: 900px) { .cf-grid { gap: 2.5rem 1.1rem; } }
 @media (max-width: 640px) {
-  .cf-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1.1rem; margin-left: -1.5rem; margin-right: -1.5rem; padding: 0 1.5rem 1.25rem; scrollbar-width: none; }
+  .cf-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 1.5rem; gap: 1.1rem; margin-left: -1.5rem; margin-right: -1.5rem; padding: 0 1.5rem 1.25rem; scrollbar-width: none; }
   .cf-grid::-webkit-scrollbar { display: none; }
   .cf-card { flex: 0 0 78%; scroll-snap-align: start; }
 }
@@ -116,7 +117,7 @@ export default function ConcertConfigurator({ locale, ui, afterConcerts }: { loc
       {shownMoments.length > 0 && (
         <section className="cf-sec" aria-labelledby="cf-moments" style={{ marginTop: "1.5rem" }}>
           <h2 id="cf-moments" className="cf-sec-h">{ui.momentsHeading}</h2>
-          <div className="cf-grid">
+          <div className="cf-grid cf-grid--4">
             {shownMoments.map((m) => {
               const txt = ui.moments[m.id];
               if (!txt) return null;
@@ -137,6 +138,7 @@ export default function ConcertConfigurator({ locale, ui, afterConcerts }: { loc
                   <p className="cf-txt" style={{ marginTop: "0.3rem" }}>{txt.offer}</p>
                   {m.songs.length > 0 && <p className="cf-txt">{ui.songsMight.replace("{songs}", m.songs.join(", "))}</p>}
                   {line && <p className="cf-sug"><span style={{ opacity: 0.85 }}>{ui.suggested}: </span>{line}</p>}
+                  <span aria-hidden="true" style={{ flex: 1, minHeight: "0.6rem" }} />
                   {quiet ? (
                     <Link className="cf-quiet-link" href={`/${locale}?concept=${m.id}#book-concert`}>{ui.writeFarewell}</Link>
                   ) : (

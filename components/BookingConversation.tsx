@@ -81,10 +81,12 @@ export default function BookingConversation({ c, heading }: { c: BookCopy; headi
       show(t, focus);
     };
     const onHash = () => fromHash(true);
-    /* Prefill from the Concerts page: ?concept=<christmas|valentines|livingroom|garden|wedding|company|other>, ?format=<troubadour|duo|trio|band>, ?guests=<small|mid|large>, ?feel=<quiet|singalong|dancing>.
+    /* Prefill from the Concerts page: ?concept=<baptism|wedding-ceremony|farewell|milestone|walkabout|christmas|valentines|livingroom|garden|wedding|company|other>, ?format=<troubadour|duo|trio|band>, ?guests=<small|mid|large>, ?feel=<quiet|singalong|dancing>.
        The message starts with a summary such as "Duo, Christmas concert" and a second line with guests and feel; the format select is preselected by the #book-concert-<format> hash (and here). */
     const q = new URLSearchParams(window.location.search);
-    const cn = (concertUi.current.concepts as Record<string, { name?: string } | undefined> | undefined)?.[q.get("concept") ?? ""]?.name;
+    const cid = q.get("concept") ?? "";
+    const cn = (concertUi.current.moments as Record<string, { name?: string } | undefined> | undefined)?.[cid]?.name   // moments: baptism, wedding-ceremony, farewell, milestone
+      ?? (concertUi.current.concepts as Record<string, { name?: string } | undefined> | undefined)?.[cid]?.name;   // concerts, and the older ids (company, other)
     const gl = (concertUi.current.guests as Record<string, string> | undefined)?.[q.get("guests") ?? ""];
     const fl = (concertUi.current.feel as Record<string, string> | undefined)?.[q.get("feel") ?? ""];
     const fq = CONCERT_FORMATS.find((f) => f.id === q.get("format"));

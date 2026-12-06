@@ -722,7 +722,7 @@
     },
     "booking": {
       "sub": "Esitys vieraillesi tai laulu jollekulle erityiselle.",
-      "phLive": "Kerro tapahtumastasi…",
+      "phLive": "Mikä hetki on kyseessä? Kerro minulle…",
       "phSong": "Kerro laulun ideasta tai siitä, kenelle se on…",
       "step2": "Vain muutama tieto, jotta voin vastata kunnolla.",
       "next": "Jatka",

@@ -721,7 +721,7 @@
     },
     "booking": {
       "sub": "A show for your guests, or a song for someone special.",
-      "phLive": "Tell me about your event…",
+      "phLive": "What is the moment? Tell me about it…",
       "phSong": "Tell me about the song idea, or who it’s for…",
       "step2": "Just a few details, so I can reply properly.",
       "next": "Continue",

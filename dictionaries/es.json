@@ -722,7 +722,7 @@
     },
     "booking": {
       "sub": "Un espectáculo para tus invitados, o una canción para alguien especial.",
-      "phLive": "Cuéntame sobre tu evento…",
+      "phLive": "¿Cuál es el momento? Cuéntamelo…",
       "phSong": "Cuéntame la idea de la canción, o para quién es…",
       "step2": "Solo unos detalles, para poder responderte bien.",
       "next": "Continuar",
