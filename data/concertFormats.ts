@@ -5,7 +5,7 @@ export const CONCERTS_LABEL = 'Concerts';
 export const CONCERTS_SUBTITLE = 'Live music for your occasion.'; // DRAFT for Erik
 export const CONCERTS_DESCRIPTION = 'Book Erik Sjøholm for concerts: solo troubadour, duo, trio or full band, for festivals, venues and private events.'; // DRAFT for Erik
 
-export type ConcertPhoto = { src: string; w: number; h: number; alt: string };
+export type ConcertPhoto = { src: string; w: number; h: number; alt: string; credit?: string };
 /* cover = the poster-card photo (object-fit: cover around the focal point pos); photos = the whole-photo strip under the description. */
 export type ConcertFormat = { id: string; name: string; description?: string; cover?: ConcertPhoto & { pos: string }; photos: ConcertPhoto[] };
 
@@ -52,16 +52,17 @@ export const CONCERT_FORMATS: ConcertFormat[] = [
 export type ConcertConcept = { id: string; works: string[]; songs?: string[]; photo?: ConcertPhoto & { pos: string } };
 
 export const CONCERT_CONCEPTS: ConcertConcept[] = [
+  { id: 'walkabout', works: ['troubadour', 'duo', 'trio', 'band'] },   // DRAFT for Erik. NEEDS PHOTO (a real Walkabout performance photo; typographic card until then)
   { id: 'christmas', works: ['troubadour', 'duo', 'trio', 'band'],   // DRAFT for Erik
-    photo: { src: '/images/concerts/christmas-gig-1600.jpg', w: 1066, h: 1600, pos: '60% 45%', alt: 'A warmly lit Christmas tree with pink and gold baubles' } }, // photo: Pexels, Kostas Dimopoulos (free licence)
+    photo: { src: '/images/concerts/christmas-gig-1600.jpg', w: 1066, h: 1600, pos: '60% 45%', alt: 'A warmly lit Christmas tree with pink and gold baubles', credit: 'Photo: Kostas Dimopoulos / Pexels' } }, // photo: Pexels, Kostas Dimopoulos (free licence)
   { id: 'valentines', works: ['troubadour', 'duo'],   // DRAFT for Erik
-    photo: { src: '/images/concerts/valentines-gig-1600.jpg', w: 1066, h: 1600, pos: '50% 40%', alt: 'A couple kissing on a beach, seen through a heart of red petals' } }, // photo: Pexels, How Far From Home (free licence)
+    photo: { src: '/images/concerts/valentines-gig-1600.jpg', w: 1066, h: 1600, pos: '50% 40%', alt: 'A couple kissing on a beach, seen through a heart of red petals', credit: 'Photo: How Far From Home / Pexels' } }, // photo: Pexels, How Far From Home (free licence)
   { id: 'livingroom', works: ['troubadour', 'duo'],   // DRAFT for Erik
     photo: { src: '/images/concerts/troubadour/troubadour-07.jpg', w: 1500, h: 2000, pos: '50% 40%', alt: 'Erik Sjøholm singing and playing guitar in front of a bookshelf, black and white' } },
   { id: 'garden', works: ['troubadour', 'duo', 'trio'],   // DRAFT for Erik
-    photo: { src: '/images/concerts/garden-gig-1600.jpg', w: 1200, h: 1600, pos: '50% 62%', alt: 'People gathered in a park under trees with balloons and bunting' } }, // photo: Pexels, storybyphil (free licence)
+    photo: { src: '/images/concerts/garden-gig-1600.jpg', w: 1200, h: 1600, pos: '50% 62%', alt: 'People gathered in a park under trees with balloons and bunting', credit: 'Photo: storybyphil / Pexels' } }, // photo: Pexels, storybyphil (free licence)
   { id: 'wedding', works: ['troubadour', 'duo', 'trio', 'band'],   // DRAFT for Erik
-    photo: { src: '/images/concerts/wedding-gig-1600.jpg', w: 1066, h: 1600, pos: '55% 62%', alt: 'A couple holding hands, showing their wedding rings' } }, // photo: Pexels, feyzayildirimphoto (free licence)
+    photo: { src: '/images/concerts/wedding-gig-1600.jpg', w: 1066, h: 1600, pos: '55% 62%', alt: 'A couple holding hands, showing their wedding rings', credit: 'Photo: feyzayildirimphoto / Pexels' } }, // photo: Pexels, feyzayildirimphoto (free licence)
 ];
 
 /* Configurator (components/ConcertConfigurator.tsx): occasions without a poster. Texts: dictionaries ui.concerts.concepts.<id>. No photo = typographic fallback. */
@@ -69,7 +70,24 @@ export const CONFIG_EXTRA_CONCEPTS: ConcertConcept[] = [
   { id: 'company', works: ['troubadour', 'duo', 'trio', 'band'] },   // DRAFT for Erik. NEEDS PHOTO
   { id: 'other', works: ['troubadour', 'duo', 'trio', 'band'] },   // DRAFT for Erik. NEEDS PHOTO
 ];
-export const CONFIG_OCCASIONS = ['christmas', 'valentines', 'livingroom', 'garden', 'wedding', 'company', 'other'] as const;
+
+/* Moments: a few songs for people who are actively listening (ceremonies). Texts: dictionaries ui.concerts.moments.<id>.
+   songs: Erik fills these in (exact titles of songs he would play). Empty = nothing is shown on the card. Never invent titles.
+   farewell has no price talk and no "Book" button (quiet "Write to me" link). No photo = typographic fallback. */
+export type ConcertMoment = { id: string; works: string[]; songs: string[]; quiet?: boolean; photo?: ConcertPhoto & { pos: string } };
+export const CONCERT_MOMENTS: ConcertMoment[] = [
+  { id: 'baptism', works: ['troubadour', 'duo'], songs: [],   // DRAFT for Erik
+    photo: { src: '/images/concerts/baptism-1600.jpg', w: 1600, h: 2400, pos: '50% 45%', alt: 'Three beeswax candles beside a brass baptismal font in a softly lit church.', credit: 'Photo: Ron Lach / Pexels' } },
+  { id: 'wedding-ceremony', works: ['troubadour', 'duo', 'trio'], songs: [],   // DRAFT for Erik
+    photo: { src: '/images/concerts/wedding-gig-1600.jpg', w: 1066, h: 1600, pos: '55% 62%', alt: 'A couple holding hands, showing their wedding rings', credit: 'Photo: feyzayildirimphoto / Pexels' } },
+  { id: 'farewell', works: ['troubadour', 'duo'], songs: [], quiet: true,   // DRAFT for Erik
+    photo: { src: '/images/concerts/farewell-1600.jpg', w: 1600, h: 2396, pos: '45% 40%', alt: 'White flowers and dried grasses resting on a polished wooden coffin.', credit: 'Photo: Pavel Danilyuk / Pexels' } },
+  { id: 'milestone', works: ['troubadour', 'duo', 'trio'], songs: [],   // DRAFT for Erik
+    photo: { src: '/images/concerts/milestone-1600.jpg', w: 1600, h: 2400, pos: '50% 55%', alt: 'A cake with flowers, golden candles and a sparkler in warm afternoon light.', credit: 'Photo: Pexels' } },
+];
+export const CONFIG_MOMENT_IDS = ['baptism', 'wedding-ceremony', 'farewell', 'milestone'] as const;
+export const CONFIG_CONCERT_IDS = ['walkabout', 'christmas', 'valentines', 'livingroom', 'garden', 'wedding'] as const;
+export const CONFIG_OCCASIONS = [...CONFIG_MOMENT_IDS, ...CONFIG_CONCERT_IDS, 'company', 'other'] as const;   // company / other: old ?concept= links only
 export const CONFIG_GUESTS = ['small', 'mid', 'large'] as const;
 export const CONFIG_FEELS = ['quiet', 'singalong', 'dancing'] as const;
 export type ConfigGuests = (typeof CONFIG_GUESTS)[number];

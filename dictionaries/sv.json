@@ -559,7 +559,7 @@
       "moreExamples": "Lyssna på fler exempel"
     },
     "concerts": {
-      "subtitle": "Livemusik för ert tillfälle.",
+      "subtitle": "Musik för de ögonblick som betyder något.",
       "setHeading": "Låtlistan",
       "setText": "Mest egna låtar, då och då med en klassiker av låtskrivare jag ser upp till, som Paul Simon, Bob Dylan eller Bruce Springsteen. Låtlistan anpassas alltid efter tillfället: en blandning av egna låtar som passar eventet och välkända klassiker som också passar. Så kvällen skräddarsys för ditt event.",
       "formats": {
@@ -573,7 +573,7 @@
       "prevPhotos": "Föregående bilder",
       "nextPhotos": "Nästa bilder",
       "regionFallback": "Konsertformat",
-      "formatsHeading": "De fyra sättningarna",
+      "formatsHeading": "Vilka som följer med mig",
       "bookConcert": "Boka den här konserten",
       "concepts": {
         "christmas": {
@@ -596,8 +596,8 @@
           "alt": "Människor samlade i en park under träd med ballonger och vimplar"
         },
         "wedding": {
-          "name": "Bröllopsspelning",
-          "text": "Musik till ert bröllop, till vigseln, minglet eller kvällsfesten.",
+          "name": "Bröllopskonsert",
+          "text": "Musik till bröllopskvällen, för dans eller för att lyssna.",
           "alt": "Ett par som håller hand och visar sina vigselringar"
         },
         "company": {
@@ -607,6 +607,10 @@
         "other": {
           "name": "Något annat",
           "text": "Berätta vad du har i tankarna så formar vi kvällen tillsammans."
+        },
+        "walkabout": {
+          "name": "En konsert kring Walkabout",
+          "text": "En hel kväll med låtarna från mitt album Walkabout."
         }
       },
       "configHeading": "Planera din kväll",
@@ -616,9 +620,14 @@
         "valentines": "Alla hjärtans dag",
         "livingroom": "Vardagsrum",
         "garden": "Sommarträdgård",
-        "wedding": "Bröllop",
+        "wedding": "Bröllopskonsert",
         "company": "Företagsevent",
-        "other": "Något annat"
+        "other": "Något annat",
+        "baptism": "Dop",
+        "wedding-ceremony": "Vigsel",
+        "farewell": "Avsked",
+        "milestone": "Födelsedag eller milstolpe",
+        "walkabout": "Walkabout-konsert"
       },
       "guests": {
         "small": "En handfull hemma",
@@ -647,14 +656,19 @@
       "clearFilters": "Rensa filter",
       "resultCount": "{n} av {total} idéer",
       "suggested": "Förslag",
-      "sentence": "Jag planerar {occasion} för {guests}, med {feel}.",
+      "sentence": "Jag vill markera {occasion} för {guests}, med {feel}.",
       "sentenceOcc": {
         "christmas": "en julkonsert",
         "valentines": "en alla hjärtans dag-kväll",
         "livingroom": "en vardagsrumskonsert",
         "garden": "en sommarfest i trädgården",
-        "wedding": "ett bröllop",
-        "company": "ett företagsevent"
+        "wedding": "en bröllopskonsert",
+        "company": "ett företagsevent",
+        "baptism": "ett dop",
+        "wedding-ceremony": "en vigsel",
+        "farewell": "ett avsked",
+        "milestone": "en födelsedag eller milstolpe",
+        "walkabout": "en Walkabout-konsert"
       },
       "sentenceGuests": {
         "small": "en handfull gäster hemma",
@@ -666,11 +680,45 @@
         "singalong": "en allsångskänsla",
         "dancing": "en dansant känsla"
       },
-      "anyOcc": "vilken tillställning som helst",
+      "anyOcc": "ett ögonblick eller en konsert",
       "anyGuests": "hur många gäster som helst",
       "anyFeel": "vilken känsla som helst",
       "fitMany": "{n} idéer passar",
-      "fitOne": "1 idé passar"
+      "fitOne": "1 idé passar",
+      "momentsHeading": "Ögonblick",
+      "moments": {
+        "baptism": {
+          "name": "Dop",
+          "need": "En kort, öm stund för ett barn och de som älskar det.",
+          "offer": "Tre till fem låtar, spelade stilla för ett rum som lyssnar."
+        },
+        "wedding-ceremony": {
+          "name": "Vigsel",
+          "need": "Löftena, intåget, de första minuterna som gifta.",
+          "offer": "Tre till fem låtar, valda tillsammans med er eller skrivna åt er, för människor som lyssnar."
+        },
+        "farewell": {
+          "name": "Avsked",
+          "need": "Några låtar för att säga adjö.",
+          "offer": "Stilla och enkelt, i den takt familjen behöver. Skriv till mig så pratar vi igenom det."
+        },
+        "milestone": {
+          "name": "Födelsedag eller milstolpe",
+          "need": "En födelsedag, ett jubileum, en dag att uppmärksamma med dem som står en närmast.",
+          "offer": "Tre till fem låtar, stilla, för människor som vill lyssna."
+        }
+      },
+      "songsMight": "Låtar jag kanske spelar: {songs}",
+      "writeMoment": "Skriv till mig om det här ögonblicket",
+      "writeFarewell": "Skriv till mig",
+      "groupMoment": "Ett ögonblick",
+      "groupConcert": "En konsert",
+      "concertsHeading": "Konserter",
+      "concertsIntro": "Hela kvällar, byggda kring ett verk eller en årstid.",
+      "lineupsIntro": "Sättningen följer ögonblicket, inte tvärtom.",
+      "somethingElse": "Något annat? Berätta för mig.",
+      "momentQ": "Vad är ögonblicket?",
+      "intro": "Några låtar, valda eller skrivna för stunden, spelade för ett rum som lyssnar. Jag spelar bäst när människor lyssnar, så jag spelar hellre tre låtar vid ceremonin än en hel kväll i bakgrunden."
     },
     "booking": {
       "sub": "En föreställning för dina gäster, eller en låt åt någon speciell.",

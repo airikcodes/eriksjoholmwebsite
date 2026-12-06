@@ -559,7 +559,7 @@
       "moreExamples": "Ascolta altri esempi"
     },
     "concerts": {
-      "subtitle": "Musica dal vivo per la tua occasione.",
+      "subtitle": "Musica per i momenti che contano.",
       "setHeading": "La scaletta",
       "setText": "Per lo più canzoni mie, ogni tanto con un classico di cantautori che ammiro, come Paul Simon, Bob Dylan o Bruce Springsteen. La scaletta è sempre adattata all'occasione: un mix di mie canzoni adatte all'evento e di classici conosciuti che gli si addicono. Così la serata è su misura per il tuo evento.",
       "formats": {
@@ -573,7 +573,7 @@
       "prevPhotos": "Foto precedenti",
       "nextPhotos": "Foto successive",
       "regionFallback": "Formazione per concerti",
-      "formatsHeading": "Le quattro formazioni",
+      "formatsHeading": "Chi viene con me",
       "bookConcert": "Prenota questo concerto",
       "concepts": {
         "christmas": {
@@ -597,7 +597,7 @@
         },
         "wedding": {
           "name": "Concerto di nozze",
-          "text": "Musica per il tuo matrimonio, per la cerimonia, l'aperitivo o la festa serale.",
+          "text": "Musica per la serata di nozze, per ballare o per ascoltare.",
           "alt": "Una coppia si tiene per mano e mostra le fedi nuziali"
         },
         "company": {
@@ -607,6 +607,10 @@
         "other": {
           "name": "Qualcos'altro",
           "text": "Dimmi cosa hai in mente e costruiamo la serata insieme."
+        },
+        "walkabout": {
+          "name": "Un concerto attorno a Walkabout",
+          "text": "Un'intera serata con le canzoni del mio album Walkabout."
         }
       },
       "configHeading": "Pianifica la tua serata",
@@ -616,9 +620,14 @@
         "valentines": "San Valentino",
         "livingroom": "Salotto",
         "garden": "Giardino d'estate",
-        "wedding": "Matrimonio",
+        "wedding": "Concerto di nozze",
         "company": "Evento aziendale",
-        "other": "Qualcos'altro"
+        "other": "Qualcos'altro",
+        "baptism": "Battesimo",
+        "wedding-ceremony": "Cerimonia di nozze",
+        "farewell": "Addio",
+        "milestone": "Compleanno o traguardo",
+        "walkabout": "Concerto Walkabout"
       },
       "guests": {
         "small": "Una manciata a casa",
@@ -647,14 +656,19 @@
       "clearFilters": "Cancella i filtri",
       "resultCount": "{n} idee su {total}",
       "suggested": "Suggerimento",
-      "sentence": "Sto organizzando {occasion} per {guests}, con {feel}.",
+      "sentence": "Voglio segnare {occasion} per {guests}, con {feel}.",
       "sentenceOcc": {
         "christmas": "un concerto di Natale",
         "valentines": "una serata di San Valentino",
         "livingroom": "un concerto in salotto",
         "garden": "una festa nel giardino d'estate",
-        "wedding": "un matrimonio",
-        "company": "un evento aziendale"
+        "wedding": "un concerto di nozze",
+        "company": "un evento aziendale",
+        "baptism": "un battesimo",
+        "wedding-ceremony": "una cerimonia di nozze",
+        "farewell": "un addio",
+        "milestone": "un compleanno o un traguardo",
+        "walkabout": "un concerto Walkabout"
       },
       "sentenceGuests": {
         "small": "una manciata di ospiti a casa",
@@ -666,11 +680,45 @@
         "singalong": "un'atmosfera da cantare insieme",
         "dancing": "un'atmosfera da ballare"
       },
-      "anyOcc": "una qualsiasi occasione",
+      "anyOcc": "un momento o un concerto",
       "anyGuests": "un numero qualsiasi di ospiti",
       "anyFeel": "qualsiasi atmosfera",
       "fitMany": "{n} idee adatte",
-      "fitOne": "1 idea adatta"
+      "fitOne": "1 idea adatta",
+      "momentsHeading": "Momenti",
+      "moments": {
+        "baptism": {
+          "name": "Battesimo",
+          "need": "Un momento breve e tenero per un bambino e per chi gli vuole bene.",
+          "offer": "Da tre a cinque canzoni, suonate piano, per una sala che ascolta."
+        },
+        "wedding-ceremony": {
+          "name": "Cerimonia di nozze",
+          "need": "Le promesse, l'ingresso, i primi minuti da sposi.",
+          "offer": "Da tre a cinque canzoni, scelte insieme a te o scritte per te, per persone che ascoltano."
+        },
+        "farewell": {
+          "name": "Addio",
+          "need": "Qualche canzone per dire addio.",
+          "offer": "Semplice e sommesso, con il passo di cui la famiglia ha bisogno. Scrivimi e ne parliamo."
+        },
+        "milestone": {
+          "name": "Compleanno o traguardo",
+          "need": "Un compleanno, un anniversario, un giorno da segnare con le persone più vicine.",
+          "offer": "Da tre a cinque canzoni, sommesse, per persone che vogliono ascoltare."
+        }
+      },
+      "songsMight": "Canzoni che potrei suonare: {songs}",
+      "writeMoment": "Scrivimi di questo momento",
+      "writeFarewell": "Scrivimi",
+      "groupMoment": "Un momento",
+      "groupConcert": "Un concerto",
+      "concertsHeading": "Concerti",
+      "concertsIntro": "Serate intere, costruite attorno a un'opera o a una stagione.",
+      "lineupsIntro": "La formazione segue il momento, non il contrario.",
+      "somethingElse": "Qualcos'altro? Raccontamelo.",
+      "momentQ": "Qual è il momento?",
+      "intro": "Poche canzoni, scelte o scritte per il momento, suonate davanti a una sala che ascolta. Suono meglio quando le persone ascoltano, quindi preferisco suonare tre canzoni durante la cerimonia piuttosto che un'intera serata in sottofondo."
     },
     "booking": {
       "sub": "Uno spettacolo per i tuoi ospiti, o una canzone per qualcuno di speciale.",

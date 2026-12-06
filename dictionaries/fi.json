@@ -559,7 +559,7 @@
       "moreExamples": "Kuuntele lisää esimerkkejä"
     },
     "concerts": {
-      "subtitle": "Elävää musiikkia tilaisuuteesi.",
+      "subtitle": "Musiikkia merkityksellisiin hetkiin.",
       "setHeading": "Settilista",
       "setText": "Enimmäkseen omia kappaleita, silloin tällöin klassikko lauluntekijöiltä, joita ihailen, kuten Paul Simon, Bob Dylan tai Bruce Springsteen. Settilista sovitetaan aina tilaisuuteen: sekoitus omia kappaleitani, jotka sopivat tapahtumaan, ja tuttuja klassikoita, jotka sopivat sille myös. Näin ilta räätälöidään tapahtumaasi.",
       "formats": {
@@ -573,7 +573,7 @@
       "prevPhotos": "Edelliset kuvat",
       "nextPhotos": "Seuraavat kuvat",
       "regionFallback": "Konserttikokoonpano",
-      "formatsHeading": "Neljä kokoonpanoa",
+      "formatsHeading": "Ketkä tulevat mukaan",
       "bookConcert": "Varaa tämä konsertti",
       "concepts": {
         "christmas": {
@@ -596,8 +596,8 @@
           "alt": "Ihmisiä koolla puistossa puiden alla, ilmapalloja ja viirinauhoja"
         },
         "wedding": {
-          "name": "Hääkeikka",
-          "text": "Musiikkia häihisi, vihkiseremoniaan, cocktailtilaisuuteen tai iltajuhlaan.",
+          "name": "Hääkonsertti",
+          "text": "Musiikkia hääiltaan, tanssiin tai kuunteluun.",
           "alt": "Pariskunta pitää kädestä ja näyttää vihkisormuksensa"
         },
         "company": {
@@ -607,6 +607,10 @@
         "other": {
           "name": "Jotain muuta",
           "text": "Kerro mitä mielessäsi on, niin muotoilemme illan yhdessä."
+        },
+        "walkabout": {
+          "name": "Konsertti Walkaboutin ympärille",
+          "text": "Kokonainen ilta Walkabout-albumini lauluista."
         }
       },
       "configHeading": "Suunnittele iltasi",
@@ -616,9 +620,14 @@
         "valentines": "Ystävänpäivä",
         "livingroom": "Olohuone",
         "garden": "Kesäpuutarha",
-        "wedding": "Häät",
+        "wedding": "Hääkonsertti",
         "company": "Yritystapahtuma",
-        "other": "Jotain muuta"
+        "other": "Jotain muuta",
+        "baptism": "Kaste",
+        "wedding-ceremony": "Vihkiseremonia",
+        "farewell": "Hyvästit",
+        "milestone": "Syntymäpäivä tai merkkipäivä",
+        "walkabout": "Walkabout-konsertti"
       },
       "guests": {
         "small": "Kourallinen kotona",
@@ -647,14 +656,19 @@
       "clearFilters": "Tyhjennä suodattimet",
       "resultCount": "{n} / {total} ideaa",
       "suggested": "Ehdotus",
-      "sentence": "Suunnittelen tilaisuutta: {occasion}. Vieraita on {guests} ja tunnelma on {feel}.",
+      "sentence": "Haluan merkitä hetken: {occasion}. Vieraita on {guests} ja tunnelma on {feel}.",
       "sentenceOcc": {
         "christmas": "joulukonsertti",
         "valentines": "ystävänpäiväilta",
         "livingroom": "olohuonekonsertti",
         "garden": "kesäpuutarhajuhla",
-        "wedding": "häät",
-        "company": "yritystapahtuma"
+        "wedding": "hääkonsertti",
+        "company": "yritystapahtuma",
+        "baptism": "kaste",
+        "wedding-ceremony": "vihkiseremonia",
+        "farewell": "hyvästit",
+        "milestone": "syntymäpäivä tai merkkipäivä",
+        "walkabout": "Walkabout-konsertti"
       },
       "sentenceGuests": {
         "small": "kourallinen kotona",
@@ -666,11 +680,45 @@
         "singalong": "yhteislaulu",
         "dancing": "tanssi"
       },
-      "anyOcc": "mikä tahansa tilaisuus",
+      "anyOcc": "hetki tai konsertti",
       "anyGuests": "kuinka paljon tahansa",
       "anyFeel": "mikä tahansa",
       "fitMany": "{n} ideaa sopii",
-      "fitOne": "1 idea sopii"
+      "fitOne": "1 idea sopii",
+      "momentsHeading": "Hetket",
+      "moments": {
+        "baptism": {
+          "name": "Kaste",
+          "need": "Lyhyt, hellä hetki lapselle ja niille, jotka rakastavat häntä.",
+          "offer": "Kolmesta viiteen laulua, soitettuna hiljaa kuuntelevalle huoneelle."
+        },
+        "wedding-ceremony": {
+          "name": "Vihkiseremonia",
+          "need": "Valat, sisääntulo, ensimmäiset minuutit aviopariskuntana.",
+          "offer": "Kolmesta viiteen laulua, valittuna yhdessä kanssasi tai kirjoitettuna sinulle, kuunteleville ihmisille."
+        },
+        "farewell": {
+          "name": "Hyvästit",
+          "need": "Muutama laulu hyvästien jättämiseen.",
+          "offer": "Hiljaa ja yksinkertaisesti, omaisten tarvitsemalla tahdilla. Kirjoita minulle, niin puhumme asiasta."
+        },
+        "milestone": {
+          "name": "Syntymäpäivä tai merkkipäivä",
+          "need": "Syntymäpäivä, vuosipäivä, päivä, jonka haluaa merkitä läheisten kanssa.",
+          "offer": "Kolmesta viiteen laulua, hiljaa, ihmisille, jotka haluavat kuunnella."
+        }
+      },
+      "songsMight": "Laulut, joita voisin soittaa: {songs}",
+      "writeMoment": "Kirjoita minulle tästä hetkestä",
+      "writeFarewell": "Kirjoita minulle",
+      "groupMoment": "Hetki",
+      "groupConcert": "Konsertti",
+      "concertsHeading": "Konsertit",
+      "concertsIntro": "Kokonaisia iltoja, rakennettuna tuotannon tai vuodenajan ympärille.",
+      "lineupsIntro": "Kokoonpano seuraa hetkeä, ei päinvastoin.",
+      "somethingElse": "Jotain muuta? Kerro minulle.",
+      "momentQ": "Mikä hetki on kyseessä?",
+      "intro": "Muutama laulu, valittu tai kirjoitettu juuri tähän hetkeen, soitettuna huoneelle, joka kuuntelee. Soitan parhaiten, kun ihmiset kuuntelevat, joten soitan mieluummin kolme laulua seremoniassa kuin koko illan taustalla."
     },
     "booking": {
       "sub": "Esitys vieraillesi tai laulu jollekulle erityiselle.",

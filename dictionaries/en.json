@@ -558,7 +558,7 @@
       "moreExamples": "Hear more examples"
     },
     "concerts": {
-      "subtitle": "Live music for your occasion.",
+      "subtitle": "Music for the moments that matter.",
       "setHeading": "The set",
       "setText": "Mostly my own songs, now and then with a classic by songwriters I look up to, like Paul Simon, Bob Dylan or Bruce Springsteen. The set is always adapted to the occasion: a mix of my own songs that fit the event and well-known classics that fit it too. So the evening is tailored to your event.",
       "formats": {
@@ -572,7 +572,7 @@
       "prevPhotos": "Previous photos",
       "nextPhotos": "Next photos",
       "regionFallback": "Concert format",
-      "formatsHeading": "The four lineups",
+      "formatsHeading": "Who comes with me",
       "bookConcert": "Book this concert",
       "concepts": {
         "christmas": {
@@ -595,8 +595,8 @@
           "alt": "People gathered in a park under trees with balloons and bunting"
         },
         "wedding": {
-          "name": "Wedding gig",
-          "text": "Music for your wedding, for the ceremony, the drinks reception or the evening party.",
+          "name": "Wedding concert",
+          "text": "Music for your wedding evening, for dancing or for listening.",
           "alt": "A couple holding hands, showing their wedding rings"
         },
         "company": {
@@ -606,6 +606,10 @@
         "other": {
           "name": "Something else",
           "text": "Tell me what you have in mind and we shape the evening together."
+        },
+        "walkabout": {
+          "name": "A concert built around Walkabout",
+          "text": "A full evening with the songs of my album Walkabout."
         }
       },
       "configHeading": "Plan your evening",
@@ -615,9 +619,14 @@
         "valentines": "Valentine's",
         "livingroom": "Living room",
         "garden": "Summer garden",
-        "wedding": "Wedding",
+        "wedding": "Wedding concert",
         "company": "Company event",
-        "other": "Something else"
+        "other": "Something else",
+        "baptism": "Baptism",
+        "wedding-ceremony": "Wedding ceremony",
+        "farewell": "Farewell",
+        "milestone": "Birthday or milestone",
+        "walkabout": "Walkabout concert"
       },
       "guests": {
         "small": "A handful at home",
@@ -646,14 +655,19 @@
       "clearFilters": "Clear filters",
       "resultCount": "{n} of {total} ideas",
       "suggested": "Suggested",
-      "sentence": "I'm planning {occasion} for {guests}, with {feel}.",
+      "sentence": "I'm marking {occasion} for {guests}, with {feel}.",
       "sentenceOcc": {
         "christmas": "a Christmas concert",
         "valentines": "a Valentine's evening",
         "livingroom": "a living room concert",
         "garden": "a summer garden party",
-        "wedding": "a wedding",
-        "company": "a company event"
+        "wedding": "a wedding concert",
+        "company": "a company event",
+        "baptism": "a baptism",
+        "wedding-ceremony": "a wedding ceremony",
+        "farewell": "a farewell",
+        "milestone": "a birthday or milestone",
+        "walkabout": "a Walkabout concert"
       },
       "sentenceGuests": {
         "small": "a handful of guests at home",
@@ -665,11 +679,45 @@
         "singalong": "a singalong feel",
         "dancing": "a dancing feel"
       },
-      "anyOcc": "any occasion",
+      "anyOcc": "a moment or a concert",
       "anyGuests": "any number of guests",
       "anyFeel": "any feel",
       "fitMany": "{n} ideas fit",
-      "fitOne": "1 idea fits"
+      "fitOne": "1 idea fits",
+      "momentsHeading": "Moments",
+      "moments": {
+        "baptism": {
+          "name": "Baptism",
+          "need": "A short, tender moment for a child and the people who love them.",
+          "offer": "Three to five songs, played quietly, for a room that is listening."
+        },
+        "wedding-ceremony": {
+          "name": "Wedding ceremony",
+          "need": "The vows, the walk in, the first minutes as a married couple.",
+          "offer": "Three to five songs, chosen with you or written for you, for people who are listening."
+        },
+        "farewell": {
+          "name": "Farewell",
+          "need": "A few songs for saying goodbye.",
+          "offer": "Quiet and simple, at the pace the family needs. Write to me and we will talk it through."
+        },
+        "milestone": {
+          "name": "Birthday or milestone",
+          "need": "A birthday, an anniversary, a day to mark with the people closest to you.",
+          "offer": "Three to five songs, quiet, for people who want to listen."
+        }
+      },
+      "songsMight": "Songs I might play: {songs}",
+      "writeMoment": "Write to me about this moment",
+      "writeFarewell": "Write to me",
+      "groupMoment": "A moment",
+      "groupConcert": "A concert",
+      "concertsHeading": "Concerts",
+      "concertsIntro": "Full evenings, built around a body of work or a season.",
+      "lineupsIntro": "The lineup follows the moment, not the other way round.",
+      "somethingElse": "Something else? Tell me about it.",
+      "momentQ": "What is the moment?",
+      "intro": "A few songs, chosen or written for the moment, played to a room that is listening. I play best when people listen, so I'd rather play three songs at the ceremony than a whole evening in the background."
     },
     "booking": {
       "sub": "A show for your guests, or a song for someone special.",
