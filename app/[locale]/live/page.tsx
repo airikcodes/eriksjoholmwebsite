@@ -6,7 +6,7 @@ import NextPage from '@/components/NextPage';
 import KeepInTouch from '@/components/KeepInTouch';
 import { splitEvents, type LiveEvent } from '@/data/events';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
-import { PROSE_BOX, HERO_BANNER_H } from '@/lib/layout';
+import { WIDE_BOX, HERO_BANNER_H } from '@/lib/layout';
 import HeroTitle from '@/components/HeroTitle';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -90,7 +90,7 @@ export default async function LivePage({
       </div>
 
       <div className="relative" style={{ zIndex: 1 }}>
-        <div style={PROSE_BOX}>
+        <div style={WIDE_BOX}>
 
           {/* ── Hero ── */}
           <div style={{ paddingTop: '5.5rem', paddingBottom: '1rem' }}>

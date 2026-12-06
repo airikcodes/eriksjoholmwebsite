@@ -27,7 +27,7 @@ export default async function StoriesPage({ params }: { params: Promise<{ locale
         <div className="page-photo" style={{
           position: "absolute", inset: 0,
           backgroundImage: "url(/images/stories/whistler/cover.jpg)",
-          backgroundSize: "contain", backgroundRepeat: "no-repeat", backgroundPosition: "50% 50%", backgroundColor: "#1d1b17",   // two performers in the dunes, shown whole (not the solo guitar hero of Concerts)
+          backgroundSize: "cover", backgroundPosition: "50% 35%", backgroundColor: "#1d1b17",   // two performers in the dunes: fills the band edge to edge like every other inner banner, both faces kept in frame (focus 50% / 35%)
           opacity: 'calc(0.06 * var(--ghost-k))',
           filter: 'var(--ghost-filter)',
           mixBlendMode: 'var(--ghost-blend)' as React.CSSProperties['mixBlendMode'],
