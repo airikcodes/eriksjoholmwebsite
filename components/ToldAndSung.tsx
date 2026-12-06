@@ -13,11 +13,6 @@ export type BookDict = BookCopy & { showsHeading: string; showsAll: string; show
 export default function ToldAndSung({ listen, book, intro, introPlacement = "top", carouselIntro }: { listen?: ReactNode; book: BookDict; intro?: ReactNode; introPlacement?: "top" | "booking" | "below-carousel" | "in-carousel"; carouselIntro?: LiveCarouselIntro }) {
   return (
     <div className="ts-wrap">
-      {/* Mountain ridge: sky cut out, so the hero shows through and the peaks form the edge; its foot fades into the page paper. Decorative. */}
-      <div className="ridge" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/ridge/ridge-hd-2560.webp" srcSet="/images/ridge/ridge-hd-1280.webp 1280w, /images/ridge/ridge-hd-2560.webp 2560w" sizes="100vw" width={2560} height={942} alt="" decoding="async" />
-      </div>
       {/* Section 2: the song concierge comes first, straight after the hero (Erik, 2026-12-03) */}
       {introPlacement === "top" && intro}
       {listen}

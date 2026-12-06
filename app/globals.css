@@ -1685,7 +1685,7 @@ button.conc-cover { appearance: none; border: 0; padding: 0; background: none; c
    ══════════════════════════════════════════════════════════════════════════ */
 html[data-home] .bg-slideshow, html[data-home] .bg-vignette, html[data-home] .bg-wash, html[data-home] .bg-solid {
   position: absolute !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: auto !important;
-  inset: 0 0 auto 0 !important; height: calc(100svh + var(--ridge-extra, 0px)) !important;   /* as tall as the hero section, so the video also runs behind the ridge's jagged top: no cream band, no hard edge */
+  inset: 0 0 auto 0 !important; height: 100svh !important;   /* exactly the hero; its foot fades into the cream page (mask below) */
 }
 html[data-home] .ts-wrap,
 html[data-home] .mail-section,
@@ -1956,27 +1956,15 @@ html[data-home] .hero-section::after { content: ""; position: absolute; inset: 0
 .conc-quote blockquote { margin: 0; font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 0.95rem; line-height: 1.4; color: var(--accent-ink, #8A6A1F); }
 .conc-quote figcaption { margin-top: 0.45rem; font-family: var(--font-inter); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: #6E5316; }
 
-/* ── Mountain ridge edge (replaces the straight lifted-sheet edge) ──
-   Sits on top of the white layer, behind its content (z-index -1 inside .ts-wrap). Tune: --ridge-h (height), --ridge-in (share that sinks into the page), --ridge-shadow. */
-html[data-home] { --ridge-h: min(max(200px, 36.8vw), 48svh); --hero-air: clamp(5rem, 18svh, 9rem); --ridge-in: 8%; --ridge-shadow: drop-shadow(0 -8px 14px rgba(0,0,0,0.26)) drop-shadow(0 -1px 2px rgba(0,0,0,0.3)); }
-html[data-home] .ridge { position: absolute; left: 0; right: 0; bottom: 100%; height: var(--ridge-h); z-index: -1; pointer-events: none; transform: translateY(var(--ridge-in)); clip-path: inset(-140px 0 -48px 0); }
-html[data-home] .ridge::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 3px); height: 51px; background: #FCFAF6; }
-/* 2026-12-06: the ridge photo ends in a straight cut against the cream page. A cream drift fades the foot of the photo into the page (eased gradient over the lower 40% of the ridge, with an uneven top edge from a soft SVG mask), so the mountain dissolves into the page with no horizontal seam at any width. */
-html[data-home] .ridge::before { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 40%; z-index: 1; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(252,250,246,0) 0%, rgba(252,250,246,0) 26%, rgba(252,250,246,0.12) 40%, rgba(252,250,246,0.42) 60%, rgba(252,250,246,0.80) 82%, #FCFAF6 100%);
-  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'><path d='M0 20 C60 6 110 28 170 14 S270 0 330 18 S430 30 500 12 S610 0 680 16 S790 30 850 10 S950 4 1000 16 V100 H0 Z' fill='black'/></svg>");
-  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'><path d='M0 20 C60 6 110 28 170 14 S270 0 330 18 S430 30 500 12 S610 0 680 16 S790 30 850 10 S950 4 1000 16 V100 H0 Z' fill='black'/></svg>");
-  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
-html[data-home][data-home][data-home] .ridge img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 0; filter: var(--ridge-shadow) !important; }
-/* Concierge section starts clearly below the ridge's solid foot */
+/* 2026-12-06: the mountain ridge (photo, ::before fade, ::after foot) was removed from the landing page; the files stay on disk (public/images/ridge). */
+html[data-home] { --hero-air: clamp(5rem, 18svh, 9rem); }
+/* Concierge section starts clearly below the hero */
 html[data-home] #listen.ts-section { padding-top: clamp(4.5rem, 8svh, 7rem); }
 
 
 
-/* Ridge never touches the hero copy at rest: the hero grows by the part of the ridge that would otherwise reach the tagline (+--hero-air of air); the copy stays where it was relative to the fold. Scrolling still lets the ridge rise over it. */
-html[data-home] { --ridge-extra: max(0px, calc(var(--ridge-h) * 0.92 - var(--water-h) - var(--hero-gap) + var(--hero-air))); }
-html[data-theme][data-home][data-home] .hero-section { min-height: calc(100svh + var(--ridge-extra)) !important; }
-html[data-home] .hero-copy-pos { bottom: calc(var(--water-h) + var(--hero-gap) + var(--ridge-extra)); }
+/* The hero is exactly one screen tall again (the ridge's extra height is gone); the copy sits where it did relative to the fold. */
+html[data-home] .hero-copy-pos { bottom: calc(var(--water-h) + var(--hero-gap)); }
 /* r2 */
 /* r3 */
 /* r4 */
@@ -2720,7 +2708,6 @@ html[data-home] {
   @keyframes inFade { from { opacity: 0; } to { opacity: 1; } }
   html[data-home] .bg-slideshow { animation: inBg var(--in-bg-ms) var(--in-ease) var(--in-bg-delay) both; }
   html[data-home] .hero-section::before { animation: inFade var(--in-bg-ms) var(--in-ease) var(--in-bg-delay) both; }   /* the dark veil arrives together with the background, never alone over the cream */
-  html[data-home] .ridge { animation: inFade var(--in-ridge-ms) var(--in-ease) var(--in-ridge-delay) both; }
   html[data-home] .hero-name { opacity: 0; animation: inUp var(--in-name-ms) var(--in-ease) var(--in-name-delay) both !important; }
   html[data-home] .hero-copy--center .hero-tagline, html[data-home] .hero-tagline { opacity: 0; animation: inUp var(--in-tag-ms) var(--in-ease) var(--in-tag-delay) both !important; }
   html[data-home] body > div:has(> .menu-toggle-btn), html[data-home] .hero-lang-corner, html[data-home] body > div:has(> button[aria-label*="ackground video"]) { animation: inFade var(--in-ui-ms) var(--in-ease) var(--in-ui-delay) both; }
@@ -2740,7 +2727,13 @@ html[data-home] {
    and on load the veil showed alone over the cream before the background faded in. They now cover exactly the background (100svh) only,
    so the ridge's sky below it is plain cream. ===== */
 html[data-home] .hero-section::before,
-html[data-home] .hero-section::after { bottom: auto; height: calc(100svh + var(--ridge-extra, 0px)); }   /* 2026-12-05: the background now runs behind the whole ridge, so the veil and the dim do too (no hard edge, no cream band) */
+html[data-home] .hero-section::after { bottom: auto; height: 100svh; }   /* 2026-12-06: no ridge any more, veil and dim cover exactly the background */
+/* The hero background (video, vignette, wash, veil, dim) fades out over its last 16% into the cream page, so it never ends in a straight cut (2026-12-06). The name and tagline sit above that zone. */
+html[data-home] .bg-slideshow, html[data-home] .bg-vignette, html[data-home] .bg-wash, html[data-home] .bg-solid,
+html[data-home] .hero-section::before, html[data-home] .hero-section::after {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, rgba(0,0,0,0.55) 92%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, rgba(0,0,0,0.55) 92%, transparent 100%);
+}
 
 /* ===== Bottom of the home page: progressive blur instead of the water band (BOTTOM_MODE "blur", lib/bottom-mode.ts; components/BottomBlur.tsx) ===== */
 .bottom-blur { display: none; }
