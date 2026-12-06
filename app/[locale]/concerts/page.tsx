@@ -3,7 +3,7 @@ import { pageMeta } from '@/lib/page-meta';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import NextPage from '@/components/NextPage';
-import ConcertList from '@/components/ConcertList';
+import ConcertList, { ConcertSet } from '@/components/ConcertList';
 import ConcertConfigurator from '@/components/ConcertConfigurator';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
 import { HERO_BANNER_H } from '@/lib/layout';
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 /* The formats people can book. Names, descriptions and photos live in data/concertFormats.ts.
-   Guided configurator (components/ConcertConfigurator.tsx), then concept posters and the four lineups (components/ConcertList.tsx). Button wording of the contact block is existing copy (live.getInTouch). */
+   Opening paragraph, moment filter + Moments + Concerts (components/ConcertConfigurator.tsx, "The set" inside via ConcertSet), then the four lineups (components/ConcertList.tsx). Button wording of the contact block is existing copy (live.getInTouch). */
 
 export default async function ConcertsPage({
   params,
@@ -56,9 +56,14 @@ export default async function ConcertsPage({
             <p className="hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)' }}>{t.ui.concerts.subtitle}</p>
           </div>
 
-          {/* ── Configurator, then ideas + lineups ── */}
-          <div style={{ paddingTop: '2rem', paddingBottom: '4rem' }}>
-            <ConcertConfigurator locale={locale} ui={t.ui.concerts} />
+          {/* ── Opening: a few songs for a room that is listening ── */}
+          <div style={{ paddingTop: '2rem' }}>
+            <p style={{ fontFamily: 'var(--font-inter)', fontSize: '1.05rem', color: 'var(--color-ink-body)', lineHeight: 1.9, maxWidth: '54ch' }}>{t.ui.concerts.intro}</p>
+          </div>
+
+          {/* ── Moment filter, Moments, Concerts (with "The set"), then the lineups ── */}
+          <div style={{ paddingTop: '2.5rem', paddingBottom: '4rem' }}>
+            <ConcertConfigurator locale={locale} ui={t.ui.concerts} afterConcerts={<ConcertSet ui={t.ui.concerts} />} />
           </div>
           <div>
             <ConcertList ui={t.ui.concerts} />
@@ -72,8 +77,11 @@ export default async function ConcertsPage({
             >
               {g.heading}
             </h2>
-            <p style={{ fontFamily: 'var(--font-inter)', fontSize: '1rem', color: 'var(--color-ink-body)', lineHeight: 1.9, maxWidth: '48ch', marginBottom: '2rem' }}>
+            <p style={{ fontFamily: 'var(--font-inter)', fontSize: '1rem', color: 'var(--color-ink-body)', lineHeight: 1.9, maxWidth: '48ch', marginBottom: '1rem' }}>
               {g.desc}
+            </p>
+            <p style={{ fontFamily: 'var(--font-inter)', fontSize: '1rem', color: 'var(--color-ink-body)', lineHeight: 1.9, maxWidth: '48ch', marginBottom: '2rem' }}>
+              <Link href={contactHref} className="underline underline-offset-4">{t.ui.concerts.somethingElse}</Link>
             </p>
             <Link
               href={contactHref}

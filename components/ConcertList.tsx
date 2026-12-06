@@ -5,7 +5,7 @@ import { CONCERT_FORMATS } from "@/data/concertFormats";
    The concept filter and posters are components/ConcertConfigurator.tsx. Strings: dictionaries ui.concerts. */
 
 type Ui = {
-  formatsHeading: string; setHeading: string; setText: string;
+  formatsHeading: string; lineupsIntro: string; setHeading: string; setText: string;
   formats: Record<string, string>;
 };
 
@@ -24,19 +24,29 @@ const CSS = `
 `;
 
 
+/* "The set": rendered inside the concerts section of the page (passed to ConcertConfigurator as afterConcerts). */
+export function ConcertSet({ ui }: { ui: Ui }) {
+  return (
+    <>
+      <style>{CSS}</style>
+      <section aria-labelledby="cl-set" style={{ paddingTop: "3.5rem" }}>
+        <h3 id="cl-set" className="cl-h">{ui.setHeading}</h3>
+        {/* DRAFT for Erik: Erik's own words, lightly tidied */}
+        <p style={{ fontFamily: "var(--font-inter)", fontSize: "1rem", color: "var(--color-ink-body)", lineHeight: 1.9, maxWidth: "50ch", marginTop: "0.9rem" }}>{ui.setText}</p>
+      </section>
+    </>
+  );
+}
+
+/* "Who comes with me": the four lineups, with one line saying the lineup follows the moment. */
 export default function ConcertList({ ui }: { ui: Ui }) {
   return (
     <>
       <style>{CSS}</style>
 
-      <section aria-labelledby="cl-set" style={{ paddingBottom: "4rem" }}>
-        <h2 id="cl-set" className="cl-h">{ui.setHeading}</h2>
-        {/* DRAFT for Erik: Erik's own words, lightly tidied */}
-        <p style={{ fontFamily: "var(--font-inter)", fontSize: "1rem", color: "var(--color-ink-body)", lineHeight: 1.9, maxWidth: "50ch", marginTop: "0.9rem" }}>{ui.setText}</p>
-      </section>
-
       <section aria-labelledby="cl-formats" style={{ paddingBottom: "3rem" }}>
         <h2 id="cl-formats" className="cl-h">{ui.formatsHeading}</h2>
+        <p style={{ fontFamily: "var(--font-inter)", fontSize: "1rem", color: "var(--color-ink-body)", lineHeight: 1.75, maxWidth: "50ch", marginTop: "0.9rem" }}>{ui.lineupsIntro}</p>
         <ul className="cl-fmts">
           {CONCERT_FORMATS.map((f) => (
             <li key={f.id} id={f.id} className="cl-fmt">

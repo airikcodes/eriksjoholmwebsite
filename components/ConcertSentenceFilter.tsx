@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 
 /* Sentence-style filter: one flowing sentence, each variable part is an underlined control that opens a small listbox.
-   "I'm planning [a Christmas concert] for [around 30 guests], with [a quiet, story-led feel]."
+   "I'm marking [a wedding ceremony] for [around 30 guests], with [a quiet, story-led feel]."
    Reusable and controlled: pass value / onChange and the dictionary block (ui.concerts). Not wired into the landing page yet.
    - Unset slots show a muted placeholder ("any occasion"); a chosen slot shows its grammatical phrase in the accent colour.
    - Picking the selected option again clears the slot. Keyboard: Enter/Space/ArrowDown opens, arrows move, Home/End jump, Enter/Space selects, Escape closes and returns focus, Tab closes.
@@ -36,6 +36,7 @@ const CSS = `
 .sf-opt[aria-selected="true"] { color: var(--accent-ink); font-weight: 600; }
 .sf-opt[aria-selected="true"]::after { content: "\\2713"; font-weight: 400; }
 .sf-opt:focus-visible { outline: none; box-shadow: inset 0 0 0 2px #E8B54D; }
+.sf-group { padding: 0.55rem 0.85rem 0.2rem; font-family: var(--font-inter); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-ink-meta); }
 .sf-title { display: none; }
 .sf-back { display: none; }
 @keyframes sf-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
@@ -50,11 +51,15 @@ const CSS = `
 @media (prefers-reduced-motion: reduce) { .sf-pop { animation: none; } }
 `;
 
-export default function ConcertSentenceFilter({ value, onChange, ui, order }: {
+/* Optional headings inside a slot's list ("A moment" / "A concert"). When a slot has groups, its option order is the groups' ids in sequence (order[slot] is ignored). */
+export type SentenceGroups = Partial<Record<SlotKey, { label: string; ids: readonly string[] }[]>>;
+
+export default function ConcertSentenceFilter({ value, onChange, ui, order, groups }: {
   value: SentenceValue;
   onChange: (next: SentenceValue) => void;
   ui: SentenceFilterUi;
   order: { occasion: readonly string[]; guests: readonly string[]; feel: readonly string[] };
+  groups?: SentenceGroups;
 }) {
   const uid = useId();
   const root = useRef<HTMLDivElement>(null);
@@ -65,7 +70,7 @@ export default function ConcertSentenceFilter({ value, onChange, ui, order }: {
   const [pos, setPos] = useState<{ left: number; top: number }>({ left: 0, top: 0 });
 
   const slots: Record<SlotKey, { ids: readonly string[]; menu: Record<string, string>; phrase: Record<string, string>; any: string; label: string }> = {
-    occasion: { ids: order.occasion, menu: ui.occasions, phrase: ui.sentenceOcc, any: ui.anyOcc, label: ui.filterOccasion },
+    occasion: { ids: groups?.occasion ? groups.occasion.flatMap((g) => g.ids) : order.occasion, menu: ui.occasions, phrase: ui.sentenceOcc, any: ui.anyOcc, label: ui.filterOccasion },
     guests: { ids: order.guests, menu: ui.guests, phrase: ui.sentenceGuests, any: ui.anyGuests, label: ui.filterGuests },
     feel: { ids: order.feel, menu: ui.feel, phrase: ui.sentenceFeel, any: ui.anyFeel, label: ui.filterFeel },
   };
@@ -180,20 +185,34 @@ export default function ConcertSentenceFilter({ value, onChange, ui, order }: {
             onKeyDown={(e) => onListKey(e, open)}
           >
             <li role="presentation" className="sf-title" aria-hidden="true">{slots[open].label}</li>
-            {slots[open].ids.map((id, i) => (
-              <li
-                key={id}
-                role="option"
-                tabIndex={-1}
-                aria-selected={value[open] === id}
-                data-active={cursor === i}
-                className="sf-opt"
-                onMouseEnter={() => setCursor(i)}
-                onClick={() => choose(open, id)}
-              >
-                {slots[open].menu[id]}
-              </li>
-            ))}
+            {(groups?.[open] ?? [{ label: "", ids: slots[open].ids }]).map((g, gi, all) => {
+              const base = all.slice(0, gi).reduce((n, x) => n + x.ids.length, 0);
+              const opts = g.ids.map((id, j) => {
+                const i = base + j;
+                return (
+                  <li
+                    key={id}
+                    role="option"
+                    tabIndex={-1}
+                    aria-selected={value[open] === id}
+                    data-active={cursor === i}
+                    className="sf-opt"
+                    onMouseEnter={() => setCursor(i)}
+                    onClick={() => choose(open, id)}
+                  >
+                    {slots[open].menu[id]}
+                  </li>
+                );
+              });
+              return g.label ? (
+                <li key={g.label} role="presentation">
+                  <ul role="group" aria-label={g.label} style={{ listStyle: "none", margin: 0, padding: 0 }}>
+                    <li role="presentation" className="sf-group" aria-hidden="true">{g.label}</li>
+                    {opts}
+                  </ul>
+                </li>
+              ) : opts;
+            })}
           </ul>
         </>
       )}
