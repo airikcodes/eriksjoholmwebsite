@@ -159,7 +159,7 @@ export function TimelineView({ entries, onSelect }: { entries: VEntry[]; onSelec
 export const VIEW_CSS = `
 .acc-close{bottom:84px !important}
 .vw-pill{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;display:flex;gap:20px;padding:15px 20px;background:#fff;border-radius:0;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.06);opacity:0;pointer-events:none;transition:opacity .25s}
-.vw-pill[data-show="true"]{opacity:1;pointer-events:auto}
+.vw-pill[data-show="true"]{opacity:1;pointer-events:auto}html:not([data-ss-tab="songs"]) .vw-pill[data-kind="songs"],html:not([data-ss-tab="info"]) .vw-pill[data-kind="info"]{display:none}
 html[data-home] .vw-pill{bottom:4.9rem}
 .vw-pill button{all:unset;white-space:nowrap;cursor:pointer;font:500 12px/1 var(--font-inter),"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.32px;text-transform:uppercase;color:rgba(0,0,0,.3);transition:color .2s}
 .vw-pill button:hover{color:rgba(0,0,0,.6)}
@@ -223,7 +223,7 @@ export function ViewPill({ view, setView, show, views = ["list", "spectrum", "ti
   }
   if (!m) return null;
   return createPortal(
-    <div ref={pillRef} className="vw-pill" data-show={show ? "true" : "false"} role="group" aria-label={VIEW_LABELS[lang]?.group ?? "View"}>
+    <div ref={pillRef} className="vw-pill" data-kind={views.length > 2 ? "songs" : "info"} data-show={show ? "true" : "false"} role="group" aria-label={VIEW_LABELS[lang]?.group ?? "View"}>
       {views.map((v) => (
         <button key={v} type="button" aria-pressed={view === v} tabIndex={show ? 0 : -1} onClick={() => setView(v)}>{VIEW_LABELS[lang]?.[v] ?? v}</button>
       ))}
@@ -243,7 +243,7 @@ export function ViewPill({ view, setView, show, views = ["list", "spectrum", "ti
   );
 }
 
-export default function AlbumAccordion({ label, allLabel, closeLabel, groups }: { label: string; allLabel: string; closeLabel: string; groups: AccGroup[] }) {
+export default function AlbumAccordion({ label, allLabel, closeLabel, groups, active = true }: { label: string; allLabel: string; closeLabel: string; groups: AccGroup[]; active?: boolean }) {
   const [open, setOpen] = useState(true);
   const [playing, setPlaying] = useState<string | null>(null);
   const [cols, setCols] = useState(5);
@@ -411,7 +411,7 @@ export default function AlbumAccordion({ label, allLabel, closeLabel, groups }: 
           </div>
         )}
       </div>
-      <ViewPill view={view} setView={(v) => { setView(v); setPlaying(null); }} show={rootIn} />
+      <ViewPill view={view} setView={(v) => { setView(v); setPlaying(null); }} show={rootIn && active} />
     </div>
   );
 }

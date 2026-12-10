@@ -33,6 +33,8 @@ export default function SongsStories({ concierge, acc, shows, labels, news }: {
   const uiFormats = useUI().concerts.formats as Record<string, string>;
   const fmtDesc = (id: string) => uiFormats[id];
   const [tab, setTab] = useState<Tab>("songs");
+  // 2026-12-10: the floating view pills belong to one tab each; the html attribute lets the CSS hide the other tab's pill (the songs pill was showing over Storytelling)
+  useEffect(() => { document.documentElement.setAttribute("data-ss-tab", tab); return () => document.documentElement.removeAttribute("data-ss-tab"); }, [tab]);
   const [infoView, setInfoView] = useState<View>("list");
   const [order, setOrder] = useState<string[] | null>(null);   // filtered / reordered story ids (null = all, default order)
   const [noMatch, setNoMatch] = useState(false);
@@ -171,7 +173,7 @@ export default function SongsStories({ concierge, acc, shows, labels, news }: {
           />
           <div className="ss-panels">
             <div role="tabpanel" id={ids.p.songs} aria-labelledby={ids.t.songs} hidden={tab !== "songs"} className="ss-panel">
-              <AlbumAccordion label={acc.label} allLabel={acc.allLabel} closeLabel={acc.closeLabel} groups={acc.groups} />
+              <AlbumAccordion label={acc.label} allLabel={acc.allLabel} closeLabel={acc.closeLabel} groups={acc.groups} active={tab === "songs"} />
             </div>
             <div role="tabpanel" id={ids.p.stories} aria-labelledby={ids.t.stories} hidden={tab !== "stories"} className="ss-panel">
               <div className="bk-shows">
@@ -237,6 +239,8 @@ export default function SongsStories({ concierge, acc, shows, labels, news }: {
 /* storytelling cards: title and credit on the photo only; the description stays for screen readers */
 /* 2026-12-09 night audit: the hidden tag is absolutely positioned; without a positioned card it escaped the swipe row and let phones scroll the whole page sideways */
 #listen .conc-fan .conc-show { position: relative; }
+/* 2026-12-10: phones: storytelling shows stack vertically, one per row, instead of a sideways swipe row */
+@media (max-width:640px){ #listen .conc-fan { grid-auto-flow: row !important; grid-auto-columns: auto !important; grid-template-columns: minmax(0, 1fr) !important; overflow: visible !important; scroll-snap-type: none !important; padding: 0 1.25rem 4rem !important; gap: 2.5rem 0 !important; } #listen .conc-fan .conc-cover { scroll-snap-align: none; } }
 #listen .conc-fan .conc-tag { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* 2026-12-08: storytelling cards: show name and performers sit below the image, left aligned, in Inter (Erik's test) */
 #listen .conc-fan .conc-cover { overflow: visible !important; margin-bottom: 3.6rem; }
