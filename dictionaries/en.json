@@ -205,28 +205,28 @@
         {
           "id": "concert",
           "title": "Concert",
-          "body": "Erik Sjøholm performs solo, as a duo, trio or band at venues, festivals and private events. Enquiries should include the date, the place and the kind of evening planned.",
+          "body": "Erik Sjøholm performs solo, as a duo, trio or band at venues, festivals and private events. A few words about the date, the place and the kind of evening are a good start.",
           "ask": "",
           "subject": "Concert enquiry"
         },
         {
           "id": "story",
           "title": "Storytelling show",
-          "body": "Evenings of stories and songs for theatres, festivals and schools, performed in English or Swedish. Enquiries should include the venue and the audience.",
+          "body": "Evenings of stories and songs for theatres, festivals and schools, performed in English or Swedish. A few words about the venue and the audience are a good start.",
           "ask": "",
           "subject": "Storytelling show enquiry"
         },
         {
           "id": "song",
           "title": "Custom song",
-          "body": "Erik Sjøholm writes songs from scratch for a person, a wedding or a company. Enquiries should say who the song is for and what it should express.",
+          "body": "Erik Sjøholm writes songs from scratch for a person, a wedding or a company. A few words about who the song is for and what it could say are a good start.",
           "ask": "",
           "subject": "Custom song enquiry"
         },
         {
           "id": "sync",
           "title": "Sync licence",
-          "body": "His songs are available for film, TV, advertising and games under one simple agreement. Enquiries should describe the project.",
+          "body": "His songs are available for film, TV, advertising and games under one simple agreement. A few words about the project are a good start.",
           "ask": "",
           "subject": "Sync licence enquiry"
         }
