@@ -52,7 +52,7 @@ export default function LyricsTranslations({
 
   return (
     <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
-      <p style={{
+      <p className="t3-sub" style={{
         fontFamily:    'var(--font-inter)',
         fontSize:      '0.75rem',
         letterSpacing: '0.35em',

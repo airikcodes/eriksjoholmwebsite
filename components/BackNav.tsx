@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { LOCALE_CODES, DEFAULT_LOCALE } from '@/lib/locales';
+import { HERO_INNER_RE } from '@/lib/hero-routes';
 
 interface BackNavProps {
   href?: string;
@@ -25,6 +26,8 @@ export default function BackNav({ href = '/', label = 'Erik Sjøholm', fixed = f
       else if (prev === '/') setFromHome(true);
     } catch {}
   }, [pathname]);
+  // pages that wear the landing shell (hero + tab bar) have no back link: the bar is the way back (Erik, 2026-12-10)
+  if (HERO_INNER_RE.test(pathname)) return null;
   const goHome = fromHome && !fixed && href !== '/';
   const dest = goHome ? '/' : href;
   const shown = goHome ? 'Erik Sjøholm' : label;

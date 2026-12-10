@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import Link from "next/link";
 import SongConcierge, { type SongConciergeProps } from "./SongConcierge";
-import AlbumAccordion, { type AccGroup } from "./AlbumAccordion";
+import AlbumAccordion, { type AccGroup, ViewPill, type View } from "./AlbumAccordion";
 import { CONCERT_FORMATS } from "@/data/concertFormats";
 import { useUI } from "./UIProvider";
 import MomentsGrid from "./MomentsGrid";
@@ -13,11 +14,11 @@ import ShowWindow, { ALL_SHOW_IDS, SHOW_TAGS, matchShows, type ShowTexts } from 
    Songs  -> song search + cover wall;  Stories -> client-side match over the shows + the show cards.
    Both panels stay mounted (state such as open/closed is kept); the inactive one is hidden. */
 
-type Tab = "songs" | "stories" | "concerts" | "news";
-const TABS: Tab[] = ["songs", "concerts", "stories"];   // News tab removed 2026-12-07 (News lives in the menu); its panel code stays dormant
+type Tab = "songs" | "stories" | "concerts" | "news" | "info";
+const TABS: Tab[] = ["songs", "concerts", "stories", "info"];   // News tab removed 2026-12-07 (News lives in the menu); its panel code stays dormant
 
 export type SongsStoriesLabels = {
-  tabSongs: string; tabStories: string; tabConcerts: string; tabNews: string; concertsHref: string; contactHref: string; tabsLabel: string; locale: string;
+  tabSongs: string; tabStories: string; tabConcerts: string; tabInfo: string; tabNews: string; infoItems: { label: string; sub: string; href: string; img: string; img2?: string; color?: boolean; soft?: boolean }[]; concertsHref: string; contactHref: string; tabsLabel: string; locale: string;
   storyPrompt: string; storyChips: { surprise: string; english: string; families: string };
   storyNoMatch: string; storyShowAll: string;
 };
@@ -32,15 +33,16 @@ export default function SongsStories({ concierge, acc, shows, labels, news }: {
   const uiFormats = useUI().concerts.formats as Record<string, string>;
   const fmtDesc = (id: string) => uiFormats[id];
   const [tab, setTab] = useState<Tab>("songs");
+  const [infoView, setInfoView] = useState<View>("list");
   const [order, setOrder] = useState<string[] | null>(null);   // filtered / reordered story ids (null = all, default order)
   const [noMatch, setNoMatch] = useState(false);
   const [chip, setChip] = useState<string | null>(null);
   const uid = useId();
   const ids = {
-    t: { songs: `${uid}-t-songs`, stories: `${uid}-t-stories`, concerts: `${uid}-t-concerts`, news: `${uid}-t-news` },
-    p: { songs: `${uid}-p-songs`, stories: `${uid}-p-stories`, concerts: `${uid}-p-concerts`, news: `${uid}-p-news` },
+    t: { songs: `${uid}-t-songs`, stories: `${uid}-t-stories`, concerts: `${uid}-t-concerts`, news: `${uid}-t-news`, info: `${uid}-t-info` },
+    p: { songs: `${uid}-p-songs`, stories: `${uid}-p-stories`, concerts: `${uid}-p-concerts`, news: `${uid}-p-news`, info: `${uid}-p-info` },
   };
-  const btnRefs = useRef<Record<Tab, HTMLButtonElement | null>>({ songs: null, stories: null, concerts: null, news: null });
+  const btnRefs = useRef<Record<Tab, HTMLButtonElement | null>>({ songs: null, stories: null, concerts: null, news: null, info: null });
 
   const resetStories = useCallback(() => { setOrder(null); setNoMatch(false); setChip(null); }, []);
   const choose = useCallback((t: Tab, focus = false) => {
@@ -52,9 +54,27 @@ export default function SongsStories({ concierge, acc, shows, labels, news }: {
 
   // Deep links: #songs, #stories (and the older #shows) open the matching tab and scroll to the section.
   useEffect(() => {
+    /* Es Devlin bar: while the bar is stuck to the top, hide the fixed language corner so it does not sit on top of "Songs". */
+    const html = document.documentElement;
+    const check = () => {
+      const bar = document.querySelector<HTMLElement>("#listen .ss-tabs");
+      if (!bar || !html.hasAttribute("data-home")) { html.removeAttribute("data-bar-stuck"); return; }
+      if (bar.getBoundingClientRect().top <= 1) html.setAttribute("data-bar-stuck", ""); else html.removeAttribute("data-bar-stuck");
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => { window.removeEventListener("scroll", check); window.removeEventListener("resize", check); html.removeAttribute("data-bar-stuck"); };
+  }, []);
+  useEffect(() => {
     const apply = () => {
-      const h = window.location.hash;
-      const t: Tab | null = h === "#stories" || h === "#shows" ? "stories" : h === "#news" ? "news" : h === "#concerts" ? "concerts" : h === "#songs" || h === "#listen" ? "songs" : null;
+      let h = window.location.hash;
+      // Next's client router can hand back a cached "/#info" and append the hash again ("/#info#info", "/#info#stories"): the last tab word is the one meant; tidy the address bar
+      if ((h.match(/#/g) ?? []).length > 1) {
+        h = `#${h.split("#").filter(Boolean).pop()}`;
+        window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}${h}`);
+      }
+      const t: Tab | null = h === "#stories" || h === "#shows" ? "stories" : h === "#news" ? "news" : h === "#info" || h === "#information" ? "info" : h === "#concerts" ? "concerts" : h === "#songs" || h === "#listen" ? "songs" : null;
       if (!t) return;
       setTab(t);
       if (t === "concerts" || t === "stories") window.dispatchEvent(new CustomEvent("book:type", { detail: t === "concerts" ? "concert" : "story" }));
@@ -84,7 +104,7 @@ export default function SongsStories({ concierge, acc, shows, labels, news }: {
     if (e.key === "ArrowRight" || e.key === "ArrowDown") n = TABS[(i + 1) % TABS.length];
     else if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = TABS[(i + TABS.length - 1) % TABS.length];
     else if (e.key === "Home") n = "songs";
-    else if (e.key === "End") n = "stories";
+    else if (e.key === "End") n = "info";
     if (n) { e.preventDefault(); choose(n, true); }
   }
 
@@ -103,7 +123,7 @@ export default function SongsStories({ concierge, acc, shows, labels, news }: {
           className="ss-tab"
           onClick={() => choose(t)}
         >
-          {t === "songs" ? labels.tabSongs : t === "stories" ? labels.tabStories : t === "news" ? labels.tabNews : labels.tabConcerts}
+          {t === "songs" ? labels.tabSongs : t === "stories" ? labels.tabStories : t === "news" ? labels.tabNews : t === "info" ? labels.tabInfo : labels.tabConcerts}
         </button>
       ))}
     </div>
@@ -137,7 +157,7 @@ export default function SongsStories({ concierge, acc, shows, labels, news }: {
         <div className="conc-main hero-panel">
           <SongConcierge
             {...concierge}
-            mode={tab === "news" ? "concerts" : tab}
+            mode={tab === "news" || tab === "info" ? "concerts" : tab}
             tabs={tabs}
             storyPrompt={labels.storyPrompt}
             storyChips={[
@@ -160,6 +180,23 @@ export default function SongsStories({ concierge, acc, shows, labels, news }: {
             </div>
             <div role="tabpanel" id={ids.p.news} aria-labelledby={ids.t.news} hidden={tab !== "news"} className="ss-panel">
               <div style={{ width: "min(800px, 100%)", margin: "0 auto", paddingBottom: "6rem" }}>{news}</div>
+            </div>
+            <div role="tabpanel" id={ids.p.info} aria-labelledby={ids.t.info} hidden={tab !== "info"} className="ss-panel">
+              {/* 2026-12-10: Information = the index as a list inside the bar (replaces the full-screen index overlay on the home page) */}
+              {infoView === "list" ? (
+                <ul className="ss-info-list">
+                  {(labels.infoItems ?? []).map((it) => (
+                    <li key={it.href}><Link href={it.href} className="ss-info-row" scroll={false}><span className="ss-info-title">{it.label}</span><span className="ss-info-sub">{it.sub}</span></Link></li>
+                  ))}
+                </ul>
+              ) : (
+                <ul className="ss-info-grid">
+                  {(labels.infoItems ?? []).map((it) => (
+                    <li key={it.href}><Link href={it.href} className="ss-info-card" scroll={false}><span className="ss-info-img" data-two={it.img2 ? "1" : "0"} data-color={it.color ? "1" : "0"} data-soft={it.soft ? "1" : "0"} style={it.img2 ? undefined : { backgroundImage: `url(${it.img})` }} aria-hidden="true">{it.img2 ? (<><span style={{ backgroundImage: `url(${it.img})` }} /><span style={{ backgroundImage: `url(${it.img2})` }} /></>) : null}</span><span className="ss-info-title">{it.label}</span></Link></li>
+                  ))}
+                </ul>
+              )}
+              <ViewPill view={infoView} setView={setInfoView} show={tab === "info"} views={["list", "spectrum"]} />
             </div>
             <div role="tabpanel" id={ids.p.concerts} aria-labelledby={ids.t.concerts} hidden={tab !== "concerts"} className="ss-panel">
               <style>{`
@@ -213,8 +250,35 @@ export default function SongsStories({ concierge, acc, shows, labels, news }: {
 #listen .ss-tabs .ss-tab { min-width: 0; min-height: 40px; padding: 0 0 .5rem; border-radius: 0; background: transparent !important; color: #9A958A; font-size: 1.15rem; font-weight: 600; letter-spacing: .01em; line-height: 1.2; border-bottom: 2px solid transparent; transition: color .25s ease, border-color .25s ease; }
 #listen .ss-tabs .ss-tab:hover { color: #000; }
 #listen .ss-tabs .ss-tab[aria-selected="true"] { background: transparent !important; color: #000; border-bottom-color: #000; }
-#listen .ss-tabs .ss-tab:focus-visible { outline: 1px solid #1C1A17; outline-offset: 6px; }
+#listen .ss-tabs .ss-tab:focus-visible { outline: none; }
 @media (max-width:640px){ #listen .ss-tabs, #listen .ss-tabs.ss-tabs-eq { grid-template-columns: repeat(3, auto) !important; justify-content: space-between; gap: .6rem; } #listen .ss-tabs .ss-tab { letter-spacing: 0; font-size: .86rem; white-space: nowrap; justify-self: auto !important; } }
+/* 2026-12-10: Es Devlin bar. Four words (Songs, Concerts, Storytelling, Information) spread over the full window width, not the content column, sitting close under the hero video */
+#listen .ss-tabs, #listen .ss-tabs.ss-tabs-eq { display: flex !important; justify-content: space-between; align-items: flex-start; width: 100vw !important; max-width: none; margin: 0 0 3.5rem calc(50% - 50vw) !important; padding: 0 clamp(1rem, 2.4vw, 2.5rem); box-sizing: border-box; gap: 1rem; }
+#listen .ss-tabs .ss-tab { flex: 0 0 auto; text-transform: uppercase; }
+html[data-home] #listen.ts-section { padding-top: clamp(.5rem, 1vw, .875rem) !important; }
+html[data-home] #listen .ss-tabs, html[data-home] #listen .ss-tabs.ss-tabs-eq { position: sticky; top: 0; z-index: 90; background: #FCFAF6; padding-top: .75rem; padding-bottom: .5rem; margin-bottom: 2.5rem !important; }
+html[data-home] #listen .ss-tabs-wrap, html[data-home] #listen .conc-main > div:has(> .ss-tabs) { display: contents; }   /* sticky needs the bar's containing block to be the whole section, not its 60px wrapper */
+/* 2026-12-10: Information list (title left, short line right, hairlines between rows) */
+#listen .ss-info-list { list-style: none; margin: 0 auto; padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(6rem, 10vw, 9rem); width: min(800px, 100%); }
+#listen .ss-info-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; padding: .6rem 0; border-bottom: 1px solid rgba(28,26,23,.1); text-decoration: none; color: inherit; }
+#listen .ss-info-list .ss-info-sub { text-align: right; }
+#listen .ss-info-row:hover .ss-info-title, #listen .ss-info-row:focus-visible .ss-info-title { color: #C8922A; }
+@media (max-width:640px){ #listen .ss-info-row { flex-direction: column; align-items: flex-start; gap: .25rem; } #listen .ss-info-list .ss-info-sub { text-align: left; } }
+#listen .ss-info-grid { list-style: none; margin: 0 auto; padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(6rem, 10vw, 9rem); width: min(800px, 100%); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 2.5vw, 2rem) clamp(1rem, 2vw, 1.75rem); }
+#listen .ss-info-grid > li { min-width: 0; }
+#listen .ss-info-card { display: flex; flex-direction: column; gap: .2rem; text-decoration: none; color: inherit; }
+#listen .ss-info-img { display: block; aspect-ratio: 4 / 3; width: 100%; background-size: cover; background-position: center; background-color: #E9E4DA; margin-bottom: .6rem; transition: opacity .25s ease; }
+#listen .ss-info-img[data-two="1"] { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: #F8F2E7; }
+#listen .ss-info-img[data-two="1"] > span { background-size: cover; background-position: center; background-color: transparent; }
+#listen .ss-info-title { font-size: 1.15rem; line-height: 1.25; font-weight: 600; letter-spacing: .01em; text-transform: uppercase; }
+#listen .ss-info-sub { font-size: .75rem; letter-spacing: .05em; text-transform: uppercase; color: #9A958A; }
+#listen .ss-info-card:hover .ss-info-title, #listen .ss-info-card:focus-visible .ss-info-title { color: #C8922A; }
+#listen .ss-info-img { filter: none; transition: filter .35s ease, opacity .25s ease; }   /* colour cards, light Canon-style grade baked into the images */
+#listen .ss-info-img[data-soft="1"] { filter: saturate(.45) brightness(1.05); }   /* News + Shop: light warm white to sit with the photo cards */
+@media (max-width:640px){ #listen .ss-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#listen { overflow-x: clip; }   /* the bar is 100vw wide: never let it add a sideways scroll */
+html[data-home] .hamburger[data-inner="false"][data-open="false"] { display: none !important; }
+@media (max-width:640px){ #listen .ss-tabs, #listen .ss-tabs.ss-tabs-eq { padding: 0 1rem; gap: .4rem; } #listen .ss-tabs .ss-tab { font-size: clamp(.62rem, 3.05vw, .8rem); letter-spacing: 0; } }
 /* 2026-12-07: everything is shown at once; the "all / close" toggles are hidden */
 #listen .acc-open, #listen .acc-end, #listen .acc-close { display: none !important; }
 /* responsive (2026-12-05): the segmented toggles never exceed the column on phones */

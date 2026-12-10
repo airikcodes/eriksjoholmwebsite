@@ -89,7 +89,8 @@
     "playPreview": "Spela förhandslyssning",
     "closePreview": "Stäng förhandslyssning",
     "dismiss": "Stäng",
-    "noMatch": "Inget matchar riktigt — här är tre ställen att börja."
+    "noMatch": "Inget matchar riktigt — här är tre ställen att börja.",
+    "tabInfo": "Information"
   },
   "about": {
     "subtitle": "Singer-songwriter · Luzern",
@@ -558,9 +559,9 @@
       "concerts": "trubadur, duo, trio, band",
       "stories": "berättarföreställningar",
       "live": "framträdanden och datum",
-      "notes": "dagboksinlägg",
+      "notes": "nyheter, släpp och anteckningar",
       "shop": "merch och tryck",
-      "contact": "hör av dig",
+      "contact": "bokningar, samarbeten, press",
       "audioPlayer": "lyssna på en låt"
     },
     "next": "Nästa",

@@ -36,7 +36,7 @@ export default async function NotesIndex({
         <div style={PROSE_BOX}>
 
           {/* ── Hero ── */}
-          <PageBanner image="/images/notes/notes-banner.jpg" position="50% 52%" title={n.title} sub={n.description} />
+          <PageBanner image="/images/notes/notes-banner-colour.jpg" position="50% 52%" title={n.title} sub={n.description} />
 
           {/* ── Note list ── */}
           <div>

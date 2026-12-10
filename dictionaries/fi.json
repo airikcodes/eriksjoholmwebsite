@@ -89,7 +89,8 @@
     "playPreview": "Toista esikuuntelu",
     "closePreview": "Sulje esikuuntelu",
     "dismiss": "Sulje",
-    "noMatch": "Tähän ei löydy täsmällistä osumaa — tässä kolme aloituskohtaa."
+    "noMatch": "Tähän ei löydy täsmällistä osumaa — tässä kolme aloituskohtaa.",
+    "tabInfo": "Tietoa"
   },
   "about": {
     "subtitle": "Singer-songwriter · Luzern",
@@ -558,9 +559,9 @@
       "concerts": "trubaduuri, duo, trio, bändi",
       "stories": "tarinaesitykset",
       "live": "esiintymiset ja päivämäärät",
-      "notes": "päiväkirjamerkinnät",
+      "notes": "julkaisut, uutiset ja muistiinpanot",
       "shop": "fanituotteet ja printit",
-      "contact": "ota yhteyttä",
+      "contact": "keikat, yhteistyö, lehdistö",
       "audioPlayer": "kuuntele kappale"
     },
     "next": "Seuraava",

@@ -89,7 +89,8 @@
     "playPreview": "Escuchar avance",
     "closePreview": "Cerrar avance",
     "dismiss": "Descartar",
-    "noMatch": "No encuentro nada exacto — aquí tienes tres lugares para empezar."
+    "noMatch": "No encuentro nada exacto — aquí tienes tres lugares para empezar.",
+    "tabInfo": "Información"
   },
   "about": {
     "subtitle": "Cantautor · Luzern",
@@ -558,9 +559,9 @@
       "concerts": "trovador, dúo, trío, banda",
       "stories": "espectáculos de narración",
       "live": "espectáculos y fechas",
-      "notes": "entradas de diario",
+      "notes": "lanzamientos, novedades y notas",
       "shop": "merchandising y láminas",
-      "contact": "ponte en contacto",
+      "contact": "reservas, colaboraciones, prensa",
       "audioPlayer": "escucha un tema"
     },
     "next": "Siguiente",

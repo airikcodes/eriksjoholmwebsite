@@ -1804,11 +1804,12 @@ html[data-home] .home-footer { padding-bottom: calc(var(--water-h) + 1rem); }
 @media (prefers-reduced-motion: reduce) { .acc-clip, .acc-dots, .acc-cover, .acc-close { transition: none !important; } }
 
 /* ── Hero call to action + corner language pill (2026-12-03, staging) ── */
-.hero-lang-corner { position: absolute; top: max(1.5rem, calc(env(safe-area-inset-top, 0px) + 0.75rem)); left: max(1.1rem, env(safe-area-inset-left, 0px)); z-index: 56; position: fixed; }   /* top left; stays put while scrolling (2026-12-07) */
+.hero-lang-corner { position: absolute; bottom: auto; top: max(1.5rem, calc(env(safe-area-inset-top, 0px) + 0.75rem)); left: max(1.1rem, env(safe-area-inset-left, 0px)); z-index: 56; }   /* top left over the hero, scrolls away with it (2026-12-10) */   /* top left; stays put while scrolling (2026-12-07) */
 html[data-past-hero] .hero-lang-corner .hero-lang { color: rgba(30,26,22,.8) !important; text-shadow: none !important; }
 html[data-past-hero] .hero-lang-corner .hero-lang:hover { color: #000 !important; }
 .hero-lang:hover { color: #F1EADF !important; }
 html:not([data-home]) .hero-lang-corner { display: none; }
+html:not([data-index-open]) .hero-lang-corner { display: none !important; }   /* no language button over the hero (Erik, 2026-12-10): it lives in the view box and in the menu */
 .hero-lang:focus-visible { outline: 2px solid #E8B54D; outline-offset: 3px; }
 /* ── Header: hamburger (replaces the MENU pill) ── */
 .hamburger { position: relative; width: 44px; height: 44px; min-height: 44px; padding: 0; background: none; border: 0; border-radius: 50%; cursor: pointer; transition: color 220ms ease, background 180ms ease; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
@@ -2836,3 +2837,15 @@ html[data-home] .bg-slide:not(.video-slide) { filter: none !important; }
 .bg-still-first { background-image: url(/images/bg/hero-m18t-first.jpg); }
 @media (max-aspect-ratio: 66/100) { .bg-still-first { background-image: url(/images/bg/hero-m18p-first.jpg); } }
 @media (min-aspect-ratio: 13/10)  { .bg-still-first { background-image: url(/images/bg/hero-m18-first.jpg); } }
+
+/* ── 2026-12-10: the landing shell on every inner page (components/InnerHero.tsx, lib/hero-routes.ts): hero, sticky bar, then the page ── */
+html[data-home] .hamburger[data-inner="false"][data-open="false"] { display: none !important; }   /* no hamburger: the bar's Information word replaces it */
+.site-bar-gap { height: clamp(.5rem, 1vw, .875rem); background: #FCFAF6; position: relative; z-index: 3; }
+.site-bar { position: sticky; top: 0; z-index: 90; display: flex; justify-content: space-between; align-items: flex-start; width: 100%; box-sizing: border-box; padding: .75rem clamp(1rem, 2.4vw, 2.5rem) .5rem; gap: 1rem; background: #FCFAF6; margin: 0; }
+.site-bar .ss-tab {
+  min-width: 0; border-radius: 0; flex: 0 0 auto; min-height: 40px; padding: 0 0 .5rem; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #9A958A; font-family: inherit; font-size: 1.15rem; font-weight: 600; letter-spacing: .01em; line-height: 1.2; text-transform: uppercase; text-decoration: none; transition: color .25s ease, border-color .25s ease; }
+.site-bar .ss-tab:hover { color: #000; }
+.site-bar .ss-tab[aria-current="page"] { color: #000; border-bottom-color: #000; }
+.site-bar .ss-tab:focus-visible { outline: 1px solid #1C1A17; outline-offset: 6px; }
+@media (max-width: 640px) { .site-bar { padding: .75rem 1rem .5rem; gap: .4rem; } .site-bar .ss-tab { font-size: clamp(.62rem, 3.05vw, .8rem); letter-spacing: 0; white-space: nowrap; } }
+html[data-inner] main { min-height: 100svh; position: relative; z-index: 2; background: #FCFAF6 !important; padding-top: 2.5rem; }   /* solid cream like the home sections; sits above the fixed hero video */

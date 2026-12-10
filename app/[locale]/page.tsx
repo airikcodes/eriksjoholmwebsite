@@ -13,6 +13,7 @@ import { buildLibrary, groupEntries } from "@/lib/library";
 import { getLatestRelease } from "@/lib/latest-release";
 import ScrollReveal from "@/components/ScrollReveal";
 import { getNotes } from "@/lib/notes";
+import { getProducts } from "@/lib/fourthwall";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -31,6 +32,9 @@ export default async function Home({
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
   const t = await getDictionary(locale);
+  // 2026-12-10: the Shop card in the Information tab shows the merch itself (the first two products), not a portrait
+  let shopImgs: string[] = [];
+  try { shopImgs = (await getProducts()).filter((p) => p.state.type === "AVAILABLE").map((p) => p.images?.[0]?.url).filter(Boolean).slice(0, 2) as string[]; } catch { /* shop offline: the card falls back to the banner photo */ }
   const notes = await getNotes(locale);
 
   // Released covers for the accordion: same data and grouping as /works, released albums, EPs and singles with a cover.
@@ -94,7 +98,14 @@ export default async function Home({
             }}
             labels={{
               tabNews: t.nav.notes,
-              tabSongs: t.concierge.tabSongs, tabStories: t.concierge.tabStories, tabConcerts: t.concierge.tabMoments, concertsHref: locale === DEFAULT_LOCALE ? "/concerts" : `/${locale}/concerts`, contactHref: locale === DEFAULT_LOCALE ? "/contact" : `/${locale}/contact`, tabsLabel: t.concierge.tabsLabel, locale,
+              infoItems: [
+                { label: "Bio",   sub: t.ui.subs.about,   href: "/about",   img: "/images/contact/about-erik-tasf-canon.jpg", color: true },
+                { label: t.nav.live,    sub: t.ui.subs.live,    href: "/live",    img: "/images/contact/info-tour-canon.jpg", color: true },
+                { label: t.nav.contact, sub: t.ui.subs.contact, href: "/contact", img: "/images/contact/info-contact-canon.jpg", color: true },
+                { label: t.nav.notes,   sub: t.ui.subs.notes,   href: "/notes",   img: "/images/contact/note-matched4.webp", color: true, soft: true },
+                { label: t.nav.shop,    sub: t.ui.subs.shop,    href: "/shop",    img: shopImgs[0] ?? "/images/banners/shop.jpg", img2: shopImgs[1], color: true, soft: true },
+              ].map((i) => ({ ...i, href: locale === DEFAULT_LOCALE ? i.href : `/${locale}${i.href}` })),
+              tabSongs: t.concierge.tabSongs, tabInfo: t.concierge.tabInfo, tabStories: t.concierge.tabStories, tabConcerts: t.concierge.tabMoments, concertsHref: locale === DEFAULT_LOCALE ? "/concerts" : `/${locale}/concerts`, contactHref: locale === DEFAULT_LOCALE ? "/contact" : `/${locale}/contact`, tabsLabel: t.concierge.tabsLabel, locale,
               storyPrompt: t.concierge.storyPrompt, storyChips: t.concierge.storyChips,
               storyNoMatch: t.concierge.storyNoMatch, storyShowAll: t.concierge.storyShowAll,
             }}

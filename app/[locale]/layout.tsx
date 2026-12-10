@@ -1,6 +1,8 @@
 import HeroLanguages from '@/components/HeroLanguages';
+import InnerLangBox from '@/components/InnerLangBox';
 import { notFound } from 'next/navigation';
 import TopBar from '@/components/TopBar';
+import InnerHero from '@/components/InnerHero';
 import { getDictionary } from '@/lib/dictionaries';
 import { UIProvider } from '@/components/UIProvider';
 import NavTracker from '@/components/NavTracker';
@@ -39,7 +41,9 @@ export default async function LocaleLayout({
       <NavTracker />
       <TopBar navItems={navItems} />
       <HeroLanguages />   {/* top-left language selector: always on the landing page, on other pages only while the index is open */}
+      <InnerHero labels={{ songs: t.concierge.tabSongs, concerts: t.concierge.tabMoments, stories: t.concierge.tabStories, info: t.concierge.tabInfo, tabsLabel: t.concierge.tabsLabel, tagline: t.ui.tagline }} />   {/* inner pages: hero + sticky bar above the page (2026-12-10) */}
       {children}
+      <InnerLangBox />
       <SpotifyDock />   {/* Spotify bar, bottom-left toggle (2026-12-09, staging only) */}
     </UIProvider>
   );

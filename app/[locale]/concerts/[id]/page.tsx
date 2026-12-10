@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import BackNav from '@/components/BackNav';
 import PageBanner from '@/components/PageBanner';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
-import { PROSE_BOX } from '@/lib/layout';
+import { PROSE_BOX, TYPE_SCALE_CSS } from '@/lib/layout';
 import { CONCERT_CONCEPTS, CONCERT_FORMATS, CONCERT_MOMENTS, CONFIG_CONCERT_IDS, CONFIG_MOMENT_IDS } from '@/data/concertFormats';
 
 /* One page per Moments card (baptism, wedding ceremony, farewell, milestone) and per concert (christmas, valentines, ...).
@@ -58,9 +58,10 @@ export default async function ConcertDetailPage({ params }: { params: Promise<{ 
   const lineups = CONCERT_FORMATS.filter((f) => item.works.includes(f.id));
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: '0px' } as React.CSSProperties}>
+    <main className="min-h-screen t3" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: '0px' } as React.CSSProperties}>
       <div className="relative" style={{ zIndex: 1 }}>
         <div style={PROSE_BOX}>
+          <style>{TYPE_SCALE_CSS}</style>
           {/* 2026-12-09 QA: the sticky back link had no backdrop, so while scrolling it was printed straight over the photo, the text and the booking button.
               It now sits on a small page-coloured chip: invisible at the top of the page (same colour as the page), readable over everything below. */}
           <style>{`.concert-back .back-nav{background:var(--page-solid);padding:.55rem .9rem;margin:-.55rem 0 0 -.9rem;color:var(--color-ink-primary) !important}`}</style>
@@ -90,7 +91,7 @@ export default async function ConcertDetailPage({ params }: { params: Promise<{ 
 
           {id === 'walkabout' && (
             <section style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.08)', padding: '2.5rem 0' }}>
-              <p style={EYEBROW}>{ui.concepts[id]?.videosHeading}</p>
+              <p className="t3-sub" style={EYEBROW}>{ui.concepts[id]?.videosHeading}</p>
               <p style={{ ...BODY, marginBottom: '1.6rem' }}>{ui.concepts[id]?.videosSub}</p>
               <div style={{ display: 'grid', gap: '1.8rem' }}>
                 {WA_VIDEOS.map((v) => (
@@ -106,17 +107,17 @@ export default async function ConcertDetailPage({ params }: { params: Promise<{ 
           )}
 
           <section style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.08)', padding: moment ? '2.5rem 0' : '2.5rem 0 6rem' }}>
-            <p style={EYEBROW}>{own?.whoHeading ?? ui.formatsHeading}</p>
+            <p className="t3-sub" style={EYEBROW}>{own?.whoHeading ?? ui.formatsHeading}</p>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
               {own && [[own.soloName, own.solo], [own.duoName, own.duo], [own.bandName, own.band]].filter(([, d]) => d).map(([n, d]) => (
                 <li key={n} style={{ margin: '0 0 1.1rem' }}>
-                  <p style={{ fontFamily: 'var(--font-inter)', fontWeight: 600, fontSize: '1.05rem', margin: '0 0 0.2rem', color: 'var(--color-ink-primary)' }}>{n}</p>
+                  <p className="t3-sub" style={{ fontFamily: 'var(--font-inter)', fontWeight: 600, fontSize: '1.05rem', margin: '0 0 0.2rem', color: 'var(--color-ink-primary)' }}>{n}</p>
                   <p style={{ ...BODY, margin: 0 }}>{d}</p>
                 </li>
               ))}
               {!own && lineups.map((f) => (
                 <li key={f.id} style={{ margin: '0 0 1.1rem' }}>
-                  <p style={{ fontFamily: 'var(--font-inter)', fontWeight: 600, fontSize: '1.05rem', margin: '0 0 0.2rem', color: 'var(--color-ink-primary)' }}>{f.name.replace(/^Erik Sjøholm /, '')}</p>
+                  <p className="t3-sub" style={{ fontFamily: 'var(--font-inter)', fontWeight: 600, fontSize: '1.05rem', margin: '0 0 0.2rem', color: 'var(--color-ink-primary)' }}>{f.name.replace(/^Erik Sjøholm /, '')}</p>
                   <p style={{ ...BODY, margin: 0 }}>{ui.formats[f.id] ?? f.description}</p>
                 </li>
               ))}
@@ -124,7 +125,7 @@ export default async function ConcertDetailPage({ params }: { params: Promise<{ 
           </section>
 
           {moment && <section style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.08)', padding: '2.5rem 0 6rem' }}>
-            <p style={EYEBROW}>{own?.setHeading ?? ui.setHeading}</p>
+            <p className="t3-sub" style={EYEBROW}>{own?.setHeading ?? ui.setHeading}</p>
             <p style={BODY}>{ui.concepts[id]?.setText ?? ui.setText}</p>
           </section>}
         </div>

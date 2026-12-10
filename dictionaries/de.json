@@ -89,7 +89,8 @@
     "playPreview": "Vorschau abspielen",
     "closePreview": "Vorschau schliessen",
     "dismiss": "Schliessen",
-    "noMatch": "Dazu finde ich nichts Passendes — hier sind drei Einstiege."
+    "noMatch": "Dazu finde ich nichts Passendes — hier sind drei Einstiege.",
+    "tabInfo": "Information"
   },
   "about": {
     "subtitle": "Singer-Songwriter · Luzern",
@@ -558,9 +559,9 @@
       "concerts": "Troubadour, Duo, Trio, Band",
       "stories": "Erzählshows",
       "live": "Auftritte und Termine",
-      "notes": "Tagebucheinträge",
+      "notes": "Releases, News und Notizen",
       "shop": "Merch und Drucke",
-      "contact": "melde dich",
+      "contact": "Buchungen, Zusammenarbeit, Presse",
       "audioPlayer": "einen Track anhören"
     },
     "next": "Weiter",

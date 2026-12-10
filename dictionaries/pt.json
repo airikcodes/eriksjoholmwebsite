@@ -89,7 +89,8 @@
     "playPreview": "Ouvir prévia",
     "closePreview": "Fechar prévia",
     "dismiss": "Dispensar",
-    "noMatch": "Nada corresponde exatamente — aqui ficam três pontos de partida."
+    "noMatch": "Nada corresponde exatamente — aqui ficam três pontos de partida.",
+    "tabInfo": "Informação"
   },
   "about": {
     "subtitle": "Cantor-compositor · Luzern",
@@ -558,9 +559,9 @@
       "concerts": "trovador, duo, trio, banda",
       "stories": "espetáculos de contação de histórias",
       "live": "espetáculos e datas",
-      "notes": "páginas de diário",
+      "notes": "lançamentos, novidades e notas",
       "shop": "merch e impressões",
-      "contact": "entra em contacto",
+      "contact": "reservas, colaborações, imprensa",
       "audioPlayer": "ouvir uma faixa"
     },
     "next": "Seguinte",

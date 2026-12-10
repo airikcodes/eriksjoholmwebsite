@@ -2,7 +2,8 @@
 
 import { Fragment, useState, useId, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
+import { LOCALES, DEFAULT_LOCALE } from "@/lib/locales";
 import { createPortal } from "react-dom";
 
 // The wall of cover art above the concierge. Collapsed: exactly two full rows (captions included) with a crisp bottom edge,
@@ -163,7 +164,7 @@ html[data-home] .vw-pill{bottom:4.9rem}
 .vw-pill button{all:unset;cursor:pointer;font:500 12px/1 var(--font-inter),"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.32px;text-transform:uppercase;color:rgba(0,0,0,.3);transition:color .2s}
 .vw-pill button:hover{color:rgba(0,0,0,.6)}
 .vw-pill button[aria-pressed="true"]{color:#000}
-.vw-pill button:focus-visible{outline:1px solid #000;outline-offset:4px}
+.vw-pill button:focus-visible{outline:1px solid #000;outline-offset:4px}.vw-pill .vw-sep{width:1px;align-self:stretch;background:rgba(0,0,0,.15)}.vw-lang{position:relative;display:flex;align-items:center}.vw-lang-list{position:absolute;bottom:calc(100% + 26px);right:-20px;display:grid;grid-template-columns:repeat(2,auto);gap:12px 22px;padding:16px 20px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.06)}.vw-lang-list button[aria-current="true"]{color:#000}
 .lv{width:min(800px,100%);margin:0 auto;padding:1.5rem 0 4rem;text-align:left}
 .lv ul{list-style:none;margin:0;padding:0}
 .lv-row{display:grid;grid-template-columns:1fr auto 3.5rem;gap:1rem;align-items:baseline;padding:.55rem 0;border-bottom:1px solid rgba(0,0,0,.07);color:#000;text-decoration:none;font:600 1.05rem/1.25 var(--font-inter),"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.01em;text-transform:uppercase;transition:color .15s}
@@ -197,15 +198,46 @@ const VIEW_LABELS: Record<string, Record<string, string>> = {
 
 export function ViewPill({ view, setView, show, views = ["list", "spectrum", "timeline"] }: { view: View; setView: (v: View) => void; show: boolean; views?: View[] }) {
   const [m, setM] = useState(false);
-  const [lang, setLang] = useState("en");
   // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => { setM(true); setLang((document.documentElement.lang || "en").slice(0, 2)); }, []);
+  useEffect(() => { setM(true); }, []);
+  const pathname = usePathname();
+  const router = useRouter();
+  const [langOpen, setLangOpen] = useState(false);
+  const pillRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!langOpen) return;
+    const off = (e: MouseEvent) => { if (pillRef.current && !pillRef.current.contains(e.target as Node)) setLangOpen(false); };
+    document.addEventListener("mousedown", off);
+    return () => document.removeEventListener("mousedown", off);
+  }, [langOpen]);
+  const curLoc = LOCALES.find(({ code }) => pathname === `/${code}` || pathname.startsWith(`/${code}/`))?.code ?? DEFAULT_LOCALE;
+  const lang = curLoc;   // from the URL, so the labels follow a language switch (document.lang does not update on client navigation)
+  function switchLocale(next: string) {
+    setLangOpen(false);
+    if (next === curLoc) return;
+    const base = curLoc === pathname.split("/")[1] ? (pathname.slice(curLoc.length + 1) || "/") : pathname;
+    const target = next === DEFAULT_LOCALE ? base : `/${next}${base === "/" ? "" : base}`;
+    document.cookie = `NEXT_LOCALE=${next}; path=/; max-age=${365 * 24 * 60 * 60}; SameSite=Lax`;
+    document.documentElement.lang = next;   // the root layout does not re-render on client navigation
+    router.push(target);
+  }
   if (!m) return null;
   return createPortal(
-    <div className="vw-pill" data-show={show ? "true" : "false"} role="group" aria-label={VIEW_LABELS[lang]?.group ?? "View"}>
+    <div ref={pillRef} className="vw-pill" data-show={show ? "true" : "false"} role="group" aria-label={VIEW_LABELS[lang]?.group ?? "View"}>
       {views.map((v) => (
         <button key={v} type="button" aria-pressed={view === v} tabIndex={show ? 0 : -1} onClick={() => setView(v)}>{VIEW_LABELS[lang]?.[v] ?? v}</button>
       ))}
+      <span className="vw-sep" aria-hidden="true" />
+      <div className="vw-lang">
+        <button type="button" tabIndex={show ? 0 : -1} aria-haspopup="listbox" aria-expanded={langOpen} aria-label="Language" onClick={() => setLangOpen((o) => !o)}>{curLoc} ▾</button>
+        {langOpen && (
+          <div className="vw-lang-list" role="listbox" aria-label="Language">
+            {LOCALES.map(({ code, name }) => (
+              <button key={code} type="button" role="option" lang={code} aria-selected={code === curLoc} aria-current={code === curLoc ? "true" : undefined} onClick={() => switchLocale(code)}>{name}</button>
+            ))}
+          </div>
+        )}
+      </div>
     </div>,
     document.body
   );

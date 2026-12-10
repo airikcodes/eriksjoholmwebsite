@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { HERO_INNER_RE } from "@/lib/hero-routes";
 import { SUBDOMAIN_HOSTS } from "@/lib/subdomain-routes";
 
 // The hero reel v18 (149 s, 15 chunks of 10 s, each played once in order, fades to white = loop) exists in three cuts of the
@@ -15,8 +16,8 @@ import { SUBDOMAIN_HOSTS } from "@/lib/subdomain-routes";
 // (The face-follow version is in PersistentBackground.tsx.bak_qa1209_prevariants.)
 // 2026-12-09 evening: v21 "alive" (64 s, 7 chunks: m21-NN, m21t-NN, m21p-NN, built by Working_Reel/v21_alive/v21_site.py) replaces v18 on
 // staging. Same intro and wordmark as v18, so the intro timings and first stills below still apply. Back to v18: REEL = "m18", CHUNKS = 15.
-const REEL = "m21";
-const CHUNKS = 7;
+const REEL = "m22";
+const CHUNKS = 6;
 type ReelSet = "" | "t" | "p";
 const screenSet = (): ReelSet => {
   const r = window.innerWidth / window.innerHeight;
@@ -111,7 +112,7 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
   // LOCALE_HOME_RE and wrongly trigger the homepage's video background on
   // those subdomains. Treat any subdomain host as never-home, full stop.
   const isSubdomain = SUBDOMAIN_HOSTS.has(host.split(":")[0]);
-  const isHome   = !isSubdomain && LOCALE_HOME_RE.test(pathname);
+  const isHome   = !isSubdomain && (LOCALE_HOME_RE.test(pathname) || HERO_INNER_RE.test(pathname));   // 2026-12-10: inner pages share the hero
 
   const [imgIdx, setImgIdx]      = useState(0);
   const [flip, setFlip]          = useState(false); // false = slot A active, true = slot B active

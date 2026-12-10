@@ -10,7 +10,7 @@ import Link from 'next/link';
 import { works, albums, getWork, type Work } from '@/data/works';
 import { localizeMeta } from '@/lib/meta-i18n';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
-import { PROSE_BOX } from '@/lib/layout';
+import { PROSE_BOX, TYPE_SCALE_CSS } from '@/lib/layout';
 
 const LOCALES = ['en', 'de', 'es', 'sv', 'fi', 'it', 'fr', 'pt'];
 
@@ -122,7 +122,7 @@ export default async function WorkPage({
   }
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)' }}>
+    <main className="min-h-screen t3" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)' }}>
       {musicJsonLd && (
         <script
           type="application/ld+json"
@@ -149,9 +149,10 @@ export default async function WorkPage({
 
       <div className="relative" style={{ zIndex: 1 }}>
         <div style={PROSE_BOX}>
+          <style>{TYPE_SCALE_CSS}</style>
 
           {/* ── Header ── */}
-          <div style={{ paddingTop: '5.5rem', paddingBottom: '4rem' }}>
+          <div style={{ paddingTop: '3rem', paddingBottom: '3rem' }}>
             <BackNav href="/#songs" fixed label={t.nav.songs} />
 
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '2rem', marginTop: '2rem', flexWrap: 'wrap' }}>
@@ -172,7 +173,8 @@ export default async function WorkPage({
               )}
 
               <div style={{ minWidth: 0, paddingTop: '0.25rem' }}>
-                <p style={{
+                <p className="t3-sub" style={{
+                  display:       'none',
                   fontFamily:    'var(--font-inter)',
                   fontSize:      '0.75rem',
                   letterSpacing: '0.32em',
@@ -196,7 +198,7 @@ export default async function WorkPage({
                 </h1>
 
                 {work.meta && (
-                  <p style={{
+                  <p className="t3-sub" style={{
                     fontFamily:    'var(--font-inter)',
                     fontSize:      '0.75rem',
                     letterSpacing: '0.12em',
@@ -230,13 +232,12 @@ export default async function WorkPage({
               </div>
             </div>
 
-            <span className="block" style={{ width: '2rem', height: '1px', background: '#C8922A', marginTop: '2.5rem' }} />
           </div>
 
           {/* ── Listen (released only) ── */}
           {!isUpcoming && (work.spotifyUrl || work.tidalUrl || work.appleMusicUrl || work.youtubeMusicUrl) && (
             <div style={{ paddingBottom: '3rem' }}>
-              <p style={{
+              <p className="t3-sub" style={{
                 fontFamily:    'var(--font-inter)',
                 fontSize:      '0.75rem',
                 letterSpacing: '0.35em',
@@ -331,7 +332,7 @@ export default async function WorkPage({
           {description && (
             <div style={{ paddingBottom: '4rem' }}>
               {descriptionHeading && (
-                <p style={{
+                <p className="t3-sub" style={{
                   fontFamily:    'var(--font-inter)',
                   fontSize:      '0.75rem',
                   letterSpacing: '0.35em',
@@ -370,7 +371,7 @@ export default async function WorkPage({
           {/* ── Lyrics (no translations) ── */}
           {work.lyrics && !work.lyricsTranslations && (
             <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
-              <p style={{
+              <p className="t3-sub" style={{
                 fontFamily:    'var(--font-inter)',
                 fontSize:      '0.75rem',
                 letterSpacing: '0.35em',
@@ -402,7 +403,7 @@ export default async function WorkPage({
           {/* ── Story ── */}
           {work.story && (
             <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
-              <p style={{
+              <p className="t3-sub" style={{
                 fontFamily:    'var(--font-inter)',
                 fontSize:      '0.75rem',
                 letterSpacing: '0.35em',
@@ -429,7 +430,7 @@ export default async function WorkPage({
             <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
               {work.credits.filter(c => c.url).map((credit, i) => (
                 <div key={i}>
-                  <p style={{
+                  <p className="t3-sub" style={{
                     fontFamily:    'var(--font-inter)',
                     fontSize:      '0.75rem',
                     letterSpacing: '0.35em',
@@ -504,7 +505,7 @@ export default async function WorkPage({
           {/* ── Behind the record ── */}
           {work.behindTheRecord && work.behindTheRecord.length > 0 && (
             <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
-              <p style={{
+              <p className="t3-sub" style={{
                 fontFamily:    'var(--font-inter)',
                 fontSize:      '0.75rem',
                 letterSpacing: '0.35em',
@@ -543,7 +544,7 @@ export default async function WorkPage({
           {/* ── From the Notes ── */}
           {work.relatedNotes && work.relatedNotes.length > 0 && (
             <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
-              <p style={{
+              <p className="t3-sub" style={{
                 fontFamily:    'var(--font-inter)',
                 fontSize:      '0.75rem',
                 letterSpacing: '0.35em',
@@ -577,7 +578,7 @@ export default async function WorkPage({
           {/* ── Part of an album ── */}
           {albumWork && (
             <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
-              <p style={{
+              <p className="t3-sub" style={{
                 fontFamily:    'var(--font-inter)',
                 fontSize:      '0.75rem',
                 letterSpacing: '0.35em',
@@ -638,7 +639,7 @@ export default async function WorkPage({
           {/* ── Credits ── */}
           {work.credits && work.credits.length > 0 && (
             <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
-              <p style={{
+              <p className="t3-sub" style={{
                 fontFamily:    'var(--font-inter)',
                 fontSize:      '0.75rem',
                 letterSpacing: '0.35em',
@@ -691,7 +692,7 @@ export default async function WorkPage({
           {/* ── Supported by ── */}
           {work.funders && work.funders.length > 0 && (
             <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
-              <p style={{
+              <p className="t3-sub" style={{
                 fontFamily:    'var(--font-inter)',
                 fontSize:      '0.75rem',
                 letterSpacing: '0.35em',

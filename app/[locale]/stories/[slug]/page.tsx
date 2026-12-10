@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { getShowPage, localizeShow } from '@/data/shows';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
-import { WIDE_BOX } from '@/lib/layout';
+import { PROSE_BOX, TYPE_SCALE_CSS } from '@/lib/layout';
 import BackNav from '@/components/BackNav';
 import PageBanner from '@/components/PageBanner';
 
@@ -66,7 +66,6 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
 
   const head = (n: string, label: string, id: string) => (
     <>
-      <p style={EYEBROW}>{n}</p>
       <h2 id={id} className="font-[family-name:var(--font-cormorant)] font-light" style={H2}>{label}</h2>
     </>
   );
@@ -85,7 +84,7 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
       <ol className="show-songs">
         {show.songs!.map((s) => (
           <li key={s.title}>
-            <p className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: 'clamp(1.25rem, 2.6vw, 1.55rem)', lineHeight: 1.3, color: 'var(--color-ink-primary)', margin: 0 }}>{s.title}</p>
+            <p className="t3-sub" style={{ fontSize: 'clamp(1.25rem, 2.6vw, 1.55rem)', lineHeight: 1.3, color: 'var(--color-ink-primary)', margin: 0 }}>{s.title}</p>
             {s.note && <p style={{ ...BODY, margin: '0.3rem 0 0' }}>{s.note}</p>}
           </li>
         ))}
@@ -222,9 +221,10 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
   );
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: '0px' } as React.CSSProperties}>
+    <main className="min-h-screen t3" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: '0px' } as React.CSSProperties}>
       <div className="relative" style={{ zIndex: 1 }}>
-        <div style={WIDE_BOX}>
+        <div style={PROSE_BOX}>
+          <style>{TYPE_SCALE_CSS}</style>
           <PageBanner narrow image={show.heroImage} title={show.title} sub={show.tagline} />
           <header style={{ paddingTop: '0', paddingBottom: '3rem' }}>
             <BackNav href="/#stories" fixed label={t.nav.stories} />

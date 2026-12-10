@@ -89,7 +89,8 @@
     "playPreview": "Ascolta l'anteprima",
     "closePreview": "Chiudi l'anteprima",
     "dismiss": "Chiudi",
-    "noMatch": "Niente di preciso per questa richiesta — ecco tre punti di partenza."
+    "noMatch": "Niente di preciso per questa richiesta — ecco tre punti di partenza.",
+    "tabInfo": "Informazioni"
   },
   "about": {
     "subtitle": "Singer-songwriter · Luzern",
@@ -558,9 +559,9 @@
       "concerts": "trovatore, duo, trio, band",
       "stories": "spettacoli di storytelling",
       "live": "spettacoli e date",
-      "notes": "pagine di diario",
+      "notes": "uscite, novità e note",
       "shop": "merch e stampe",
-      "contact": "scrivimi",
+      "contact": "prenotazioni, collaborazioni, stampa",
       "audioPlayer": "ascolta un brano"
     },
     "next": "Avanti",

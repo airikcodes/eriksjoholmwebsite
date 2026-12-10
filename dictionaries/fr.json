@@ -89,7 +89,8 @@
     "playPreview": "Écouter un extrait",
     "closePreview": "Fermer l'extrait",
     "dismiss": "Fermer",
-    "noMatch": "Rien ne correspond exactement — voici trois façons d'entrer."
+    "noMatch": "Rien ne correspond exactement — voici trois façons d'entrer.",
+    "tabInfo": "Informations"
   },
   "about": {
     "subtitle": "Auteur-compositeur-interprète · Luzern",
@@ -558,9 +559,9 @@
       "concerts": "troubadour, duo, trio, groupe",
       "stories": "spectacles de conte",
       "live": "spectacles et dates",
-      "notes": "pages de journal",
+      "notes": "sorties, nouvelles et notes",
       "shop": "merch et tirages",
-      "contact": "écris-moi",
+      "contact": "réservations, collaborations, presse",
       "audioPlayer": "écouter un morceau"
     },
     "next": "Suivant",

@@ -1,0 +1,61 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { LOCALES, DEFAULT_LOCALE } from '@/lib/locales';
+
+/**
+ * Small square language box for inner pages (bio, tour, contact, news, shop ...), bottom centre, same look as the
+ * view box on the landing page. Hidden on the landing page itself, where the view box carries the language picker.
+ */
+export default function InnerLangBox() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const cur = LOCALES.find(({ code }) => pathname === `/${code}` || pathname.startsWith(`/${code}/`))?.code ?? DEFAULT_LOCALE;
+
+  useEffect(() => {
+    if (!open) return;
+    const off = (e: MouseEvent) => { if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('mousedown', off);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('mousedown', off); document.removeEventListener('keydown', esc); };
+  }, [open]);
+
+  function switchLocale(next: string) {
+    setOpen(false);
+    if (next === cur) return;
+    const base = cur === pathname.split('/')[1] ? (pathname.slice(cur.length + 1) || '/') : pathname;
+    const target = next === DEFAULT_LOCALE ? base : `/${next}${base === '/' ? '' : base}`;
+    document.cookie = `NEXT_LOCALE=${next}; path=/; max-age=${365 * 24 * 60 * 60}; SameSite=Lax`;
+    document.documentElement.lang = next;   // the root layout does not re-render on client navigation
+    router.push(target);
+  }
+
+  // the landing page (/ or /xx) has the language picker in its view box
+  if (pathname === '/' || LOCALES.some(({ code }) => pathname === `/${code}`)) return null;
+
+  return (
+    <div ref={rootRef} className="lang-box">
+      <style>{`
+.lang-box{display:flex;align-items:center;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;padding:15px 20px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.06)}
+html[data-home] .lang-box{bottom:4.9rem}   /* same height as the view box on the landing page */
+.lang-box button{all:unset;cursor:pointer;font:500 12px/1 var(--font-inter),"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.32px;text-transform:uppercase;color:rgba(0,0,0,.45);transition:color .2s}
+.lang-box button:hover{color:#000}
+.lang-box button:focus-visible{outline:1px solid #000;outline-offset:4px}
+.lang-box-list{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(2,auto);gap:12px 22px;padding:16px 20px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.06)}
+.lang-box-list button[aria-current="true"]{color:#000}
+`}</style>
+      <button type="button" aria-haspopup="listbox" aria-expanded={open} aria-label="Language" onClick={() => setOpen((o) => !o)}>{cur} ▾</button>
+      {open && (
+        <div className="lang-box-list" role="listbox" aria-label="Language">
+          {LOCALES.map(({ code, name }) => (
+            <button key={code} type="button" role="option" lang={code} aria-selected={code === cur} aria-current={code === cur ? 'true' : undefined} onClick={() => switchLocale(code)}>{name}</button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

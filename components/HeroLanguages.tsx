@@ -50,6 +50,7 @@ export default function HeroLanguages() {
     const target = next === DEFAULT_LOCALE ? base : `/${next}${base === '/' ? '' : base}`;
     // eslint-disable-next-line react-hooks/immutability
     document.cookie = `NEXT_LOCALE=${next}; path=/; max-age=${365 * 24 * 60 * 60}; SameSite=Lax`;
+    document.documentElement.lang = next;   // the root layout does not re-render on client navigation
     router.push(target);
   }
 
@@ -108,7 +109,7 @@ export default function HeroLanguages() {
           aria-label="Language"
           style={{
             position:      'absolute',
-            top:            'calc(100% + 0.6rem)',
+            top:            'calc(100% + 0.4rem)',
             left:           0,
             display:        'grid',
             gridTemplateColumns: 'repeat(2, auto)',

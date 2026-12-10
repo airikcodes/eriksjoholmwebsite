@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import { HERO_INNER_RE } from '@/lib/hero-routes';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { LOCALE_CODES as LOCALES, DEFAULT_LOCALE } from '@/lib/locales';
@@ -57,7 +58,7 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
   const [langOpen, setLangOpen]     = useState(false);
   const [pastHero, setPastHero]     = useState(false);
   const [hideBtn, setHideBtn]       = useState(false);   // phones, past the hero: hide the hamburger while scrolling down so it never sits over fields   // home only: the page has scrolled below the video hero (white sections)
-  const isHome = barePath(pathname) === '/';
+  const isHome = barePath(pathname) === '/' || HERO_INNER_RE.test(pathname);   // 2026-12-10: inner pages wear the landing shell (hero + bar), no hamburger
   // 2026-12-09 QA: inner pages. Below ~900 px the text column reaches the fixed hamburger, so while reading it sat on top of text, tabs and
   // form fields. Same rule as on the home page: hidden while scrolling down, back as soon as you scroll up or reach the top.
   useEffect(() => {

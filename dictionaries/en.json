@@ -89,7 +89,8 @@
     "playPreview": "Play preview",
     "closePreview": "Close preview",
     "dismiss": "Dismiss",
-    "noMatch": "Nothing matches that exactly — here are three places to start."
+    "noMatch": "Nothing matches that exactly — here are three places to start.",
+    "tabInfo": "Information"
   },
   "about": {
     "subtitle": "Singer-songwriter · Luzern",
@@ -522,7 +523,7 @@
       "Some things are hard to say in words. So in our storytelling concerts, solo or with friends on stage, the story flows into a song at the moments that matter most, and then carries on.",
       "You bring the audience, we bring the stories and the songs. Get in touch.",
       "Maybe a song could be part of your project? A gift for someone you love, or a theme for something you’re building? I write custom songs too.",
-      "I also have a catalog of songs for sync licensing. Want one in your film? Get in touch.",
+      "I also have a catalog of songs for sync licensing. Want one in your film?",
       "Whatever your project is, I’d love to hear about it."
     ],
     "links": {
@@ -557,9 +558,9 @@
       "concerts": "troubadour, duo, trio, band",
       "stories": "storytelling shows",
       "live": "shows and dates",
-      "notes": "journal entries",
+      "notes": "releases, news and notes",
       "shop": "merch and prints",
-      "contact": "get in touch",
+      "contact": "bookings, collaborations, press",
       "audioPlayer": "hear a track"
     },
     "next": "Next",

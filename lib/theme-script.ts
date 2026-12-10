@@ -17,6 +17,7 @@
 // navigation and on a slow timer.
 import { SHOW_TONE_TOGGLE } from "./tone-flag";
 import { BOTTOM_MODE } from "./bottom-mode";
+import { HERO_INNER_RE_SRC } from "./hero-routes";
 
 export const THEME_SCRIPT = `(function(){
   var LOCK_DAY=${SHOW_TONE_TOGGLE ? "false" : "true"}; // lib/tone-flag.ts: when the toggle is off the site is always day
@@ -52,7 +53,9 @@ export const THEME_SCRIPT = `(function(){
     m.setAttribute('content',tone==='night'?'#2A2622':'#F7F3EE');
     var sub=/^(sync)\\./.test(location.hostname);
     var home=!sub&&/^\\/([a-z]{2})?\\/?$/.test(location.pathname);
-    if(home)d.setAttribute('data-home','');else d.removeAttribute('data-home');
+    var inner=!sub&&new RegExp(${JSON.stringify(HERO_INNER_RE_SRC)}).test(location.pathname);   // lib/hero-routes.ts: inner pages wear the landing shell too
+    if(home||inner)d.setAttribute('data-home','');else d.removeAttribute('data-home');
+    if(inner)d.setAttribute('data-inner','');else d.removeAttribute('data-inner');
     if(${BOTTOM_MODE === "blur" ? "true" : "false"})d.setAttribute('data-bottom','blur');else d.removeAttribute('data-bottom');   // lib/bottom-mode.ts
   }
   window.__applyTheme=apply;
