@@ -54,7 +54,7 @@ export default async function Contact({
           <div className="contact-offers">
             <style>{`
 .contact-offers{padding:1.5rem 0 4rem}
-.contact-offers .co-direct{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.25rem;margin:0 0 2.5rem}
+.contact-offers .co-direct{display:flex;flex-direction:column;align-items:flex-start;gap:.9rem;margin:0 0 2.5rem}.contact-offers .co-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.25rem}
 .contact-offers .co-direct a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .contact-offers .copy-email{all:unset;cursor:pointer;font:500 12px/1 var(--font-inter),system-ui,sans-serif;letter-spacing:.2px;text-transform:uppercase;color:rgba(0,0,0,.5);border-bottom:1px solid rgba(0,0,0,.3);padding-bottom:2px}
 .contact-offers .copy-email:hover{color:#000}
@@ -66,8 +66,7 @@ export default async function Contact({
 .contact-offers .co-links a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600}
 `}</style>
             <p className="co-direct">
-              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-              <CopyEmail text={EMAIL} copy={o.copy} copied={o.copied} />
+              <span className="co-row"><a href={`mailto:${EMAIL}`}>{EMAIL}</a><CopyEmail text={EMAIL} copy={o.copy} copied={o.copied} /></span>
               <a href={`tel:${PHONE_TEL}`}>{PHONE}</a>
             </p>
             <ul>
