@@ -5,14 +5,17 @@ import NextPage from '@/components/NextPage';
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
 import { PROSE_BOX } from '@/lib/layout';
 import PageBanner from '@/components/PageBanner';
-import BookingConversation from '@/components/BookingConversation';
-import CustomSongPlayer from '@/components/CustomSongPlayer';
-import { featuredCustomSongs, CUSTOM_SONGS_PLAYLIST_URL } from '@/data/customSongs';
+import CopyEmail from '@/components/CopyEmail';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   return pageMeta(locale, 'contact', { canonical: 'https://eriksjoholm.com/contact', twitter: true });
 }
+
+const EMAIL = 'erik@eriksjoholm.com';
+const PHONE = '+41 77 289 54 42';
+const PHONE_TEL = '+41772895442';
+type Offers = { intro: string; copy: string; copied: string; write: string; seeConcerts: string; seeStories: string; items: { id: string; title: string; body: string; ask: string; subject: string }[] };
 
 const social = [
   { label: "Instagram", href: "https://www.instagram.com/eriksjoholmofficial",        hover: "hover:text-[color:var(--color-ink-primary)]" },
@@ -32,6 +35,9 @@ export default async function Contact({
   if (!hasLocale(locale)) notFound();
   const t = await getDictionary(locale);
   const c = t.contact;
+  // 2026-12-10: English first; the other languages fall back to it until translated
+  const en = await getDictionary('en');
+  const o = ((c as unknown as { offers?: Offers }).offers ?? (en.contact as unknown as { offers: Offers }).offers);
 
   return (
     <main className="min-h-screen jx" style={{ background: "var(--page-solid)", color: "var(--color-ink-primary)", ['--banner-h' as string]: '0px' } as React.CSSProperties}>
@@ -41,30 +47,42 @@ export default async function Contact({
         <div style={PROSE_BOX}>
 
           {/* ── Hero ── */}
-          <PageBanner image="/images/banners/contact.jpg" position="64% 50%" /* 2026-12-09 QA: on the 4:5 phone crop his face sat at the right edge; this keeps him inside the frame */ title={t.nav.contact} sub={<>{c.introPlan} <a href="mailto:erik@eriksjoholm.com" style={{ textDecoration: 'underline', textUnderlineOffset: '3px', whiteSpace: 'nowrap' }}>erik@eriksjoholm.com</a>.</>} />
+          <PageBanner image="/images/banners/contact.jpg" position="64% 50%" /* 2026-12-09 QA: on the 4:5 phone crop his face sat at the right edge; this keeps him inside the frame */ title={t.nav.contact} sub={<>{o.intro}</>} />
 
-          {/* ── Request: "Let's plan your event" (moved here from the landing page, 2026-12-07; #book, #live-performance, #custom-song, #book-concert-<format> land here) ── */}
-          <div className="ts-wrap contact-book">
-            <style>{`.contact-book .ts-book { padding-top: 1.5rem !important; padding-bottom: 4rem !important; } .contact-book .bkc { padding-top: 1.5rem !important; } .contact-book .ts-book { background: transparent; padding-left: 0; padding-right: 0; text-align: left; } .contact-book .ts-inner, .contact-book .ts-book-inner { max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; } .contact-book .concierge-heading { color: var(--color-ink-primary); text-shadow: none; } .contact-book .concierge-input { background: #fff; color: #1C1A17; border-color: rgba(110,83,22,0.35); } .contact-book .concierge-input:focus { background: #fff; border-color: #6E5316; } .contact-book .concierge-input::placeholder { color: rgba(28,26,23,0.55); }`}</style>
-            <section id="book" aria-labelledby="shows-heading" className="ts-section ts-book">
-              <div className="ts-inner ts-book-inner">
-                <BookingConversation c={t.book} heading={t.ui.booking.landingHeading} extras={{
-                  song: (
-                    <div>
-                      <CustomSongPlayer songs={featuredCustomSongs} playlistUrl={CUSTOM_SONGS_PLAYLIST_URL} moreLabel={t.ui.songs.moreExamples} heading={t.ui.songs.customHeading} intro={t.ui.songs.customIntro} steps={t.ui.songs.customSteps} examplesLabel={t.ui.songs.customExamples} />
-                      <span id="custom-song" aria-hidden="true" />
-                    </div>
-                  ),
-                  sync: (
-                    <div style={{ display: "flex", gap: "1.5rem", flexWrap: "wrap" }}>
-                      <a href="https://sync.eriksjoholm.com" style={{ fontFamily: "var(--font-inter)", fontSize: "0.85rem", color: "#111", textDecoration: "underline", textUnderlineOffset: "3px" }}>{t.songs.sync.cta}</a>
-                      <a href="https://eriksjoholmofficial.disco.ac/cat/1272966979" target="_blank" rel="noopener noreferrer" style={{ fontFamily: "var(--font-inter)", fontSize: "0.85rem", color: "#111", textDecoration: "underline", textUnderlineOffset: "3px" }}>{t.sync.openOnDisco}</a>
-                      <span id="sync-license" aria-hidden="true" />
-                    </div>
-                  ),
-                }} />
-              </div>
-            </section>
+          {/* ── 2026-12-10: no form. Email, phone and the four offers as one plain list; each row opens the visitor's own mail app with the subject set ── */}
+          <div className="contact-offers">
+            <style>{`
+.contact-offers{padding:1.5rem 0 4rem}
+.contact-offers .co-direct{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.25rem;margin:0 0 2.5rem}
+.contact-offers .co-direct a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.contact-offers .copy-email{all:unset;cursor:pointer;font:500 12px/1 var(--font-inter),system-ui,sans-serif;letter-spacing:.2px;text-transform:uppercase;color:rgba(0,0,0,.5);border-bottom:1px solid rgba(0,0,0,.3);padding-bottom:2px}
+.contact-offers .copy-email:hover{color:#000}
+.contact-offers ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(0,0,0,.12)}
+.contact-offers li{padding:1.5rem 0;border-bottom:1px solid rgba(0,0,0,.12)}
+.contact-offers li h2{margin:0 0 .35rem;font-family:var(--font-inter),system-ui,sans-serif;font-weight:700;font-size:1.1rem;line-height:1.35;letter-spacing:0;text-transform:none}.contact-offers li p{hyphenate-limit-chars:8 4 4}
+.contact-offers li p{margin:0 0 .6rem}
+.contact-offers .co-links{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
+.contact-offers .co-links a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+`}</style>
+            <p className="co-direct">
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              <CopyEmail text={EMAIL} copy={o.copy} copied={o.copied} />
+              <a href={`tel:${PHONE_TEL}`}>{PHONE}</a>
+            </p>
+            <ul>
+              {o.items.map((it: { id: string; title: string; body: string; ask: string; subject: string; more?: string }) => (
+                <li key={it.id} id={it.id === 'concert' ? 'book' : it.id === 'song' ? 'custom-song' : it.id === 'sync' ? 'sync-license' : undefined}>
+                  <h2>{it.title}</h2>
+                  <p>{it.body}</p>
+                  <p className="co-links">
+                    <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(it.subject)}`}>{o.write}</a>
+                    {it.id === 'sync' && <a href="https://sync.eriksjoholm.com">{t.songs.sync.cta}</a>}
+                    {it.id === 'concert' && <a href={locale === 'en' ? '/concerts' : `/${locale}/concerts`}>{o.seeConcerts}</a>}
+                    {it.id === 'story' && <a href={locale === 'en' ? '/stories' : `/${locale}/stories`}>{o.seeStories}</a>}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* The mailing list ("Stay in touch") now lives on the News page (/notes#mailing-list), 2026-12-07. */}

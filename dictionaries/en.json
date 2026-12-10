@@ -193,7 +193,45 @@
     "elsewhere": "Elsewhere",
     "subtitle": "Bookings, collaborations, press — or just a kind word",
     "introPlan": "Looking for a concert, a private event, a custom song or a storytelling evening? Write down what you need below and it opens as a ready-made email, or email me directly at",
-    "introWrite": "Press, collaborations or a kind word? Write to"
+    "introWrite": "Press, collaborations or a kind word? Write to",
+    "offers": {
+      "intro": "Looking for a concert, a storytelling evening, a custom song or a sync licence? Write to me, or call.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "write": "Write about this",
+      "seeConcerts": "See the concerts",
+      "seeStories": "See the shows",
+      "items": [
+        {
+          "id": "concert",
+          "title": "Concert",
+          "body": "Solo, duo, trio or band, for venues, festivals and private events. Tell me the date, the place and what kind of evening you have in mind.",
+          "ask": "",
+          "subject": "Concert enquiry"
+        },
+        {
+          "id": "story",
+          "title": "Storytelling show",
+          "body": "Stories and songs for theatres, festivals and schools, in English or Swedish. Tell me where, and for whom.",
+          "ask": "",
+          "subject": "Storytelling show enquiry"
+        },
+        {
+          "id": "song",
+          "title": "Custom song",
+          "body": "A song written from scratch for a person, a wedding or a company. Tell me who it is for and what it should say.",
+          "ask": "",
+          "subject": "Custom song enquiry"
+        },
+        {
+          "id": "sync",
+          "title": "Sync licence",
+          "body": "My songs for film, TV, advertising and games, in one simple agreement. Tell me about the project.",
+          "ask": "",
+          "subject": "Sync licence enquiry"
+        }
+      ]
+    }
   },
   "storyteller": {
     "eyebrow": "A Storytelling Concert",
