@@ -182,7 +182,7 @@ html[data-home] .vw-pill{bottom:4.9rem}
 .tl-lab{position:absolute;left:14px;top:-10px;display:flex;flex-direction:column;white-space:nowrap;font:600 .8rem/1.2 var(--font-inter),"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.01em;text-transform:uppercase}
 .tl-name{max-width:min(220px,26vw);overflow:hidden;text-overflow:ellipsis}
 .tl-year{font-weight:500;font-size:.7rem;opacity:.7}
-@media (max-width:640px){.lv-row{font-size:.9rem;grid-template-columns:1fr 3rem}.lv-k{display:none}.tl-lab{font-size:.62rem}.tl-year{font-size:.56rem}.vw-pill{gap:12px;padding:13px 14px;max-width:calc(100vw - 2rem)}.vw-pill button{font-size:11px;letter-spacing:.2px}}
+@media (max-width:640px){.lv-row{font-size:.9rem;grid-template-columns:1fr 3rem}.lv-k{display:none}.tl-lab{font-size:.62rem}.tl-year{font-size:.56rem}.vw-pill{gap:12px;padding:0 14px;height:44px;box-sizing:border-box;align-items:center;max-width:calc(100vw - 2rem - 43px);left:auto !important;transform:none !important;right:calc(1rem + 43px) !important;bottom:max(1rem,calc(env(safe-area-inset-bottom,0px) + .75rem)) !important}html[data-music-open] .vw-pill{bottom:calc(104px + 1rem) !important}.vw-pill button{font-size:11px;letter-spacing:.2px}}
 `;
 
 const VIEW_LABELS: Record<string, Record<string, string>> = {
