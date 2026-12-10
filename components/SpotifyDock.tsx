@@ -25,9 +25,30 @@ export default function SpotifyDock() {
     return () => document.documentElement.removeAttribute("data-music-open");
   }, [open]);
 
+  // tablet/desktop: the music button attaches to the right end of the centred bar (view bar or language box) as its last cell
+  useEffect(() => {
+    const root = document.documentElement;
+    const clear = () => { ["--dock-left", "--dock-bottom", "--dock-h"].forEach((v) => root.style.removeProperty(v)); root.removeAttribute("data-dock"); };
+    const place = () => {
+      if (window.innerWidth <= 640) { clear(); return; }
+      const cand = Array.from(document.querySelectorAll<HTMLElement>(".vw-pill[data-show='true'], .lang-box"));
+      const el = cand.find((e) => { const cs = getComputedStyle(e); const b = e.getBoundingClientRect(); return cs.display !== "none" && b.width > 0 && parseFloat(cs.opacity) > 0.5; });
+      if (!el) { clear(); return; }
+      const b = el.getBoundingClientRect();
+      root.style.setProperty("--dock-left", `${Math.round(b.right) - 1}px`);
+      root.style.setProperty("--dock-bottom", `${Math.round(window.innerHeight - b.bottom)}px`);
+      root.style.setProperty("--dock-h", `${Math.round(b.height)}px`);
+      root.setAttribute("data-dock", "1");
+    };
+    place();
+    const id = window.setInterval(place, 250);
+    window.addEventListener("resize", place);
+    return () => { window.clearInterval(id); window.removeEventListener("resize", place); clear(); };
+  }, []);
+
   return (
     <>
-      <style>{`/* Hero sound button hidden for now (the video has no sound); the code stays in PersistentBackground.tsx for the later own player. Erik, 2026-12-09 */.bg-sound{display:none !important}/* cookie banner (Erik 2026-12-10): bottom-right, directly above the music button; steps up above the bar while the bar is open */.consent{left:auto !important;right:max(1.5rem, env(safe-area-inset-right, 0px)) !important;bottom:calc(max(1.5rem, env(safe-area-inset-bottom, 0px) + 0.75rem) + 3.5rem) !important;z-index:62 !important}html[data-music-open] .consent{bottom:calc(104px + 1rem + 3.5rem) !important}@media(max-width:600px){.consent{right:12px !important;left:12px !important;width:auto !important}}/* phone: music button is the square last cell of the view bar (Erik 2026-12-11) */@media(max-width:640px){.spotify-dock-toggle{border-radius:0 !important;right:1rem !important;box-sizing:border-box;border:1px solid rgba(0,0,0,.3) !important;background:#fff !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;bottom:max(1rem,calc(env(safe-area-inset-bottom,0px) + .75rem)) !important}html[data-music-open] .spotify-dock-toggle{bottom:calc(104px + 1rem) !important}}`}</style>
+      <style>{`/* Hero sound button hidden for now (the video has no sound); the code stays in PersistentBackground.tsx for the later own player. Erik, 2026-12-09 */.bg-sound{display:none !important}/* cookie banner (Erik 2026-12-10): bottom-right, directly above the music button; steps up above the bar while the bar is open */.consent{left:auto !important;right:max(1.5rem, env(safe-area-inset-right, 0px)) !important;bottom:calc(max(1.5rem, env(safe-area-inset-bottom, 0px) + 0.75rem) + 3.5rem) !important;z-index:62 !important}html[data-music-open] .consent{bottom:calc(104px + 1rem + 3.5rem) !important}@media(max-width:600px){.consent{right:12px !important;left:12px !important;width:auto !important}}@media(min-width:641px){html[data-dock] .spotify-dock-toggle{left:var(--dock-left) !important;right:auto !important;bottom:var(--dock-bottom) !important;height:var(--dock-h) !important;width:var(--dock-h) !important;border-radius:0 !important;box-sizing:border-box;border:1px solid rgba(0,0,0,.3) !important;background:#fff !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;transition:none !important}html[data-dock] .consent{bottom:max(1.5rem, env(safe-area-inset-bottom, 0px) + 0.75rem) !important}html[data-music-open] .vw-pill,html[data-music-open] .lang-box{bottom:calc(104px + 1rem) !important}}/* phone: music button is the square last cell of the view bar (Erik 2026-12-11) */@media(max-width:640px){.spotify-dock-toggle{border-radius:0 !important;right:1rem !important;box-sizing:border-box;border:1px solid rgba(0,0,0,.3) !important;background:#fff !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;bottom:max(1rem,calc(env(safe-area-inset-bottom,0px) + .75rem)) !important}html[data-music-open] .spotify-dock-toggle{bottom:calc(104px + 1rem) !important}}`}</style>
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}

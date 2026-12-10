@@ -6,6 +6,7 @@ import { getDictionary, hasLocale } from "@/lib/dictionaries";
 import { PROSE_BOX } from '@/lib/layout';
 import PageBanner from '@/components/PageBanner';
 import CopyEmail from '@/components/CopyEmail';
+import { CUSTOM_SONGS_PLAYLIST_URL } from '@/data/customSongs';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 const EMAIL = 'erik@eriksjoholm.com';
 const PHONE = '+41 77 289 54 42';
 const PHONE_TEL = '+41772895442';
-type Offers = { intro: string; copy: string; copied: string; write: string; seeConcerts: string; seeStories: string; items: { id: string; title: string; body: string; ask: string; subject: string }[] };
+type Offers = { intro: string; copy: string; copied: string; write: string; seeConcerts: string; seeStories: string; hearExamples?: string; items: { id: string; title: string; body: string; ask: string; subject: string }[] };
 
 const social = [
   { label: "Instagram", href: "https://www.instagram.com/eriksjoholmofficial",        hover: "hover:text-[color:var(--color-ink-primary)]" },
@@ -75,7 +76,7 @@ export default async function Contact({
                   <h2>{it.title}</h2>
                   <p>{it.body}</p>
                   <p className="co-links">
-                    <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(it.subject)}`}>{o.write}</a>
+                    {it.id === 'song' && <a href={CUSTOM_SONGS_PLAYLIST_URL} target="_blank" rel="noopener noreferrer">{o.hearExamples ?? 'Hear examples'}</a>}
                     {it.id === 'sync' && <a href="https://sync.eriksjoholm.com">{t.songs.sync.cta}</a>}
                     {it.id === 'concert' && <a href={locale === 'en' ? '/concerts' : `/${locale}/concerts`}>{o.seeConcerts}</a>}
                     {it.id === 'story' && <a href={locale === 'en' ? '/stories' : `/${locale}/stories`}>{o.seeStories}</a>}
