@@ -44,6 +44,7 @@ export default function InnerLangBox() {
 html[data-home] .lang-box{bottom:4.9rem}   /* same height as the view box on the landing page */
 .lang-box button{all:unset;cursor:pointer;font:500 12px/1 var(--font-inter),"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.32px;text-transform:uppercase;color:rgba(0,0,0,.45);transition:color .2s}
 .lang-box button:hover{color:#000}
+@media (max-width:700px){.lang-box{left:max(1.5rem,env(safe-area-inset-left,0px));transform:none;bottom:max(1.5rem,calc(env(safe-area-inset-bottom,0px) + .75rem));padding:0 16px;height:44px}.lang-box-list{left:0;transform:none}}
 .lang-box button:focus-visible{outline:1px solid #000;outline-offset:4px}
 .lang-box-list{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(2,auto);gap:12px 22px;padding:16px 20px;background:#fff;border-radius:0;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.06)}
 .lang-box-list button[aria-current="true"]{color:#000}

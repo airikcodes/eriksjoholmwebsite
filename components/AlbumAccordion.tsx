@@ -161,7 +161,7 @@ export const VIEW_CSS = `
 .vw-pill{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;display:flex;gap:20px;padding:15px 20px;background:#fff;border-radius:0;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.06);opacity:0;pointer-events:none;transition:opacity .25s}
 .vw-pill[data-show="true"]{opacity:1;pointer-events:auto}
 html[data-home] .vw-pill{bottom:4.9rem}
-.vw-pill button{all:unset;cursor:pointer;font:500 12px/1 var(--font-inter),"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.32px;text-transform:uppercase;color:rgba(0,0,0,.3);transition:color .2s}
+.vw-pill button{all:unset;white-space:nowrap;cursor:pointer;font:500 12px/1 var(--font-inter),"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.32px;text-transform:uppercase;color:rgba(0,0,0,.3);transition:color .2s}
 .vw-pill button:hover{color:rgba(0,0,0,.6)}
 .vw-pill button[aria-pressed="true"]{color:#000}
 .vw-pill button:focus-visible{outline:1px solid #000;outline-offset:4px}.vw-pill .vw-sep{width:1px;align-self:stretch;background:rgba(0,0,0,.15)}.vw-lang{position:relative;display:flex;align-items:center}.vw-lang-list{position:absolute;bottom:calc(100% + 26px);right:-20px;display:grid;grid-template-columns:repeat(2,auto);gap:12px 22px;padding:16px 20px;background:#fff;border-radius:0;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.06)}.vw-lang-list button[aria-current="true"]{color:#000}
@@ -182,7 +182,7 @@ html[data-home] .vw-pill{bottom:4.9rem}
 .tl-lab{position:absolute;left:14px;top:-10px;display:flex;flex-direction:column;white-space:nowrap;font:600 .8rem/1.2 var(--font-inter),"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.01em;text-transform:uppercase}
 .tl-name{max-width:min(220px,26vw);overflow:hidden;text-overflow:ellipsis}
 .tl-year{font-weight:500;font-size:.7rem;opacity:.7}
-@media (max-width:640px){.lv-row{font-size:.9rem;grid-template-columns:1fr 3rem}.lv-k{display:none}.tl-lab{font-size:.62rem}.tl-year{font-size:.56rem}.vw-pill{gap:14px;padding:13px 16px}}
+@media (max-width:640px){.lv-row{font-size:.9rem;grid-template-columns:1fr 3rem}.lv-k{display:none}.tl-lab{font-size:.62rem}.tl-year{font-size:.56rem}.vw-pill{gap:12px;padding:13px 14px;max-width:calc(100vw - 2rem)}.vw-pill button{font-size:11px;letter-spacing:.2px}}
 `;
 
 const VIEW_LABELS: Record<string, Record<string, string>> = {
