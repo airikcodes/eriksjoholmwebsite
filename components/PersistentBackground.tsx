@@ -28,7 +28,7 @@ const isPortrait = () => screenSet() !== "";
 // open straight on the first shot (Erik, 2026-12-09); set PORTRAIT_PLAYS_INTRO to true to play the portrait cut's own intro there too.
 const INTRO_END_S = 7.5;            // 16:9 cut
 const PORTRAIT_INTRO_END_S = 7.0;   // 3:4 and 9:16 cuts (their reveal is over by ~6.8 s)
-const PORTRAIT_PLAYS_INTRO = false;
+const PORTRAIT_PLAYS_INTRO = true;
 // Where chunk i starts on this screen (seconds), and until when the white intro runs (0 = no intro shown).
 const startFor = (i: number) => (i === 0 && isPortrait() && !PORTRAIT_PLAYS_INTRO ? PORTRAIT_INTRO_END_S : 0);
 const introEnd = () => (isPortrait() ? (PORTRAIT_PLAYS_INTRO ? PORTRAIT_INTRO_END_S : 0) : INTRO_END_S);
