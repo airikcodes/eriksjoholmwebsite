@@ -35,7 +35,7 @@ const introEnd = () => (isPortrait() ? (PORTRAIT_PLAYS_INTRO ? PORTRAIT_INTRO_EN
 // The #t= fragment makes the browser open the file at that point, so skipped intro frames are never decoded or shown.
 const srcFor = (i: number) => {
   const st = startFor(i);
-  return `/videos/montage/${REEL}${screenSet()}-${String(i).padStart(2, "0")}.mp4${st ? `#t=${st}` : ""}`;
+  return `/videos/montage/${REEL}${screenSet()}-${String(i).padStart(2, "0")}.mp4${screenSet() ? "?v=2" : ""}${st ? `#t=${st}` : ""}`;   // ?v=2: the 3:4 and 9:16 files were re-rendered (soft-door intro) under the same names; videos are cached for a year (immutable), so the address changes instead
 };
 
 // Stills (fallback under the video). The first one is the exact frame the reel shows when it starts on a portrait screen
