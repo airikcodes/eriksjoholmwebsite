@@ -205,28 +205,28 @@
         {
           "id": "concert",
           "title": "Concert",
-          "body": "Erik Sjøholm performs solo, as a duo, trio or band at venues, festivals and private events.",
+          "body": "Solo, duo, trio or full band, at venues, festivals and private events.",
           "ask": "",
           "subject": "Concert enquiry"
         },
         {
           "id": "story",
           "title": "Storytelling show",
-          "body": "Evenings of stories and songs for theatres, festivals and schools, performed in English or Swedish.",
+          "body": "Evenings of stories and songs for theatres, festivals and schools, in English or Swedish.",
           "ask": "",
           "subject": "Storytelling show enquiry"
         },
         {
           "id": "song",
           "title": "Custom song",
-          "body": "Erik Sjøholm writes songs from scratch for a person, a wedding or a company.",
+          "body": "Songs written from scratch for a person, a wedding or a company.",
           "ask": "",
           "subject": "Custom song enquiry"
         },
         {
           "id": "sync",
           "title": "Sync licence",
-          "body": "His songs are available for film, TV, advertising and games under one simple agreement.",
+          "body": "Songs for film, TV, advertising and games, licensed under one simple agreement.",
           "ask": "",
           "subject": "Sync licence enquiry"
         }
