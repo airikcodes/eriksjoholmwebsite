@@ -61,7 +61,7 @@ export default async function LivePage({
   }));
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: '0px' } as React.CSSProperties}>
+    <main className="min-h-screen jx" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: '0px' } as React.CSSProperties}>
       {eventsJsonLd.map((e) => (
         <script
           key={e['@id']}

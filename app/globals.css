@@ -2849,3 +2849,9 @@ html[data-home] .hamburger[data-inner="false"][data-open="false"] { display: non
 .site-bar .ss-tab:focus-visible { outline: 1px solid #1C1A17; outline-offset: 6px; }
 @media (max-width: 640px) { .site-bar { padding: .75rem 1rem .5rem; gap: .4rem; } .site-bar .ss-tab { font-size: clamp(.62rem, 3.05vw, .8rem); letter-spacing: 0; white-space: nowrap; } }
 html[data-inner] main { min-height: 100svh; position: relative; z-index: 2; background: #FCFAF6 !important; padding-top: 2.5rem; }   /* solid cream like the home sections; sits above the fixed hero video */
+
+/* 2026-12-10: running text is justified with automatic hyphenation (lang is set on <html>) so no wide gaps; pages opt in with class "jx".
+   Lyrics (pre-line), centred lines, tracked-out labels, buttons and form text stay as they are. */
+.jx p:not([style*="pre-line"]):not([style*="text-align: center"]):not([style*="text-align:center"]):not([style*="letter-spacing"]):not(.t3-sub):not(button *):not(.sr-only),
+.jx li:not([style*="letter-spacing"]) > p { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 6 3 3; overflow-wrap: break-word; }
+@media (max-width: 420px) { .jx p, .t3 p { hyphenate-limit-chars: 5 2 3; word-spacing: -0.02em; } }

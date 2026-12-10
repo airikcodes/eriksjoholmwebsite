@@ -85,7 +85,7 @@ export default async function NotePost({
   };
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)' }}>
+    <main className="min-h-screen jx" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)' }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
