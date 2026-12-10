@@ -150,7 +150,7 @@ export default function CoverScatter({
                   position:     'relative',
                   aspectRatio:  '1',
                   overflow:     'hidden',
-                  borderRadius: '2px',
+                  borderRadius: 0,
                   border:       '1px solid rgba(200,146,42,0.22)',
                 }}
               >
@@ -171,7 +171,7 @@ export default function CoverScatter({
                     color:         'rgba(232,224,212,0.85)',
                     background:    'rgba(13,11,9,0.55)',
                     padding:       '0.18rem 0.4rem',
-                    borderRadius:  '2px',
+                    borderRadius: 0,
                   }}
                 >
                   {String(i + 1).padStart(2, '0')}

@@ -40,12 +40,12 @@ export default function InnerLangBox() {
   return (
     <div ref={rootRef} className="lang-box">
       <style>{`
-.lang-box{display:flex;align-items:center;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;padding:15px 20px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.06)}
+.lang-box{display:flex;align-items:center;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;padding:15px 20px;background:#fff;border-radius:0;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.06)}
 html[data-home] .lang-box{bottom:4.9rem}   /* same height as the view box on the landing page */
 .lang-box button{all:unset;cursor:pointer;font:500 12px/1 var(--font-inter),"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.32px;text-transform:uppercase;color:rgba(0,0,0,.45);transition:color .2s}
 .lang-box button:hover{color:#000}
 .lang-box button:focus-visible{outline:1px solid #000;outline-offset:4px}
-.lang-box-list{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(2,auto);gap:12px 22px;padding:16px 20px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.06)}
+.lang-box-list{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(2,auto);gap:12px 22px;padding:16px 20px;background:#fff;border-radius:0;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.06)}
 .lang-box-list button[aria-current="true"]{color:#000}
 `}</style>
       <button type="button" aria-haspopup="listbox" aria-expanded={open} aria-label="Language" onClick={() => setOpen((o) => !o)}>{cur} ▾</button>

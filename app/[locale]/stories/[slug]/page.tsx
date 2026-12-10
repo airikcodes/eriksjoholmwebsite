@@ -154,7 +154,7 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
       {head(num(), label, 'watch')}
       <div style={{ display: 'grid', gap: '2.4rem' }}>
         {videos.map((v) => (
-          <div key={v.youtubeId} style={{ position: 'relative', width: '100%', paddingBottom: '56.25%', borderRadius: '3px', overflow: 'hidden', background: '#000' }}>
+          <div key={v.youtubeId} style={{ position: 'relative', width: '100%', paddingBottom: '56.25%', borderRadius: 0, overflow: 'hidden', background: '#000' }}>
             <iframe
               src={`https://www.youtube-nocookie.com/embed/${v.youtubeId}`}
               title={v.title}

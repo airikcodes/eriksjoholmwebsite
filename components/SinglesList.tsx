@@ -148,7 +148,7 @@ export default function SinglesList({
                       src={`https://open.spotify.com/embed/track/${trackId}?utm_source=generator&theme=0`}
                       width="100%"
                       height="80"
-                      style={{ borderRadius: '8px', border: 'none' }}
+                      style={{ borderRadius: 0, border: 'none' }}
                       allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                       loading="lazy"
                       title={`${track.title} — Spotify player`}

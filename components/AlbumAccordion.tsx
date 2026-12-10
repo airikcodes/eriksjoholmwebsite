@@ -158,13 +158,13 @@ export function TimelineView({ entries, onSelect }: { entries: VEntry[]; onSelec
 
 export const VIEW_CSS = `
 .acc-close{bottom:84px !important}
-.vw-pill{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;display:flex;gap:20px;padding:15px 20px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.06);opacity:0;pointer-events:none;transition:opacity .25s}
+.vw-pill{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;display:flex;gap:20px;padding:15px 20px;background:#fff;border-radius:0;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.06);opacity:0;pointer-events:none;transition:opacity .25s}
 .vw-pill[data-show="true"]{opacity:1;pointer-events:auto}
 html[data-home] .vw-pill{bottom:4.9rem}
 .vw-pill button{all:unset;cursor:pointer;font:500 12px/1 var(--font-inter),"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.32px;text-transform:uppercase;color:rgba(0,0,0,.3);transition:color .2s}
 .vw-pill button:hover{color:rgba(0,0,0,.6)}
 .vw-pill button[aria-pressed="true"]{color:#000}
-.vw-pill button:focus-visible{outline:1px solid #000;outline-offset:4px}.vw-pill .vw-sep{width:1px;align-self:stretch;background:rgba(0,0,0,.15)}.vw-lang{position:relative;display:flex;align-items:center}.vw-lang-list{position:absolute;bottom:calc(100% + 26px);right:-20px;display:grid;grid-template-columns:repeat(2,auto);gap:12px 22px;padding:16px 20px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.06)}.vw-lang-list button[aria-current="true"]{color:#000}
+.vw-pill button:focus-visible{outline:1px solid #000;outline-offset:4px}.vw-pill .vw-sep{width:1px;align-self:stretch;background:rgba(0,0,0,.15)}.vw-lang{position:relative;display:flex;align-items:center}.vw-lang-list{position:absolute;bottom:calc(100% + 26px);right:-20px;display:grid;grid-template-columns:repeat(2,auto);gap:12px 22px;padding:16px 20px;background:#fff;border-radius:0;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.06)}.vw-lang-list button[aria-current="true"]{color:#000}
 .lv{width:min(800px,100%);margin:0 auto;padding:1.5rem 0 4rem;text-align:left}
 .lv ul{list-style:none;margin:0;padding:0}
 .lv-row{display:grid;grid-template-columns:1fr auto 3.5rem;gap:1rem;align-items:baseline;padding:.55rem 0;border-bottom:1px solid rgba(0,0,0,.07);color:#000;text-decoration:none;font:600 1.05rem/1.25 var(--font-inter),"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.01em;text-transform:uppercase;transition:color .15s}

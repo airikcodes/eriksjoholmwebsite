@@ -115,7 +115,7 @@ export default function HeroLanguages() {
             gridTemplateColumns: 'repeat(2, auto)',
             gap:            '0.2rem 1.5rem',
             padding:        '0.9rem 1.25rem',
-            borderRadius:   '1rem',
+            borderRadius:   0,
             background:     'rgba(20,16,12,0.92)',
             backdropFilter: 'blur(10px)',
             WebkitBackdropFilter: 'blur(10px)',
