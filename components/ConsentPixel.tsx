@@ -55,14 +55,24 @@ export default function ConsentPixel({ lang }: { lang: string }) {
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    // Local dev only: no banner, no pixel. NODE_ENV is "production" on Vercel (staging + main).
-    if (process.env.NODE_ENV === "development") return;
+    // Local dev only: no banner, no pixel (add ?consent-test to the address to see the banner). NODE_ENV is "production" on Vercel (staging + main).
+    if (process.env.NODE_ENV === "development" && !window.location.search.includes("consent-test")) return;
     let saved: string | null = null;
     try {
       saved = localStorage.getItem(KEY);
     } catch {}
-    if (saved === "yes") loadPixel();
-    else if (saved !== "no") queueMicrotask(() => setShown(true));
+    if (saved === "yes") { loadPixel(); return; }
+    if (saved === "no") return;
+    // Not asked yet: the question comes up only once the visitor has scrolled past the first screen (the hero), not on arrival.
+    const check = () => {
+      if (window.scrollY > window.innerHeight * 0.75) {
+        window.removeEventListener("scroll", check);
+        setShown(true);
+      }
+    };
+    window.addEventListener("scroll", check, { passive: true });
+    check();
+    return () => window.removeEventListener("scroll", check);
   }, []);
 
   function choose(value: "yes" | "no") {

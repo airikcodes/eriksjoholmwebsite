@@ -27,7 +27,7 @@ export default function SpotifyDock() {
 
   return (
     <>
-      <style>{`/* Hero sound button hidden for now (the video has no sound); the code stays in PersistentBackground.tsx for the later own player. Erik, 2026-12-09 */.bg-sound{display:none !important}/* cookie banner: moves to the bottom-left so it never covers the music button; steps up above the bar while the bar is open; on phones it sits above the button */.consent{right:auto !important;left:16px !important;z-index:62 !important}html[data-music-open] .consent{bottom:calc(104px + 16px) !important}@media(max-width:600px){.consent{left:12px !important;bottom:calc(max(1.5rem, env(safe-area-inset-bottom, 0px) + 0.75rem) + 3.5rem) !important}html[data-music-open] .consent{bottom:calc(104px + 1rem + 3.5rem) !important}}`}</style>
+      <style>{`/* Hero sound button hidden for now (the video has no sound); the code stays in PersistentBackground.tsx for the later own player. Erik, 2026-12-09 */.bg-sound{display:none !important}/* cookie banner (Erik 2026-12-10): bottom-right, directly above the music button; steps up above the bar while the bar is open */.consent{left:auto !important;right:max(1.5rem, env(safe-area-inset-right, 0px)) !important;bottom:calc(max(1.5rem, env(safe-area-inset-bottom, 0px) + 0.75rem) + 3.5rem) !important;z-index:62 !important}html[data-music-open] .consent{bottom:calc(104px + 1rem + 3.5rem) !important}@media(max-width:600px){.consent{right:12px !important;left:12px !important;width:auto !important}}`}</style>
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
