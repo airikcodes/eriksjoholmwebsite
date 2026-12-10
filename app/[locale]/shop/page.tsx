@@ -5,8 +5,9 @@ import NextPage from '@/components/NextPage';
 import ProductCard from '@/components/ProductCard';
 import { getProducts } from '@/lib/fourthwall';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
-import { WIDE_BOX, HERO_BANNER_H } from '@/lib/layout';
-import HeroTitle from '@/components/HeroTitle';
+import { PROSE_BOX } from '@/lib/layout';
+import CartButton from '@/components/CartButton';
+import PageBanner from '@/components/PageBanner';
 
 export const revalidate = 3600;
 
@@ -28,29 +29,14 @@ export default async function ShopPage({
   const available = products.filter((p) => p.state.type === 'AVAILABLE');
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: HERO_BANNER_H } as React.CSSProperties}>
+    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: '0px' } as React.CSSProperties}>
 
-      {/* Fixed background */}
-      <link rel="preload" as="image" href="/images/banners/shop.jpg" fetchPriority="high" />
-      <div className="page-photo-wrap" style={{ position: "fixed", inset: 0, zIndex: 0 }}>
-        <div className="page-photo" style={{
-          position: 'absolute', inset: 0,
-          backgroundImage: 'url(/images/banners/shop.jpg)',
-          backgroundSize: 'cover', backgroundPosition: "50% 50%",
-          opacity: 'calc(0.05 * var(--ghost-k))',
-          filter: 'var(--ghost-filter)',
-          mixBlendMode: 'var(--ghost-blend)' as React.CSSProperties['mixBlendMode'],
-        }} />
-      </div>
 
       <div className="relative" style={{ zIndex: 1 }}>
-        <div style={WIDE_BOX}>
+        <div style={PROSE_BOX}>
 
           {/* ── Hero ── */}
-          <div style={{ paddingTop: '5.5rem', paddingBottom: '1rem' }}>
-            <HeroTitle>{t.nav.shop}</HeroTitle>
-            <p className="hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)' }}>{t.ui.shop.sub}</p>
-          </div>
+          <PageBanner aside={<CartButton />} image="/images/banners/shop.jpg" title={t.nav.shop} sub={t.ui.shop.sub} />
 
           {/* ── Product grid ── */}
           <div style={{ paddingTop: '2rem', paddingBottom: '9rem' }}>
@@ -65,8 +51,8 @@ export default async function ShopPage({
             ) : (
               <div style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
-                gap: '3rem 2.5rem',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
+                gap: '2.5rem 1.5rem',
               }}>
                 {available.map((product) => (
                   <ProductCard key={product.id} product={product} locale={locale} />

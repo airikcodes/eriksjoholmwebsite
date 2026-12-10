@@ -1,19 +1,34 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { LOCALE_CODES, DEFAULT_LOCALE } from '@/lib/locales';
 
 interface BackNavProps {
   href?: string;
   label?: string;
+  /** always go to `href` with `label` (concert pages: back to the concerts page, not the landing page) */
+  fixed?: boolean;
 }
 
-export default function BackNav({ href = '/', label = 'Erik Sjøholm' }: BackNavProps) {
+export default function BackNav({ href = '/', label = 'Erik Sjøholm', fixed = false }: BackNavProps) {
   const pathname = usePathname() || '/';
   const seg = pathname.split('/')[1];
   const loc = (LOCALE_CODES as readonly string[]).includes(seg) ? seg : DEFAULT_LOCALE;
-  const target = loc === DEFAULT_LOCALE ? href : `/${loc}${href === '/' ? '' : href}`;
+  const [fromHome, setFromHome] = useState(false);
+  useEffect(() => {
+    try {
+      const cur = sessionStorage.getItem('navCur');
+      const prev = cur && cur !== pathname ? cur : sessionStorage.getItem('navPrev');
+      if (prev && (LOCALE_CODES as readonly string[]).some((c) => prev === `/${c}` || prev === `/${c}/`)) setFromHome(true);
+      else if (prev === '/') setFromHome(true);
+    } catch {}
+  }, [pathname]);
+  const goHome = fromHome && !fixed && href !== '/';
+  const dest = goHome ? '/' : href;
+  const shown = goHome ? 'Erik Sjøholm' : label;
+  const target = loc === DEFAULT_LOCALE ? dest : `/${loc}${dest === '/' ? '' : dest}`;
   return (
     <div style={{ marginBottom: '3.5rem' }}>
       <Link
@@ -40,7 +55,7 @@ export default function BackNav({ href = '/', label = 'Erik Sjøholm' }: BackNav
           className="font-[family-name:var(--font-cormorant)] font-light"
           style={{ fontSize: '0.85rem', letterSpacing: '0.2em' }}
         >
-          {label}
+          {shown}
         </span>
       </Link>
     </div>

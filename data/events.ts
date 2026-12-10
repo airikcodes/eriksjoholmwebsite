@@ -73,8 +73,8 @@ export const events: LiveEvent[] = [
   },
   {
     id:        'arbogast',
-    city:      'Mölltorp',
-    country:   'Sweden',
+    city:      'Götzis',
+    country:   'Austria',
     venue:     'Arbogast Festival',
     eventType: 'festival',
     status:    'past',

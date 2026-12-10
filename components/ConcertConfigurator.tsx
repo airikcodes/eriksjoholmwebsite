@@ -93,7 +93,7 @@ export default function ConcertConfigurator({ locale, ui, afterConcerts }: { loc
   const onFilter = (v: SentenceValue) => { setOcc(v.occasion); setGuests(v.guests as ConfigGuests | null); setFeel(v.feel as ConfigFeel | null); };
   const groups: SentenceGroups = { occasion: [{ label: ui.groupMoment, ids: GROUPS_ID.moment }, { label: ui.groupConcert, ids: GROUPS_ID.concert }] };
   const href = (concept: string, fmtId?: string | null) =>
-    `/${locale}?${[`concept=${concept}`, fmtId ? `format=${fmtId}` : "", guests ? `guests=${guests}` : "", feel ? `feel=${feel}` : ""].filter(Boolean).join("&")}#book-concert`;
+    `/${locale}/contact?${[`concept=${concept}`, fmtId ? `format=${fmtId}` : "", guests ? `guests=${guests}` : "", feel ? `feel=${feel}` : ""].filter(Boolean).join("&")}#book-concert`;
   const sizes = "(min-width: 901px) 340px, (min-width: 641px) 30vw, 78vw";
 
   return (
@@ -140,7 +140,7 @@ export default function ConcertConfigurator({ locale, ui, afterConcerts }: { loc
                   {line && <p className="cf-sug"><span style={{ opacity: 0.85 }}>{ui.suggested}: </span>{line}</p>}
                   <span aria-hidden="true" style={{ flex: 1, minHeight: "0.6rem" }} />
                   {quiet ? (
-                    <Link className="cf-quiet-link" href={`/${locale}?concept=${m.id}#book-concert`}>{ui.writeFarewell}</Link>
+                    <Link className="cf-quiet-link" href={`/${locale}/contact?concept=${m.id}#book-concert`}>{ui.writeFarewell}</Link>
                   ) : (
                     <Link className="cf-btn" href={href(m.id, fmt?.id)}>{ui.writeMoment}</Link>
                   )}

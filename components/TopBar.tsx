@@ -9,7 +9,7 @@ import { useUI, fmt } from '@/components/UIProvider';
 // Menu subtitles, home label and aria-labels come from dictionaries/<locale>.json -> ui.menu / ui.subs (via useUI)
 
 // Ordered list of nav paths — defines the 01-08 folio numbering
-const NAV_PATHS = ['/about', '/songs', '/concerts', '/stories', '/live', '/notes', '/shop', '/contact'];
+const NAV_PATHS = ['/about', '/live', '/notes', '/shop', '/contact'];
 
 function getLocale(pathname: string): string {
   for (const l of LOCALES) {
@@ -30,7 +30,6 @@ function barePath(pathname: string): string {
 // Return 1-based index into NAV_PATHS, or null for homepage / unlisted pages
 function pageNumber(pathname: string): number | null {
   const bare = barePath(pathname);
-  if (bare === '/works' || bare.startsWith('/works/')) return NAV_PATHS.indexOf('/songs') + 1;   // release pages sit under Songs
   for (let i = 0; i < NAV_PATHS.length; i++) {
     if (bare === NAV_PATHS[i] || bare.startsWith(`${NAV_PATHS[i]}/`)) return i + 1;
   }
@@ -59,6 +58,30 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
   const [pastHero, setPastHero]     = useState(false);
   const [hideBtn, setHideBtn]       = useState(false);   // phones, past the hero: hide the hamburger while scrolling down so it never sits over fields   // home only: the page has scrolled below the video hero (white sections)
   const isHome = barePath(pathname) === '/';
+  // 2026-12-09 QA: inner pages. Below ~900 px the text column reaches the fixed hamburger, so while reading it sat on top of text, tabs and
+  // form fields. Same rule as on the home page: hidden while scrolling down, back as soon as you scroll up or reach the top.
+  useEffect(() => {
+    if (isHome) return;
+    let lastY = window.scrollY;
+    let acc = 0;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const dy = y - lastY;
+      acc = Math.sign(dy) === Math.sign(acc) ? acc + dy : dy;
+      if (y < 80 || window.innerWidth > 900) setHideBtn(false);
+      else if (acc > 40) setHideBtn(true);
+      else if (acc < -20) setHideBtn(false);
+      lastY = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); setHideBtn(false); };
+  }, [isHome, pathname]);
+  // 2026-12-09 QA: the language button (HeroLanguages, fixed top left) follows the hamburger: hidden while scrolling down on phones, or it sits on top of the content
+  useEffect(() => {
+    document.documentElement.toggleAttribute('data-ui-hidden', hideBtn && !open);
+    return () => document.documentElement.removeAttribute('data-ui-hidden');
+  }, [hideBtn, open]);
   const [expanded, setExpanded]     = useState<Set<number>>(new Set<number>());
   const toggleRef     = useRef<HTMLButtonElement>(null);
   const overlayRef    = useRef<HTMLDivElement>(null);
@@ -74,7 +97,7 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
       const past = y > window.innerHeight - 40;
       setPastHero(past);
       document.documentElement.toggleAttribute('data-past-hero', y > window.innerHeight * 0.92);   // lets CSS drop hero-only effects below the video
-      const narrow = window.innerWidth <= 640;
+      const narrow = window.innerWidth <= 960;   // 2026-12-09 QA: was 640; on tablets the 800 px content column also reaches the fixed buttons (they sat on the tab row)
       const dy = y - lastY;
       acc = Math.sign(dy) === Math.sign(acc) ? acc + dy : dy;
       if (!past || !narrow) setHideBtn(false);
@@ -157,6 +180,19 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
     }
     return () => { document.body.style.overflow = ''; };
   }, [open]);
+
+  // The language selector (components/HeroLanguages.tsx, top-left) shows on inner pages only while the index is open: this flag drives its CSS.
+  useEffect(() => {
+    document.documentElement.toggleAttribute('data-index-open', open);
+    return () => document.documentElement.removeAttribute('data-index-open');
+  }, [open]);
+
+  // Other components (the "Index" option at the bottom of each page) open the overlay with a window event.
+  useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener('open-index', onOpen);
+    return () => window.removeEventListener('open-index', onOpen);
+  }, []);
 
   // Focus first locale button when lang picker expands
   useEffect(() => {
@@ -295,25 +331,9 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
       >
         <div style={{ width: '100%', maxWidth: '620px' }}>
 
-          {/* ── INDEX kicker ──────────────────────────────────────────────── */}
-          <p style={{
-            fontFamily:    'var(--font-inter)',
-            fontSize:      '0.75rem',
-            letterSpacing: '0.42em',
-            textTransform: 'uppercase',
-            color:         'var(--color-ink-meta)',
-            marginTop:     '3rem',
-            marginBottom:  '2rem',
-            userSelect:    'none',
-          }}>
-            {ui.menu.index}
-          </p>
-
+          {/* No "Index" kicker above the list (removed 2026-12-07). */}
           {/* ── Nav entries ───────────────────────────────────────────────── */}
           <nav aria-label={ui.menu.main}>
-            {/* Top hairline */}
-            <div style={{ height: '1px', background: 'rgba(var(--fg-rgb),0.07)' }} />
-
             {/* Home: row 00, before the numbered pages (01-08 stay as they are) */}
             <div onMouseEnter={() => setHovered(-1)} onMouseLeave={() => setHovered(null)}>
               <Link
@@ -321,23 +341,19 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
                 onClick={(e) => onEntry(e, '/')}
                 aria-current={isHome ? 'page' : undefined}
                 tabIndex={open ? 0 : -1}
-                style={{ display: 'block', textDecoration: 'none', padding: 'clamp(0.85rem, 2vh, 1.15rem) 0', outline: 'none' }}
+                style={{ display: 'block', textDecoration: 'none', padding: 'calc(clamp(0.85rem, 2vh, 1.15rem) + 0.9rem) 0', outline: 'none' }}
               >
                 <div style={{ display: 'flex', alignItems: 'flex-end', width: '100%' }}>
                   <span
-                    className="font-[family-name:var(--font-cormorant)] font-normal"
-                    style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)', letterSpacing: '0.02em', color: hoveredEntry === -1 || isHome ? 'var(--color-ink-primary)' : 'rgba(var(--ink-rgb),0.78)', lineHeight: 1.15, transition: 'color 150ms ease', flexShrink: 0 }}
+                    className="font-[family-name:var(--font-inter)] font-medium"
+                    style={{ fontSize: 'clamp(1.2rem, 2.6vw, 1.65rem)', letterSpacing: '-0.01em', color: hoveredEntry === -1 || isHome ? 'var(--color-ink-primary)' : 'rgba(var(--ink-rgb),0.78)', lineHeight: 1.15, transition: 'color 150ms ease', flexShrink: 0 }}
                   >
                     {ui.menu.home}
                   </span>
                   <span style={{ flex: 1, display: 'block', borderBottom: `1px dotted ${hoveredEntry === -1 ? 'rgba(200,146,42,0.4)' : 'rgba(var(--muted-rgb),0.2)'}`, margin: '0 0.85rem 0.3em', transition: 'border-color 150ms ease' }} />
                   <span style={{ fontFamily: 'var(--font-inter)', fontSize: '0.75rem', letterSpacing: '0.1em', color: hoveredEntry === -1 ? 'rgba(200,146,42,0.75)' : 'rgba(var(--muted-rgb),0.78)', lineHeight: 1, paddingBottom: '0.15em', flexShrink: 0, transition: 'color 150ms ease' }}>00</span>
                 </div>
-                <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.75rem', fontStyle: 'italic', letterSpacing: '0.01em', color: hoveredEntry === -1 ? 'rgba(var(--muted-rgb),0.8)' : 'rgba(var(--muted-rgb),0.78)', marginTop: '0.3rem', transition: 'color 150ms ease' }}>
-                  {ui.menu.homeSub}
-                </p>
               </Link>
-              <div style={{ height: '1px', background: 'rgba(var(--fg-rgb),0.07)' }} />
             </div>
 
             {navItems.map((item, i) => {
@@ -360,16 +376,16 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
                         flex:           1,
                         display:        'block',
                         textDecoration: 'none',
-                        padding:        'clamp(0.85rem, 2vh, 1.15rem) 0',
+                        padding:        'calc(clamp(0.85rem, 2vh, 1.15rem) + 0.9rem) 0',
                         outline:        'none',
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'flex-end', width: '100%' }}>
                         <span
-                          className="font-[family-name:var(--font-cormorant)] font-normal"
+                          className="font-[family-name:var(--font-inter)] font-medium"
                           style={{
-                            fontSize:      'clamp(1.4rem, 3vw, 2rem)',
-                            letterSpacing: '0.02em',
+                            fontSize:      'clamp(1.2rem, 2.6vw, 1.65rem)',
+                            letterSpacing: '-0.01em',
                             color:         hot ? 'var(--color-ink-primary)' : 'rgba(var(--ink-rgb),0.78)',
                             lineHeight:    1.15,
                             transition:    'color 150ms ease',
@@ -401,17 +417,6 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
                         </span>
                       </div>
 
-                      <p style={{
-                        fontFamily:    'var(--font-inter)',
-                        fontSize:      '0.75rem',
-                        fontStyle:     'italic',
-                        letterSpacing: '0.01em',
-                        color:         hot ? 'rgba(var(--muted-rgb),0.8)' : 'rgba(var(--muted-rgb),0.78)',
-                        marginTop:     '0.3rem',
-                        transition:    'color 150ms ease',
-                      }}>
-                        {SUBTITLES[item.href] ?? ''}
-                      </p>
                     </Link>
 
                     {/* Section expand toggle — only for entries with defined sections */}
@@ -474,10 +479,10 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
                           {/* Indent */}
                           <span style={{ width: '1.75rem', flexShrink: 0 }} />
                           <span
-                            className="font-[family-name:var(--font-cormorant)] font-normal group-hover:text-[color:rgba(var(--ink-rgb),0.8)] transition-colors duration-150"
+                            className="font-[family-name:var(--font-inter)] font-medium group-hover:text-[color:rgba(var(--ink-rgb),0.8)] transition-colors duration-150"
                             style={{
-                              fontSize:      'clamp(0.85rem, 2vw, 1.15rem)',
-                              letterSpacing: '0.02em',
+                              fontSize:      'clamp(0.8rem, 1.8vw, 1.05rem)',
+                              letterSpacing: '0',
                               color:         'rgba(var(--ink-rgb),0.35)',
                               lineHeight:    1.15,
                               flexShrink:    0,
@@ -496,102 +501,12 @@ export default function TopBar({ navItems }: { navItems: NavItem[] }) {
                     </div>
                   )}
 
-                  <div style={{ height: '1px', background: 'rgba(var(--fg-rgb),0.07)' }} />
                 </div>
               );
             })}
           </nav>
 
-          {/* ── Footer row ────────────────────────────────────────────────── */}
-          <div style={{
-            display:        'flex',
-            justifyContent: 'flex-end',
-            alignItems:     'center',
-            flexWrap:       'wrap',
-            gap:            '0.75rem 1.5rem',
-            paddingTop:     '1.5rem',
-          }}>
-            {/* Compact locale switcher — shows current language; expands to all on click */}
-            {langOpen ? (
-              <div
-                ref={langExpandRef}
-                role="group"
-                aria-label={ui.menu.langSelector}
-                style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap', alignItems: 'center' }}
-              >
-                {LOCALES.map((l) => (
-                  <button
-                    key={l}
-                    onClick={() => switchLocale(l)}
-                    aria-label={fmt(ui.menu.switchTo, { lang: l.toUpperCase() })}
-                    aria-current={l === current ? 'true' : undefined}
-                    tabIndex={open ? 0 : -1}
-                    style={{
-                      background:          'none',
-                      border:              'none',
-                      cursor:              'pointer',
-                      color:               l === current ? 'rgba(var(--fg-rgb),0.85)' : 'rgba(var(--muted-rgb),0.78)',
-                      fontFamily:          'var(--font-inter)',
-                      fontSize:            '0.75rem',
-                      letterSpacing:       '0.18em',
-                      textTransform:       'uppercase',
-                      padding:             '0.25rem 0.2rem',
-                      lineHeight:          1,
-                      textDecoration:      l === current ? 'underline' : 'none',
-                      textUnderlineOffset: '3px',
-                      transition:          'color 150ms ease',
-                    }}
-                  >
-                    {l.toUpperCase()}
-                  </button>
-                ))}
-                <button
-                  onClick={() => setLangOpen(false)}
-                  tabIndex={open ? 0 : -1}
-                  aria-label={ui.menu.langClose}
-                  style={{
-                    background: 'none',
-                    border:     'none',
-                    cursor:     'pointer',
-                    color:      'rgba(var(--muted-rgb),0.78)',
-                    fontSize:   '0.9rem',
-                    lineHeight: 1,
-                    padding:    '0.25rem 0.3rem',
-                    transition: 'color 150ms ease',
-                  }}
-                >
-                  ×
-                </button>
-              </div>
-            ) : (
-              <button
-                onClick={() => setLangOpen(true)}
-                tabIndex={open ? 0 : -1}
-                aria-label={fmt(ui.menu.langCurrent, { lang: current.toUpperCase() })}
-                aria-expanded={langOpen}
-                aria-haspopup="true"
-                style={{
-                  background:    'none',
-                  border:        'none',
-                  cursor:        'pointer',
-                  color:         'rgba(var(--fg-rgb),0.85)',
-                  fontFamily:    'var(--font-inter)',
-                  fontSize:      '0.75rem',
-                  letterSpacing: '0.18em',
-                  textTransform: 'uppercase',
-                  padding:       '0.25rem 0',
-                  lineHeight:    1,
-                  display:       'flex',
-                  alignItems:    'center',
-                  gap:           '0.3rem',
-                  transition:    'color 150ms ease',
-                }}
-              >
-                {current.toUpperCase()}
-                <span aria-hidden="true" style={{ fontSize: '0.75rem', opacity: 0.4, lineHeight: 1 }}>›</span>
-              </button>
-            )}
-          </div>
+          {/* The language switcher lives in the top-left corner only (the second one at the bottom of the index was removed 2026-12-07); entries carry no descriptions. */}
 
         </div>
       </div>

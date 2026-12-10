@@ -6,12 +6,14 @@ interface Props {
   subscribeLabel?: string;
   successMsg?: string;
   errorMsg?: string;
+  consent?: string;   // one required consent checkbox
 }
 
 export default function BeehiivForm({
   subscribeLabel = 'Subscribe',
   successMsg = "You're in. Watch for the first letter.",
   errorMsg = 'Something went wrong — try again or write to erik@eriksjoholm.com.',
+  consent,
 }: Props) {
   const [email, setEmail] = useState('');
   const [state, setState] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -66,23 +68,23 @@ export default function BeehiivForm({
         style={{
           flex: '1 1 220px',
           minWidth: 0,
-          background: 'var(--field-bg)',
-          border: '1px solid var(--field-border)',
-          color: 'var(--color-ink-primary)',
+          background: '#fff',
+          border: '1px solid #111',
+          color: '#111',
           fontFamily: 'var(--font-inter)',
           fontSize: '1rem',   // 16px: iOS Safari zooms the page on focus below that
           padding: '0.85rem 1.1rem',
           outline: 'none',
-          borderRadius: 'var(--radius-s)',
+          borderRadius: 0,
         }}
       />
       <button
         type="submit"
         disabled={state === 'loading'}
         style={{
-          background: 'rgba(200,146,42,0.06)',
-          border: '1px solid rgba(200,146,42,0.5)',
-          color: 'var(--accent-ink)',
+          background: 'transparent',
+          border: '1px solid #111',
+          color: '#111',
           fontFamily: 'var(--font-inter)',
           fontSize: '0.75rem',
           letterSpacing: '0.2em',
@@ -91,22 +93,32 @@ export default function BeehiivForm({
           cursor: state === 'loading' ? 'not-allowed' : 'pointer',
           opacity: state === 'loading' ? 0.5 : 1,
           transition: 'border-color 0.2s, color 0.2s',
-          borderRadius: 'var(--radius-s)',
+          borderRadius: 0,
           whiteSpace: 'nowrap',
         }}
         onMouseEnter={(e) => {
           if (state !== 'loading') {
-            (e.currentTarget as HTMLButtonElement).style.borderColor = 'var(--accent-ink)';
-            (e.currentTarget as HTMLButtonElement).style.color = 'var(--color-ink-primary)';
+            (e.currentTarget as HTMLButtonElement).style.background = '#111';
+            (e.currentTarget as HTMLButtonElement).style.color = '#fff';
           }
         }}
         onMouseLeave={(e) => {
-          (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(200,146,42,0.5)';
-          (e.currentTarget as HTMLButtonElement).style.color = 'var(--accent-ink)';
+          (e.currentTarget as HTMLButtonElement).style.background = 'transparent';
+          (e.currentTarget as HTMLButtonElement).style.color = '#111';
         }}
       >
         {state === 'loading' ? '…' : subscribeLabel}
       </button>
+      {consent && (
+        <div style={{ flex: '1 0 100%', display: 'flex', flexDirection: 'column', gap: '0.55rem', marginTop: '0.35rem' }}>
+          {[consent].map((label) => (
+            <label key={label} style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start', fontFamily: 'var(--font-inter)', fontSize: '0.8rem', lineHeight: 1.5, color: '#111', cursor: 'pointer' }}>
+              <input type="checkbox" required disabled={state === 'loading'} style={{ marginTop: '0.2rem', flex: 'none', width: '1rem', height: '1rem', accentColor: '#111' }} />
+              <span>{label}</span>
+            </label>
+          ))}
+        </div>
+      )}
 
       {state === 'error' && (
         <p style={{

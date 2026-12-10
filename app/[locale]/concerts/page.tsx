@@ -6,9 +6,8 @@ import NextPage from '@/components/NextPage';
 import ConcertList, { ConcertSet } from '@/components/ConcertList';
 import ConcertConfigurator from '@/components/ConcertConfigurator';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
-import { HERO_BANNER_H } from '@/lib/layout';
-import HeroTitle from '@/components/HeroTitle';
-import BannerVideo from '@/components/BannerVideo';
+
+import PageBanner from '@/components/PageBanner';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -30,31 +29,13 @@ export default async function ConcertsPage({
   const contactHref = locale === 'en' ? '/contact' : `/${locale}/contact`;
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: HERO_BANNER_H } as React.CSSProperties}>
-      {/* Fixed background */}
-      <link rel="preload" as="image" href="/videos/concerts-banner-poster-v3.jpg" fetchPriority="high" />
-      <div className="page-photo-wrap" style={{ position: 'fixed', inset: 0, zIndex: 0 }}>
-        <div className="page-photo" style={{
-          position:           'absolute', inset: 0,
-          backgroundImage:    'url(/videos/concerts-banner-poster-v3.jpg)',   // still = fallback / reduced motion
-          backgroundSize:     'cover',
-          backgroundPosition: '50% 50%',
-          opacity:            'calc(0.08 * var(--ghost-k))',
-          filter:             'var(--ghost-filter)',
-          mixBlendMode:       'var(--ghost-blend)' as React.CSSProperties['mixBlendMode'],
-        }}>
-          <BannerVideo src="/videos/concerts-banner-v3.mp4" poster="/videos/concerts-banner-poster-v3.jpg" position="50% 40%" />
-        </div>
-      </div>
+    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: '0px' } as React.CSSProperties}>
 
       <div className="relative" style={{ zIndex: 1 }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 1.5rem' }}>
 
           {/* ── Hero ── */}
-          <div style={{ maxWidth: '720px', paddingTop: 'clamp(0rem, 6svh, 5.5rem)', paddingBottom: '0.5rem' }}>
-            <HeroTitle>{t.nav.concerts}</HeroTitle>
-            <p className="hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)' }}>{t.ui.concerts.subtitle}</p>
-          </div>
+          <PageBanner narrow image="/videos/concerts-banner-poster-v3.jpg" video="/videos/concerts-banner-v3.mp4" position="50% 40%" title={t.nav.concerts} sub={t.ui.concerts.subtitle} />
 
           {/* ── Opening: a few songs for a room that is listening ── */}
           <div style={{ paddingTop: '2rem' }}>

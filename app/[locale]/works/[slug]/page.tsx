@@ -152,7 +152,7 @@ export default async function WorkPage({
 
           {/* ── Header ── */}
           <div style={{ paddingTop: '5.5rem', paddingBottom: '4rem' }}>
-            <BackNav href="/songs" label={t.nav.songs} />
+            <BackNav href="/#songs" fixed label={t.nav.songs} />
 
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '2rem', marginTop: '2rem', flexWrap: 'wrap' }}>
               {work.coverImage && (
@@ -180,11 +180,7 @@ export default async function WorkPage({
                   color:         'var(--color-ink-meta)',
                   marginBottom:  '1rem',
                 }}>
-                  {work.workType === 'collaboration'
-                    ? `${work.year ?? ''} · Collaboration`.trim().replace(/^· /, '')
-                    : work.workType === 'song'
-                    ? `${work.year ?? ''} · Song`.trim().replace(/^· /, '')
-                    : `${work.year ?? ''} · ${work.workType}`.trim().replace(/^· /, '')}
+                  {`${work.year ?? ''} · ${(t.works.types as Record<string, string>)[work.workType] ?? work.workType}`.trim().replace(/^· /, '')}
                 </p>
 
                 <h1
@@ -221,7 +217,7 @@ export default async function WorkPage({
                     color:         'var(--color-ink-meta)',
                     marginTop:     '0.9rem',
                   }}>
-                    From the album{' '}
+                    {t.works.fromAlbum}{' '}
                     <Link
                       href={`/${locale}/works/${albumWork.slug}`}
                       className="hover:text-[color:var(--color-ink-primary)] transition-colors duration-200"
@@ -441,7 +437,7 @@ export default async function WorkPage({
                     color:         'var(--color-ink-meta)',
                     marginBottom:  '2rem',
                   }}>
-                    In collaboration with
+                    {t.works.inCollabWith}
                   </p>
                   <a
                     href={credit.url}
@@ -516,7 +512,7 @@ export default async function WorkPage({
                 color:         'var(--color-ink-meta)',
                 marginBottom:  '2rem',
               }}>
-                Behind the record
+                {t.works.behindRecord}
               </p>
               <ul style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', listStyle: 'none', padding: 0, margin: 0 }}>
                 {work.behindTheRecord.map((note, i) => (
@@ -589,7 +585,7 @@ export default async function WorkPage({
                 color:         'var(--color-ink-meta)',
                 marginBottom:  '2rem',
               }}>
-                Part of the album
+                {t.works.partOfAlbum}
               </p>
               <Link
                 href={`/${locale}/works/${albumWork.slug}`}
@@ -632,7 +628,7 @@ export default async function WorkPage({
                     color:         'var(--accent-ink)',
                     marginTop:     '0.9rem',
                   }}>
-                    See the album
+                    {t.works.seeAlbum}
                   </p>
                 </div>
               </Link>
@@ -703,7 +699,7 @@ export default async function WorkPage({
                 color:         'var(--color-ink-meta)',
                 marginBottom:  '2rem',
               }}>
-                Supported by
+                {t.works.supportedBy}
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem', alignItems: 'center' }}>
                 {work.funders.map((funder) => (

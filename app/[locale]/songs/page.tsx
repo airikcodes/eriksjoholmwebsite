@@ -24,7 +24,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const t = await getDictionary(locale);
   const lib = t.library;
   const ofr = t.ui.songs.offers;
-  const notes = await getNotes();
+  const notes = await getNotes(locale);
   const all = buildLibrary(notes, {
     concertTitle: t.home.portal.titles.concert, concertMeta: lib.concertMeta,
     storiesTitle: t.home.portal.titles.stories, storiesMeta: lib.storiesMeta, locale,
@@ -48,7 +48,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       </div>
       <CustomSongPlayer songs={featuredCustomSongs} playlistUrl={CUSTOM_SONGS_PLAYLIST_URL} moreLabel={t.ui.songs.moreExamples} />
       <div style={{ marginTop: "3rem" }}>
-        <Link href={`/${locale}#custom-song`} style={AMBER}>{t.songs.forYou.cta}</Link>
+        <Link href={`/${locale}/contact#custom-song`} style={AMBER}>{t.songs.forYou.cta}</Link>
       </div>
     </>
   );

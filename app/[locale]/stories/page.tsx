@@ -6,8 +6,8 @@ import KeepInTouch from '@/components/KeepInTouch';
 import ShowWindow from '@/components/ShowWindow';
 import { SHOW_PAGE_SLUGS } from '@/data/shows';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
-import { WIDE_BOX, HERO_BANNER_H } from '@/lib/layout';
-import HeroTitle from '@/components/HeroTitle';
+import { WIDE_BOX } from '@/lib/layout';
+import PageBanner from '@/components/PageBanner';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -21,30 +21,17 @@ export default async function StoriesPage({ params }: { params: Promise<{ locale
   const b = t.book;
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: HERO_BANNER_H } as React.CSSProperties}>
-      <link rel="preload" as="image" href="/images/stories/whistler/cover.jpg" fetchPriority="high" />
-      <div className="page-photo-wrap" style={{ position: "fixed", inset: 0, zIndex: 0 }}>
-        <div className="page-photo" style={{
-          position: "absolute", inset: 0,
-          backgroundImage: "url(/images/stories/whistler/cover.jpg)",
-          backgroundSize: "cover", backgroundPosition: "50% 35%", backgroundColor: "#1d1b17",   // two performers in the dunes: fills the band edge to edge like every other inner banner, both faces kept in frame (focus 50% / 35%)
-          opacity: 'calc(0.06 * var(--ghost-k))',
-          filter: 'var(--ghost-filter)',
-          mixBlendMode: 'var(--ghost-blend)' as React.CSSProperties['mixBlendMode'],
-        }} />
-      </div>
+    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: '0px' } as React.CSSProperties}>
       <div className="relative" style={{ zIndex: 1 }}>
         <div style={WIDE_BOX}>
-          <header style={{ paddingTop: '5.5rem', paddingBottom: '1rem' }}>
-            <HeroTitle>{t.nav.stories}</HeroTitle>
-          </header>
+          <PageBanner narrow image="/images/stories/whistler/cover.jpg" position="50% 35%" title={t.nav.stories} />
 
           <div className="bk-shows">
             <ShowWindow
               texts={{ glenn: b.glennText, fox: b.foxText, myths: b.mythsText, donkey: b.donkeyText, whistler: b.whistlerText, onlyyou: b.onlyYouText, freedombird: b.freedombirdText, luck: b.luckText, silaba: b.silabaText }}
               allLabel={b.showsAll}
               lessLabel={b.showsLess}
-              pickHref={`/${locale}#book`}
+              pickHref={`/${locale}/contact#book`}
               showHrefs={Object.fromEntries(SHOW_PAGE_SLUGS.map((id) => [id, `/${locale}/stories/${id}`]))}
               startOpen
             />

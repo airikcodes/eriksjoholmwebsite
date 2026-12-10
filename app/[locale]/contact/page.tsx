@@ -3,8 +3,11 @@ import { pageMeta } from '@/lib/page-meta';
 import { notFound } from "next/navigation";
 import NextPage from '@/components/NextPage';
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
-import { PROSE_BOX, HERO_BANNER_H } from '@/lib/layout';
-import HeroTitle from '@/components/HeroTitle';
+import { PROSE_BOX } from '@/lib/layout';
+import PageBanner from '@/components/PageBanner';
+import BookingConversation from '@/components/BookingConversation';
+import CustomSongPlayer from '@/components/CustomSongPlayer';
+import { featuredCustomSongs, CUSTOM_SONGS_PLAYLIST_URL } from '@/data/customSongs';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -31,248 +34,54 @@ export default async function Contact({
   const c = t.contact;
 
   return (
-    <main className="min-h-screen" style={{ background: "var(--page-solid)", color: "var(--color-ink-primary)", ['--banner-h' as string]: HERO_BANNER_H } as React.CSSProperties}>
+    <main className="min-h-screen" style={{ background: "var(--page-solid)", color: "var(--color-ink-primary)", ['--banner-h' as string]: '0px' } as React.CSSProperties}>
 
-      {/* Fixed background */}
-      <link rel="preload" as="image" href="/images/banners/contact.jpg" fetchPriority="high" />
-      <div className="page-photo-wrap" style={{ position: "fixed", inset: 0, zIndex: 0 }}>
-        <div className="page-photo" style={{
-          position: "absolute", inset: 0,
-          backgroundImage: "url(/images/banners/contact.jpg)",
-          backgroundSize: "cover", backgroundPosition: "50% 50%",
-          opacity: 'calc(0.08 * var(--ghost-k))',
-          filter: 'var(--ghost-filter)',
-          mixBlendMode: 'var(--ghost-blend)' as React.CSSProperties['mixBlendMode'],
-        }} />
-        {/* Scrim: bg-05.jpg is a high-contrast portrait (same issue found on
-            the About page's bg-03.jpg) — even at low opacity its bright
-            areas show through enough to reduce legibility of the contact
-            details sitting on top. Flat dark overlay keeps the texture
-            while guaranteeing text contrast. */}
-        <div style={{ position: "absolute", inset: 0, background: "rgba(var(--page-rgb),0.55)" }} />
-      </div>
 
       <div className="relative" style={{ zIndex: 1 }}>
         <div style={PROSE_BOX}>
 
           {/* ── Hero ── */}
-          <div style={{ paddingTop: "5.5rem", paddingBottom: "1rem" }}>
-            <HeroTitle>{t.nav.contact}</HeroTitle>
-            <p className="hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)' }}>{c.title} {c.subtitle}</p>
+          <PageBanner image="/images/banners/contact.jpg" position="64% 50%" /* 2026-12-09 QA: on the 4:5 phone crop his face sat at the right edge; this keeps him inside the frame */ title={t.nav.contact} sub={<>{c.introPlan} <a href="mailto:erik@eriksjoholm.com" style={{ textDecoration: 'underline', textUnderlineOffset: '3px', whiteSpace: 'nowrap' }}>erik@eriksjoholm.com</a>.</>} />
+
+          {/* ── Request: "Let's plan your event" (moved here from the landing page, 2026-12-07; #book, #live-performance, #custom-song, #book-concert-<format> land here) ── */}
+          <div className="ts-wrap contact-book">
+            <style>{`.contact-book .ts-book { padding-top: 1.5rem !important; padding-bottom: 4rem !important; } .contact-book .bkc { padding-top: 1.5rem !important; } .contact-book .ts-book { background: transparent; padding-left: 0; padding-right: 0; text-align: left; } .contact-book .ts-inner, .contact-book .ts-book-inner { max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; } .contact-book .concierge-heading { color: var(--color-ink-primary); text-shadow: none; } .contact-book .concierge-input { background: #fff; color: #1C1A17; border-color: rgba(110,83,22,0.35); } .contact-book .concierge-input:focus { background: #fff; border-color: #6E5316; } .contact-book .concierge-input::placeholder { color: rgba(28,26,23,0.55); }`}</style>
+            <section id="book" aria-labelledby="shows-heading" className="ts-section ts-book">
+              <div className="ts-inner ts-book-inner">
+                <BookingConversation c={t.book} heading={t.ui.booking.landingHeading} extras={{
+                  song: (
+                    <div>
+                      <CustomSongPlayer songs={featuredCustomSongs} playlistUrl={CUSTOM_SONGS_PLAYLIST_URL} moreLabel={t.ui.songs.moreExamples} heading={t.ui.songs.customHeading} intro={t.ui.songs.customIntro} steps={t.ui.songs.customSteps} examplesLabel={t.ui.songs.customExamples} />
+                      <span id="custom-song" aria-hidden="true" />
+                    </div>
+                  ),
+                  sync: (
+                    <div style={{ display: "flex", gap: "1.5rem", flexWrap: "wrap" }}>
+                      <a href="https://sync.eriksjoholm.com" style={{ fontFamily: "var(--font-inter)", fontSize: "0.85rem", color: "#111", textDecoration: "underline", textUnderlineOffset: "3px" }}>{t.songs.sync.cta}</a>
+                      <a href="https://eriksjoholmofficial.disco.ac/cat/1272966979" target="_blank" rel="noopener noreferrer" style={{ fontFamily: "var(--font-inter)", fontSize: "0.85rem", color: "#111", textDecoration: "underline", textUnderlineOffset: "3px" }}>{t.sync.openOnDisco}</a>
+                      <span id="sync-license" aria-hidden="true" />
+                    </div>
+                  ),
+                }} />
+              </div>
+            </section>
           </div>
 
-          {/* ── Write directly ── */}
-          <div style={{ paddingTop: "2rem", paddingBottom: "5rem" }}>
+          {/* The mailing list ("Stay in touch") now lives on the News page (/notes#mailing-list), 2026-12-07. */}
 
-            <p style={{
-              fontFamily: "var(--font-inter)",
-              fontSize: "0.75rem",
-              letterSpacing: "0.35em",
-              textTransform: "uppercase",
-              color: "var(--color-ink-meta)",
-              marginBottom: "1.25rem",
-            }}>
-              {c.writeDirectly}
-            </p>
-            <a
-              href="mailto:erik@eriksjoholm.com"
-              className="font-[family-name:var(--font-cormorant)] font-light hover:text-[color:var(--color-ink-primary)] transition-colors duration-200"
-              style={{
-                fontSize: "clamp(1.2rem, 3vw, 1.75rem)",
-                letterSpacing: "0.03em",
-                color: "var(--accent-ink)",
-                display: "block",
-                padding: "0.45rem 0",   /* 44px tap height */
-                marginBottom: "3.1rem",
-              }}
-            >
-              erik@eriksjoholm.com
-            </a>
-
-            <p style={{
-              fontFamily: "var(--font-inter)",
-              fontSize: "0.75rem",
-              letterSpacing: "0.35em",
-              textTransform: "uppercase",
-              color: "var(--color-ink-meta)",
-              marginBottom: "0",
-            }}>
-              {c.whatThisIsAbout}
-            </p>
-            <ul style={{ borderTop: "1px solid rgba(var(--fg-rgb),0.07)", marginTop: "1.25rem" }}>
-              {c.topics.map((topic, i) => (
-                <li
-                  key={topic.title}
-                  className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-                  style={{
-                    borderBottom: i === c.topics.length - 1 ? "none" : "1px solid rgba(var(--fg-rgb),0.07)",   /* the section divider below closes the list */
-                    padding: "1.75rem 0",
-                  }}
-                >
-                  <p
-                    className="font-[family-name:var(--font-cormorant)] font-light"
-                    style={{ fontSize: "clamp(1rem, 2.2vw, 1.2rem)", color: "var(--color-ink-primary)" }}
-                  >
-                    {topic.title}
-                  </p>
-                  <p
-                    className="mt-1 sm:mt-0 sm:text-right sm:max-w-[16rem]"
-                    style={{
-                      fontFamily: "var(--font-inter)",
-                      fontSize: "0.85rem",
-                      color: "var(--color-ink-body)",
-                      lineHeight: 1.7,
-                    }}
-                  >
-                    {topic.body}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* ── Songs For You ── */}
-          <div style={{ borderTop: "1px solid rgba(var(--fg-rgb),0.07)", paddingTop: "5rem", paddingBottom: "5rem" }}>
-
-            <p style={{
-              fontFamily: "var(--font-inter)",
-              fontSize: "0.75rem",
-              letterSpacing: "0.35em",
-              textTransform: "uppercase",
-              color: "var(--color-ink-meta)",
-              marginBottom: "1.25rem",
-            }}>
-              {c.commission}
-            </p>
-            <h2
-              className="font-[family-name:var(--font-cormorant)] font-light"
-              style={{
-                fontSize: "clamp(2rem, 5vw, 3.5rem)",
-                color: "var(--color-ink-primary)",
-                lineHeight: 1.05,
-                marginBottom: "2rem",
-              }}
-            >
-              {c.songsForYouTitle}
-            </h2>
-            <p style={{
-              fontFamily: "var(--font-inter)",
-              fontSize: "1rem",
-              color: "var(--color-ink-body)",
-              lineHeight: 1.9,
-              maxWidth: "52ch",
-              marginBottom: "2.5rem",
-            }}>
-              {c.songsForYouDesc}
-            </p>
-            <p style={{
-              fontFamily: "var(--font-inter)",
-              fontSize: "0.9rem",
-              color: "var(--color-ink-body)",
-              lineHeight: 1.8,
-              marginBottom: "1.5rem",
-            }}>
-              {c.toBegin}
-            </p>
-            <a
-              href="mailto:erik@eriksjoholm.com"
-              className="font-[family-name:var(--font-cormorant)] font-light hover:text-[color:var(--color-ink-primary)] transition-colors duration-200"
-              style={{
-                fontSize: "clamp(1.1rem, 2.5vw, 1.45rem)",
-                letterSpacing: "0.03em",
-                color: "var(--accent-ink)",
-                display: "inline-block",
-                padding: "0.5rem 0",   /* 44px tap height */
-              }}
-            >
-              erik@eriksjoholm.com
-            </a>
-          </div>
-
-          {/* ── For professionals ── */}
-          <div style={{ borderTop: "1px solid rgba(var(--fg-rgb),0.07)", paddingTop: "5rem", paddingBottom: "5rem" }}>
-            <p style={{
-              fontFamily: "var(--font-inter)",
-              fontSize: "0.75rem",
-              letterSpacing: "0.35em",
-              textTransform: "uppercase",
-              color: "var(--color-ink-meta)",
-              marginBottom: "1.5rem",
-            }}>
-              {c.forProfessionals}
-            </p>
-            <div className="flex flex-col gap-3">
-
-              <a
-                href="https://sync.eriksjoholm.com"
-                style={{
-                  fontFamily: "var(--font-inter)",
-                  fontSize: "0.78rem",
-                  color: "var(--color-ink-body)",
-                  letterSpacing: "0.03em",
-                  borderBottom: "1px solid rgba(var(--meta-rgb),0.25)",
-                  paddingBottom: "2px",
-                  width: "fit-content",
-                }}
-                className="hover:text-[color:var(--accent-ink)] hover:border-[#C8922A] transition-colors duration-200"
-              >
-                {c.syncLink}
-              </a>
-              {/* The professional record lives on its own site; the letters and
-                  CVs that cite eriksjoholm.com had no route to it from here. */}
-              <a
-                href="https://portfolio.eriksjoholm.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  fontFamily: "var(--font-inter)",
-                  fontSize: "0.78rem",
-                  color: "var(--color-ink-body)",
-                  letterSpacing: "0.03em",
-                  borderBottom: "1px solid rgba(var(--meta-rgb),0.25)",
-                  paddingBottom: "2px",
-                  width: "fit-content",
-                }}
-                className="hover:text-[color:var(--accent-ink)] hover:border-[#C8922A] transition-colors duration-200"
-              >
-                {c.portfolioLink}
-              </a>
+          {/* ── For professionals + Elsewhere: one quiet line each ── */}
+          <div style={{ borderTop: "1px solid rgba(var(--fg-rgb),0.07)", paddingTop: "2.5rem", paddingBottom: "9rem", display: "grid", gap: "1rem" }}>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-x-6">
+              <p style={{ fontFamily: "var(--font-inter)", fontSize: "0.75rem", letterSpacing: "0.35em", textTransform: "uppercase", color: "var(--color-ink-meta)", margin: 0, minWidth: "11rem" }}>{c.forProfessionals}</p>
+              <a href="https://portfolio.eriksjoholm.com" target="_blank" rel="noopener noreferrer" className="hover:text-[color:var(--color-ink-primary)] transition-colors duration-200" style={{ fontFamily: "var(--font-inter)", fontSize: "0.9rem", color: "var(--color-ink-body)", letterSpacing: "0.03em", padding: "0.5rem 0", display: "inline-block" }}>{c.portfolioLink}</a>
             </div>
-          </div>
-
-          {/* ── Elsewhere ── */}
-          <div style={{ borderTop: "1px solid rgba(var(--fg-rgb),0.07)", paddingTop: "5rem", paddingBottom: "9rem" }}>
-
-            <p style={{
-              fontFamily: "var(--font-inter)",
-              fontSize: "0.75rem",
-              letterSpacing: "0.35em",
-              textTransform: "uppercase",
-              color: "var(--color-ink-meta)",
-              marginBottom: "2.5rem",
-            }}>
-              {c.elsewhere}
-            </p>
-            <div className="grid grid-cols-2 gap-y-0 gap-x-12" style={{ maxWidth: "28rem" }}>
-              {social.map(({ label, href, hover }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${hover} transition-colors duration-200`}
-                  style={{
-                    fontFamily: "var(--font-inter)",
-                    fontSize: "0.9rem",
-                    color: "var(--color-ink-body)",
-                    letterSpacing: "0.03em",
-                    padding: "0.75rem 0",
-                    display: "block",
-                  }}
-                >
-                  {label}
-                </a>
-              ))}
+            <div className="flex flex-col sm:flex-row sm:items-center gap-x-6">
+              <p style={{ fontFamily: "var(--font-inter)", fontSize: "0.75rem", letterSpacing: "0.35em", textTransform: "uppercase", color: "var(--color-ink-meta)", margin: 0, minWidth: "11rem" }}>{c.elsewhere}</p>
+              <div className="flex flex-wrap gap-x-6">
+                {social.map(({ label, href }) => (
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="hover:text-[color:var(--color-ink-primary)] transition-colors duration-200" style={{ fontFamily: "var(--font-inter)", fontSize: "0.9rem", color: "var(--color-ink-body)", letterSpacing: "0.03em", padding: "0.5rem 0", display: "inline-block" }}>{label}</a>
+                ))}
+              </div>
             </div>
           </div>
 

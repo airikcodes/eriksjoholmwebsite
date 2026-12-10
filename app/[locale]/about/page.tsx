@@ -5,8 +5,10 @@ import { notFound } from "next/navigation";
 import NextPage from '@/components/NextPage';
 import RevealSection from "@/components/RevealSection";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
-import { PROSE_BOX, HERO_BANNER_H } from '@/lib/layout';
-import HeroTitle from '@/components/HeroTitle';
+import { PROSE_BOX } from '@/lib/layout';
+
+import LiveCarousel from '@/components/LiveCarousel';
+import { DEFAULT_LOCALE } from '@/lib/locales';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -24,7 +26,7 @@ export default async function About({
   const a = t.about;
 
   return (
-    <main className="min-h-screen" style={{ background: "var(--page-solid)", color: "var(--color-ink-primary)", ['--banner-h' as string]: HERO_BANNER_H } as React.CSSProperties}>
+    <main className="min-h-screen" style={{ background: "var(--page-solid)", color: "var(--color-ink-primary)", ['--banner-h' as string]: '0px' } as React.CSSProperties}>
 
       {/* Fixed background */}
       <link rel="preload" as="image" href="/images/banners/about-hero.jpg" fetchPriority="high" />
@@ -46,22 +48,27 @@ export default async function About({
       </div>
 
       <div className="relative" style={{ zIndex: 1 }}>
-        <div style={PROSE_BOX}>
+        <div className="about-col" style={{ ...PROSE_BOX, marginLeft: "auto" }}>
 
-          <div style={{ paddingTop: "5.5rem" }} />
+          <h1 className="sr-only">{t.nav.about}</h1>
+          <div style={{ paddingTop: "clamp(5.5rem, 11vh, 7rem)" }} />
 
-          {/* ── Page title (the banner photo already shows Erik; no separate portrait) ── */}
-          <div style={{ paddingBottom: "2rem" }}>
-            <HeroTitle>{t.nav.about}</HeroTitle>
-          </div>
+          {/* ── Story carousel: same width as the bio text, centred, sits above it ── */}
+          <style>{`.page-photo-wrap{display:none !important}.about-col .live-carousel{margin:0 0 clamp(2rem,5vw,3.5rem) !important;background:#161616}.about-col .live-carousel--bars:not(.live-carousel--projected) .live-slide{aspect-ratio:3 / 2 !important;height:auto !important;min-height:0 !important;max-height:none !important}@media (max-width:699px){.about-col .live-carousel--bars:not(.live-carousel--projected) .live-slide{aspect-ratio:4 / 5 !important}}.about-col .live-carousel--bars:not(.live-carousel--projected) .live-cap{padding:0 3.25rem clamp(1.5rem,6%,2.75rem) !important}html .about-col .live-carousel--bars:not(.live-carousel--projected) .live-cap-text,html .about-col .live-carousel--bars:not(.live-carousel--projected) .live-cap .live-cover--text .live-cap-text{font-size:clamp(1.05rem,2.4vw,1.55rem) !important;line-height:1.28 !important;font-weight:500 !important;max-width:34rem !important;white-space:normal !important}@media (max-width:699px){.about-col .live-carousel--bars:not(.live-carousel--projected) .live-cap{padding:0 1.25rem 1.5rem !important}}`}</style>
+          <LiveCarousel
+              c={{ label: t.book.carouselLabel, prev: t.book.carouselPrev, next: t.book.carouselNext, dot: t.book.carouselDot }}
+              intro={{ lines: t.homeIntro.story, links: t.homeIntro.links, href: "", hrefConcerts: locale === DEFAULT_LOCALE ? "/#stories" : `/${locale}#stories`, hrefContact: locale === DEFAULT_LOCALE ? "/contact" : `/${locale}/contact`, slide: t.homeIntro.slide, cover: t.homeIntro.cover, coverMore: (t.homeIntro as { coverMore?: string }).coverMore }}
+            />
+
 
           {/* ── Bio ── */}
           <RevealSection>
             <div style={{ paddingTop: "1.5rem", paddingBottom: "5rem" }}>
 
+              <h2 style={{ fontFamily: "var(--font-inter)", fontSize: "1.15rem", fontWeight: 600, letterSpacing: "0.01em", textTransform: "uppercase", lineHeight: 1.2, color: "var(--color-ink-primary)", marginBottom: "1.75rem" }}>{a.biography}</h2>
+
               <p
-                className="font-[family-name:var(--font-cormorant)] font-light leading-relaxed"
-                style={{ fontSize: "clamp(1.15rem, 2.8vw, 1.55rem)", color: "var(--color-ink-primary)" }}
+                style={{ fontFamily: "var(--font-inter)", fontSize: "1rem", color: "var(--color-ink-primary)", lineHeight: 1.9 }}
               >
                 {a.bio1}
               </p>
@@ -81,180 +88,32 @@ export default async function About({
                   fontSize: "1rem",
                   color: "var(--color-ink-body)",
                   lineHeight: 1.9,
+                  marginTop: "2rem",   /* 2026-12-09 QA: the space-y-8 utility on the wrapper has no effect here, so the two paragraphs ran together */
                 }}>
                   {a.bio3}
                 </p>
               </div>
 
-              {/* Pull quote */}
-              <blockquote
-                className="font-[family-name:var(--font-cormorant)] font-light italic"
-                style={{
-                  fontSize: "clamp(1.1rem, 2.5vw, 1.45rem)",
-                  color: "var(--accent-ink)",
-                  borderLeft: "1px solid rgba(200,146,42,0.35)",
-                  paddingLeft: "1.5rem",
-                  marginTop: "3.5rem",
-                  lineHeight: 1.6,
-                }}
-              >
-                &ldquo;{a.pullQuote}&rdquo;
-              </blockquote>
-
             </div>
           </RevealSection>
 
-          {/* ── Links ── */}
+          {/* ── Links: plain information list, one row per group (label left, links right), after esdevlin.com/information (Erik, 2026-12-07) ── */}
           <RevealSection>
-            <div style={{ borderTop: "1px solid rgba(var(--fg-rgb),0.07)", paddingTop: "5rem", paddingBottom: "8rem" }}>
-
-              <p style={{
-                fontFamily: "var(--font-inter)",
-                fontSize: "0.75rem",
-                letterSpacing: "0.35em",
-                textTransform: "uppercase",
-                color: "var(--color-ink-meta)",
-                marginBottom: "3.5rem",
-              }}>
-                {a.findTheWork}
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-10 sm:gap-y-16 gap-x-12">
-
-                <div>
-                  <p style={{
-                    fontFamily: "var(--font-inter)",
-                    fontSize: "0.75rem",
-                    letterSpacing: "0.35em",
-                    textTransform: "uppercase",
-                    color: "var(--color-ink-meta)",
-                    marginBottom: "1.25rem",
-                  }}>
-                    {a.listen}
-                  </p>
-                  <div className="space-y-4">
-                    <a
-                      href="https://open.spotify.com/artist/1UpcgaCHBwic2IqUQ3hHdp"
-                      target="_blank" rel="noopener noreferrer"
-                      className="block hover:text-[#1DB954] transition-colors duration-200"
-                      style={{ fontFamily: "var(--font-inter)", fontSize: "0.9rem", color: "var(--color-ink-body)", letterSpacing: "0.03em", padding: "0.25rem 0" }}
-                    >
-                      Spotify
-                    </a>
-                    <a
-                      href="https://tidal.com/artist/47687355"
-                      target="_blank" rel="noopener noreferrer"
-                      className="block hover:text-[#00FFFF] transition-colors duration-200"
-                      style={{ fontFamily: "var(--font-inter)", fontSize: "0.9rem", color: "var(--color-ink-body)", letterSpacing: "0.03em", padding: "0.25rem 0" }}
-                    >
-                      Tidal
-                    </a>
-                  </div>
-                </div>
-
-                <div>
-                  <p style={{
-                    fontFamily: "var(--font-inter)",
-                    fontSize: "0.75rem",
-                    letterSpacing: "0.35em",
-                    textTransform: "uppercase",
-                    color: "var(--color-ink-meta)",
-                    marginBottom: "1.25rem",
-                  }}>
-                    {a.follow}
-                  </p>
-                  <div className="space-y-4">
-                    <a
-                      href="https://www.instagram.com/eriksjoholmofficial"
-                      target="_blank" rel="noopener noreferrer"
-                      className="block hover:text-[color:var(--color-ink-primary)] transition-colors duration-200"
-                      style={{ fontFamily: "var(--font-inter)", fontSize: "0.9rem", color: "var(--color-ink-body)", letterSpacing: "0.03em", padding: "0.25rem 0" }}
-                    >
-                      Instagram
-                    </a>
-                    <a
-                      href="https://facebook.com/eriksjoholmffofficial/"
-                      target="_blank" rel="noopener noreferrer"
-                      className="block hover:text-[#1877F2] transition-colors duration-200"
-                      style={{ fontFamily: "var(--font-inter)", fontSize: "0.9rem", color: "var(--color-ink-body)", letterSpacing: "0.03em", padding: "0.25rem 0" }}
-                    >
-                      Facebook
-                    </a>
-                    <a
-                      href="https://www.youtube.com/eriksjoholmofficial"
-                      target="_blank" rel="noopener noreferrer"
-                      className="block hover:text-[#FF0000] transition-colors duration-200"
-                      style={{ fontFamily: "var(--font-inter)", fontSize: "0.9rem", color: "var(--color-ink-body)", letterSpacing: "0.03em", padding: "0.25rem 0" }}
-                    >
-                      YouTube
-                    </a>
-                    <a
-                      href="https://www.linkedin.com/in/eriksjoholmofficial1717/"
-                      target="_blank" rel="noopener noreferrer"
-                      className="block hover:text-[#0A66C2] transition-colors duration-200"
-                      style={{ fontFamily: "var(--font-inter)", fontSize: "0.9rem", color: "var(--color-ink-body)", letterSpacing: "0.03em", padding: "0.25rem 0" }}
-                    >
-                      LinkedIn
-                    </a>
-                    <Link
-                      href="/notes"
-                      className="block hover:text-[color:var(--accent-ink)] transition-colors duration-200"
-                      style={{ fontFamily: "var(--font-inter)", fontSize: "0.9rem", color: "var(--color-ink-body)", letterSpacing: "0.03em", padding: "0.25rem 0" }}
-                    >
-                      Notes
-                    </Link>
-                  </div>
-                </div>
-
-                <div>
-                  <p style={{
-                    fontFamily: "var(--font-inter)",
-                    fontSize: "0.75rem",
-                    letterSpacing: "0.35em",
-                    textTransform: "uppercase",
-                    color: "var(--color-ink-meta)",
-                    marginBottom: "1.25rem",
-                  }}>
-                    {a.contact}
-                  </p>
-                  <a
-                    href="mailto:erik@eriksjoholm.com"
-                    className="block hover:text-[color:var(--accent-ink)] transition-colors duration-200"
-                    style={{ fontFamily: "var(--font-inter)", fontSize: "0.9rem", color: "var(--color-ink-body)", letterSpacing: "0.03em", padding: "0.25rem 0" }}
-                  >
-                    erik@eriksjoholm.com
-                  </a>
-                </div>
-
-                <div>
-                  <p style={{
-                    fontFamily: "var(--font-inter)",
-                    fontSize: "0.75rem",
-                    letterSpacing: "0.35em",
-                    textTransform: "uppercase",
-                    color: "var(--color-ink-meta)",
-                    marginBottom: "1.25rem",
-                  }}>
-                    {a.explore}
-                  </p>
-                  <div className="space-y-4">
-                    <Link
-                      href="/songs"
-                      className="block hover:text-[color:var(--color-ink-primary)] transition-colors duration-200"
-                      style={{ fontFamily: "var(--font-inter)", fontSize: "0.9rem", color: "var(--color-ink-body)", letterSpacing: "0.03em", padding: "0.25rem 0" }}
-                    >
-                      {t.nav.songs}
-                    </Link>
-                    <Link
-                      href="https://sync.eriksjoholm.com"
-                      className="block hover:text-[color:var(--color-ink-primary)] transition-colors duration-200"
-                      style={{ fontFamily: "var(--font-inter)", fontSize: "0.9rem", color: "var(--color-ink-body)", letterSpacing: "0.03em", padding: "0.25rem 0" }}
-                    >
-                      {a.syncLicensing}
-                    </Link>
-                  </div>
-                </div>
-
+            <h2 className="sr-only">{a.findTheWork}</h2>
+            <style>{`.info-list{border-top:1px solid rgba(var(--fg-rgb),0.12);margin-bottom:8rem}.info-row{display:grid;grid-template-columns:minmax(6.5rem,9rem) 1fr;gap:1rem 2rem;padding:1.15rem 0;border-bottom:1px solid rgba(var(--fg-rgb),0.12);font-family:var(--font-inter);font-size:.95rem;line-height:1.5}.info-label{font-family:var(--font-inter) !important;font-size:1.15rem;font-weight:600;letter-spacing:.01em;text-transform:uppercase;color:var(--color-ink-primary)}.info-links{display:flex;flex-wrap:wrap;gap:.35rem 1.75rem}.info-links a{color:var(--color-ink-primary);text-decoration:none;text-underline-offset:.25em;text-decoration-thickness:1px}.info-links a:hover{text-decoration:underline}.info-cv,.info-cv:hover{background:none !important;background-color:transparent !important;color:var(--color-ink-primary) !important;box-shadow:none !important}@media (max-width:480px){.info-links{column-gap:1rem !important}}`}</style>
+            <div className="info-list">
+              <div className="info-row">
+                <span className="info-label">{a.contact}</span>
+                <span className="info-links"><a href="mailto:erik@eriksjoholm.com">erik@eriksjoholm.com</a><a href="/files/Erik-Sjoholm-CV.pdf" download>↓ {a.downloadCv}</a></span>
+              </div>
+              <div className="info-row">
+                <span className="info-label">{a.follow}</span>
+                <span className="info-links">
+                  <a href="https://www.instagram.com/eriksjoholmofficial" target="_blank" rel="noopener noreferrer">Instagram</a>
+                  <a href="https://facebook.com/eriksjoholmffofficial/" target="_blank" rel="noopener noreferrer">Facebook</a>
+                  <a href="https://www.youtube.com/eriksjoholmofficial" target="_blank" rel="noopener noreferrer">YouTube</a>
+                  <a href="https://www.linkedin.com/in/eriksjoholmofficial1717/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                </span>
               </div>
             </div>
           </RevealSection>

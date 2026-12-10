@@ -4,9 +4,8 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import Link from "next/link";
 import RevealSection from "@/components/RevealSection";
-import BannerVideo from "@/components/BannerVideo";
+import PageBanner from "@/components/PageBanner";
 import type { LibraryEntry } from "@/lib/library";
-import { HERO_BANNER_H } from '@/lib/layout';
 
 type Offer = "listen" | "custom" | "license";
 const ANCHOR: Record<Offer, string> = { listen: "listen", custom: "custom-song", license: "license" };   // /songs#listen, #custom-song, #license (old #songs-for-you and #sync have their own anchors)
@@ -144,26 +143,11 @@ export default function SongsPage(p: {
   const order: Offer[] = ["listen", "custom", "license"];
 
   return (
-    <main className="min-h-screen" style={{ background: "var(--page-solid)", color: "var(--color-ink-primary)", ["--banner-h" as string]: HERO_BANNER_H }}>
+    <main className="min-h-screen" style={{ background: "var(--page-solid)", color: "var(--color-ink-primary)", ["--banner-h" as string]: "0px" }}>
       <style>{CSS}</style>
-      <link rel="preload" as="image" href={POSTER} fetchPriority="high" />
-      {/* Hero in the same system as Stories/Concerts: fixed wrap that globals.css turns into the banner band (--banner-h). Banner clip (components/BannerVideo.tsx) over its poster. */}
-      <div className="page-photo-wrap" style={{ position: "fixed", inset: 0, zIndex: 0 }}>
-        <div className="page-photo" aria-hidden="true" style={{
-          position: "absolute", inset: 0,
-          backgroundImage: `url(${POSTER})`, backgroundSize: "cover", backgroundPosition: "50% 40%", backgroundColor: "#14100C",
-          opacity: "calc(0.06 * var(--ghost-k))", filter: "var(--ghost-filter)", mixBlendMode: "var(--ghost-blend)" as React.CSSProperties["mixBlendMode"],
-        }}>
-          <BannerVideo src={VIDEO} poster={POSTER} position="50% 40%" />
-        </div>
-      </div>
       <div className="relative" style={{ zIndex: 1 }}>
       <div className="sv2-wrap">
-        <header style={{ paddingBottom: "0" }}>
-          <h1 className="font-[family-name:var(--font-cormorant)] font-light hero-title sv2-title" style={{ letterSpacing: "0.02em", lineHeight: 0.95, marginBottom: "0" }}>
-            {p.title}
-          </h1>
-        </header>
+        <PageBanner narrow image={POSTER} video={VIDEO} poster={POSTER} position="50% 40%" title={p.title} />
 
         <nav className="sv2-sub" aria-label={p.title}>
           {order.map((k) => (<a key={k} href={`#${ANCHOR[k]}`} onClick={goTo(k)} aria-current={active === k ? "true" : undefined}>{p.offers[k]}</a>))}

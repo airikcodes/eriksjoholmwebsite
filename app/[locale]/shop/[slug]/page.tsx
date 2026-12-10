@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import BackNav from '@/components/BackNav';
+import CartButton from '@/components/CartButton';
 import AddToCart from '@/components/AddToCart';
 import ProductGallery from '@/components/ProductGallery';
 import { getProducts, getProduct } from '@/lib/fourthwall';
@@ -84,8 +85,9 @@ export default async function ProductPage({
         <div style={WIDE_BOX}>
 
           {/* Back to shop listing */}
-          <div style={{ paddingTop: '5.5rem' }}>
+          <div style={{ paddingTop: '5.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <BackNav href="/shop" label="Shop" />
+            <CartButton />
           </div>
 
           <div style={{

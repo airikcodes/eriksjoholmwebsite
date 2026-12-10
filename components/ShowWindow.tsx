@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SHOW_BYLINES } from "@/data/showBylines";
 import { useUI } from "@/components/UIProvider";
+import { ListView, TimelineView, ViewPill, VIEW_CSS, type View, type VEntry } from "./AlbumAccordion";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 // The three shows Erik focuses on, as cards at the top of the Book section.
@@ -13,17 +14,17 @@ import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 
 // Exception: Lucky Coin keeps object-fit: contain because its photo has a baked-in credit line that must stay visible.
 // The title and byline are live text on a bottom gradient. Byline: data/showBylines.ts (main teller first).
 const shows = [
-  { id: "glenn", title: "GLENN", src: "/images/stories/glenn/card-bw.jpg", w: 2000, h: 1333, pos: "48% 40%" },              // GLENN promo photo in black and white
-  { id: "donkey", title: "The Donkey's Jaw", src: "/images/stories/donkey/cover.jpg", w: 2000, h: 1414, pos: "46% 30%" },
-  { id: "freedombird", title: "Freedombird", src: "/images/stories/freedombird/performance.jpg", w: 1340, h: 2000, pos: "50% 50%" },  // Kathleen Rappolt (top) and Erik (below), DAI Heidelberg 10 Oct 2026, natural colour
-  { id: "fox", title: "Fox Fire", src: "/images/stories/fox/cover.jpg", w: 1500, h: 2000, pos: "50% 15%" },
-  { id: "myths", title: "Myths Unplugged", src: "/images/stories/myths/cover.jpg", w: 1500, h: 2000, pos: "50% 15%" },
-  { id: "whistler", title: "The Whistler of Dreams", src: "/images/stories/whistler/dunes-portrait.jpg", w: 1331, h: 2000, pos: "50% 50%" },
-  { id: "onlyyou", title: "Only You", src: "/images/stories/onlyyou/cover.jpg", w: 1500, h: 2000, pos: "50% 70%" },
-  { id: "luck", title: "By The Touch Of A Lucky Coin", src: "/images/stories/luck/cover.jpg", w: 2000, h: 1335, pos: "50% 50%", fit: "contain" },   // photo has a baked-in credit line: shown whole so it stays visible
+  { id: "glenn", year: "2022", title: "GLENN", src: "/images/stories/glenn/card-bw.jpg", w: 2000, h: 1333, pos: "48% 40%" },              // GLENN promo photo in black and white
+  { id: "donkey", year: "2021", title: "The Donkey's Jaw", src: "/images/stories/donkey/cover.jpg", w: 2000, h: 1414, pos: "46% 30%" },
+  { id: "freedombird", year: "2026", title: "Freedombird", src: "/images/stories/freedombird/performance.jpg", w: 1340, h: 2000, pos: "50% 50%" },  // Kathleen Rappolt (top) and Erik (below), DAI Heidelberg 10 Oct 2026, natural colour
+  { id: "fox", year: "2024", title: "Fox Fire", src: "/images/stories/fox/cover.jpg", w: 1500, h: 2000, pos: "50% 15%" },
+  { id: "myths", year: "2024", title: "Myths Unplugged", src: "/images/stories/myths/cover.jpg", w: 1500, h: 2000, pos: "50% 15%" },
+  { id: "whistler", year: "2022", title: "The Whistler of Dreams", src: "/images/stories/whistler/dunes-portrait.jpg", w: 1331, h: 2000, pos: "50% 50%" },
+  { id: "onlyyou", year: "2021", title: "Only You", src: "/images/stories/onlyyou/cover.jpg", w: 1500, h: 2000, pos: "50% 70%" },
+  { id: "luck", year: "2024", title: "By The Touch Of A Lucky Coin", src: "/images/stories/luck/cover-card.jpg", w: 1000, h: 1208, pos: "80% 50%" },   // photo has a baked-in credit line: shown whole so it stays visible
 ] as const;
 // Made but never sold or pushed: not bookable, not in the booking sheet or search. Shown only where the list links to show pages (the Stories page), marked "not an active show".
-const INACTIVE = { id: "silaba", title: "Silaba", src: "/images/stories/silaba/oerol-card.jpg", w: 1400, h: 2100, pos: "50% 50%" }   // Oerol 2021 group shot, all three performers (Photo: Nichon Glerum) as const;
+const INACTIVE = { id: "silaba", year: "2020–21", title: "Silaba", src: "/images/stories/silaba/oerol-card.jpg", w: 1400, h: 2100, pos: "50% 50%" }   // Oerol 2021 group shot, all three performers (Photo: Nichon Glerum) as const;
 // Fixed card shape (the old cover size, 800x1192) on a dark ground; each photo fills it, cropped around its focal point.
 // container-type lets the title size itself from the card width (cqw), so every title stays on one line.
 const CARD: React.CSSProperties = { aspectRatio: "800 / 1192", background: "#16130f", containerType: "inline-size" };
@@ -67,6 +68,9 @@ export default function ShowWindow({ texts, allLabel, lessLabel, order = null, s
   const orderKey = list.map((x) => x.id).join(",");
   // Collapsed: the first three shows (one row), cut crisply; the toggle sits 2rem below. Phones (carousel) simply hide the rest.
   const SHOWN = 3;
+  const [view, setView] = useState<View>("spectrum");
+  const [rootIn, setRootIn] = useState(false);
+  useEffect(() => { const el = asideRef.current; if (!el) return; const io = new IntersectionObserver(([e]) => setRootIn(e.isIntersecting), { threshold: 0 }); io.observe(el); return () => io.disconnect(); }, []);
   const [open, setOpen] = useState(startOpen);
   const [full, setFull] = useState<number | null>(null);
   const [pv, setPv] = useState<number | null>(null);   // collapsed height; null = no clip (phones)
@@ -127,6 +131,14 @@ export default function ShowWindow({ texts, allLabel, lessLabel, order = null, s
   return (
     <aside className="conc-window" aria-label={ui.windowLabel} data-open={open ? "true" : "false"} ref={asideRef}>
       {status}
+      <style>{VIEW_CSS}</style>
+      {view !== "spectrum" ? (() => {
+        const entries: VEntry[] = list.map((x) => ({ id: x.id, title: x.title, cover: x.src, href: showHrefs?.[x.id] ?? "", kind: SHOW_BYLINES[x.id] ?? "Erik Sjøholm", year: x.year }));
+        entries.sort((a, b) => Number(b.year.slice(0, 4)) - Number(a.year.slice(0, 4)));   // newest first (stable: card order within a year)
+        const sel = (e: VEntry) => pick(e.title);
+        return view === "list" ? <ListView entries={entries} onSelect={sel} /> : <TimelineView entries={entries} onSelect={sel} />;
+      })() : null}
+      <div style={view !== "spectrum" ? { display: "none" } : undefined}>
       <div id={panelId} className="sw-clip" style={open ? (full ? { height: full } : undefined) : (pv !== null ? { height: pv } : undefined)}>
       <div className="sw-inner" ref={innerRef}>
       <div className="conc-fan">
@@ -134,13 +146,14 @@ export default function ShowWindow({ texts, allLabel, lessLabel, order = null, s
           <article key={s.id} className="conc-show" aria-label={s.title}>
             {showHrefs?.[s.id] ? (
               <Link href={showHrefs[s.id]} className={`conc-cover conc-cover--${s.id}`} aria-label={s.title} title={s.title} style={CARD}>
-                {s.id === INACTIVE.id && <span aria-hidden="true" style={{ position: "absolute", top: "0.6rem", right: "0.7rem", zIndex: 2, fontSize: "0.75rem", letterSpacing: "0.04em", color: "rgba(255,255,255,0.92)", textShadow: "0 1px 3px rgba(0,0,0,0.75)" }}>{photoWord}: Nichon Glerum</span>}
-                {(s as { fit?: string }).fit === "contain" && <Image src={s.src} alt="" aria-hidden="true" width={s.w} height={s.h} sizes="380px" style={BLUR_FILL} />}<Image src={s.src} alt="" width={s.w} height={s.h} sizes="(min-width: 1240px) 380px, (min-width: 901px) 30vw, (min-width: 641px) 45vw, 62vw" style={cardImg(s)} />
+                {s.id === INACTIVE.id && <span aria-hidden="true" style={{ position: "absolute", top: "0.6rem", right: "0.7rem", zIndex: 2, fontSize: "0.75rem", letterSpacing: "0.04em", color: "rgba(255,255,255,0.92)", textShadow: "0 1px 3px rgba(0,0,0,0.75)" }}>{photoWord}: Nichon Glerum</span>}{s.id === "luck" && <span aria-hidden="true" style={{ position: "absolute", top: "0.6rem", right: "0.7rem", zIndex: 2, fontSize: "0.75rem", letterSpacing: "0.04em", color: "rgba(255,255,255,0.92)", textShadow: "0 1px 3px rgba(0,0,0,0.75)" }}>{photoWord}: Alex Lipp</span>}
+                <Image src={s.src} alt="" width={s.w} height={s.h} sizes="(min-width: 1240px) 380px, (min-width: 901px) 30vw, (min-width: 641px) 45vw, 62vw" style={cardImg(s)} />
                 <span className="conc-ov" aria-hidden="true"><strong style={titleStyle(s.title)}>{s.title}</strong><em style={BYLINE_STYLE}>{SHOW_BYLINES[s.id] ?? "Erik Sj\u00f8holm"}</em>{s.id === INACTIVE.id && <span style={{ display: "block", marginTop: "0.35em", fontSize: "0.75rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "#C8922A", whiteSpace: "nowrap" }}>{ui.notActive}</span>}</span>
               </Link>
             ) : (
             <button type="button" onClick={() => pick(s.title)} className={`conc-cover conc-cover--${s.id}`} aria-label={s.title} title={s.title} style={CARD}>
-              {(s as { fit?: string }).fit === "contain" && <Image src={s.src} alt="" aria-hidden="true" width={s.w} height={s.h} sizes="380px" style={BLUR_FILL} />}<Image src={s.src} alt="" width={s.w} height={s.h} sizes="(min-width: 1240px) 380px, (min-width: 901px) 30vw, (min-width: 641px) 45vw, 62vw" style={cardImg(s)} />
+              {s.id === "luck" && <span aria-hidden="true" style={{ position: "absolute", top: "0.6rem", right: "0.7rem", zIndex: 2, fontSize: "0.75rem", letterSpacing: "0.04em", color: "rgba(255,255,255,0.92)", textShadow: "0 1px 3px rgba(0,0,0,0.75)" }}>{photoWord}: Alex Lipp</span>}
+              <Image src={s.src} alt="" width={s.w} height={s.h} sizes="(min-width: 1240px) 380px, (min-width: 901px) 30vw, (min-width: 641px) 45vw, 62vw" style={cardImg(s)} />
               <span className="conc-ov" aria-hidden="true"><strong style={titleStyle(s.title)}>{s.title}</strong><em style={BYLINE_STYLE}>{SHOW_BYLINES[s.id] ?? "Erik Sj\u00f8holm"}</em>{s.id === INACTIVE.id && <span style={{ display: "block", marginTop: "0.35em", fontSize: "0.75rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "#C8922A", whiteSpace: "nowrap" }}>{ui.notActive}</span>}</span>
             </button>
             )}
@@ -160,6 +173,8 @@ export default function ShowWindow({ texts, allLabel, lessLabel, order = null, s
         </button>
       </div>
       )}
+      </div>
+      <ViewPill view={view} setView={setView} show={rootIn} />
     </aside>
   );
 }

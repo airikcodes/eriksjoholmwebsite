@@ -21,6 +21,14 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // ── 2026-12-09: the old list pages are retired; the landing-page tabs replace them (files stay in app/[locale]/{concerts,songs,stories}) ──
+      { source: "/concerts", destination: "/#concerts", permanent: false },
+      { source: "/songs",    destination: "/#songs",    permanent: false },
+      { source: "/stories",  destination: "/#stories",  permanent: false },
+      { source: "/:locale(en|de|es|sv|fi|it|fr|pt)/concerts", destination: "/:locale#concerts", permanent: false },
+      { source: "/:locale(en|de|es|sv|fi|it|fr|pt)/songs",    destination: "/:locale#songs",    permanent: false },
+      { source: "/:locale(en|de|es|sv|fi|it|fr|pt)/stories",  destination: "/:locale#stories",  permanent: false },
+
       // ── Subdomain moves (clean break — /sync and /storyteller live at their
       //    own subdomains now; these are one-time redirects, not maintained
       //    long-term) ────────────────────────────────────────────────────────

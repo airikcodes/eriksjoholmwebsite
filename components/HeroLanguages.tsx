@@ -59,6 +59,7 @@ export default function HeroLanguages() {
   // Portalled to <body>: the hero copy is animated (transform), which would turn position:fixed into position-in-hero.
   return createPortal(
     <div ref={rootRef} className="hero-lang-corner">
+      <style>{`html[data-ui-hidden]:not([data-index-open]) .hero-lang-corner{opacity:0 !important;visibility:hidden;pointer-events:none}html[data-index-open] .hero-lang-corner{display:block !important}html[data-index-open] .hero-lang-corner .hero-lang{color:rgba(30,26,22,.8) !important;text-shadow:none !important}html[data-index-open] .hero-lang-corner .hero-lang:hover{color:#000 !important}`}</style>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}

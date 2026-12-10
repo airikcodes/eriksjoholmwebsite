@@ -375,15 +375,14 @@ export const SHOW_PAGES: ShowPage[] = [
       "Erik Sjøholm accompanies the telling with guitar and song, with a hint of Leonard Cohen in the air.",
     ],
     credits: [
-      { role: "Performed by", name: "Raphael Rodan and Erik Sjøholm" },
+      { role: "Performed by", name: "Raphael Rodan & Erik Sjøholm" },
       { role: "Directed by", name: "Titus Tiel Groenestege" },
       { role: "Written by", name: "Raphael Rodan" },
       { role: "Additional writer", name: "Sahand Sahebdivani" },
       { role: "Music by", name: "Erik Sjøholm" },
     ],
-    trailerYoutubeId: "meNqJzh1ubg",
+    // Videos removed 2026-12-09 (Erik). To restore: trailerYoutubeId "meNqJzh1ubg" (part 1) and secondVideo "BinzcI3u7yc" (whole show at Mezrab).
     trailerTitle: "The Donkey's Jaw — part 1",   // the YouTube title is "The Donkey's Jaw - Raphael Rodan & Erik Sjøholm | Part 1"
-    secondVideo: { youtubeId: "BinzcI3u7yc", title: "The Donkey's Jaw — the whole show, at Mezrab, Amsterdam" },
     quotes: [],
     tourText: "Performed since 2021 in the Netherlands, Croatia, Ireland, Hungary and Germany.",
     venues: ["Bostheater, Amsterdam (2021)", "Mezrab, Amsterdam (2021)", "Amsterdam Storytelling Festival (2021)", "STORYing Festival, Zagreb (2022)", "Tussenland, Zwolle (2022)", "Dún Laoghaire Storytelling Festival (2023)", "Pannon Storyfest, Hungary (2023)", "OASE Storytelling Festival, Berlin (2024)"],
@@ -650,7 +649,7 @@ export const SHOW_PAGES: ShowPage[] = [
       "A woman wishes for a child. A magpie wants to fly beyond the clouds. A young captain wishes for a safe journey, and the sea king's youngest daughter dreams of love. A golden coin passes between them, and each time it changes what happens next.",
       "The show draws on Andersen's The Little Mermaid and on the Finnish Kalevala, and mixes them with personal stories, live music and movement. It grew out of a short tale made for the Story OASE Festival in Berlin in 2024.",
     ],
-    credits: [{ role: "By", name: "Kathleen Rappolt and Erik Sjøholm" }],
+    credits: [{ role: "By", name: "Kathleen Rappolt & Erik Sjøholm" }],
     trailerYoutubeId: "yBnerDHX-uY",
     trailerTitle: "By The Touch Of A Lucky Coin — trailer",
     quotes: [],
@@ -687,7 +686,7 @@ export const SHOW_PAGES: ShowPage[] = [
     ],   // DRAFT for Erik: Erik's own Silaba text, lightly tightened
 
     credits: [
-      { role: "With", name: "Naomi Namutebi, Betal Özay and Erik Sjøholm" },
+      { role: "With", name: "Naomi Namutebi, Betal Özay & Erik Sjøholm" },
       { role: "Directed by", name: "Raphael Rodan" },
     ],
     quotes: [],

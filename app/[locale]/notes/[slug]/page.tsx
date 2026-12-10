@@ -23,8 +23,8 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
-  const note = await getNote(slug);
+  const { locale, slug } = await params;
+  const note = await getNote(slug, locale);
   if (!note) return {};
 
   const title = `${note.title} — Erik Sjøholm`;
@@ -61,7 +61,7 @@ export default async function NotePost({
 
   const [t, note] = await Promise.all([
     getDictionary(locale),
-    getNote(slug),
+    getNote(slug, locale),
   ]);
 
   if (!note) notFound();

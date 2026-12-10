@@ -3,9 +3,9 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { getShowPage, localizeShow } from '@/data/shows';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
-import { WIDE_BOX, HERO_BANNER_H } from '@/lib/layout';
+import { WIDE_BOX } from '@/lib/layout';
 import BackNav from '@/components/BackNav';
-import HeroTitle from '@/components/HeroTitle';
+import PageBanner from '@/components/PageBanner';
 
 type Params = { locale: string; slug: string };
 
@@ -51,7 +51,7 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
   const bookLabel = sp.bookShow.replace('{title}', show.title);
   const caption = show.captionKey ? (t.book as unknown as Record<string, string>)[show.captionKey] : undefined;
   const lbl = (k: string, en: string) => (sp as unknown as Record<string, string | undefined>)[k] ?? en;   // new labels: English fallback, so other locale files need no edit
-  const bookHref = `/${locale}#book-storytelling-${show.slug}`;   // home booking sheet, Storytelling show tab with this show preselected
+  const bookHref = `/${locale}/contact#book-storytelling-${show.slug}`;   // home booking sheet, Storytelling show tab with this show preselected
   // GLENN keeps its original layout and labels; pages with the newer fields (cover, songs, credits) use the newer order.
   const modern = !!(show.cover || show.songs?.length || show.credits?.length || show.archive);
   let n = 0;
@@ -222,23 +222,12 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
   );
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: HERO_BANNER_H } as React.CSSProperties}>
-      {/* Top photo band (light theme; a faint ghost in dark) */}
-      <link rel="preload" as="image" href={show.heroImage} fetchPriority="high" />
-      <div className="page-photo-wrap" style={{ position: "fixed", inset: 0, zIndex: 0 }}>
-        <div className="page-photo" style={{
-          position: "absolute", inset: 0,
-          backgroundImage: `url(${show.heroImage})`,
-          backgroundSize: "cover", backgroundPosition: "50% 50%",
-          opacity: 'calc(0.06 * var(--ghost-k))',
-          filter: 'var(--ghost-filter)',
-          mixBlendMode: 'var(--ghost-blend)' as React.CSSProperties['mixBlendMode'],
-        }} />
-      </div>
+    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: '0px' } as React.CSSProperties}>
       <div className="relative" style={{ zIndex: 1 }}>
         <div style={WIDE_BOX}>
-          <header style={{ paddingTop: '5.5rem', paddingBottom: '3rem' }}>
-            <BackNav href="/stories" label={t.nav.stories} />
+          <PageBanner narrow image={show.heroImage} title={show.title} sub={show.tagline} />
+          <header style={{ paddingTop: '0', paddingBottom: '3rem' }}>
+            <BackNav href="/#stories" fixed label={t.nav.stories} />
             {show.cover && show.cover.src !== show.heroImage && (   /* the hero banner already shows this photo: never repeat it below */
               <Image
                 src={show.cover.src}
@@ -254,9 +243,7 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
                   : { width: `min(100%, ${show.cover.width}px)`, height: 'auto' }}
               />
             )}
-            <HeroTitle>{show.title}</HeroTitle>
-            {show.tagline && <p className="body-copy hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)',  maxWidth: '52ch', marginBottom: '1.75rem' }}>{show.tagline}</p>}
-            {show.byline && show.byline !== 'Erik Sj\u00f8holm' && <p className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: '1.35rem', fontStyle: 'italic', color: 'var(--color-ink-primary)', margin: '0 0 0.9rem' }}>{show.byline}</p>}   {/* shows with more than one performer: everyone, main teller first */}
+                        {show.byline && show.byline !== 'Erik Sj\u00f8holm' && <p className="font-[family-name:var(--font-cormorant)] font-light" style={{ fontSize: '1.35rem', fontStyle: 'italic', color: 'var(--color-ink-primary)', margin: '0 0 0.9rem' }}>{show.byline}</p>}   {/* shows with more than one performer: everyone, main teller first */}
             {show.kind && <p style={{ ...EYEBROW, marginBottom: show.archive ? '0.4rem' : '1rem' }}>{show.kind}</p>}
             {show.archive && <p style={{ ...EYEBROW, color: '#C8922A', marginBottom: '1rem' }}>{t.ui.stories.notActive}</p>}   {/* DRAFT for Erik: archive show, made but never sold or pushed */}
             {show.intro && <p style={{ ...BODY, fontSize: '1.05rem' }}>{show.intro}</p>}
@@ -264,7 +251,7 @@ export default async function ShowPageRoute({ params }: { params: Promise<Params
             <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
               {show.archive
                 ? <p style={{ ...BODY, fontSize: '0.95rem', margin: 0 }}>{sp.notTouring} <a href={`/${locale}/contact`} style={{ color: 'inherit', borderBottom: '1px solid rgba(var(--meta-rgb),0.35)', textDecoration: 'none' }}>{sp.notTouringLink}</a></p>   /* DRAFT for Erik: not bookable, quiet line to contact */
-                : <a href="#booking" className="show-cta">{bookLabel}</a>}
+                : <a href={bookHref} className="show-cta">{bookLabel}</a>}
               {show.trailerYoutubeId && (
                 <a href="#watch" style={{ ...EYEBROW, color: 'var(--color-ink-body)', borderBottom: '1px solid rgba(var(--meta-rgb),0.35)', paddingBottom: '2px', textDecoration: 'none' }}>{sp.watchTrailer}</a>
               )}

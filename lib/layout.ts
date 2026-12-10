@@ -29,7 +29,7 @@ export const WIDE_BOX: CSSProperties = {
 export const PROSE_BOX: CSSProperties = {
   // padding is inside the box, so add it to the max width; left margin pins it to the wide container's left edge
   maxWidth: `calc(${PROSE_MAX}px + 2 * ${SIDE_PAD})`,
-  marginLeft: `max(0px, calc((100% - ${CONTENT_MAX}px) / 2))`,
+  marginLeft: "auto",   // centred, like About (Erik, 2026-12-07)
   marginRight: "auto",
   padding: `0 ${SIDE_PAD}`,
   width: "100%",

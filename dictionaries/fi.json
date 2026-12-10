@@ -4,7 +4,7 @@
     "songs": "Laulut",
     "stories": "Tarinankerronta",
     "live": "Kiertue",
-    "notes": "Muistiinpanot",
+    "notes": "Uutiset",
     "shop": "Kauppa",
     "contact": "Yhteystiedot",
     "audioPlayer": "Audiosoitin",
@@ -39,6 +39,7 @@
       }
     },
     "newsletter": {
+      "short": "Tilaa uutiskirje",
       "eyebrow": "Postituslista",
       "heading": "Pysy yhteydessä",
       "body": "Kirje silloin tällöin: uusia kappaleita, konserttipäiviä ja niiden takana olevia tarinoita, jotka laskeutuvat pehmeästi postilaatikkoosi."
@@ -55,10 +56,11 @@
   },
   "concierge": {
     "preamble": "",
-    "title": "Mitä polkua kuljemme?",
-    "subtitle": "Tutustu biiseihini ja tarinoihini.",
-    "tabSongs": "Biisit",
+    "title": "Tutustu biiseihini ja tarinoihini",
+    "subtitle": "",
+    "tabSongs": "Musiikki",
     "tabStories": "Tarinankerronta",
+    "tabMoments": "Konsertit",
     "tabsLabel": "Biisit, tarinankerronta tai konsertit",
     "storyPrompt": "Hei, mitä tarinaa haluaisit kuulla tänä iltana?",
     "storyChips": {
@@ -93,9 +95,11 @@
     "subtitle": "Singer-songwriter · Luzern",
     "bio1": "Erik Sjøholm on lauluntekijä ja tarinankertoija Pohjanmaalta — Suomen ruotsinkieliseltä rannikolta — ja asuu nyt Luzernissa, Sveitsissä. Hän kirjoittaa lauluja, joilla ei ole kiire — musiikkia, joka rakentuu todellisista hetkistä, hiljaa eletyistä ja syvästi koetuista.",
     "bio2": "John Lennonin, Jeff Buckleyn, Joni Mitchellin ja Damien Ricen muovaama hänen musiikkinsa kantaa tarinan painoa, jonka olet kuullut ennenkin mutta et osaa täysin sijoittaa. Lauluja rakkaudesta, menetyksestä, etäisyydestä ja kotiin paluusta — ja ohuesta rajasta kaiken tämän välillä. Hän kirjoittaa englanniksi ja ruotsiksi, joskus molempia samalla hengityksellä.",
-    "bio3": "Hän on esiintynyt eri puolilla Eurooppaa — Ruotsin Arbogast Festivalilta Alankomaiden Mezrabiin ja Amsterdam Storytelling Festivaliin, sekä tarinankerrontatapahtumiin Kroatiassa ja Suomessa. Hänen konserttimuotonsa GLENN yhdistää omia lauluja puhuttuun kerrontaan: jokainen laulu ansaitsee paikkansa huoneessa ennen kuin se soitetaan.",
+    "bio3": "Hän on esiintynyt eri puolilla Eurooppaa — Itävallan Arbogast Festivalilta Alankomaiden Mezrabiin ja Amsterdam Storytelling Festivaliin, sekä tarinankerrontatapahtumiin Kroatiassa ja Suomessa. Hänen konserttimuotonsa GLENN yhdistää omia lauluja puhuttuun kerrontaan: jokainen laulu ansaitsee paikkansa huoneessa ennen kuin se soitetaan.",
     "pullQuote": "Uskon, että ansaitset tulla kunnioitetuksi ja rakastetuksi sellaisena kuin olet.",
     "findTheWork": "Löydä työ",
+    "biography": "Elämäkerta",
+    "downloadCv": "Lataa CV",
     "listen": "Kuuntele",
     "follow": "Seuraa",
     "contact": "Yhteystiedot",
@@ -136,7 +140,7 @@
     "upcoming": {
       "label": "Tulevat",
       "noShows": "Päivämääriä ei ole vielä ilmoitettu.",
-      "notesFirst": "Kun konsertit vahvistetaan, Notes-tilaajat kuulevat siitä ensimmäisinä.",
+      "notesFirst": "[Uutiskirjeen] tilaajat kuulevat ensimmäisinä.",
       "subscribeBtn": "Tilaa Notes",
       "pastCount": "{count} lavaa tähän mennessä, {countries} maassa — seuraava on vielä kirjoitteilla."
     },
@@ -186,7 +190,9 @@
     "syncLink": "Synkronoinnin lisensointi",
     "portfolioLink": "Portfolio ja CV",
     "elsewhere": "Muualla",
-    "subtitle": "Keikkatarjoukset, yhteistyö, lehdistö – tai vain kiltti sana"
+    "subtitle": "Keikkatarjoukset, yhteistyö, lehdistö – tai vain kiltti sana",
+    "introPlan": "Etsitkö konserttia, yksityistilaisuutta, omaa laulua vai tarinailtaa? Kirjoita tarpeesi alle, niin se avautuu valmiina sähköpostina, tai kirjoita suoraan osoitteeseen",
+    "introWrite": "Lehdistö, yhteistyö tai ystävällinen sana? Kirjoita osoitteeseen"
   },
   "storyteller": {
     "eyebrow": "Tarinankerrontakonsertti",
@@ -314,9 +320,9 @@
     "referenceArtists": "Damien Rice, José González, Ólafur Arnalds, Bon Iver — melodista, tunnelmallista, tehty istumaan kuvan alle."
   },
   "notes": {
-    "eyebrow": "Muistiinpanot",
-    "title": "Notes",
-    "description": "Taiteellinen matkakuvaus — tarinoita laulujen takaa, heijastuksia tieltä, runoja, äänityspäiväkirjoja ja pieniä elämänpohdintoja.",
+    "eyebrow": "Uutiset",
+    "title": "Uutiskirje",
+    "description": "Uusia julkaisuja, kiertueilmoituksia ja muistiinpanoja tieltä.",
     "subscribeLabel": "Tilaa",
     "archiveLabel": "Kaikki numerot",
     "noPostsYet": "Ei vielä mitään — tule pian takaisin.",
@@ -339,7 +345,20 @@
     "fromTheNotes": "Muistiinpanoista",
     "readInNotes": "Lue Muistiinpanoissa",
     "credits": "Tekijät",
-    "intro": "Kappaleita, äänitteitä ja muita taiteellisia teoksia — yli 300 originaaliteoksen katalogista."
+    "intro": "Kappaleita, äänitteitä ja muita taiteellisia teoksia — yli 300 originaaliteoksen katalogista.",
+    "fromAlbum": "Albumilta",
+    "inCollabWith": "Yhteistyössä:",
+    "behindRecord": "Levyn takana",
+    "partOfAlbum": "Osa albumia",
+    "seeAlbum": "Katso albumi",
+    "supportedBy": "Tukijat",
+    "types": {
+      "album": "Albumi",
+      "ep": "EP",
+      "single": "Single",
+      "song": "Laulu",
+      "collaboration": "Yhteistyö"
+    }
   },
   "keepInTouch": {
     "heading": "Pysy yhteydessä",
@@ -351,6 +370,11 @@
     "note": "Vastaanota tulevia muistiinpanoja sähköpostiisi."
   },
   "form": {
+    "newsletterTitle": "Uutiskirje",
+    "bookTitle": "Varaa Erik",
+    "consentOne": "Hyväksyn uutiskirjeen vastaanottamisen sähköpostitse ja osoitteeni tallentamisen sitä varten. Voin perua tilauksen milloin tahansa.",
+    "consentEmail": "Hyväksyn uutiskirjeen vastaanottamisen sähköpostitse.",
+    "consentData": "Hyväksyn, että sähköpostiosoitteeni tallennetaan tätä varten. Voin perua tilauksen milloin tahansa.",
     "subscribe": "Tilaa",
     "success": "Olet mukana. Odota ensimmäistä kirjettä.",
     "error": "Jotain meni pieleen — yritä uudelleen tai kirjoita osoitteeseen erik@eriksjoholm.com."
@@ -486,7 +510,7 @@
   },
   "homeIntro": {
     "a": "Olen laulaja-lauluntekijä ja tarinankertoja Pohjanmaalta, Suomen ruotsinkieliseltä rannikolta. Kirjoitan lauluja, joilla ei ole kiire — musiikkia todellisista hetkistä, hiljaa eletyistä ja syvästi koetuista. Lauluja ja puhuttua kerrontaa, kudottuna yhteen.",
-    "b": "Laulaja-lauluntekijänä ja tarinankertojana olen esiintynyt eri puolilla Eurooppaa, Ruotsin Arbogast-festivaalilta Amsterdam Storytelling Festivalille. Konserttimuotoni GLENN kutoo yhteen omia lauluja ja puhuttua kerrontaa: jokainen laulu ansaitsee paikkansa huoneessa ennen kuin se soitetaan.",
+    "b": "Laulaja-lauluntekijänä ja tarinankertojana olen esiintynyt eri puolilla Eurooppaa, Itävallan Arbogast-festivaalilta Amsterdam Storytelling Festivalille. Konserttimuotoni GLENN kutoo yhteen omia lauluja ja puhuttua kerrontaa: jokainen laulu ansaitsee paikkansa huoneessa ennen kuin se soitetaan.",
     "readMore": "Lue lisää",
     "slide": "Dia {n} / {total}",
     "cover": "Mikä on sinun intohimoprojektisi?",
@@ -506,7 +530,7 @@
       "song": "Pyydä laulu",
       "sync": "Synkronointilisenssit",
       "about": "Lisää minusta",
-      "concerts": "Konserteista",
+      "concerts": "Tarinaesityksistä",
       "story": "Lue tarina",
       "storyFull": "Lue koko tarina",
       "contact": "Ota yhteyttä"
@@ -540,7 +564,7 @@
       "audioPlayer": "kuuntele kappale"
     },
     "next": "Seuraava",
-    "tagline": "Tarinankertoja ja lauluntekijä",
+    "tagline": "Laulaja-lauluntekijä ja tarinankertoja",
     "songs": {
       "offers": {
         "listen": {
@@ -556,7 +580,15 @@
           "intro": "Alkuperäisiä lauluja elokuviin, tv:hen, mainoksiin ja peleihin, yhdellä yksinkertaisella sopimuksella."
         }
       },
-      "moreExamples": "Kuuntele lisää esimerkkejä"
+      "moreExamples": "Kuuntele lisää esimerkkejä",
+      "customHeading": "Biisi kirjoitettu juuri sinulle",
+      "customIntro": "Häihin, syntymäpäiväksi, jäähyväisiksi tai jollekulle rakkaalle. Jokainen biisi kirjoitetaan alusta alkaen vain sinulle.",
+      "customSteps": [
+        "Kerro, kenelle biisi on ja mitä sen pitäisi sanoa.",
+        "Kirjoitan ja äänitän sen, kielenä English, Svenska, Deutsch, Suomi tai Español.",
+        "Saat valmiin biisin lahjaksi tai itsellesi."
+      ],
+      "customExamples": "Muille tehtyjä biisejä"
     },
     "concerts": {
       "subtitle": "Musiikkia merkityksellisiin hetkiin.",
@@ -573,14 +605,9 @@
       "prevPhotos": "Edelliset kuvat",
       "nextPhotos": "Seuraavat kuvat",
       "regionFallback": "Konserttikokoonpano",
-      "formatsHeading": "Ketkä tulevat mukaan",
+      "formatsHeading": "Kokoonpanot",
       "bookConcert": "Varaa tämä konsertti",
       "concepts": {
-        "christmas": {
-          "name": "Joulukonsertti",
-          "text": "Rauhallinen kynttilänvalon ilta talvi- ja joululauluineen kirkkoihin, yritysjuhliin tai tunnelmalliseen tilaan.",
-          "alt": "Lämpimästi valaistu joulukuusi vaaleanpunaisine ja kultaisine joulupalloineen"
-        },
         "valentines": {
           "name": "Ystävänpäiväkonsertti",
           "text": "Intiimi ilta rakkauslauluja pareille, ravintoloihin ja pienille lavoille.",
@@ -589,6 +616,18 @@
         "livingroom": {
           "name": "Olohuonekonsertti",
           "text": "Musiikki tulee kotiisi: pieni, lähellä oleva konsertti ystäville ja naapureille."
+        },
+        "endless": {
+          "name": "Endless",
+          "text": "Ilta EP:ni Endless ympärillä."
+        },
+        "gone": {
+          "name": "Gone",
+          "text": "Ilta vuoden 2024 singleni Gone ympärillä; kappale syntyi yhdessä Mistasyn kanssa."
+        },
+        "old-silk-road": {
+          "name": "Old Silk Road",
+          "text": "Ilta vuoden 2024 singleni Old Silk Road ympärillä."
         },
         "garden": {
           "name": "Kesäilta puutarhassa",
@@ -610,15 +649,43 @@
         },
         "walkabout": {
           "name": "Konsertti Walkaboutin ympärille",
-          "text": "Kokonainen ilta Walkabout-albumini lauluista."
+          "text": "Albumin Walkabout ja livealbumin Live in Concert, Walkabout Tour laulut, bändin kanssa tai soolona.",
+          "videosHeading": "Julkaisukonsertista",
+          "videosSub": "Livenä Walkabout-albumin julkaisukonsertista.",
+          "setText": "Ilta rakentuu Walkaboutin ja Live in Concert, Walkabout Tour -albumin laulujen ympärille, ja jälkimmäisellä on muutama oma laulunsa.",
+          "soloName": "Erik Sjøholm soolona",
+          "solo": "Vain minä ja kitarani, albumin laulut riisuttuina.",
+          "bandName": "Täysi kokoonpano",
+          "band": "Rummut, lyömäsoittimet, basso, koskettimet, trumpetti, saksofoni, johtoääni ja taustalaulu: samanlainen kokoonpano kuin julkaisukonsertissa. Muusikot voivat vaihtua, kokoonpano pysyy."
+        },
+        "langs-med-vagen": {
+          "name": "Längs med vägen",
+          "text": "Emil Nordström ja Erik Sjøholm esittävät albuminsa Längs med vägen laulut livenä, duona tai koko bändin kanssa.",
+          "duoName": "Emil Nordström & Erik Sjøholm",
+          "duo": "Me kaksi, jotka kirjoitimme albumin yhdessä: laulua, kitaroita ja tarinat laulujen takana. Lähellä ja joustavaa, toimii lähes missä vain.",
+          "bandName": "Längs med vägen -bändi",
+          "band": "Emil ja Erik äänitysten muusikoiden kanssa: Tuukka Aitoaho rummuissa, Stefan Lindblom bassossa, Johnny Nordström pianossa ja koskettimissa sekä Svante Sjöholm pianossa. Kun lava sallii, mukaan tulevat jouset ja torvet: Emma Strömbäck sellossa, Anders Sjölind ja Robin Käldström torvissa.",
+          "setHeading": "Ilta",
+          "setText": "Ilta, joka rakentuu Längs med vägen -laulujen ja niiden syntytarinan ympärille. Se on Emil Nordströmin ja Erik Sjøholmin yhteistyö, joten se ei ole koskaan soolo-ilta. Voimme soittaa sen lähes missä vain."
+        },
+        "live": {
+          "name": "Erik Sjøholm live",
+          "text": "Konsertti Erik Sjøholmin lauluista sekä hänen levytuotantonsa ja uransa lauluista ja tarinoista, soolona tai bändin kanssa.",
+          "setText": "Settilista räätälöidään aina mahdollisimman hyvin tilaisuuteen sopivaksi: tilaisuuden, teeman ja paikan mukaan. Enimmäkseen omia lauluja uran varrelta, silloin tällöin klassikko laulunkirjoittajilta, joita ihailen, kuten Paul Simon, Bob Dylan tai Bruce Springsteen."
+        },
+        "seasons": {
+          "name": "Vuodenaikojen lauluja",
+          "text": "Konserttisarja vuoden mittaan: jokainen konsertti rakentuu yhden vuodenajan ympärille, lauluin ja tarinoin."
         }
       },
       "configHeading": "Suunnittele iltasi",
       "changeLineup": "Vaihda kokoonpanoa",
       "occasions": {
-        "christmas": "Joulu",
         "valentines": "Ystävänpäivä",
         "livingroom": "Olohuone",
+        "endless": "Endless",
+        "gone": "Gone",
+        "old-silk-road": "Old Silk Road",
         "garden": "Kesäpuutarha",
         "wedding": "Hääkonsertti",
         "company": "Yritystapahtuma",
@@ -627,7 +694,10 @@
         "wedding-ceremony": "Vihkiseremonia",
         "farewell": "Hyvästit",
         "milestone": "Syntymäpäivä tai merkkipäivä",
-        "walkabout": "Walkabout-konsertti"
+        "walkabout": "Walkabout-konsertti",
+        "langs-med-vagen": "Längs med vägen",
+        "live": "Erik Sjøholm live",
+        "seasons": "Vuodenaikojen lauluja"
       },
       "guests": {
         "small": "Kourallinen kotona",
@@ -658,9 +728,11 @@
       "suggested": "Ehdotus",
       "sentence": "Haluan merkitä hetken: {occasion}. Vieraita on {guests} ja tunnelma on {feel}.",
       "sentenceOcc": {
-        "christmas": "joulukonsertti",
         "valentines": "ystävänpäiväilta",
         "livingroom": "olohuonekonsertti",
+        "endless": "ilta Endless-EP:n ympärillä",
+        "gone": "ilta Gone-singlen ympärillä",
+        "old-silk-road": "ilta Old Silk Road -singlen ympärillä",
         "garden": "kesäpuutarhajuhla",
         "wedding": "hääkonsertti",
         "company": "yritystapahtuma",
@@ -668,7 +740,10 @@
         "wedding-ceremony": "vihkiseremonia",
         "farewell": "hyvästit",
         "milestone": "syntymäpäivä tai merkkipäivä",
-        "walkabout": "Walkabout-konsertti"
+        "walkabout": "Walkabout-konsertti",
+        "langs-med-vagen": "ilta Längs med vägen -albumin ympärillä",
+        "live": "konsertti",
+        "seasons": "vuodenaikakonsertti"
       },
       "sentenceGuests": {
         "small": "kourallinen kotona",
@@ -716,13 +791,40 @@
       "concertsHeading": "Konsertit",
       "concertsIntro": "Kokonaisia iltoja, rakennettuna tuotannon tai vuodenajan ympärille.",
       "lineupsIntro": "Kokoonpano seuraa hetkeä, ei päinvastoin.",
+      "doors": {
+        "private": {
+          "name": "Sinulle",
+          "text": "Musiikkia omalle väelle: juhlahetkeen, syntymäpäiville tai iltaan kotona tai puutarhassa."
+        },
+        "company": {
+          "name": "Yrityksille",
+          "text": "Musiikkia tiimitapahtumaan, illalliselle, lanseeraukseen tai pikkujouluihin, tilan ja tunnelman mukaan.",
+          "how": "Kerro tapahtumasta, tilasta ja tunnelmasta, niin ehdotan kokoonpanoa.",
+          "write": "Kirjoita minulle tapahtumastanne"
+        },
+        "stage": {
+          "name": "Lavalla",
+          "text": "Konsertteja klubeilla ja festivaaleilla sekä albumikonserttini Walkabout.",
+          "more": "Kaikki kokoonpanot ja keikkapäivät"
+        }
+      },
+      "groups": {
+        "ceremonies": {
+          "name": "Juhlahetket",
+          "text": "Muutama laulu siihen hetkeen, jolla on merkitystä."
+        },
+        "privateConcerts": {
+          "name": "Yksityiskonsertit",
+          "text": "Kokonainen ilta omalle väelle."
+        }
+      },
       "somethingElse": "Jotain muuta? Kerro minulle.",
       "momentQ": "Mikä hetki on kyseessä?",
       "intro": "Muutama laulu, valittu tai kirjoitettu juuri tähän hetkeen, soitettuna huoneelle, joka kuuntelee. Soitan parhaiten, kun ihmiset kuuntelevat, joten soitan mieluummin kolme laulua seremoniassa kuin koko illan taustalla."
     },
     "booking": {
-      "sub": "Esitys vieraillesi tai laulu jollekulle erityiselle.",
-      "phLive": "Mikä hetki on kyseessä? Kerro minulle…",
+      "sub": "Konsertti, tarina, biisi tai lisenssi: kerro, mitä tarvitset.",
+      "phLive": "Varaa Erik konserttiin: soolona tai bändin kanssa, tilaasi, festivaaliisi tai tapahtumaasi. Kerro minulle…",
       "phSong": "Kerro laulun ideasta tai siitä, kenelle se on…",
       "step2": "Vain muutama tieto, jotta voin vastata kunnolla.",
       "next": "Jatka",
@@ -731,7 +833,27 @@
       "show": "Näytä tiedot",
       "tabConcert": "Konsertti",
       "tabStory": "Tarinaesitys",
-      "format": "Mikä kokoonpano?"
+      "format": "Mikä kokoonpano?",
+      "tabSync": "Synkronointilisenssi",
+      "phSync": "Kerro elokuvastasi, sarjastasi tai mainoksestasi ja tunnelmasta, jota etsit…",
+      "syncSubject": "Synkronointilisenssin tiedustelu",
+      "syncProject": "Mihin tarkoitukseen?",
+      "syncProjects": [
+        "Elokuva",
+        "Sarja",
+        "Mainos",
+        "Peli",
+        "Podcast",
+        "Jokin muu"
+      ],
+      "syncSong": "Biisi tai tunnelma",
+      "syncSongPh": "Biisin nimi tai muutama sana tunnelmasta",
+      "syncWhen": "Aikataulu ja alue",
+      "syncWhenPh": "esim. julkaisu keväällä, maailmanlaajuisesti",
+      "pageTitle": "Varaa",
+      "bookLink": "Varaa Erik",
+      "landingHeading": "Mitä tehdään yhdessä?",
+      "phStory": "Minkä tarinan haluaisit kuulla, ja kenelle? Kerro…"
     },
     "live": {
       "pastShows": "Menneet esitykset",

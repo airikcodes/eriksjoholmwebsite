@@ -4,26 +4,43 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { SUBDOMAIN_HOSTS } from "@/lib/subdomain-routes";
 
-// Play order (each clip once, never the same clip twice in a row). Chosen by looking at the frames:
-// 04 + 09 + 03 are WIDE shots of the whole stage (04 first: whole stage, him small beside his guitar;
-// 09 he arrives; 03 he walks/steps across), then medium shots, then the close-ups last.
-const videos = [
-  "/videos/glenn/glenn-04.mp4",
-  "/videos/glenn/glenn-09.mp4",
-  "/videos/glenn/glenn-03.mp4",
-  "/videos/glenn/glenn-07.mp4",
-  "/videos/glenn/glenn-10.mp4",
-  "/videos/glenn/glenn-12.mp4",
-  "/videos/glenn/glenn-11.mp4",
-  "/videos/glenn/glenn-02.mp4",
-  "/videos/glenn/glenn-01.mp4",
-  "/videos/glenn/glenn-08.mp4",
-  "/videos/glenn/glenn-05.mp4",
-  "/videos/glenn/glenn-06.mp4",
-];
+// The hero reel v18 (149 s, 15 chunks of 10 s, each played once in order, fades to white = loop) exists in three cuts of the
+// SAME edit, all with the ERIK|SJØHOLM wordmark burned in at the centre of the frame:
+//   m18-NN   16:9 (1920x1080)  wide screens
+//   m18t-NN  3:4  (1080x1440)  tablets / squarish windows   (every clip reframed around him, Working_Reel/portrait)
+//   m18p-NN  9:16 (810x1440)   phones                        (same)
+// 2026-12-09 QA: portrait screens used to get the 16:9 cut cropped with object-position following his face. That slid the
+// burned-in wordmark sideways with every shot and cut it off at the screen edge (on a 390 px phone it was clipped in most
+// shots). The portrait cuts keep the wordmark centred and him in frame, so each screen now gets the cut made for it.
+// (The face-follow version is in PersistentBackground.tsx.bak_qa1209_prevariants.)
+// 2026-12-09 evening: v21 "alive" (64 s, 7 chunks: m21-NN, m21t-NN, m21p-NN, built by Working_Reel/v21_alive/v21_site.py) replaces v18 on
+// staging. Same intro and wordmark as v18, so the intro timings and first stills below still apply. Back to v18: REEL = "m18", CHUNKS = 15.
+const REEL = "m21";
+const CHUNKS = 7;
+type ReelSet = "" | "t" | "p";
+const screenSet = (): ReelSet => {
+  const r = window.innerWidth / window.innerHeight;
+  return r >= 1.3 ? "" : r < 0.66 ? "p" : "t";
+};
+const isPortrait = () => screenSet() !== "";
+// The reel opens on its own white intro (name unfolding, then a striped reveal). Wide screens play it. Portrait screens
+// open straight on the first shot (Erik, 2026-12-09); set PORTRAIT_PLAYS_INTRO to true to play the portrait cut's own intro there too.
+const INTRO_END_S = 7.5;            // 16:9 cut
+const PORTRAIT_INTRO_END_S = 7.0;   // 3:4 and 9:16 cuts (their reveal is over by ~6.8 s)
+const PORTRAIT_PLAYS_INTRO = false;
+// Where chunk i starts on this screen (seconds), and until when the white intro runs (0 = no intro shown).
+const startFor = (i: number) => (i === 0 && isPortrait() && !PORTRAIT_PLAYS_INTRO ? PORTRAIT_INTRO_END_S : 0);
+const introEnd = () => (isPortrait() ? (PORTRAIT_PLAYS_INTRO ? PORTRAIT_INTRO_END_S : 0) : INTRO_END_S);
+// The #t= fragment makes the browser open the file at that point, so skipped intro frames are never decoded or shown.
+const srcFor = (i: number) => {
+  const st = startFor(i);
+  return `/videos/montage/${REEL}${screenSet()}-${String(i).padStart(2, "0")}.mp4${st ? `#t=${st}` : ""}`;
+};
 
+// Stills (fallback under the video). The first one is the exact frame the reel shows when it starts on a portrait screen
+// (ffmpeg frame of chunk 0; one per cut, picked by aspect ratio in globals.css .bg-still-first), so still -> video does not jump.
 const images = [
-  "/images/bg/hero-wide.jpg",   // = frame of the first (wide) clip, so there is no close-up flash before the video
+  "/images/bg/hero-m18-first.jpg",
   "/images/bg/bg-02.jpg",
   "/images/bg/bg-03.jpg",
   "/images/bg/bg-04.jpg",
@@ -31,7 +48,7 @@ const images = [
 ];
 
 const CYCLE_MS = 30_000;       // image fallback only (mobile / no video)
-const FADE_S   = 1.5;          // crossfade length; the next clip starts this long before the current one ends
+const FADE_S   = 0.12;         // 2026-12-07: hard cut (Es Devlin style), no crossfade: the next clip starts this long before the current one ends
 const LOCALE_HOME_RE = /^\/([a-z]{2})?\/?$/;
 // Driven by --bg-filter (globals.css) so the light theme can brighten the media.
 // Dark default there is brightness(0.85) contrast(0.92) saturate(1).
@@ -117,6 +134,7 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
   const fadeFrom     = useRef<HTMLVideoElement | null>(null); // outgoing slot while crossfading (for the mirror)
   const swapAt       = useRef(0);
   const mirrorRef    = useRef<HTMLCanvasElement>(null);
+  const setRef       = useRef<ReelSet>("");   // which cut the idle slot was preloaded from
 
   useEffect(() => { mutedRef.current  = muted;  }, [muted]);
   useEffect(() => { volumeRef.current = volume; }, [volume]);
@@ -153,20 +171,44 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
     // (autoplay can be refused until then), so the page doesn't stay stuck on the stills.
     const startVideo = () => {
       if (videoEnabled.current) {
-        const a = slotA.current;
-        if (a && a.paused && a.src) a.play().catch(() => {});
+        // the screen changed shape (rotation, window resized across a cut's range): the clip that is playing finishes,
+        // the next one is preloaded again from the cut that fits now
+        if (setRef.current !== screenSet() && !advancing.current) {
+          setRef.current = screenSet();
+          const idle = flipRef.current ? slotA.current : slotB.current;
+          if (idle) { idle.src = srcFor((idxRef.current + 1) % CHUNKS); idle.load(); }
+          // also swap the clip that is playing right now to the cut that fits, at the same point in the reel, so a window
+          // dragged from narrow to wide (or back) never shows the wrong crop (a 9:16 cut blown up on a wide screen)
+          const cur = flipRef.current ? slotB.current : slotA.current;
+          if (cur && cur.src) {
+            const t0 = cur.currentTime, wasPlaying = !cur.paused;
+            const i0 = idxRef.current;
+            cur.src = srcFor(i0).split("#")[0];
+            const onMeta = () => {
+              cur.removeEventListener("loadedmetadata", onMeta);
+              let t = t0;
+              if (i0 === 0 && isPortrait() && !PORTRAIT_PLAYS_INTRO && t < PORTRAIT_INTRO_END_S) t = PORTRAIT_INTRO_END_S;
+              try { cur.currentTime = t; } catch {}
+              if (wasPlaying) cur.play().catch(() => {});
+            };
+            cur.addEventListener("loadedmetadata", onMeta);
+            cur.load();
+          }
+        }
+        const act = flipRef.current ? slotB.current : slotA.current;
+        if (act && act.paused && act.src && window.scrollY <= window.innerHeight * 1.05) act.play().catch(() => {});
         return;
       }
       const conn    = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-      const isMobile = window.innerWidth < 768;
       const isSlow   = conn?.saveData || ['slow-2g', '2g'].includes(conn?.effectiveType ?? '');
-      if (isMobile || isSlow) return;
+      if (isSlow) return;   // phones and tablets get the video too (the same horizontal clips, cropped around him); only data-saver / 2g stay on the stills
       videoEnabled.current = true;
+      setRef.current = screenSet();
       const a = slotA.current;
       const b = slotB.current;
 
       if (a) {
-        a.src    = videos[0];
+        a.src    = srcFor(0);
         a.muted  = true;
         a.volume = volumeRef.current;
         a.load();
@@ -175,27 +217,42 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
         // Fade in the video layer only once the video is actually playing.
         // Using `playing` (not `canplay`) ensures autoplay-blocked devices
         // stay on the image slideshow rather than fading in a paused frame.
+        // On portrait it must also be past the intro, or a white intro frame would flash while the layer fades in.
         const onPlaying = () => {
+          if (a.paused) return;
+          if (idxRef.current === 0 && a.currentTime < startFor(0) - 0.05) return;
           setReady(true);
           a.removeEventListener('playing', onPlaying);
+          a.removeEventListener('timeupdate', onPlaying);
         };
         a.addEventListener('playing', onPlaying);
+        a.addEventListener('timeupdate', onPlaying);
       }
 
       if (b) {
-        b.src    = videos[1];
+        b.src    = srcFor(1);
         b.muted  = true;
         b.volume = volumeRef.current;
         b.load();
       }
     };
     startVideo();
+    // Stills are the fallback only: on wide screens they stay hidden (globals.css) so the white intro is not preceded by a
+    // photo. They are let through when the video is not going to play (data-saver / 2g) or has not started after 4 s.
+    const root = document.documentElement;
+    if (!videoEnabled.current) root.setAttribute("data-stills", "");
+    const stillsTimer = window.setTimeout(() => {
+      const a = slotA.current;
+      if (!a || a.paused || a.readyState < 2) root.setAttribute("data-stills", "");
+    }, 4000);
     const retry = () => startVideo();
     window.addEventListener("resize", retry);
     window.addEventListener("pointerdown", retry);
     document.addEventListener("visibilitychange", retry);
 
     return () => {
+      window.clearTimeout(stillsTimer);
+      root.removeAttribute("data-stills");
       mq.removeEventListener("change", h);
       window.removeEventListener("resize", retry);
       window.removeEventListener("pointerdown", retry);
@@ -215,7 +272,7 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
     const f = flipRef.current;
     const incoming = f ? slotA.current : slotB.current;
     const outgoing = f ? slotB.current : slotA.current;
-    const nextIdx = (idxRef.current + 1) % videos.length;
+    const nextIdx = (idxRef.current + 1) % CHUNKS;
     idxRef.current = nextIdx;
     fadeFrom.current = outgoing;
     // eslint-disable-next-line react-hooks/purity -- timestamp stored in a ref inside an event handler, not used for render
@@ -223,16 +280,21 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
     if (incoming) {
       incoming.muted  = mutedRef.current || sunVideoRef.current;
       incoming.volume = volumeRef.current;
-      incoming.currentTime = 0;
+      // Back at the first clip: portrait screens skip the white intro here too (the slot was preloaded at that point, see below)
+      const start = startFor(nextIdx);
+      if (Math.abs(incoming.currentTime - start) > 0.05) incoming.currentTime = start;
       incoming.play().catch(() => {});
     }
+    // wide screens: the intro flag goes on at the cut itself, not a timeupdate later (the page title would sit on the white for a moment)
+    if (nextIdx === 0 && introEnd() > 0) document.documentElement.setAttribute("data-intro", "on");
     flipRef.current = !f;
     setFlip(!f);
     window.setTimeout(() => {
       if (outgoing) {
         outgoing.pause();
         outgoing.muted = true;
-        outgoing.src = videos[(nextIdx + 1) % videos.length];
+        setRef.current = screenSet();
+        outgoing.src = srcFor((nextIdx + 1) % CHUNKS);
         outgoing.load();
       }
       fadeFrom.current = null;
@@ -245,9 +307,34 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
     if (!videoEnabled.current || reducedMotionRef.current) return;
     if ((slot === "b") !== flipRef.current) return;
     const v = e.currentTarget;
+    // The reel opens with its own white intro (name unfolds on white, then an iris reveal): while it plays,
+    // the page hides its own hero title, vignette and filters so the white stays pure (see globals.css [data-intro]).
+    {
+      const root = document.documentElement;
+      const want = idxRef.current === 0 && v.currentTime < introEnd() ? "on" : "off";
+      if (root.getAttribute("data-intro") !== want) root.setAttribute("data-intro", want);
+    }
     // eslint-disable-next-line react-hooks/refs -- ref is read in an event/animation callback, not for rendered output
     if (v.ended || (v.duration > 0 && v.duration - v.currentTime <= FADE_S)) advance();
   };
+
+  // ── Intro-skip guard ─────────────────────────────────────────────────────────
+  // Where the first clip opens past the white intro (portrait screens), the #t= fragment already starts it there. This is
+  // only the safety net for a browser that ignores the fragment: it must never show an intro frame.
+  const focusX = useRef(0.5);   // horizontal object-position of the video (always centred now); the water mirror reads it
+  useEffect(() => {
+    if (!isHome) return;
+    let raf = 0;
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      if (!videoEnabled.current || idxRef.current !== 0) return;
+      const v = flipRef.current ? slotB.current : slotA.current;
+      const st = startFor(0);
+      if (v && st > 0 && v.readyState >= 1 && !v.seeking && v.currentTime < st - 0.05) { try { v.currentTime = st; } catch {} }
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [isHome]);
 
   // Image fallback (mobile / slow connections / video blocked): advance the still every 30 s
   useEffect(() => {
@@ -311,7 +398,7 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
       const vw = window.innerWidth, vh = window.innerHeight;
       const bandPx = cv.getBoundingClientRect().height;
       const sc = Math.max(vw / v.videoWidth, vh / v.videoHeight);      // object-fit: cover
-      const offY = (vh - v.videoHeight * sc) / 2, offX = (vw - v.videoWidth * sc) / 2;
+      const offY = (vh - v.videoHeight * sc) / 2, offX = (vw - v.videoWidth * sc) * focusX.current;   // object-position x follows the crop
       const sx = -offX / sc, sw = vw / sc;
       const sh = bandPx / sc, sy = (vh - bandPx - offY) / sc;
       ctx.save();
@@ -374,8 +461,8 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
         {images.map((src, i) => (
           <div
             key={src}
-            className={`bg-slide${!videoReady && i === iIdx ? " active" : ""}`}
-            style={{ backgroundImage: `url(${src})`, filter: bgFilter }}
+            className={`bg-slide${i === 0 ? " bg-still-first" : ""}${!videoReady && i === iIdx ? " active" : ""}`}
+            style={i === 0 ? { filter: bgFilter } : { backgroundImage: `url(${src})`, filter: bgFilter }}
           />
         ))}
 
@@ -388,14 +475,15 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
             position:   "absolute",
             inset:      0,
             opacity:    videoReady ? 1 : 0,
-            transition: "opacity 1.5s ease-in-out",
+            transition: "opacity 0.3s ease-in-out",
+            background: "#000",   // 2026-12-07: hard cut between clips, no see-through dip
           }}
         >
-          <div className={`bg-slide video-slide${!flip ? " active" : ""}`}>
+          <div className={`bg-slide video-slide${!flip ? " active" : ""}`} style={{ transition: "none" }}>
             <video ref={slotA} muted playsInline aria-hidden="true" preload="auto" style={videoStyle}
               onTimeUpdate={onVideoTime("a")} onEnded={onVideoTime("a")} />
           </div>
-          <div className={`bg-slide video-slide${flip ? " active" : ""}`}>
+          <div className={`bg-slide video-slide${flip ? " active" : ""}`} style={{ transition: "none" }}>
             <video ref={slotB} muted playsInline aria-hidden="true" preload="auto" style={videoStyle}
               onTimeUpdate={onVideoTime("b")} onEnded={onVideoTime("b")} />
           </div>
@@ -417,8 +505,11 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
       }} />
 
       {/* Sound controls — only shown once video is playing */}
+      {/* 2026-12-09 QA: the mute button belongs to the hero video. Below the hero the video is paused, so the button no longer floats over
+          the page there (it stays while the sun is playing a video, which uses the same button). Inline: globals.css edits are not hot-reloaded. */}
+      <style>{`html[data-home][data-past-hero] .bg-sound:not([data-sun="1"]){opacity:0 !important;visibility:hidden;pointer-events:none}`}</style>
       {videoReady && (
-        <div role="group" aria-label="Background controls" style={{
+        <div role="group" aria-label="Background controls" className="bg-sound" data-sun={sunVideo ? "1" : "0"} style={{
           position: "fixed",
           bottom: "max(1.5rem, calc(env(safe-area-inset-bottom, 0px) + 0.75rem))",
           right:  "max(1.5rem, env(safe-area-inset-right, 0px))",

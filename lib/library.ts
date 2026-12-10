@@ -27,6 +27,7 @@ export interface LibraryEntry {
   upcoming?:  boolean;
   spotifyUrl?: string;
   tidalUrl?:   string;
+  audioUrl?:   string;
   /** Position within its year group — albums and EPs read before singles. */
   order:      number;
 }
@@ -63,6 +64,7 @@ function fromWork(w: Work): LibraryEntry | null {
     upcoming:   w.releaseStatus === 'upcoming',
     spotifyUrl: w.spotifyUrl,
     tidalUrl:   w.tidalUrl,
+    audioUrl:   w.audioUrl,
     order:      KIND_ORDER[kind],
   };
 }

@@ -3,11 +3,10 @@ import { pageMeta } from '@/lib/page-meta';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import NextPage from '@/components/NextPage';
-import KeepInTouch from '@/components/KeepInTouch';
 import { splitEvents, type LiveEvent } from '@/data/events';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
-import { WIDE_BOX, HERO_BANNER_H } from '@/lib/layout';
-import HeroTitle from '@/components/HeroTitle';
+import { PROSE_BOX } from '@/lib/layout';
+import PageBanner from '@/components/PageBanner';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -35,11 +34,7 @@ export default async function LivePage({
   const l = t.live;
   const { upcoming: upcomingEvents, pastDated, undatedPast: pastEvents } = splitEvents();
 
-  const pastCountText = pastEvents.length > 0
-    ? l.upcoming.pastCount
-        .replace('{count}', String(pastEvents.length))
-        .replace('{countries}', String(new Set(pastEvents.map((e) => e.country)).size))
-    : null;
+  const pastCountText: string | null = null;   // "N stages so far, across N countries…" line removed (Erik, 2026-12-07); text stays in dictionaries (live.upcoming.pastCount)
 
   // Structured data: only upcoming shows — schema.org/Google guidance is to markup
   // scheduled events, not a historical record of past ones.
@@ -66,7 +61,7 @@ export default async function LivePage({
   }));
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: HERO_BANNER_H } as React.CSSProperties}>
+    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: '0px' } as React.CSSProperties}>
       {eventsJsonLd.map((e) => (
         <script
           key={e['@id']}
@@ -75,28 +70,12 @@ export default async function LivePage({
         />
       ))}
 
-      {/* Fixed background */}
-      <link rel="preload" as="image" href="/images/banners/tour-hero.jpg" fetchPriority="high" />
-      <div className="page-photo-wrap" style={{ position: "fixed", inset: 0, zIndex: 0 }}>
-        <div className="page-photo" style={{
-          position:           'absolute', inset: 0,
-          backgroundImage:    'url(/images/banners/tour-hero.jpg)',
-          backgroundSize:     'cover',
-          backgroundPosition: "50% 50%",
-          opacity:            'calc(0.08 * var(--ghost-k))',
-          filter: 'var(--ghost-filter)',
-          mixBlendMode: 'var(--ghost-blend)' as React.CSSProperties['mixBlendMode'],
-        }} />
-      </div>
 
       <div className="relative" style={{ zIndex: 1 }}>
-        <div style={WIDE_BOX}>
+        <div style={PROSE_BOX}>
 
           {/* ── Hero ── */}
-          <div style={{ paddingTop: '5.5rem', paddingBottom: '1rem' }}>
-            <HeroTitle>{t.nav.live}</HeroTitle>
-            <p className="hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)' }}>{l.subtitle}</p>
-          </div>
+          <PageBanner image="/images/banners/tour-hero.jpg" title={t.nav.live} sub={l.subtitle} />
 
           {/* ── Upcoming ── */}
           <div style={{ paddingTop: '2rem', paddingBottom: '5rem' }}>
@@ -132,7 +111,11 @@ export default async function LivePage({
                   maxWidth:   '44ch',
                   marginBottom: pastCountText ? '0.75rem' : '3rem',
                 }}>
-                  {l.upcoming.notesFirst}
+                  {l.upcoming.notesFirst.split(/(\[[^\]]+\])/).map((part: string, i: number) =>
+                    part.startsWith('[')
+                      ? <Link key={i} href="/notes#mailing-list" style={{ color: '#111', textDecoration: 'underline', textUnderlineOffset: '3px' }}>{part.slice(1, -1)}</Link>
+                      : part
+                  )}
                 </p>
                 {pastCountText && (
                   <p style={{
@@ -238,76 +221,15 @@ export default async function LivePage({
 
           </div>
 
-          {/* ── Keep in touch ── */}
-          <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '4rem', paddingBottom: '4rem' }}>
-            <KeepInTouch variant="live" locale={locale} />
-          </div>
-
-          {/* ── Contact for shows ── */}
-          <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '5rem', paddingBottom: '5rem' }}>
-            <p style={{
-              fontFamily:    'var(--font-inter)',
-              fontSize:      '0.75rem',
-              letterSpacing: '0.35em',
-              textTransform: 'uppercase',
-              color:         'var(--color-ink-meta)',
-              marginBottom:  '1.25rem',
-            }}>
-              {l.getInTouch.label}
-            </p>
-            <h2
-              className="font-[family-name:var(--font-cormorant)] font-light"
-              style={{
-                fontSize:     'clamp(2rem, 5vw, 3.5rem)',
-                color:        'var(--color-ink-primary)',
-                lineHeight:   1.05,
-                marginBottom: '1.75rem',
-              }}
-            >
-              {l.getInTouch.heading}
-            </h2>
-            <p style={{
-              fontFamily: 'var(--font-inter)',
-              fontSize:   '1rem',
-              color:      'var(--color-ink-body)',
-              lineHeight: 1.9,
-              maxWidth:   '48ch',
-              marginBottom: '2rem',
-            }}>
-              {l.getInTouch.desc}
-            </p>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-              <a
-                href="mailto:erik@eriksjoholm.com"
-                className="font-[family-name:var(--font-cormorant)] font-light hover:text-[color:var(--color-ink-primary)] transition-colors duration-200"
-                style={{
-                  fontSize:     'clamp(1.1rem, 2.5vw, 1.45rem)',
-                  letterSpacing:'0.03em',
-                  color:        'var(--accent-ink)',
-                  display:      'inline-block',
-                  padding:      '0.5rem 0',   // 44px tap height
-                }}
-              >
-                erik@eriksjoholm.com
-              </a>
-              <Link
-                href="/contact"
-                style={{
-                  fontFamily:    'var(--font-inter)',
-                  fontSize:      '0.75rem',
-                  letterSpacing: '0.25em',
-                  textTransform: 'uppercase',
-                  color:         'var(--color-ink-meta)',
-                  borderBottom:  '1px solid rgba(var(--meta-rgb),0.35)',
-                  paddingBottom: '2px',
-                  display:       'inline-block',
-                }}
-                className="hover:text-[color:var(--accent-ink)] hover:border-[#C8922A] transition-colors duration-200"
-              >
-                {l.getInTouch.contactPage}
-              </Link>
+          {/* ── Book Erik: heading, email, one button ── */}
+          <div style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '2rem', paddingBottom: '2rem' }}>
+            <h2 style={{ fontFamily: 'var(--font-inter)', fontSize: '1.05rem', fontWeight: 600, lineHeight: 1.2, letterSpacing: '0.01em', color: 'var(--color-ink-primary)', margin: '0 0 0.75rem' }}>{t.form.bookTitle}</h2>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+              <a href="mailto:erik@eriksjoholm.com" style={{ fontFamily: 'var(--font-inter)', fontSize: '0.95rem', color: '#111', textDecoration: 'underline', textUnderlineOffset: '3px', display: 'inline-block', padding: '0.5rem 0' }}>erik@eriksjoholm.com</a>
+              <Link href="/contact" className="ink-btn" style={{ fontFamily: 'var(--font-inter)', fontSize: '0.75rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#111', border: '1px solid #111', padding: '0.7rem 1.4rem', display: 'inline-block', alignSelf: 'flex-start' }}>{l.getInTouch.contactPage}</Link>
             </div>
           </div>
+
 
           {/* ── Past shows: ONE list at the bottom — dated events first (newest first), then the undated festivals/stages ── */}
           {(pastDated.length + pastEvents.length) > 0 && (

@@ -4,7 +4,7 @@
     "songs": "Sånger",
     "stories": "Berättande",
     "live": "Turné",
-    "notes": "Anteckningar",
+    "notes": "Nyheter",
     "shop": "Butik",
     "contact": "Kontakt",
     "audioPlayer": "Ljudspelare",
@@ -39,6 +39,7 @@
       }
     },
     "newsletter": {
+      "short": "Anmäl dig till nyhetsbrevet",
       "eyebrow": "E-postlistan",
       "heading": "Håll kontakten",
       "body": "Ett brev då och då: nya låtar, konsertdatum och berättelserna bakom dem, som landar mjukt i din inkorg."
@@ -55,10 +56,11 @@
   },
   "concierge": {
     "preamble": "",
-    "title": "Vilken stig ska vi gå?",
-    "subtitle": "Upptäck mina låtar och berättelser.",
-    "tabSongs": "Låtar",
+    "title": "Upptäck mina låtar och berättelser",
+    "subtitle": "",
+    "tabSongs": "Musik",
     "tabStories": "Berättande",
+    "tabMoments": "Konserter",
     "tabsLabel": "Låtar, berättande eller konserter",
     "storyPrompt": "Hej, vilken berättelse har du lust att höra i kväll?",
     "storyChips": {
@@ -93,9 +95,11 @@
     "subtitle": "Singer-songwriter · Luzern",
     "bio1": "Erik Sjøholm är singer-songwriter och berättare från Österbotten — den svenskspråkiga kusten i Finland — och är nu bosatt i Luzern, Schweiz. Han skriver låtar som inte har bråttom — musik byggd av verkliga ögonblick, levda i stillhet och kända på djupet.",
     "bio2": "Formad av John Lennon, Jeff Buckley, Joni Mitchell och Damien Rice bär hans musik tyngden av en historia du hört förut men inte riktigt kan placera. Låtar om kärlek, förlust, avstånd och hemkomst — och den tunna linjen mellan allt det. Han skriver på engelska och svenska, ibland båda i samma andetag.",
-    "bio3": "Han har uppträtt runt om i Europa — från Arbogast Festival i Sverige till Mezrab och Amsterdam Storytelling Festival i Nederländerna, till berättarkvällar i Kroatien och Finland. Hans konsertformat GLENN väver samman egna låtar med spoken word-berättande: varje låt förtjänar sin plats i rummet innan den spelas.",
+    "bio3": "Han har uppträtt runt om i Europa — från Arbogast Festival i Österrike till Mezrab och Amsterdam Storytelling Festival i Nederländerna, till berättarkvällar i Kroatien och Finland. Hans konsertformat GLENN väver samman egna låtar med spoken word-berättande: varje låt förtjänar sin plats i rummet innan den spelas.",
     "pullQuote": "Jag tror att du förtjänar att bli respekterad och älskad för den du är.",
     "findTheWork": "Hitta musiken",
+    "biography": "Biografi",
+    "downloadCv": "Ladda ner CV",
     "listen": "Lyssna",
     "follow": "Följ",
     "contact": "Kontakt",
@@ -136,7 +140,7 @@
     "upcoming": {
       "label": "Kommande",
       "noShows": "Inga datum annonserade ännu.",
-      "notesFirst": "När konserter bekräftas får Notes-prenumeranter höra det först.",
+      "notesFirst": "[Nyhetsbrevets] prenumeranter får veta först.",
       "subscribeBtn": "Prenumerera på Notes",
       "pastCount": "{count} scener hittills, i {countries} länder — nästa skrivs fortfarande."
     },
@@ -186,7 +190,9 @@
     "syncLink": "Synklicenser",
     "portfolioLink": "Portfolio & CV",
     "elsewhere": "På andra ställen",
-    "subtitle": "Bokningar, samarbeten, press – eller bara ett vänligt ord"
+    "subtitle": "Bokningar, samarbeten, press – eller bara ett vänligt ord",
+    "introPlan": "Söker du en konsert, ett privat evenemang, en låt skriven just för dig eller en berättarkväll? Skriv ner vad du behöver nedan så öppnas det som ett färdigt mejl, eller skriv direkt till",
+    "introWrite": "Press, samarbeten eller ett vänligt ord? Skriv till"
   },
   "storyteller": {
     "eyebrow": "En berättarkonsert",
@@ -314,9 +320,9 @@
     "referenceArtists": "Damien Rice, José González, Ólafur Arnalds, Bon Iver — melodiskt, atmosfäriskt, gjort för att ligga under bild."
   },
   "notes": {
-    "eyebrow": "Anteckningar",
-    "title": "Notes",
-    "description": "En konstnärlig resedagbok — historier bakom låtar, reflektioner från vägen, dikter, inspelningsanteckningar och små tankar om livet.",
+    "eyebrow": "Nyheter",
+    "title": "Nyhetsbrev",
+    "description": "Nya utgivningar, turnéannonseringar och anteckningar från vägen.",
     "subscribeLabel": "Prenumerera",
     "archiveLabel": "Alla nummer",
     "noPostsYet": "Inget här än — kika in snart.",
@@ -339,7 +345,20 @@
     "fromTheNotes": "Från anteckningarna",
     "readInNotes": "Läs i anteckningar",
     "credits": "Credits",
-    "intro": "Låtar, inspelningar och andra konstnärliga verk — från en katalog med över 300 originalkompositioner."
+    "intro": "Låtar, inspelningar och andra konstnärliga verk — från en katalog med över 300 originalkompositioner.",
+    "fromAlbum": "Från albumet",
+    "inCollabWith": "I samarbete med",
+    "behindRecord": "Bakom skivan",
+    "partOfAlbum": "En del av albumet",
+    "seeAlbum": "Se albumet",
+    "supportedBy": "Med stöd av",
+    "types": {
+      "album": "Album",
+      "ep": "EP",
+      "single": "Singel",
+      "song": "Låt",
+      "collaboration": "Samarbete"
+    }
   },
   "keepInTouch": {
     "heading": "Håll kontakten",
@@ -351,6 +370,11 @@
     "note": "Få framtida anteckningar direkt i inkorgen."
   },
   "form": {
+    "newsletterTitle": "Nyhetsbrev",
+    "bookTitle": "Boka Erik",
+    "consentOne": "Jag godkänner att få nyhetsbrevet via e-post och att min adress lagras för det. Jag kan avsluta när som helst.",
+    "consentEmail": "Jag godkänner att få nyhetsbrevet via e-post.",
+    "consentData": "Jag godkänner att min e-postadress lagras för detta ändamål. Jag kan avsluta när som helst.",
     "subscribe": "Prenumerera",
     "success": "Du är med. Håll utkik efter det första brevet.",
     "error": "Något gick fel — försök igen eller skriv till erik@eriksjoholm.com."
@@ -486,7 +510,7 @@
   },
   "homeIntro": {
     "a": "Jag är singer-songwriter och berättare från Österbotten, Finlands svenskspråkiga kust. Jag skriver låtar som inte har bråttom — musik byggd av verkliga ögonblick, levda i stillhet och kända på djupet. Sånger och talad berättelse, vävda samman.",
-    "b": "Som singer-songwriter och berättare har jag uppträtt runt om i Europa, från Arbogast Festival i Sverige till Amsterdam Storytelling Festival. Mitt konsertformat GLENN väver originallåtar med talad berättelse: varje låt förtjänar sin plats i rummet innan den spelas.",
+    "b": "Som singer-songwriter och berättare har jag uppträtt runt om i Europa, från Arbogast Festival i Österrike till Amsterdam Storytelling Festival. Mitt konsertformat GLENN väver originallåtar med talad berättelse: varje låt förtjänar sin plats i rummet innan den spelas.",
     "readMore": "Läs mer",
     "slide": "Bild {n} av {total}",
     "cover": "Vad är ditt personliga hjärteprojekt?",
@@ -506,7 +530,7 @@
       "song": "Beställ en låt",
       "sync": "Synklicensiering",
       "about": "Mer om mig",
-      "concerts": "Om konserterna",
+      "concerts": "Om berättarshowerna",
       "story": "Läs berättelsen",
       "storyFull": "Läs hela berättelsen",
       "contact": "Hör av dig"
@@ -540,7 +564,7 @@
       "audioPlayer": "lyssna på en låt"
     },
     "next": "Nästa",
-    "tagline": "Berättare och låtskrivare",
+    "tagline": "Singer-songwriter och berättare",
     "songs": {
       "offers": {
         "listen": {
@@ -556,7 +580,15 @@
           "intro": "Originallåtar för film, tv, reklam och spel, i ett enkelt avtal."
         }
       },
-      "moreExamples": "Lyssna på fler exempel"
+      "moreExamples": "Lyssna på fler exempel",
+      "customHeading": "En låt skriven just för dig",
+      "customIntro": "Till ett bröllop, en födelsedag, ett avsked eller någon du älskar. Varje låt skrivs från grunden, bara för dig.",
+      "customSteps": [
+        "Berätta vem den är till och vad låten ska säga.",
+        "Jag skriver och spelar in den, på English, Svenska, Deutsch, Suomi eller Español.",
+        "Du får den färdiga låten, att ge bort eller behålla."
+      ],
+      "customExamples": "Låtar gjorda åt andra"
     },
     "concerts": {
       "subtitle": "Musik för de ögonblick som betyder något.",
@@ -573,14 +605,9 @@
       "prevPhotos": "Föregående bilder",
       "nextPhotos": "Nästa bilder",
       "regionFallback": "Konsertformat",
-      "formatsHeading": "Vilka som följer med mig",
+      "formatsHeading": "Format",
       "bookConcert": "Boka den här konserten",
       "concepts": {
-        "christmas": {
-          "name": "Julkonsert",
-          "text": "En lugen kväll med levande ljus och vinter- och julsånger, för kyrkor, företagsfester eller en mysig lokal.",
-          "alt": "En varmt upplyst julgran med rosa och guldfärgade julgranskulor"
-        },
         "valentines": {
           "name": "Alla hjärtans dag-konsert",
           "text": "En intim kväll med kärlekslåtar för par, restauranger och små scener.",
@@ -589,6 +616,18 @@
         "livingroom": {
           "name": "Vardagsrumskonsert",
           "text": "Musiken kommer hem till dig: en liten, nära konsert för vänner och grannar."
+        },
+        "endless": {
+          "name": "Endless",
+          "text": "En kväll kring min EP Endless."
+        },
+        "gone": {
+          "name": "Gone",
+          "text": "En kväll kring min singel Gone från 2024, gjord tillsammans med Mistasy."
+        },
+        "old-silk-road": {
+          "name": "Old Silk Road",
+          "text": "En kväll kring min singel Old Silk Road från 2024."
         },
         "garden": {
           "name": "Sommarkväll i trädgården",
@@ -610,15 +649,43 @@
         },
         "walkabout": {
           "name": "En konsert kring Walkabout",
-          "text": "En hel kväll med låtarna från mitt album Walkabout."
+          "text": "Låtarna från albumet Walkabout och livealbumet Live in Concert, Walkabout Tour, spelade med band eller solo.",
+          "videosHeading": "Från releasekonserten",
+          "videosSub": "Live från releasekonserten för albumet Walkabout.",
+          "setText": "Kvällen kretsar kring låtarna på Walkabout och på Live in Concert, Walkabout Tour, som har några egna låtar.",
+          "soloName": "Erik Sjøholm solo",
+          "solo": "Bara jag och min gitarr, med albumets låtar i avskalad form.",
+          "bandName": "Hela uppsättningen",
+          "band": "Trummor, slagverk, bas, keyboards, trumpet, saxofon, sång och körsång: samma typ av ensemble som på releasekonserten. Musikerna kan variera, uppsättningen består."
+        },
+        "langs-med-vagen": {
+          "name": "Längs med vägen",
+          "text": "Emil Nordström och Erik Sjøholm spelar låtarna från albumet Längs med vägen live, som duo eller med hela bandet.",
+          "duoName": "Emil Nordström & Erik Sjøholm",
+          "duo": "Vi två som skrev albumet tillsammans: sång, gitarrer och berättelserna bakom låtarna. Nära och flexibelt, och fungerar nästan var som helst.",
+          "bandName": "Längs med vägen-bandet",
+          "band": "Emil och Erik med musikerna från inspelningarna: Tuukka Aitoaho på trummor, Stefan Lindblom på bas, Johnny Nordström på piano och keyboards och Svante Sjöholm på piano. När scenen tillåter kommer stråkar och blås med: Emma Strömbäck på cello, Anders Sjölind och Robin Käldström på blås.",
+          "setHeading": "Kvällen",
+          "setText": "En kväll byggd kring låtarna på Längs med vägen och berättelsen om hur de skrevs och spelades in. Det är ett samarbete mellan Emil Nordström och Erik Sjøholm, så det är aldrig en solokväll. Vi kan spela den nästan var som helst."
+        },
+        "live": {
+          "name": "Erik Sjøholm live",
+          "text": "En konsert med Erik Sjøholms låtar, och med låtar och berättelser från hans diskografi och karriär, solo eller med band.",
+          "setText": "Låtlistan anpassas alltid så bra som möjligt efter tillfället: evenemanget, temat och lokalen. Mest mina egna låtar från hela karriären, ibland en klassiker av låtskrivare jag ser upp till, som Paul Simon, Bob Dylan eller Bruce Springsteen."
+        },
+        "seasons": {
+          "name": "Årstidernas sånger",
+          "text": "En serie konserter genom året, var och en kring en årstid, med sånger och berättelser."
         }
       },
       "configHeading": "Planera din kväll",
       "changeLineup": "Byt sättning",
       "occasions": {
-        "christmas": "Jul",
         "valentines": "Alla hjärtans dag",
         "livingroom": "Vardagsrum",
+        "endless": "Endless",
+        "gone": "Gone",
+        "old-silk-road": "Old Silk Road",
         "garden": "Sommarträdgård",
         "wedding": "Bröllopskonsert",
         "company": "Företagsevent",
@@ -627,7 +694,10 @@
         "wedding-ceremony": "Vigsel",
         "farewell": "Avsked",
         "milestone": "Födelsedag eller milstolpe",
-        "walkabout": "Walkabout-konsert"
+        "walkabout": "Walkabout-konsert",
+        "langs-med-vagen": "Längs med vägen",
+        "live": "Erik Sjøholm live",
+        "seasons": "Årstidernas sånger"
       },
       "guests": {
         "small": "En handfull hemma",
@@ -658,9 +728,11 @@
       "suggested": "Förslag",
       "sentence": "Jag vill markera {occasion} för {guests}, med {feel}.",
       "sentenceOcc": {
-        "christmas": "en julkonsert",
         "valentines": "en alla hjärtans dag-kväll",
         "livingroom": "en vardagsrumskonsert",
+        "endless": "en kväll kring Endless",
+        "gone": "en kväll kring Gone",
+        "old-silk-road": "en kväll kring Old Silk Road",
         "garden": "en sommarfest i trädgården",
         "wedding": "en bröllopskonsert",
         "company": "ett företagsevent",
@@ -668,7 +740,10 @@
         "wedding-ceremony": "en vigsel",
         "farewell": "ett avsked",
         "milestone": "en födelsedag eller milstolpe",
-        "walkabout": "en Walkabout-konsert"
+        "walkabout": "en Walkabout-konsert",
+        "langs-med-vagen": "en kväll kring Längs med vägen",
+        "live": "en konsert",
+        "seasons": "en årstidskonsert"
       },
       "sentenceGuests": {
         "small": "en handfull gäster hemma",
@@ -716,13 +791,40 @@
       "concertsHeading": "Konserter",
       "concertsIntro": "Hela kvällar, byggda kring ett verk eller en årstid.",
       "lineupsIntro": "Sättningen följer ögonblicket, inte tvärtom.",
+      "doors": {
+        "private": {
+          "name": "För dig",
+          "text": "Musik för dina närmaste: en ceremoni, en födelsedag eller en kväll hemma eller i trädgården."
+        },
+        "company": {
+          "name": "För företag",
+          "text": "Musik till ert teamevent, er middag, lansering eller julfest, anpassad efter rummet och stämningen.",
+          "how": "Berätta om evenemanget, rummet och stämningen, så föreslår jag en sättning.",
+          "write": "Skriv till mig om ert evenemang"
+        },
+        "stage": {
+          "name": "På scen",
+          "text": "Konserter på scener och festivaler, och min albumkonsert Walkabout.",
+          "more": "Alla sättningar och turnédatum"
+        }
+      },
+      "groups": {
+        "ceremonies": {
+          "name": "Ceremonier",
+          "text": "Några sånger i stunden som betyder något."
+        },
+        "privateConcerts": {
+          "name": "Privata konserter",
+          "text": "En hel kväll för dina närmaste."
+        }
+      },
       "somethingElse": "Något annat? Berätta för mig.",
       "momentQ": "Vad är ögonblicket?",
       "intro": "Några låtar, valda eller skrivna för stunden, spelade för ett rum som lyssnar. Jag spelar bäst när människor lyssnar, så jag spelar hellre tre låtar vid ceremonin än en hel kväll i bakgrunden."
     },
     "booking": {
-      "sub": "En föreställning för dina gäster, eller en låt åt någon speciell.",
-      "phLive": "Vad är ögonblicket? Berätta för mig…",
+      "sub": "En konsert, en berättelse, en låt eller en licens: berätta vad du behöver.",
+      "phLive": "Boka Erik för en konsert: solo eller med band, till din scen, festival eller ditt event. Berätta för mig…",
       "phSong": "Berätta om låtidén, eller vem den är till…",
       "step2": "Bara några detaljer, så att jag kan svara ordentligt.",
       "next": "Fortsätt",
@@ -731,7 +833,27 @@
       "show": "Visa detaljer",
       "tabConcert": "Konsert",
       "tabStory": "Berättarshow",
-      "format": "Vilket format?"
+      "format": "Vilket format?",
+      "tabSync": "Synkronisering",
+      "phSync": "Berätta om din film, serie eller reklam och känslan du söker…",
+      "syncSubject": "Förfrågan om synkroniseringslicens",
+      "syncProject": "Vad är det till?",
+      "syncProjects": [
+        "Film",
+        "Serie",
+        "Reklam",
+        "Spel",
+        "Podcast",
+        "Något annat"
+      ],
+      "syncSong": "Låt eller stämning",
+      "syncSongPh": "En låttitel, eller några ord om känslan",
+      "syncWhen": "Tidsplan och område",
+      "syncWhenPh": "t.ex. release till våren, världen över",
+      "pageTitle": "Boka",
+      "bookLink": "Boka Erik",
+      "landingHeading": "Vad ska vi göra tillsammans?",
+      "phStory": "Vilken berättelse vill du höra, och för vem? Berätta…"
     },
     "live": {
       "pastShows": "Tidigare framträdanden",

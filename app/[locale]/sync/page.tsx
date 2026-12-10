@@ -3,8 +3,8 @@ import { pageMeta } from '@/lib/page-meta';
 import { notFound } from "next/navigation";
 import SyncCatalog from "@/components/SyncCatalog";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
-import { PROSE_BOX, HERO_BANNER_H } from '@/lib/layout';
-import HeroTitle from '@/components/HeroTitle';
+import { PROSE_BOX } from '@/lib/layout';
+import PageBanner from '@/components/PageBanner';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -22,28 +22,16 @@ export default async function Sync({
   const s = t.sync;
 
   return (
-    <main className="min-h-screen" style={{ background: "var(--page-solid)", color: "var(--color-ink-primary)", ['--banner-h' as string]: HERO_BANNER_H } as React.CSSProperties}>
+    <main className="min-h-screen" style={{ background: "var(--page-solid)", color: "var(--color-ink-primary)", ['--banner-h' as string]: '0px' } as React.CSSProperties}>
 
-      {/* Fixed background */}
-      <link rel="preload" as="image" href="/images/banners/sync.jpg" fetchPriority="high" />
-      <div className="page-photo-wrap" style={{ position: "fixed", inset: 0, zIndex: 0 }}>
-        <div className="page-photo" style={{
-          position: "absolute", inset: 0,
-          backgroundImage: "url(/images/banners/sync.jpg)",
-          backgroundSize: "cover", backgroundPosition: "50% 50%",
-          opacity: 'calc(0.08 * var(--ghost-k))',
-          filter: 'var(--ghost-filter)',
-          mixBlendMode: 'var(--ghost-blend)' as React.CSSProperties['mixBlendMode'],
-        }} />
-      </div>
 
       <div className="relative" style={{ zIndex: 1 }}>
         <div style={PROSE_BOX}>
 
           {/* ── Hero ── */}
-          <div style={{ paddingTop: "5.5rem", paddingBottom: "3rem" }}>
-            <HeroTitle>{s.title}</HeroTitle>
-            <p className="hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)', 
+          <PageBanner image="/images/banners/sync.jpg" position="50% 30%" title={s.title} />
+          <div style={{ paddingBottom: "3rem" }}>
+            <p style={{ 
               fontFamily: "var(--font-inter)",
               fontSize: "1rem",
               color: "var(--color-ink-body)",

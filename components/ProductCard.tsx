@@ -51,8 +51,8 @@ export default function ProductCard({ product, locale }: { product: FWProduct; l
         <p
           className="font-[family-name:var(--font-cormorant)]"
           style={{
-            fontSize: 'clamp(1.25rem, 3vw, 1.6rem)',
-            fontWeight: 300,
+            fontSize: '1.05rem',
+            fontWeight: 600,
             color: 'var(--color-ink-primary)',
             letterSpacing: '0.02em',
             lineHeight: 1.15,

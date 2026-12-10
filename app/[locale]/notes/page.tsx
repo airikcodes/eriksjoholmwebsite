@@ -3,11 +3,11 @@ import { pageMeta } from '@/lib/page-meta';
 import { notFound } from 'next/navigation';
 import NextPage from '@/components/NextPage';
 import NoteCard from '@/components/NoteCard';
-import KeepInTouch from '@/components/KeepInTouch';
+import BeehiivForm from '@/components/BeehiivForm';
 import { getNotes } from '@/lib/notes';
 import { getDictionary, hasLocale } from '@/lib/dictionaries';
-import { PROSE_BOX, HERO_BANNER_H } from '@/lib/layout';
-import HeroTitle from '@/components/HeroTitle';
+import { PROSE_BOX } from '@/lib/layout';
+import PageBanner from '@/components/PageBanner';
 
 export const revalidate = false; // static — revalidated only on redeploy
 
@@ -26,41 +26,17 @@ export default async function NotesIndex({
   const t = await getDictionary(locale);
   const n = t.notes;
 
-  const notes = await getNotes();
+  const notes = await getNotes(locale);
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: HERO_BANNER_H } as React.CSSProperties}>
+    <main className="min-h-screen" style={{ background: 'var(--page-solid)', color: 'var(--color-ink-primary)', ['--banner-h' as string]: '0px' } as React.CSSProperties}>
 
-      {/* Fixed background */}
-      <link rel="preload" as="image" href="/images/notes/notes-banner.jpg" fetchPriority="high" />
-      <div className="page-photo-wrap" style={{ position: "fixed", inset: 0, zIndex: 0 }}>
-        <div className="page-photo" style={{
-          position:           'absolute', inset: 0,
-          backgroundImage:    'url(/images/notes/notes-banner.jpg)',
-          backgroundSize:     'cover',
-          backgroundPosition: "50% 52%",
-          opacity:            'calc(0.06 * var(--ghost-k))',
-          filter: 'var(--ghost-filter)',
-          mixBlendMode: 'var(--ghost-blend)' as React.CSSProperties['mixBlendMode'],
-        }} />
-      </div>
 
       <div className="relative" style={{ zIndex: 1 }}>
         <div style={PROSE_BOX}>
 
           {/* ── Hero ── */}
-          <div style={{ paddingTop: '5.5rem', paddingBottom: '1.5rem' }}>
-            <HeroTitle>{n.title}</HeroTitle>
-            <p className="hero-sub" style={{ top: 'calc(min(var(--banner-h), 100svh) - var(--water-h) - 2.5rem)', 
-              fontFamily: 'var(--font-inter)',
-              fontSize:   '1rem',
-              color:      'var(--color-ink-body)',
-              lineHeight: 1.85,
-              maxWidth:   '44ch',
-            }}>
-              {n.description}
-            </p>
-          </div>
+          <PageBanner image="/images/notes/notes-banner.jpg" position="50% 52%" title={n.title} sub={n.description} />
 
           {/* ── Note list ── */}
           <div>
@@ -82,14 +58,14 @@ export default async function NotesIndex({
             )}
           </div>
 
-          {/* ── Keep in touch ── */}
-          <div style={{
-            borderTop:     '1px solid rgba(var(--fg-rgb),0.07)',
-            paddingTop:    '4rem',
-            paddingBottom: '9rem',
-          }}>
-            <KeepInTouch variant="notes" locale={locale} />
-          </div>
+          {/* ── Mailing list: "Stay in touch" (moved here from the Contact page, 2026-12-07) ── */}
+          <section id="mailing-list" style={{ borderTop: '1px solid rgba(var(--fg-rgb),0.07)', paddingTop: '2rem', paddingBottom: '9rem' }}>
+            <div className="mail-form" style={{ marginLeft: 0 }}>
+              <BeehiivForm subscribeLabel={t.form.subscribe} successMsg={t.form.success} errorMsg={t.form.error} consent={t.form.consentOne} />
+            </div>
+          </section>
+
+
 
           <NextPage current="notes" locale={locale} nav={t.nav} />
 

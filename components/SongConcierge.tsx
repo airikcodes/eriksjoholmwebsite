@@ -703,7 +703,7 @@ export default function SongConcierge({
       {tabs}
 
       {/* Input */}
-      <form onSubmit={handleSubmit} className="relative concierge-form" hidden={mode === "concerts"}>
+      <form onSubmit={handleSubmit} className="relative concierge-form" hidden>
         <input
           ref={inputRef}
           type="text"
@@ -734,7 +734,7 @@ export default function SongConcierge({
           </svg>
         </button>
       </form>
-      <div className="conc-quick" hidden={mode === "concerts"} role="group" aria-label={labels.slice(0, 3).join(" / ")}>
+      <div className="conc-quick" hidden role="group" aria-label={labels.slice(0, 3).join(" / ")}>
         {chips.map((c) => (
           <button key={c.id} type="button" className="conc-quick-btn" aria-pressed={(mode === "stories" ? activeStoryChip : activeChip) === c.id} onClick={() => (mode === "stories" ? onStoryChip?.(c.id) : handleChip(c.id))}>{c.label}</button>
         ))}

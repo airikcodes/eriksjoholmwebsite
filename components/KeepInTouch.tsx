@@ -16,36 +16,26 @@ export default async function KeepInTouch({ variant = 'generic', locale = 'en', 
   const kit = t.keepInTouch as Record<string, string>;
   const frm = t.form as Record<string, string>;
 
-  const displayHeading = overrideHeading ?? kit.heading;
-  const displayBody    = overrideBody    ?? kit[variant] ?? kit.generic;
+  const displayHeading = overrideHeading ?? frm.newsletterTitle;
 
   return (
     <div>
       <p style={{
-        fontFamily:     'var(--font-cormorant, Georgia, serif)',
-        fontSize:       'clamp(1.5rem, 3.5vw, 2.25rem)',
-        fontWeight:     300,
+        fontFamily:     'var(--font-inter)',
+        fontSize:       '1.05rem',
+        fontWeight:     600,
         color:          'var(--color-ink-primary)',
         letterSpacing:  '0.01em',
-        lineHeight:     1.1,
-        marginBottom:   '1rem',
+        lineHeight:     1.2,
+        marginBottom:   '0.75rem',
       }}>
         {displayHeading}
-      </p>
-      <p style={{
-        fontFamily:   'var(--font-inter)',
-        fontSize:     '1rem',
-        color:        'var(--color-ink-body)',
-        lineHeight:   1.8,
-        maxWidth:     '40ch',
-        marginBottom: '2rem',
-      }}>
-        {displayBody}
       </p>
       <BeehiivForm
         subscribeLabel={frm.subscribe}
         successMsg={frm.success}
         errorMsg={frm.error}
+        consent={frm.consentOne}
       />
     </div>
   );

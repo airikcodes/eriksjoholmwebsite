@@ -4,7 +4,7 @@
     "songs": "Canciones",
     "stories": "Narración",
     "live": "Gira",
-    "notes": "Notas",
+    "notes": "Noticias",
     "shop": "Tienda",
     "contact": "Contacto",
     "audioPlayer": "Reproductor de audio",
@@ -39,6 +39,7 @@
       }
     },
     "newsletter": {
+      "short": "Suscríbete al boletín",
       "eyebrow": "La lista de correo",
       "heading": "Mantente en contacto",
       "body": "Una carta de vez en cuando: canciones nuevas, fechas de conciertos y las historias detrás, que llegan suavemente a tu bandeja de entrada."
@@ -55,10 +56,11 @@
   },
   "concierge": {
     "preamble": "",
-    "title": "¿Qué camino tomamos?",
-    "subtitle": "Descubre mis canciones e historias.",
-    "tabSongs": "Canciones",
+    "title": "Descubre mis canciones e historias",
+    "subtitle": "",
+    "tabSongs": "Música",
     "tabStories": "Narración",
+    "tabMoments": "Conciertos",
     "tabsLabel": "Canciones, narración o conciertos",
     "storyPrompt": "Hola, ¿qué historia te apetece esta noche?",
     "storyChips": {
@@ -93,9 +95,11 @@
     "subtitle": "Cantautor · Luzern",
     "bio1": "Erik Sjøholm es cantautor y narrador de Ostrobotnia — la costa de habla sueca de Finlandia — y vive actualmente en Luzern, Suiza. Escribe canciones que no tienen prisa — música construida desde momentos reales, vividos en silencio y sentidos profundamente.",
     "bio2": "Marcado por John Lennon, Jeff Buckley, Joni Mitchell y Damien Rice, su sonido lleva el peso de una historia que ya escuchaste pero no terminas de reconocer. Canciones sobre amor, pérdida, distancia y regreso al hogar — y la delgada línea entre todo eso. Escribe en inglés y sueco, a veces los dos en el mismo aliento.",
-    "bio3": "Ha actuado por toda Europa — desde el Arbogast Festival en Suecia hasta Mezrab y el Amsterdam Storytelling Festival en los Países Bajos, y en encuentros de narración en Croacia y Finlandia. Su formato de concierto GLENN entreteje canciones propias con narrativa hablada: cada canción se gana su lugar en la sala antes de ser tocada.",
+    "bio3": "Ha actuado por toda Europa — desde el Arbogast Festival en Austria hasta Mezrab y el Amsterdam Storytelling Festival en los Países Bajos, y en encuentros de narración en Croacia y Finlandia. Su formato de concierto GLENN entreteje canciones propias con narrativa hablada: cada canción se gana su lugar en la sala antes de ser tocada.",
     "pullQuote": "Creo que mereces ser respetado y amado por quien eres.",
     "findTheWork": "Encontrar el trabajo",
+    "biography": "Biografía",
+    "downloadCv": "Descargar CV",
     "listen": "Escuchar",
     "follow": "Seguir",
     "contact": "Contacto",
@@ -136,7 +140,7 @@
     "upcoming": {
       "label": "Próximos",
       "noShows": "Aún no hay fechas anunciadas.",
-      "notesFirst": "Cuando se confirmen los conciertos, los suscriptores de Notes se enterarán primero.",
+      "notesFirst": "Los suscriptores del [boletín] se enteran primero.",
       "subscribeBtn": "Suscribirse a Notes",
       "pastCount": "{count} escenarios hasta ahora, en {countries} países — el próximo aún se está escribiendo."
     },
@@ -186,7 +190,9 @@
     "syncLink": "Licencias Sync",
     "portfolioLink": "Portafolio y CV",
     "elsewhere": "En otros lugares",
-    "subtitle": "Reservas, colaboraciones, prensa, o solo unas palabras amables"
+    "subtitle": "Reservas, colaboraciones, prensa, o solo unas palabras amables",
+    "introPlan": "¿Buscas un concierto, un evento privado, una canción a medida o una velada de cuentos? Escribe abajo lo que necesitas y se abrirá como un correo ya preparado, o escríbeme directamente a",
+    "introWrite": "¿Prensa, colaboraciones o unas palabras amables? Escribe a"
   },
   "storyteller": {
     "eyebrow": "Un concierto narrativo",
@@ -314,9 +320,9 @@
     "referenceArtists": "Damien Rice, José González, Ólafur Arnalds, Bon Iver — melódico, atmosférico, pensado para acompañar la imagen."
   },
   "notes": {
-    "eyebrow": "Notas",
-    "title": "Notes",
-    "description": "Un diario artístico de viaje — historias detrás de las canciones, reflexiones del camino, poemas, notas de grabación y pequeñas reflexiones sobre la vida.",
+    "eyebrow": "Noticias",
+    "title": "Boletín",
+    "description": "Nuevos lanzamientos, anuncios de gira y notas del camino.",
     "subscribeLabel": "Suscribirse",
     "archiveLabel": "Todos los números",
     "noPostsYet": "Nada aquí todavía — vuelve pronto.",
@@ -339,7 +345,20 @@
     "fromTheNotes": "De las Notas",
     "readInNotes": "Leer en Notas",
     "credits": "Créditos",
-    "intro": "Canciones, grabaciones y otras obras artísticas — de un catálogo de más de 300 composiciones originales."
+    "intro": "Canciones, grabaciones y otras obras artísticas — de un catálogo de más de 300 composiciones originales.",
+    "fromAlbum": "Del álbum",
+    "inCollabWith": "En colaboración con",
+    "behindRecord": "Detrás del disco",
+    "partOfAlbum": "Parte del álbum",
+    "seeAlbum": "Ver el álbum",
+    "supportedBy": "Con el apoyo de",
+    "types": {
+      "album": "Álbum",
+      "ep": "EP",
+      "single": "Single",
+      "song": "Canción",
+      "collaboration": "Colaboración"
+    }
   },
   "keepInTouch": {
     "heading": "Manténte en contacto",
@@ -351,6 +370,11 @@
     "note": "Recibe notas futuras en tu bandeja de entrada."
   },
   "form": {
+    "newsletterTitle": "Boletín",
+    "bookTitle": "Contratar a Erik",
+    "consentOne": "Acepto recibir el boletín por correo y que mi dirección se guarde con ese fin. Puedo darme de baja en cualquier momento.",
+    "consentEmail": "Acepto recibir el boletín por correo.",
+    "consentData": "Acepto que mi correo se guarde con este fin. Puedo darme de baja en cualquier momento.",
     "subscribe": "Suscribirse",
     "success": "Estás dentro. Espera la primera carta.",
     "error": "Algo salió mal — inténtalo de nuevo o escribe a erik@eriksjoholm.com."
@@ -486,7 +510,7 @@
   },
   "homeIntro": {
     "a": "Soy cantautor y narrador de Ostrobotnia, la costa de habla sueca de Finlandia. Escribo canciones que no tienen prisa — música hecha de momentos reales, vividos en silencio y sentidos con hondura. Canciones y narración hablada, entretejidas.",
-    "b": "Cantautor y narrador, he actuado por toda Europa, desde el Arbogast Festival en Suecia hasta el Amsterdam Storytelling Festival. Mi formato de concierto GLENN entreteje canciones originales con narración hablada: cada canción se gana su lugar en la sala antes de tocarse.",
+    "b": "Cantautor y narrador, he actuado por toda Europa, desde el Arbogast Festival en Austria hasta el Amsterdam Storytelling Festival. Mi formato de concierto GLENN entreteje canciones originales con narración hablada: cada canción se gana su lugar en la sala antes de tocarse.",
     "readMore": "Leer más",
     "slide": "Diapositiva {n} de {total}",
     "cover": "¿Cuál es tu proyecto del corazón?",
@@ -506,7 +530,7 @@
       "song": "Pedir una canción",
       "sync": "Licencia de sincronización",
       "about": "Más sobre mí",
-      "concerts": "Sobre los conciertos",
+      "concerts": "Sobre los espectáculos de narración",
       "story": "Lee la historia",
       "storyFull": "Lee la historia completa",
       "contact": "Escríbeme"
@@ -540,7 +564,7 @@
       "audioPlayer": "escucha un tema"
     },
     "next": "Siguiente",
-    "tagline": "Narrador y compositor",
+    "tagline": "Cantautor y narrador",
     "songs": {
       "offers": {
         "listen": {
@@ -556,7 +580,15 @@
           "intro": "Canciones originales para cine, TV, publicidad y videojuegos, en un acuerdo sencillo."
         }
       },
-      "moreExamples": "Escucha más ejemplos"
+      "moreExamples": "Escucha más ejemplos",
+      "customHeading": "Una canción hecha solo para ti",
+      "customIntro": "Para una boda, un cumpleaños, una despedida o alguien a quien quieres. Cada canción se escribe desde cero, solo para ti.",
+      "customSteps": [
+        "Cuéntame para quién es y qué debería decir la canción.",
+        "La escribo y la grabo, en English, Svenska, Deutsch, Suomi o Español.",
+        "Recibes la canción terminada, para regalar o guardar."
+      ],
+      "customExamples": "Canciones hechas para otras personas"
     },
     "concerts": {
       "subtitle": "Música para los momentos que importan.",
@@ -573,14 +605,9 @@
       "prevPhotos": "Fotos anteriores",
       "nextPhotos": "Fotos siguientes",
       "regionFallback": "Formato de concierto",
-      "formatsHeading": "Quién viene conmigo",
+      "formatsHeading": "Formatos",
       "bookConcert": "Reservar este concierto",
       "concepts": {
-        "christmas": {
-          "name": "Concierto de Navidad",
-          "text": "Una velada tranquila a la luz de las velas con canciones de invierno y de Navidad, para iglesias, fiestas de empresa o un local acogedor.",
-          "alt": "Un árbol de Navidad con luz cálida y bolas rosas y doradas"
-        },
         "valentines": {
           "name": "Concierto de San Valentín",
           "text": "Una velada íntima de canciones de amor para parejas, restaurantes y salas pequeñas.",
@@ -589,6 +616,18 @@
         "livingroom": {
           "name": "Concierto en el salón",
           "text": "La música llega a tu casa: un concierto pequeño y cercano para amigos y vecinos."
+        },
+        "endless": {
+          "name": "Endless",
+          "text": "Una velada en torno a mi EP Endless."
+        },
+        "gone": {
+          "name": "Gone",
+          "text": "Una velada en torno a mi single Gone de 2024, hecho con Mistasy."
+        },
+        "old-silk-road": {
+          "name": "Old Silk Road",
+          "text": "Una velada en torno a mi single Old Silk Road de 2024."
         },
         "garden": {
           "name": "Tarde de verano en el jardín",
@@ -610,15 +649,43 @@
         },
         "walkabout": {
           "name": "Un concierto en torno a Walkabout",
-          "text": "Una noche entera con las canciones de mi álbum Walkabout."
+          "text": "Las canciones del álbum Walkabout y del álbum en directo Live in Concert, Walkabout Tour, con banda o en solitario.",
+          "videosHeading": "Del concierto de presentación",
+          "videosSub": "En directo desde el concierto de presentación del álbum Walkabout.",
+          "setText": "La velada gira en torno a las canciones de Walkabout y de Live in Concert, Walkabout Tour, que añade algunas canciones propias.",
+          "soloName": "Erik Sjøholm en solitario",
+          "solo": "Solo yo y mi guitarra, con las canciones del álbum en versión desnuda.",
+          "bandName": "La formación completa",
+          "band": "Batería, percusión, bajo, teclados, trompeta, saxofón, voz principal y coros: el mismo tipo de formación que en el concierto de presentación. Los músicos pueden cambiar, la formación se mantiene."
+        },
+        "langs-med-vagen": {
+          "name": "Längs med vägen",
+          "text": "Emil Nordström y Erik Sjøholm tocan en directo las canciones de su álbum Längs med vägen, a dúo o con toda la banda.",
+          "duoName": "Emil Nordström & Erik Sjøholm",
+          "duo": "Los dos, que escribimos el álbum juntos: voces, guitarras y las historias detrás de las canciones. Cercano y flexible, y funciona casi en cualquier lugar.",
+          "bandName": "La banda de Längs med vägen",
+          "band": "Emil y Erik con los músicos de las grabaciones: Tuukka Aitoaho a la batería, Stefan Lindblom al bajo, Johnny Nordström al piano y teclados, y Svante Sjöholm al piano. Cuando el escenario lo permite se suman cuerdas y metales: Emma Strömbäck al violonchelo, Anders Sjölind y Robin Käldström en los metales.",
+          "setHeading": "La velada",
+          "setText": "Una velada construida en torno a las canciones de Längs med vägen y la historia de cómo se escribieron y grabaron. Es una colaboración entre Emil Nordström y Erik Sjøholm, así que nunca es una velada en solitario. Podemos tocarla casi en cualquier lugar."
+        },
+        "live": {
+          "name": "Erik Sjøholm live",
+          "text": "Un concierto con las canciones de Erik Sjøholm, con canciones e historias de su discografía y su trayectoria, en solitario o con banda.",
+          "setText": "El repertorio se adapta siempre lo mejor posible al evento: la ocasión, la temática y el lugar. Sobre todo mis propias canciones de toda mi carrera, de vez en cuando un clásico de compositores a quienes admiro, como Paul Simon, Bob Dylan o Bruce Springsteen."
+        },
+        "seasons": {
+          "name": "Canciones de las estaciones",
+          "text": "Una serie de conciertos de temporada, cada uno en torno a una estación del año, con canciones e historias."
         }
       },
       "configHeading": "Planifica tu velada",
       "changeLineup": "Cambiar formación",
       "occasions": {
-        "christmas": "Navidad",
         "valentines": "San Valentín",
         "livingroom": "Salón",
+        "endless": "Endless",
+        "gone": "Gone",
+        "old-silk-road": "Old Silk Road",
         "garden": "Jardín de verano",
         "wedding": "Concierto de boda",
         "company": "Evento de empresa",
@@ -627,7 +694,10 @@
         "wedding-ceremony": "Ceremonia de boda",
         "farewell": "Despedida",
         "milestone": "Cumpleaños o hito",
-        "walkabout": "Concierto Walkabout"
+        "walkabout": "Concierto Walkabout",
+        "langs-med-vagen": "Längs med vägen",
+        "live": "Erik Sjøholm live",
+        "seasons": "Canciones de las estaciones"
       },
       "guests": {
         "small": "Un puñado en casa",
@@ -658,9 +728,11 @@
       "suggested": "Sugerencia",
       "sentence": "Quiero marcar {occasion} para {guests}, con {feel}.",
       "sentenceOcc": {
-        "christmas": "un concierto de Navidad",
         "valentines": "una velada de San Valentín",
         "livingroom": "un concierto en el salón",
+        "endless": "una velada en torno a Endless",
+        "gone": "una velada en torno a Gone",
+        "old-silk-road": "una velada en torno a Old Silk Road",
         "garden": "una fiesta en el jardín de verano",
         "wedding": "un concierto de boda",
         "company": "un evento de empresa",
@@ -668,7 +740,10 @@
         "wedding-ceremony": "una ceremonia de boda",
         "farewell": "una despedida",
         "milestone": "un cumpleaños o un hito",
-        "walkabout": "un concierto Walkabout"
+        "walkabout": "un concierto Walkabout",
+        "langs-med-vagen": "una velada en torno a Längs med vägen",
+        "live": "un concierto",
+        "seasons": "un concierto de temporada"
       },
       "sentenceGuests": {
         "small": "un puñado de invitados en casa",
@@ -716,13 +791,40 @@
       "concertsHeading": "Conciertos",
       "concertsIntro": "Noches enteras, construidas en torno a una obra o a una estación.",
       "lineupsIntro": "La formación sigue al momento, no al revés.",
+      "doors": {
+        "private": {
+          "name": "Para ti",
+          "text": "Música para los tuyos: una ceremonia, un cumpleaños o una velada en casa o en el jardín."
+        },
+        "company": {
+          "name": "Para empresas",
+          "text": "Música para vuestro evento de equipo, cena, lanzamiento o fiesta de Navidad, adaptada al espacio y al ambiente.",
+          "how": "Cuéntame cómo es el evento, el espacio y el ambiente, y te propongo una formación.",
+          "write": "Escríbeme sobre vuestro evento"
+        },
+        "stage": {
+          "name": "En el escenario",
+          "text": "Conciertos en salas y festivales, y mi concierto del álbum Walkabout.",
+          "more": "Todas las formaciones y fechas"
+        }
+      },
+      "groups": {
+        "ceremonies": {
+          "name": "Ceremonias",
+          "text": "Unas canciones en el momento que importa."
+        },
+        "privateConcerts": {
+          "name": "Conciertos privados",
+          "text": "Una velada entera para los tuyos."
+        }
+      },
       "somethingElse": "¿Algo distinto? Cuéntamelo.",
       "momentQ": "¿Cuál es el momento?",
       "intro": "Unas pocas canciones, elegidas o escritas para el momento, tocadas ante una sala que escucha. Toco mejor cuando la gente escucha, así que prefiero tocar tres canciones en la ceremonia que una noche entera de fondo."
     },
     "booking": {
-      "sub": "Un espectáculo para tus invitados, o una canción para alguien especial.",
-      "phLive": "¿Cuál es el momento? Cuéntamelo…",
+      "sub": "Un concierto, una historia, una canción o una licencia: cuéntame qué necesitas.",
+      "phLive": "Contrata a Erik para un concierto: en solitario o con banda, para tu sala, festival o evento. Cuéntamelo…",
       "phSong": "Cuéntame la idea de la canción, o para quién es…",
       "step2": "Solo unos detalles, para poder responderte bien.",
       "next": "Continuar",
@@ -731,7 +833,27 @@
       "show": "Mostrar detalles",
       "tabConcert": "Concierto",
       "tabStory": "Narración",
-      "format": "¿Qué formato?"
+      "format": "¿Qué formato?",
+      "tabSync": "Licencia sync",
+      "phSync": "Cuéntame sobre tu película, serie o anuncio y el ambiente que buscas…",
+      "syncSubject": "Consulta de licencia de sincronización",
+      "syncProject": "¿Para qué es?",
+      "syncProjects": [
+        "Película",
+        "Serie",
+        "Anuncio",
+        "Videojuego",
+        "Pódcast",
+        "Otra cosa"
+      ],
+      "syncSong": "Canción o ambiente",
+      "syncSongPh": "El título de una canción, o unas palabras sobre el ambiente",
+      "syncWhen": "Plazos y territorio",
+      "syncWhenPh": "p. ej. estreno en primavera, mundial",
+      "pageTitle": "Reservar",
+      "bookLink": "Reservar a Erik",
+      "landingHeading": "¿Qué hacemos juntos?",
+      "phStory": "¿Qué historia te gustaría escuchar, y para quién? Cuéntame…"
     },
     "live": {
       "pastShows": "Espectáculos pasados",

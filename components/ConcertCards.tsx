@@ -128,7 +128,7 @@ export default function ConcertCards({ locale }: { locale: string }) {
               )}
               <div style={{ marginTop: "2rem" }}>
                 <Link
-                  href={`/${locale}#book-concert-${f.id}`}
+                  href={`/${locale}/contact#book-concert-${f.id}`}
                   style={{ display: "inline-block", fontFamily: "var(--font-inter)", fontSize: "0.75rem", letterSpacing: "0.25em", textTransform: "uppercase", color: "var(--accent-ink)", border: "1px solid var(--accent-ink)", padding: "0.95rem 2rem" }}
                   className="hover:bg-[color:var(--accent-ink)] hover:text-[color:var(--page-solid)] transition-colors duration-200"
                 >

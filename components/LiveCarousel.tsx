@@ -46,17 +46,18 @@ const PHOTOS = [
    link  = optional small link under the sentence: show / song scroll to the request form and pick that tab, sync opens the sync site, about opens /about. */
 type LinkKind = "show" | "song" | "sync" | "about" | "concerts" | "story" | "storyFull" | "contact";
 type Slide = { src: string; alt: string; place?: string; link?: LinkKind; pos?: string; cover?: boolean; video?: string; poster?: string; always?: boolean };   // always = video plays continuously from load (cover); pos = CSS object-position (keeps faces in the 4:5 phone crop)
+export const AUTOPLAY_MS = 5500;           // story mode: each slide stays this long, then the next one follows by itself (like Instagram stories); the last loops back to the first
 const byFile = (f: string) => PHOTOS.find((p) => p.src.includes(f))!;
 const STORY: Slide[] = [
   { src: "", alt: "", cover: true, video: "/videos/pearl-cover.mp4", poster: "/videos/pearl-cover-poster.jpg", always: true },   // text-only cover (Erik, 2026-12-04): the question on rgb(22,22,22), no photo is loaded; /images/live/00-cover.jpg is now unused
   { ...byFile("02-amsterdam-spotlight"), link: "storyFull", video: "/videos/first-gig.mp4", poster: "/images/live/first-gig-poster.jpg" },                                                  // from Finland, living in Lucerne
   { ...byFile("06-oerol") },                                                 // songs that don't rush
   { ...byFile("01-amsterdam-storytelling"), place: "Amsterdam Storytelling Festival", link: "concerts" },      // storytelling shows
-  { ...byFile("03-arbogast-festival"), pos: "92% 35%" },                         // performed across Europe
-  { ...byFile("05-mezrab-stage"), link: "show" },                                            // a show in your room
-  { ...byFile("07-tackork-lakeside"), pos: "92% 35%", link: "song" },                                        // custom song
-  { ...byFile("04-mezrab-band"), pos: "30% 35%", link: "sync" },                                             // sync licensing
-  { ...byFile("08-wasa-teater-band"), link: "contact" },                 // tell me what you have in mind
+  { src: "/images/concerts/band/band-05.jpg", alt: "Erik performing at an outdoor festival", pos: "30% 50%" },           // performed across Europe (daylight festival; was the Arbogast photo)
+  { src: "/images/stories/luck/stage-wide.jpg", alt: "Erik and a storyteller on a festival stage", link: "show" },     // a show in your room (pink festival stage; was the Mezrab duo)
+  { src: "/images/concerts/duo/duo-03.jpg", alt: "Erik performing as a duo outdoors", link: "song" },                   // custom song (daylight duo; was the lakeside photo)
+  { src: "/images/concerts/troubadour/troubadour-09.jpg", alt: "Erik singing and playing guitar", link: "sync" },       // sync licensing (warm solo shot; was the Mezrab band)
+  { src: "/images/concerts/band/band-02.jpg", alt: "Erik with a band on stage", link: "contact" },                      // tell me what you have in mind (full band; was the Wasa Teater photo)
 ];
 const HREF: Record<LinkKind, string> = { show: "#live-performance", song: "#custom-song", sync: "https://sync.eriksjoholm.com", about: "", concerts: "", story: "", storyFull: "", contact: "" };
 
@@ -101,7 +102,7 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
   const bars = HOME_CAROUSEL_LOOK !== "classic";
   const projected = HOME_CAROUSEL_LOOK === "projected";
   const [xf] = useState<{ from: number; k: number } | null>(null);   // projected look: plain crossfade (old photo fades out over the new one)
-  const slides: Slide[] = intro ? STORY : PHOTOS;
+  const slides: Slide[] = intro ? STORY : PHOTOS;   // story mode opens on the winter / "The Pearl" clip; its question sentence is no longer shown (Erik, 2026-12-07), the picture stays
   const track = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLDivElement>(null);
   if (slides[0]?.poster) preload(slides[0].poster, { as: "image", fetchPriority: "high" });   // the cover poster is requested with the HTML, so the first paint already has a picture
@@ -241,25 +242,45 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
     goTo(curRef.current + (e.deltaX > 0 ? 1 : -1));
   };
 
+  /* AUTOPLAY (story mode): after AUTOPLAY_MS the next slide follows by itself, the last loops to the first. The bar of the current slide fills over that time.
+     Paused while the pointer is over the carousel, while the tab is hidden, and with reduced motion. Any manual move restarts the clock (cur changes). */
+  const [hover, setHover] = useState(false);
+  const [tabHidden, setTabHidden] = useState(false);
+  useEffect(() => {
+    const f = () => setTabHidden(document.hidden);
+    document.addEventListener("visibilitychange", f);
+    return () => document.removeEventListener("visibilitychange", f);
+  }, []);
+  const playing = !!intro && !hover && !tabHidden && !reduce && coverReady;
+  const left = useRef(AUTOPLAY_MS);   // time left on the current slide (survives a pause, so the bar and the move stay in step)
+  useEffect(() => { left.current = AUTOPLAY_MS; }, [cur]);
+  useEffect(() => {
+    if (!playing) return;
+    const t0 = performance.now();
+    const t = window.setTimeout(() => goRef.current(cur >= n - 1 ? 0 : cur + 1), Math.max(0, left.current));
+    return () => { window.clearTimeout(t); left.current -= performance.now() - t0; };
+  }, [playing, cur, n]);
+
   const onKey = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowLeft") { e.preventDefault(); goTo(cur - 1); }
     else if (e.key === "ArrowRight") { e.preventDefault(); goTo(cur + 1); }
   };
 
   return (
-    <div ref={root} className={`live-carousel${seen ? " is-seen" : ""}${coverReady ? " is-cover-ready" : ""}${intro ? " live-carousel--story" : ""}${bars ? " live-carousel--bars" : ""}${projected ? " live-carousel--projected" : ""}${HOME_CAROUSEL_ANALOG ? " live-carousel--analog" : ""}`} role="region" aria-roledescription="carousel" aria-label={c.label} onKeyDown={onKey} onWheel={onWheel} style={{ ["--lc-xfade" as string]: `${reduce ? REDUCED_MS : XFADE_MS}ms`, ["--lc-ease" as string]: EASE, ["--lc-settle" as string]: reduce ? "1" : String(SETTLE_SCALE), ["--lc-settle-ms" as string]: `${SETTLE_MS}ms`, ["--lc-cap-delay" as string]: `${CAP_DELAY_MS}ms`, ["--lc-cap" as string]: `${reduce ? REDUCED_MS : CAP_MS}ms`, ["--lc-drift" as string]: reduce ? "0px" : `${CAP_DRIFT_PX}px`, ["--lc-cap-out" as string]: `${CAP_OUT_MS}ms`, ["--lc-bar" as string]: `${reduce ? REDUCED_MS : BAR_MS}ms` }}>
+    <div ref={root} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} className={`live-carousel${intro && !playing ? " is-paused" : ""}${seen ? " is-seen" : ""}${coverReady ? " is-cover-ready" : ""}${intro ? " live-carousel--story" : ""}${bars ? " live-carousel--bars" : ""}${projected ? " live-carousel--projected" : ""}${HOME_CAROUSEL_ANALOG ? " live-carousel--analog" : ""}`} role="region" aria-roledescription="carousel" aria-label={c.label} onKeyDown={onKey} onWheel={onWheel} style={{ ["--lc-xfade" as string]: `${reduce ? REDUCED_MS : XFADE_MS}ms`, ["--lc-ease" as string]: EASE, ["--lc-settle" as string]: reduce ? "1" : String(SETTLE_SCALE), ["--lc-settle-ms" as string]: `${SETTLE_MS}ms`, ["--lc-cap-delay" as string]: `${CAP_DELAY_MS}ms`, ["--lc-cap" as string]: `${reduce ? REDUCED_MS : CAP_MS}ms`, ["--lc-drift" as string]: reduce ? "0px" : `${CAP_DRIFT_PX}px`, ["--lc-cap-out" as string]: `${CAP_OUT_MS}ms`, ["--lc-bar" as string]: `${reduce ? REDUCED_MS : BAR_MS}ms` }}>
       {projected && xf && <div key={xf.k} className="live-xfade" aria-hidden="true"><Image src={slides[xf.from].src} alt="" fill sizes="100vw" /></div>}
+      {bars && intro && <style>{`@keyframes lc-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}.live-carousel--story .live-bar.is-now::after{animation:lc-fill ${AUTOPLAY_MS}ms linear forwards;transition:none}.live-carousel--story.is-paused .live-bar.is-now::after{animation-play-state:paused}`}</style>}
       {bars && (
         <div className="live-bars">
           {slides.map((p, i) => (
-            <button type="button" key={`${p.src}-${i}`} className={`live-bar${i <= cur ? " is-on" : ""}`} aria-label={label(i)} aria-current={i === cur ? "true" : undefined} onClick={() => goTo(i)} />
+            <button type="button" key={`${p.src}-${i}`} className={`live-bar${i < cur ? " is-on" : ""}${i === cur ? " is-now" : ""}`} aria-label={label(i)} aria-current={i === cur ? "true" : undefined} onClick={() => goTo(i)} />
           ))}
         </div>
       )}
       {bars && <div className="sr-only" aria-live="polite" aria-atomic="true">{label(cur)}</div>}
       <div className="live-track" ref={track} onPointerDown={onDown} onPointerUp={onUp} onClickCapture={(e) => { if (swiped.current) { e.preventDefault(); e.stopPropagation(); swiped.current = false; } }}>
         {slides.map((p, i) => {
-          const text = intro ? (p.cover ? intro.cover : intro.lines[i - 1]) : undefined;
+          const text = intro ? (p.cover ? intro.cover : intro.lines[i - 1]) : undefined;   // the cover carries the question again (Erik, 2026-12-07)
           const cap = !!(intro && (text || p.place || p.link));
           return (
             <div className={`live-slide${p.cover && !p.src ? " live-slide--textcover" : ""}${cap ? " live-slide--cap" : ""}${i === cur ? " is-cur" : ""}${i === leaving ? " is-leaving" : ""}`} key={`${p.src}-${i}`} role="group" aria-roledescription="slide" aria-label={label(i)}>
@@ -284,12 +305,11 @@ export default function LiveCarousel({ c, intro }: { c: LiveCarouselCopy; intro?
                     </button>
                   ) : text && <p className="live-cap-text">{text}</p>}
                   {p.place && <p className="live-cap-place">{p.place}</p>}
-                  {(p.link === "about" || p.link === "story" || p.link === "storyFull") && <Link href={intro.href} className="live-more">{intro.links[p.link]}</Link>}
+                  {(p.link === "about" || p.link === "story" || p.link === "storyFull") && intro.href && <Link href={intro.href} className="live-more">{intro.links[p.link]}</Link>}
                   {p.link === "concerts" && <Link href={intro.hrefConcerts} className="live-more">{intro.links.concerts}</Link>}
                   {p.link === "contact" && <Link href={intro.hrefContact} className="live-more">{intro.links.contact ?? "Get in touch"}</Link>}
-                  {p.link && p.link !== "contact" && p.link !== "about" && p.link !== "concerts" && p.link !== "story" && p.link !== "storyFull" && (
-                    <a href={HREF[p.link]} className="live-more" onClick={p.link === "sync" ? undefined : (e) => jump(e, HREF[p.link!])}>{intro.links[p.link]}</a>
-                  )}
+                  {(p.link === "show" || p.link === "song") && <Link href={`${intro.hrefContact}${HREF[p.link]}`} className="live-more">{intro.links[p.link]}</Link>}   {/* the booking sheet lives on the Contact page (2026-12-07) */}
+                  {p.link === "sync" && <a href={HREF.sync} className="live-more">{intro.links.sync}</a>}
                 </div>
               )}
             </div>
