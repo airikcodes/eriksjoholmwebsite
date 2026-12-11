@@ -164,7 +164,7 @@ html[data-home] .vw-pill{bottom:4.9rem}
 .vw-pill button{all:unset;white-space:nowrap;cursor:pointer;font:500 12px/1 var(--font-inter),"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.32px;text-transform:uppercase;color:rgba(0,0,0,.3);transition:color .2s}
 .vw-pill button:hover{color:rgba(0,0,0,.6)}
 .vw-pill button[aria-pressed="true"]{color:#000}
-.vw-pill button:focus-visible{outline:1px solid #000;outline-offset:4px}.vw-pill .vw-sep{width:1px;align-self:stretch;background:rgba(0,0,0,.15)}.vw-lang{position:relative;display:flex;align-items:center}.vw-lang-list{position:absolute;bottom:calc(100% + 26px);right:-20px;display:grid;grid-template-columns:repeat(2,auto);gap:12px 22px;padding:16px 20px;background:#fff;border-radius:0;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.06)}.vw-lang-list button[aria-current="true"]{color:#000}
+.vw-pill button:focus-visible{outline:1px solid #000;outline-offset:4px}.vw-pill .vw-sep{width:1px;align-self:stretch;background:rgba(0,0,0,.15)}.vw-lang{position:relative;display:flex;align-items:center}.vw-lang-list{position:absolute;bottom:calc(100% + 26px);left:-20px;display:grid;grid-template-columns:repeat(2,auto);gap:12px 22px;padding:16px 20px;background:#fff;border-radius:0;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.06)}.vw-lang-list button[aria-current="true"]{color:#000}
 .lv{width:min(800px,100%);margin:0 auto;padding:1.5rem 0 4rem;text-align:left}
 .lv ul{list-style:none;margin:0;padding:0}
 .lv-row{display:grid;grid-template-columns:1fr auto 3.5rem;gap:1rem;align-items:baseline;padding:.55rem 0;border-bottom:1px solid rgba(0,0,0,.07);color:#000;text-decoration:none;font:600 1.05rem/1.25 var(--font-inter),"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.01em;text-transform:uppercase;transition:color .15s}
@@ -185,7 +185,7 @@ html[data-home] .vw-pill{bottom:4.9rem}
 @media (max-width:640px){.lv-row{font-size:.9rem;grid-template-columns:1fr 3rem}.lv-k{display:none}.tl-lab{font-size:.62rem}.tl-year{font-size:.56rem}.vw-pill{gap:12px;padding:0 14px;height:44px;box-sizing:border-box;align-items:center;max-width:calc(100vw - 2rem);right:auto !important;transform:none !important;left:1rem !important;bottom:max(1rem,calc(env(safe-area-inset-bottom,0px) + .75rem)) !important}html[data-music-open] .vw-pill{bottom:calc(104px + 1rem) !important}.vw-pill button{font-size:11px;letter-spacing:.2px}}
 `;
 
-const VIEW_LABELS: Record<string, Record<string, string>> = {
+export const VIEW_LABELS: Record<string, Record<string, string>> = {
   en: { group: "View", list: "list", spectrum: "spectrum", timeline: "timeline" },
   de: { group: "Ansicht", list: "Liste", spectrum: "Spektrum", timeline: "Zeitleiste" },
   es: { group: "Vista", list: "lista", spectrum: "espectro", timeline: "cronología" },
@@ -224,10 +224,6 @@ export function ViewPill({ view, setView, show, views = ["list", "spectrum", "ti
   if (!m) return null;
   return createPortal(
     <div ref={pillRef} className="vw-pill" data-kind={views.length > 2 ? "songs" : "info"} data-show={show ? "true" : "false"} role="group" aria-label={VIEW_LABELS[lang]?.group ?? "View"}>
-      {views.map((v) => (
-        <button key={v} type="button" aria-pressed={view === v} tabIndex={show ? 0 : -1} onClick={() => setView(v)}>{VIEW_LABELS[lang]?.[v] ?? v}</button>
-      ))}
-      <span className="vw-sep" aria-hidden="true" />
       <div className="vw-lang">
         <button type="button" tabIndex={show ? 0 : -1} aria-haspopup="listbox" aria-expanded={langOpen} aria-label="Language" onClick={() => setLangOpen((o) => !o)}>{curLoc} ▾</button>
         {langOpen && (
@@ -238,6 +234,10 @@ export function ViewPill({ view, setView, show, views = ["list", "spectrum", "ti
           </div>
         )}
       </div>
+      <span className="vw-sep" aria-hidden="true" />
+      {views.map((v) => (
+        <button key={v} type="button" aria-pressed={view === v} tabIndex={show ? 0 : -1} onClick={() => setView(v)}>{VIEW_LABELS[lang]?.[v] ?? v}</button>
+      ))}
     </div>,
     document.body
   );
@@ -248,6 +248,8 @@ export default function AlbumAccordion({ label, allLabel, closeLabel, groups, ac
   const [playing, setPlaying] = useState<string | null>(null);
   const [cols, setCols] = useState(5);
   const [view, setView] = useState<View>("spectrum");
+  // the bar on the Concerts / Storytelling tabs (InnerLangBox) asks for a view here; SongsStories switches to the Songs tab
+  useEffect(() => { const h = (e: Event) => { const v = (e as CustomEvent<{ view?: View }>).detail?.view; if (v === "list" || v === "spectrum" || v === "timeline") { setView(v); setPlaying(null); } }; window.addEventListener("ss-view", h); return () => window.removeEventListener("ss-view", h); }, []);
   const [rootIn, setRootIn] = useState(false);
   const gridRef = useRef<HTMLDivElement>(null);
   useEffect(() => { if (!playing) return; const k = (ev: KeyboardEvent) => { if (ev.key === "Escape") setPlaying(null); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [playing]);   // id of the release whose Spotify preview is open in place

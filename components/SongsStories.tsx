@@ -54,6 +54,8 @@ export default function SongsStories({ concierge, acc, shows, labels, news }: {
     if (focus) btnRefs.current[t]?.focus();
   }, [resetStories]);
 
+  useEffect(() => { const h = () => choose("songs"); window.addEventListener("ss-view", h); return () => window.removeEventListener("ss-view", h); }, [choose]);
+
   // Deep links: #songs, #stories (and the older #shows) open the matching tab and scroll to the section.
   useEffect(() => {
     /* Es Devlin bar: while the bar is stuck to the top, hide the fixed language corner so it does not sit on top of "Songs". */
