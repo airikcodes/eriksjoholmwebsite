@@ -477,14 +477,14 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
             inset:      0,
             opacity:    videoReady ? 1 : 0,
             transition: "opacity 0.3s ease-in-out",
-            background: "#000",   // 2026-12-07: hard cut between clips, no see-through dip
+            background: "#FCFAF6",   // page colour (--page-rgb 252,250,246): with mix-blend-mode:darken on the slides below, the reel's near-white (encodes ~254,252,248) clamps to exactly the page white, so no seam to section two (Erik 2026-12-11). Hard cut between clips stays: slides switch without a transition
           }}
         >
-          <div className={`bg-slide video-slide${!flip ? " active" : ""}`} style={{ transition: "none" }}>
+          <div className={`bg-slide video-slide${!flip ? " active" : ""}`} style={{ transition: "none", mixBlendMode: "darken" }}>
             <video ref={slotA} muted playsInline aria-hidden="true" preload="auto" style={videoStyle}
               onTimeUpdate={onVideoTime("a")} onEnded={onVideoTime("a")} />
           </div>
-          <div className={`bg-slide video-slide${flip ? " active" : ""}`} style={{ transition: "none" }}>
+          <div className={`bg-slide video-slide${flip ? " active" : ""}`} style={{ transition: "none", mixBlendMode: "darken" }}>
             <video ref={slotB} muted playsInline aria-hidden="true" preload="auto" style={videoStyle}
               onTimeUpdate={onVideoTime("b")} onEnded={onVideoTime("b")} />
           </div>

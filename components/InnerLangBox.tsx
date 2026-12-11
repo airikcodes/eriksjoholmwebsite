@@ -13,6 +13,14 @@ export default function InnerLangBox() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const isLanding = pathname === '/' || LOCALES.some(({ code }) => pathname === `/${code}`);
+  const [listenOn, setListenOn] = useState(false);
+  useEffect(() => {
+    if (!isLanding) { setListenOn(false); return; }
+    const t = () => { const el = document.getElementById('listen'); if (!el) { setListenOn(false); return; } const r = el.getBoundingClientRect(); setListenOn(r.top < window.innerHeight * 0.6 && r.bottom > window.innerHeight * 0.3); };
+    t(); const id = window.setInterval(t, 250); window.addEventListener('scroll', t, { passive: true });
+    return () => { window.clearInterval(id); window.removeEventListener('scroll', t); };
+  }, [isLanding]);
   const cur = LOCALES.find(({ code }) => pathname === `/${code}` || pathname.startsWith(`/${code}/`))?.code ?? DEFAULT_LOCALE;
 
   useEffect(() => {
@@ -34,14 +42,15 @@ export default function InnerLangBox() {
     router.push(target);
   }
 
-  // the landing page (/ or /xx) has the language picker in its view box
-  if (pathname === '/' || LOCALES.some(({ code }) => pathname === `/${code}`)) return null;
+  // the landing page (/ or /xx): the view box carries the language picker on Songs and Info; on Concerts and Storytelling
+  // this box takes over (only while the tab section is on screen), so the bar and the music button are always there
 
   return (
-    <div ref={rootRef} className="lang-box">
+    <div ref={rootRef} className={isLanding ? 'lang-box lang-box-home' : 'lang-box'} data-show={isLanding ? (listenOn ? 'true' : 'false') : undefined}>
       <style>{`
 .lang-box{display:flex;align-items:center;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;padding:15px 20px;background:#fff;border-radius:0;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.06)}
 html[data-home] .lang-box{bottom:4.9rem}   /* same height as the view box on the landing page */
+.lang-box-home{display:none}html[data-home]:not([data-ss-tab="songs"]):not([data-ss-tab="info"]) .lang-box-home[data-show="true"]{display:flex}
 .lang-box button{all:unset;cursor:pointer;font:500 12px/1 var(--font-inter),"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.32px;text-transform:uppercase;color:rgba(0,0,0,.45);transition:color .2s}
 .lang-box button:hover{color:#000}
 .lang-box button:focus-visible{outline:1px solid #000;outline-offset:4px}
