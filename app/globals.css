@@ -2833,6 +2833,10 @@ html[data-home] .hero-section::before { background: linear-gradient(to bottom, r
   html[data-home]:not([data-stills]) .bg-slide:not(.video-slide) { opacity: 0 !important; transition: none !important; }
 }
 html[data-home] .bg-slide:not(.video-slide) { filter: none !important; }
+/* 2026-12-12: Reduce Motion shows the still with the name (no video), also on wide screens where stills are otherwise hidden */
+@media (prefers-reduced-motion: reduce) {
+  html[data-home] .bg-slide.bg-still-first.active { opacity: 1 !important; animation: none !important; }
+}
 /* First still = the frame the reel opens on, from the cut this screen gets (PersistentBackground: m18p phones, m18t tablets, m18 wide). */
 .bg-still-first { background-image: url(/images/bg/hero-m18t-first.jpg); }
 @media (max-aspect-ratio: 66/100) { .bg-still-first { background-image: url(/images/bg/hero-m18p-first.jpg); } }

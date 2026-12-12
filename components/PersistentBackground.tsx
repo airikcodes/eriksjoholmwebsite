@@ -171,7 +171,6 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
     // Deferred to the effect on purpose: matchMedia isn't available during SSR, and
     // setting this eagerly would make the client's first render disagree with the
     // server-rendered markup (hydration mismatch).
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setRM(mq.matches);
     const h = (e: MediaQueryListEvent) => setRM(e.matches);
     mq.addEventListener("change", h);
@@ -228,12 +227,21 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
         // Using `playing` (not `canplay`) ensures autoplay-blocked devices
         // stay on the image slideshow rather than fading in a paused frame.
         // On portrait it must also be past the intro, or a white intro frame would flash while the layer fades in.
+        // 2026-12-12: fade the video layer in only once time is really advancing and a frame has been presented
+        // (iOS can fire `playing` and still paint nothing). Until then the dark still stays on top.
+        let t0 = -1;
         const onPlaying = () => {
           if (a.paused) return;
           if (idxRef.current === 0 && a.currentTime < startFor(0) - 0.05) return;
-          setReady(true);
-          a.removeEventListener('playing', onPlaying);
-          a.removeEventListener('timeupdate', onPlaying);
+          if (t0 < 0) { t0 = a.currentTime; return; }
+          if (a.currentTime - t0 < 0.25 || a.readyState < 3) return;
+          const go = () => {
+            setReady(true);
+            a.removeEventListener('playing', onPlaying);
+            a.removeEventListener('timeupdate', onPlaying);
+          };
+          const v = a as HTMLVideoElement & { requestVideoFrameCallback?: (cb: () => void) => number };
+          if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(go); else go();
         };
         a.addEventListener('playing', onPlaying);
         a.addEventListener('timeupdate', onPlaying);
@@ -447,8 +455,14 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
 
   if (!isHome) return null;
 
+  // 2026-12-12: Reduce Motion (common on iPhones) used to give an empty beige block with no name (the name is burned into the
+  // reel and its first frame). Now: no video, but the still frame with the name, on every screen shape.
   if (reducedMotion) {
-    return <div className="bg-solid" style={{ position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none" }} />;
+    return (
+      <div className="bg-slideshow" style={{ overflow: "clip" }} aria-hidden="true">
+        <div className="bg-slide bg-still-first active" style={{ transition: "none", animation: "none", filter: bgFilter }} />
+      </div>
+    );
   }
 
   const videoStyle: React.CSSProperties = {
@@ -471,7 +485,7 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
         {images.map((src, i) => (
           <div
             key={src}
-            className={`bg-slide${i === 0 ? " bg-still-first" : ""}${!videoReady && i === iIdx ? " active" : ""}`}
+            className={`bg-slide${i === 0 ? " bg-still-first" : ""}${(!videoReady && i === iIdx) || (videoReady && i === 0) ? " active" : ""}`}
             style={i === 0 ? { filter: bgFilter } : { backgroundImage: `url(${src})`, filter: bgFilter }}
           />
         ))}
@@ -486,7 +500,7 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
             inset:      0,
             opacity:    videoReady ? 1 : 0,
             transition: "opacity 0.3s ease-in-out",
-            background: "#FCFAF6",   // page colour (--page-rgb 252,250,246): with mix-blend-mode:darken on the slides below, the reel's near-white (encodes ~254,252,248) clamps to exactly the page white, so no seam to section two (Erik 2026-12-11). Hard cut between clips stays: slides switch without a transition
+            background: blendOk ? "#FCFAF6" : "transparent",   // page colour (--page-rgb 252,250,246): with mix-blend-mode:darken on the slides below, the reel's near-white (encodes ~254,252,248) clamps to exactly the page white, so no seam to section two (Erik 2026-12-11). Hard cut between clips stays: slides switch without a transition
           }}
         >
           <div className={`bg-slide video-slide${!flip ? " active" : ""}`} style={{ transition: "none", ...(blendOk ? { mixBlendMode: "darken" as const } : {}) }}>
