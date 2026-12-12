@@ -121,6 +121,15 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
   const [muted, setMuted]        = useState(true);
   const [volume, setVolume]      = useState(0.6);
   const [sunVideo, setSunVideo]  = useState(false); // the sun is showing a video: it takes over the sound
+  // 2026-12-12: iPhone/iPad (every browser there is WebKit) do not composite a <video> under mix-blend-mode, so the hero showed only the
+  // page colour (blank cream) on iOS. The darken blend (white clamp) is therefore desktop/Android only; set after mount to keep hydration equal.
+  const [blendOk, setBlendOk]    = useState(false);
+  useEffect(() => {
+    const ua = navigator.userAgent;
+    const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setBlendOk(!ios);
+  }, []);
 
   const slotA        = useRef<HTMLVideoElement>(null);
   const slotB        = useRef<HTMLVideoElement>(null);
@@ -480,11 +489,11 @@ export default function PersistentBackground({ host = "" }: { host?: string }) {
             background: "#FCFAF6",   // page colour (--page-rgb 252,250,246): with mix-blend-mode:darken on the slides below, the reel's near-white (encodes ~254,252,248) clamps to exactly the page white, so no seam to section two (Erik 2026-12-11). Hard cut between clips stays: slides switch without a transition
           }}
         >
-          <div className={`bg-slide video-slide${!flip ? " active" : ""}`} style={{ transition: "none", mixBlendMode: "darken" }}>
+          <div className={`bg-slide video-slide${!flip ? " active" : ""}`} style={{ transition: "none", ...(blendOk ? { mixBlendMode: "darken" as const } : {}) }}>
             <video ref={slotA} muted playsInline aria-hidden="true" preload="auto" style={videoStyle}
               onTimeUpdate={onVideoTime("a")} onEnded={onVideoTime("a")} />
           </div>
-          <div className={`bg-slide video-slide${flip ? " active" : ""}`} style={{ transition: "none", mixBlendMode: "darken" }}>
+          <div className={`bg-slide video-slide${flip ? " active" : ""}`} style={{ transition: "none", ...(blendOk ? { mixBlendMode: "darken" as const } : {}) }}>
             <video ref={slotB} muted playsInline aria-hidden="true" preload="auto" style={videoStyle}
               onTimeUpdate={onVideoTime("b")} onEnded={onVideoTime("b")} />
           </div>
