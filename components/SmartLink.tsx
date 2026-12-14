@@ -78,10 +78,18 @@ export default function SmartLink(p: SmartLinkProps) {
   return (
     <main style={{ minHeight: '100svh', background: 'var(--page-solid)', color: 'var(--color-ink-primary)', display: 'flex', justifyContent: 'center', padding: '2rem 1.25rem 4rem' }}>
       <div style={{ width: '100%', maxWidth: 420, display: 'flex', flexDirection: 'column', gap: '1.4rem' }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={p.cover} alt={p.title} width={420} height={420} style={{ width: '100%', height: 'auto', aspectRatio: '1 / 1', objectFit: 'cover', display: 'block' }} />
+        {/* Cover art doubles as the play button: a tap loads Spotify's player. */}
+        <button type="button" onClick={embed ? undefined : openPlayer} aria-label={p.playLabel} style={{ position: 'relative', padding: 0, border: 0, background: 'none', cursor: embed ? 'default' : 'pointer', display: 'block', width: '100%' }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={p.cover} alt={p.title} width={420} height={420} style={{ width: '100%', height: 'auto', aspectRatio: '1 / 1', objectFit: 'cover', display: 'block' }} />
+          {!embed && (
+            <span aria-hidden style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)', width: 72, height: 72, borderRadius: '50%', background: 'rgba(20,16,12,0.65)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <span style={{ marginLeft: 5, borderStyle: 'solid', borderWidth: '13px 0 13px 22px', borderColor: 'transparent transparent transparent #fff' }} />
+            </span>
+          )}
+        </button>
         <div style={{ textAlign: 'center' }}>
-          <h1 style={{ fontFamily: 'var(--font-cormorant)', fontWeight: 500, fontSize: '2rem', lineHeight: 1.15, margin: 0 }}>{p.title}</h1>
+          <h1 style={{ fontFamily: 'var(--font-inter)', fontWeight: 500, fontSize: '2rem', lineHeight: 1.15, margin: 0 }}>{p.title}</h1>
           <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.8rem', letterSpacing: '0.16em', textTransform: 'uppercase', opacity: 0.7, margin: '0.5rem 0 0' }}>{p.artist}</p>
         </div>
 
@@ -109,7 +117,7 @@ export default function SmartLink(p: SmartLinkProps) {
         </div>
 
         <div style={{ borderTop: '1px solid rgba(232,224,212,0.2)', paddingTop: '1.4rem' }}>
-          <h2 style={{ fontFamily: 'var(--font-cormorant)', fontWeight: 500, fontSize: '1.4rem', margin: '0 0 0.4rem' }}>{p.signupHeading}</h2>
+          <h2 style={{ fontFamily: 'var(--font-inter)', fontWeight: 500, fontSize: '1.4rem', margin: '0 0 0.4rem' }}>{p.signupHeading}</h2>
           <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.85rem', lineHeight: 1.5, opacity: 0.75, margin: '0 0 0.9rem' }}>{p.signupSub}</p>
           {state === 'success' ? (
             <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.85rem', color: 'var(--accent-ink)' }}>{p.signupDone}</p>

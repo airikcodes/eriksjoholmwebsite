@@ -81,6 +81,7 @@ export default async function RootLayout({
   const cookieLocale = cookieStore.get('NEXT_LOCALE')?.value ?? 'en';
   const lang         = validLocales.includes(pathLocale) ? pathLocale : validLocales.includes(cookieLocale) ? cookieLocale : 'en';
   const host         = headersList.get('host') ?? '';
+  const standalone   = /^\/(?:[a-z]{2}\/)?listen\/?$/.test(headersList.get('x-pathname') ?? '');   // campaign landing page: no background effects
 
   return (
     <html lang={lang} className={`${cormorant.variable} ${inter.variable}`} suppressHydrationWarning>
@@ -93,12 +94,12 @@ export default async function RootLayout({
         {/* Preload first background video on desktop so it's ready the moment JS enables video mode */}
         <link rel="preload" as="video" href="/videos/glenn/glenn-04.mp4" type="video/mp4" media="(min-width: 768px)" />
         <SmoothScroll />
-        <PersistentBackground host={host} />
-        <WaterReflection />
+        {!standalone && <PersistentBackground host={host} />}
+        {!standalone && <WaterReflection />}
         {/* Sun/moon orb + hide toggle: off while SHOW_TONE_TOGGLE is false (lib/tone-flag.ts); set it to true to bring the sun back. */}
         {SHOW_TONE_TOGGLE && <SunOrb />}   {/* after the water so its reflection paints above the mirror */}
-        <GradientBlur />
-        <BottomBlur />   {/* home page, BOTTOM_MODE "blur" (lib/bottom-mode.ts): the soft progressive blur that replaces the water band */}
+        {!standalone && <GradientBlur />}
+        {!standalone && <BottomBlur />}   {/* home page, BOTTOM_MODE "blur" (lib/bottom-mode.ts): the soft progressive blur that replaces the water band */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

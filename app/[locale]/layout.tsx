@@ -1,6 +1,7 @@
 import HeroLanguages from '@/components/HeroLanguages';
 import InnerLangBox from '@/components/InnerLangBox';
 import { notFound } from 'next/navigation';
+import { headers } from 'next/headers';
 import TopBar from '@/components/TopBar';
 import InnerHero from '@/components/InnerHero';
 import { getDictionary } from '@/lib/dictionaries';
@@ -33,6 +34,12 @@ export default async function LocaleLayout({
     { label: t.nav.shop,    href: '/shop'    },
     { label: t.nav.contact, href: '/contact' },
   ];
+
+  // Campaign landing pages (/listen) stand alone: no menu, language box or Spotify dock, so the ad visitor has one thing to do.
+  const pathname = (await headers()).get('x-pathname') ?? '';
+  if (/^\/(?:[a-z]{2}\/)?listen\/?$/.test(pathname)) {
+    return <UIProvider ui={t.ui}>{children}</UIProvider>;
+  }
 
   return (
     <UIProvider ui={t.ui}>

@@ -32,6 +32,7 @@ export function proxy(request: NextRequest) {
     // Tell the root layout which language this URL is in, so <html lang> follows the address (not just the cookie).
     const headers = new Headers(request.headers);
     headers.set('x-locale', pathname.split('/')[1]);
+    headers.set('x-pathname', pathname);
     const res = NextResponse.next({ request: { headers } });
     // Landing on a language URL (a shared /de/... link, say) makes that the visitor's language, so the un-prefixed links on the page keep them in it.
     const seg = pathname.split('/')[1];
@@ -49,6 +50,7 @@ export function proxy(request: NextRequest) {
     url.pathname = `/en${pathname === '/' ? '' : pathname}`;
     const headers = new Headers(request.headers);
     headers.set('x-locale', 'en');
+    headers.set('x-pathname', url.pathname);
     return NextResponse.rewrite(url, { request: { headers } });
   }
 
