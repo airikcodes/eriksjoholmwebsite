@@ -2,8 +2,10 @@ import { NextRequest } from 'next/server';
 
 export async function POST(request: NextRequest) {
   let email: string;
+  let body: Record<string, unknown> = {};
   try {
-    ({ email } = await request.json());
+    body = await request.json();
+    email = body.email as string;
   } catch {
     return Response.json({ error: 'Invalid request' }, { status: 400 });
   }
@@ -31,8 +33,10 @@ export async function POST(request: NextRequest) {
         email,
         reactivate_existing: false,
         send_welcome_email: true,
-        utm_source: 'website',
-        utm_medium: 'organic',
+        utm_source: (typeof body.utm_source === 'string' && body.utm_source.slice(0, 100)) || 'website',
+        utm_medium: (typeof body.utm_medium === 'string' && body.utm_medium.slice(0, 100)) || 'organic',
+        ...(typeof body.utm_campaign === 'string' ? { utm_campaign: body.utm_campaign.slice(0, 100) } : {}),
+        ...(body.source === 'smartlink' ? { referring_site: 'eriksjoholm.com/listen' } : {}),
       }),
     }
   );

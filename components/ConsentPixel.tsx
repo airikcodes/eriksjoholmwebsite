@@ -63,6 +63,8 @@ export default function ConsentPixel({ lang }: { lang: string }) {
     } catch {}
     if (saved === "yes") { loadPixel(); return; }
     if (saved === "no") return;
+    // Campaign landing pages are one screen with no scrolling: ask straight away there.
+    if (window.location.pathname.includes("/listen")) { setShown(true); return; }
     // Not asked yet: the question comes up only once the visitor has scrolled past the first screen (the hero), not on arrival.
     const check = () => {
       if (window.scrollY > window.innerHeight * 0.75) {
