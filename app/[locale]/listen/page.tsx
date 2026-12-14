@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 // The preview is Spotify's own embed (loads only after a tap). Playlist link below.
 const TRACK_ID = '1JxdpPtReDS1NTl46Qv2VT';
-const PLAYLIST_URL: string | undefined = 'https://open.spotify.com/playlist/37i9dQZF1DZ06evO14LCYV';
+const PLAYLIST_URL = 'https://open.spotify.com/playlist/17R0zcBpIDT5KMDeq84AQg';
 
 export default async function Listen({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -21,14 +21,8 @@ export default async function Listen({ params }: { params: Promise<{ locale: str
   const w = getWork('even-the-gods-2021');
   if (!w) notFound();
 
-  // Even the Gods (2021): only the Spotify track and cover are certain; the other platforms open a search for the song.
-  const q = encodeURIComponent('Erik Sjøholm Even the Gods');
-  const platforms = [
-    { id: 'spotify', label: 'Spotify', href: `https://open.spotify.com/track/${TRACK_ID}` },
-    { id: 'apple-music', label: 'Apple Music', href: `https://music.apple.com/search?term=${q}` },
-    { id: 'youtube-music', label: 'YouTube Music', href: `https://music.youtube.com/search?q=${q}` },
-    ...(w.tidalUrl ? [{ id: 'tidal', label: 'Tidal', href: w.tidalUrl }] : []),
-  ];
+  // One button only: it opens the Top Picks playlist, which starts with Even the Gods.
+  const platforms = [{ id: 'spotify-playlist', label: 'Spotify', href: PLAYLIST_URL }];
 
   // English first; other languages follow later.
   return (
@@ -38,7 +32,6 @@ export default async function Listen({ params }: { params: Promise<{ locale: str
       cover={w.coverImage ?? '/images/portrait.jpg'}
       spotifyTrackId={TRACK_ID}
       platforms={platforms}
-      playlistUrl={PLAYLIST_URL}
       playlistLabel="More songs"
       playLabel="Play preview"
       platformsHeading="Listen on"
