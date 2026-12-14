@@ -81,7 +81,7 @@ export default async function RootLayout({
   const cookieLocale = cookieStore.get('NEXT_LOCALE')?.value ?? 'en';
   const lang         = validLocales.includes(pathLocale) ? pathLocale : validLocales.includes(cookieLocale) ? cookieLocale : 'en';
   const host         = headersList.get('host') ?? '';
-  const standalone   = /^\/(?:[a-z]{2}\/)?listen\/?$/.test(headersList.get('x-pathname') ?? '');   // campaign landing page: no background effects
+  const standalone   = /^\/(?:[a-z]{2}\/)?listen\/?$/.test(headersList.get('x-pathname') ?? '');   // campaign landing page: no menu or background video; the blur stays
 
   return (
     <html lang={lang} className={`${cormorant.variable} ${inter.variable}`} suppressHydrationWarning>
@@ -98,8 +98,8 @@ export default async function RootLayout({
         {!standalone && <WaterReflection />}
         {/* Sun/moon orb + hide toggle: off while SHOW_TONE_TOGGLE is false (lib/tone-flag.ts); set it to true to bring the sun back. */}
         {SHOW_TONE_TOGGLE && <SunOrb />}   {/* after the water so its reflection paints above the mirror */}
-        {!standalone && <GradientBlur />}
-        {!standalone && <BottomBlur />}   {/* home page, BOTTOM_MODE "blur" (lib/bottom-mode.ts): the soft progressive blur that replaces the water band */}
+        <GradientBlur />
+        <BottomBlur />   {/* home page, BOTTOM_MODE "blur" (lib/bottom-mode.ts): the soft progressive blur that replaces the water band */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

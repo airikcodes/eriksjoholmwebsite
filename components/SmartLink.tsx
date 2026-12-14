@@ -76,7 +76,7 @@ export default function SmartLink(p: SmartLinkProps) {
   };
 
   return (
-    <main style={{ minHeight: '100svh', background: 'var(--page-solid)', color: 'var(--color-ink-primary)', display: 'flex', justifyContent: 'center', padding: '2rem 1.25rem 4rem' }}>
+    <main style={{ minHeight: '100svh', background: 'var(--page-solid)', color: 'var(--color-ink-primary)', display: 'flex', justifyContent: 'center', padding: '2rem 1.25rem 14rem' }}>
       <div style={{ width: '100%', maxWidth: 420, display: 'flex', flexDirection: 'column', gap: '1.4rem' }}>
         {/* Cover art doubles as the play button: a tap loads Spotify's player. */}
         <button type="button" onClick={embed ? undefined : openPlayer} aria-label={p.playLabel} style={{ position: 'relative', padding: 0, border: 0, background: 'none', cursor: embed ? 'default' : 'pointer', display: 'block', width: '100%' }}>
