@@ -106,9 +106,10 @@ export default function SmartLink(p: SmartLinkProps) {
           </a>
         )}
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.7rem 1.3rem' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
           {links.map((pl) => (
-            <a key={pl.id} href={pl.href} target="_blank" rel="noopener noreferrer" onClick={() => onPlatform(pl.id)} style={small}>{pl.label}</a>
+            <a key={pl.id} href={pl.href} target="_blank" rel="noopener noreferrer" onClick={() => onPlatform(pl.id)}
+              style={{ ...small, opacity: 1, display: 'block', padding: '0.8rem 1rem', border: '1px solid rgba(232,224,212,0.28)' }}>{pl.label}</a>
           ))}
         </div>
 
