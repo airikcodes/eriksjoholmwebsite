@@ -68,31 +68,15 @@ export default function SmartLink(p: SmartLinkProps) {
     }
   }
 
-  const btn: React.CSSProperties = {
-    display: 'block', width: '100%', textAlign: 'center', padding: '0.95rem 1rem',
-    border: '1px solid rgba(232,224,212,0.35)', color: 'var(--color-ink-primary)', textDecoration: 'none',
-    fontFamily: 'var(--font-inter)', fontSize: '0.8rem', letterSpacing: '0.18em', textTransform: 'uppercase',
-    background: 'transparent',
-  };
+  const ink = 'var(--color-ink-primary)';
+  const [primary, ...others] = p.platforms;
+  const links = [...others, ...(p.playlistUrl ? [{ id: 'spotify-playlist', label: p.playlistLabel, href: p.playlistUrl }] : [])];
+  const small: React.CSSProperties = { fontFamily: 'var(--font-inter)', fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: ink, textDecoration: 'none', opacity: 0.75 };
 
   return (
-    <main style={{ minHeight: '100svh', background: 'var(--page-solid)', color: 'var(--color-ink-primary)', display: 'flex', justifyContent: 'center', padding: '2rem 1.25rem 14rem' }}>
-      <div style={{ width: '100%', maxWidth: 420, display: 'flex', flexDirection: 'column', gap: '1.4rem' }}>
-        {/* Cover art doubles as the play button: a tap loads Spotify's player. */}
-        <button type="button" onClick={embed ? undefined : openPlayer} aria-label={p.playLabel} style={{ position: 'relative', padding: 0, border: 0, background: 'none', cursor: embed ? 'default' : 'pointer', display: 'block', width: '100%' }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={p.cover} alt={p.title} width={420} height={420} style={{ width: '100%', height: 'auto', aspectRatio: '1 / 1', objectFit: 'cover', display: 'block' }} />
-          {!embed && (
-            <span aria-hidden style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)', width: 72, height: 72, borderRadius: '50%', background: 'rgba(20,16,12,0.65)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <span style={{ marginLeft: 5, borderStyle: 'solid', borderWidth: '13px 0 13px 22px', borderColor: 'transparent transparent transparent #fff' }} />
-            </span>
-          )}
-        </button>
-        <div style={{ textAlign: 'center' }}>
-          <h1 style={{ fontFamily: 'var(--font-inter)', fontWeight: 500, fontSize: '2rem', lineHeight: 1.15, margin: 0 }}>{p.title}</h1>
-          <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.8rem', letterSpacing: '0.16em', textTransform: 'uppercase', opacity: 0.7, margin: '0.5rem 0 0' }}>{p.artist}</p>
-        </div>
-
+    <main style={{ minHeight: '100svh', background: 'var(--page-solid)', color: ink, display: 'flex', justifyContent: 'center', padding: '2.5rem 1.5rem 14rem' }}>
+      <div style={{ width: '100%', maxWidth: 360, display: 'flex', flexDirection: 'column', gap: '1.6rem', textAlign: 'center' }}>
+        {/* The cover is the play button: a tap loads Spotify's player. */}
         {embed ? (
           <iframe
             title={p.title}
@@ -101,37 +85,50 @@ export default function SmartLink(p: SmartLinkProps) {
             allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"
           />
         ) : (
-          <button type="button" onClick={openPlayer} style={{ ...btn, background: 'var(--accent-ink)', color: '#14100C', borderColor: 'var(--accent-ink)', cursor: 'pointer' }}>
-            {p.playLabel}
+          <button type="button" onClick={openPlayer} aria-label={p.playLabel} style={{ position: 'relative', padding: 0, border: 0, background: 'none', cursor: 'pointer', display: 'block', width: '100%' }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={p.cover} alt={p.title} width={360} height={360} style={{ width: '100%', height: 'auto', aspectRatio: '1 / 1', objectFit: 'cover', display: 'block' }} />
+            <span aria-hidden style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)', width: 64, height: 64, borderRadius: '50%', background: 'rgba(20,16,12,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <span style={{ marginLeft: 4, borderStyle: 'solid', borderWidth: '11px 0 11px 18px', borderColor: 'transparent transparent transparent #fff' }} />
+            </span>
           </button>
         )}
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-          <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.7rem', letterSpacing: '0.2em', textTransform: 'uppercase', opacity: 0.6, margin: 0, textAlign: 'center' }}>{p.platformsHeading}</p>
-          {p.platforms.map((pl) => (
-            <a key={pl.id} href={pl.href} target="_blank" rel="noopener noreferrer" onClick={() => onPlatform(pl.id)} style={btn}>{pl.label}</a>
-          ))}
-          {p.playlistUrl && (
-            <a href={p.playlistUrl} target="_blank" rel="noopener noreferrer" onClick={() => onPlatform('spotify-playlist')} style={btn}>{p.playlistLabel}</a>
-          )}
+        <div>
+          <h1 style={{ fontFamily: 'var(--font-inter)', fontWeight: 500, fontSize: '1.7rem', lineHeight: 1.2, margin: 0 }}>{p.title}</h1>
+          <p style={{ ...small, margin: '0.45rem 0 0', opacity: 0.6 }}>{p.artist}</p>
         </div>
 
-        <div style={{ borderTop: '1px solid rgba(232,224,212,0.2)', paddingTop: '1.4rem' }}>
-          <h2 style={{ fontFamily: 'var(--font-inter)', fontWeight: 500, fontSize: '1.4rem', margin: '0 0 0.4rem' }}>{p.signupHeading}</h2>
-          <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.85rem', lineHeight: 1.5, opacity: 0.75, margin: '0 0 0.9rem' }}>{p.signupSub}</p>
+        {primary && (
+          <a href={primary.href} target="_blank" rel="noopener noreferrer" onClick={() => onPlatform(primary.id)}
+            style={{ display: 'block', padding: '0.95rem 1rem', background: 'var(--accent-ink)', color: '#14100C', textDecoration: 'none', fontFamily: 'var(--font-inter)', fontSize: '0.8rem', letterSpacing: '0.18em', textTransform: 'uppercase' }}>
+            {p.platformsHeading} {primary.label}
+          </a>
+        )}
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.7rem 1.3rem' }}>
+          {links.map((pl) => (
+            <a key={pl.id} href={pl.href} target="_blank" rel="noopener noreferrer" onClick={() => onPlatform(pl.id)} style={small}>{pl.label}</a>
+          ))}
+        </div>
+
+        <div style={{ borderTop: '1px solid rgba(232,224,212,0.2)', paddingTop: '1.4rem', textAlign: 'left' }}>
+          <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.9rem', margin: '0 0 0.8rem' }}>{p.signupHeading}</p>
           {state === 'success' ? (
-            <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.85rem', color: 'var(--accent-ink)' }}>{p.signupDone}</p>
+            <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.85rem', color: 'var(--accent-ink)', margin: 0 }}>{p.signupDone}</p>
           ) : (
             <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-              <input
-                type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="your@email.com" disabled={state === 'loading'}
-                style={{ background: '#fff', border: '1px solid #111', color: '#111', fontFamily: 'var(--font-inter)', fontSize: '1rem', padding: '0.85rem 1rem', borderRadius: 0 }}
-              />
-              <label style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start', fontFamily: 'var(--font-inter)', fontSize: '0.78rem', lineHeight: 1.45, opacity: 0.85 }}>
-                <input type="checkbox" required style={{ marginTop: '0.2rem', flex: 'none' }} />
+              <div style={{ display: 'flex', gap: '0.5rem' }}>
+                <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="your@email.com" disabled={state === 'loading'}
+                  style={{ flex: 1, minWidth: 0, background: '#fff', border: '1px solid #111', color: '#111', fontFamily: 'var(--font-inter)', fontSize: '1rem', padding: '0.7rem 0.9rem', borderRadius: 0 }} />
+                <button type="submit" disabled={state === 'loading'} style={{ background: 'transparent', border: '1px solid rgba(232,224,212,0.5)', color: ink, fontFamily: 'var(--font-inter)', fontSize: '0.75rem', letterSpacing: '0.16em', textTransform: 'uppercase', padding: '0 1.1rem', cursor: 'pointer', opacity: state === 'loading' ? 0.5 : 1 }}>
+                  {state === 'loading' ? '…' : p.signupButton}
+                </button>
+              </div>
+              <label style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', fontFamily: 'var(--font-inter)', fontSize: '0.72rem', lineHeight: 1.45, opacity: 0.65 }}>
+                <input type="checkbox" required style={{ marginTop: '0.15rem', flex: 'none' }} />
                 <span>{p.signupConsent}</span>
               </label>
-              <button type="submit" disabled={state === 'loading'} style={{ ...btn, cursor: 'pointer', opacity: state === 'loading' ? 0.5 : 1 }}>{state === 'loading' ? '…' : p.signupButton}</button>
               {state === 'error' && <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.8rem', margin: 0 }}>{p.signupError}</p>}
             </form>
           )}

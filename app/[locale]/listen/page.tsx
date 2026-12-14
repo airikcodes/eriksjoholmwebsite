@@ -39,11 +39,11 @@ export default async function Listen({ params }: { params: Promise<{ locale: str
       spotifyTrackId={TRACK_ID}
       platforms={platforms}
       playlistUrl={PLAYLIST_URL}
-      playlistLabel="More songs on Spotify"
+      playlistLabel="More songs"
       playLabel="Play preview"
       platformsHeading="Listen on"
-      signupHeading="Hear what comes next"
-      signupSub="New songs and stories, a few letters a year. Nothing else."
+      signupHeading="New songs and stories, a few letters a year."
+      signupSub=""
       signupButton="Sign up"
       signupDone="You're in. Watch for the first letter."
       signupError="Something went wrong. Try again or write to erik@eriksjoholm.com."
