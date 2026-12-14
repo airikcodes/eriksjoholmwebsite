@@ -41,12 +41,15 @@ export default async function Listen({ params }: { params: Promise<{ locale: str
       playlistLabel="More songs"
       playLabel="Play preview"
       platformsHeading="Listen on"
-      signupHeading="New songs and stories, a few letters a year."
+      signupHeading="Newsletter"
       signupSub=""
       signupButton="Sign up"
       signupDone="You're in. Watch for the first letter."
       signupError="Something went wrong. Try again or write to erik@eriksjoholm.com."
-      signupConsent="I agree to receive Erik's newsletter by email. I can unsubscribe at any time."
+      signupConsent="Agree to receive the newsletter by email."
+      consentQuestion="Allow ad tracking?"
+      consentNo="No thanks"
+      consentYes="Accept"
     />
   );
 }
