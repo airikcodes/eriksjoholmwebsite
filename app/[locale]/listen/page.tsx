@@ -22,7 +22,13 @@ export default async function Listen({ params }: { params: Promise<{ locale: str
   if (!w) notFound();
 
   // One button only: it opens the Top Picks playlist, which starts with Even the Gods.
-  const platforms = [{ id: 'spotify-playlist', label: 'Spotify', href: PLAYLIST_URL }];
+  const platforms = [
+    { id: 'spotify-playlist', label: 'Spotify', href: PLAYLIST_URL },
+    { id: 'tidal', label: 'Tidal', href: 'https://tidal.com/artist/47687355' },
+    { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/channel/UCKmXPSStGZbkvGFXnq6koBg' },
+    { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/eriksjoholmofficial' },
+    { id: 'facebook', label: 'Facebook', href: 'https://facebook.com/eriksjoholmffofficial/' },
+  ];
 
   // English first; other languages follow later.
   return (

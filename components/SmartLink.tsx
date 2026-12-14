@@ -70,7 +70,7 @@ export default function SmartLink(p: SmartLinkProps) {
 
   const ink = 'var(--color-ink-primary)';
   const [primary, ...others] = p.platforms;
-  const links = [...others, ...(p.playlistUrl ? [{ id: 'spotify-playlist', label: p.playlistLabel, href: p.playlistUrl }] : [])];
+  const links = others;
   const small: React.CSSProperties = { fontFamily: 'var(--font-inter)', fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: ink, textDecoration: 'none', opacity: 0.75 };
 
   return (
@@ -106,12 +106,14 @@ export default function SmartLink(p: SmartLinkProps) {
           </a>
         )}
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-          {links.map((pl) => (
-            <a key={pl.id} href={pl.href} target="_blank" rel="noopener noreferrer" onClick={() => onPlatform(pl.id)}
-              style={{ ...small, opacity: 1, display: 'block', padding: '0.8rem 1rem', border: '1px solid rgba(232,224,212,0.28)' }}>{pl.label}</a>
-          ))}
-        </div>
+        {links.length > 0 && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.5rem 1.4rem' }}>
+            {links.map((pl) => (
+              <a key={pl.id} href={pl.href} target="_blank" rel="noopener noreferrer" onClick={() => onPlatform(pl.id)}
+                style={{ ...small, padding: '0.3rem 0' }}>{pl.label}</a>
+            ))}
+          </div>
+        )}
 
         <div style={{ borderTop: '1px solid rgba(232,224,212,0.2)', paddingTop: '1.4rem', textAlign: 'left' }}>
           <p style={{ fontFamily: 'var(--font-inter)', fontSize: '0.9rem', margin: '0 0 0.8rem' }}>{p.signupHeading}</p>
