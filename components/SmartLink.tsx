@@ -115,6 +115,7 @@ export default function SmartLink(p: SmartLinkProps) {
   }
 
   const ink = 'var(--color-ink-primary)';
+  const line = '1px solid rgba(10,10,10,0.14)'; // thin dividers: cover | links | newsletter | tracking
 
   return (
     <main className="sl" style={{ '--page-solid': '#FFFFFF', '--color-ink-primary': '#0A0A0A', minHeight: '100svh', background: '#FFFFFF', color: '#0A0A0A', display: 'flex', justifyContent: 'center', alignItems: 'flex-start', padding: 'env(safe-area-inset-top) 0 max(1.5rem, env(safe-area-inset-bottom))' } as React.CSSProperties}>
@@ -149,13 +150,13 @@ export default function SmartLink(p: SmartLinkProps) {
         <h1 style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>{p.title} — {p.artist}</h1>
 
         {/* One system: small uppercase type, same size everywhere, edge to edge. Position does the talking. */}
-        <nav className="sl-nav" aria-label="Listen and follow" style={{ display: 'flex', justifyContent: 'space-evenly', alignItems: 'stretch', padding: '0.4rem 0.6rem 0', fontFamily: 'var(--font-inter)', fontWeight: 700, fontSize: '0.95rem', letterSpacing: '0.06em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
+        <nav className="sl-nav" aria-label="Listen and follow" style={{ display: 'flex', justifyContent: 'space-evenly', alignItems: 'stretch', margin: '0.7rem 0 0', padding: '0 0.6rem', borderTop: line, borderBottom: line, fontFamily: 'var(--font-inter)', fontWeight: 700, fontSize: '0.95rem', letterSpacing: '0.06em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
           {p.platforms.map((pl) => (
             <a key={pl.id} href={pl.href} target="_blank" rel="noopener noreferrer" onClick={() => onPlatform(pl.id)}>{pl.label}</a>
           ))}
         </nav>
 
-        <div style={{ padding: '1.4rem 1.1rem 0', fontFamily: 'var(--font-inter)', fontWeight: 500, fontSize: 'clamp(0.78rem, 3.3vw, 0.9rem)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+        <div style={{ padding: '1.5rem 1.1rem 0', fontFamily: 'var(--font-inter)', fontWeight: 500, fontSize: 'clamp(0.78rem, 3.3vw, 0.9rem)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
           {state === 'success' ? (
             <p style={{ margin: 0 }}>{p.signupDone}</p>
           ) : (
@@ -177,7 +178,7 @@ export default function SmartLink(p: SmartLinkProps) {
           )}
 
           {!asked && (
-            <div role="group" aria-label={p.consentQuestion} style={{ marginTop: '1.6rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+            <div role="group" aria-label={p.consentQuestion} style={{ margin: '1.5rem -1.1rem 0', padding: '0.9rem 1.1rem 0', borderTop: line, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
               <span>{p.consentQuestion}</span>
               <span style={{ display: 'flex', gap: '1.2rem' }}>
                 <button type="button" className="sl-send" onClick={() => answer('no')} style={{ padding: '0.5rem 0', font: 'inherit', letterSpacing: 'inherit', textTransform: 'inherit' }}>{p.consentNo}</button>

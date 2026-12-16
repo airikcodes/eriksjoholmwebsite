@@ -1,3 +1,5 @@
+import { newEventId, sendServer } from "./track";
+
 // Shared Meta Pixel loader + consent storage (used by the site-wide banner and the inline choice on /listen).
 export const PIXEL_ID = "3259562681023735";
 export const KEY = "meta-pixel-consent";
@@ -39,5 +41,7 @@ export function loadPixel() {
   s.src = "https://connect.facebook.net/en_US/fbevents.js";
   document.head.appendChild(s);
   fbq("init", PIXEL_ID);
-  fbq("track", "PageView");
+  const pvId = newEventId();
+  fbq("track", "PageView", {}, { eventID: pvId });
+  sendServer("PageView", undefined, pvId);
 }
