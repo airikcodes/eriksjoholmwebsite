@@ -31,7 +31,7 @@ export default async function Listen({ params, searchParams }: { params: Promise
       ? { id: 'spotify-playlist', label: 'Spotify', href: song.playlist }
       : { id: 'spotify-track', label: 'Spotify', href: `https://open.spotify.com/track/${song.trackId}` },
     { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/eriksjoholmofficial' },
-    { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/channel/UCKmXPSStGZbkvGFXnq6koBg' },
+    { id: 'youtube', label: 'YouTube', href: 'https://youtu.be/3PK0k0RdMm0' },
   ];
 
   // English first; other languages follow later.
