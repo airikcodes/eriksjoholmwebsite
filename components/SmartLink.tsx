@@ -145,13 +145,13 @@ export default function SmartLink(p: SmartLinkProps) {
         <h1 style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>{p.title} — {p.artist}</h1>
 
         {/* One system: small uppercase type, same size everywhere, edge to edge. Position does the talking. */}
-        <nav className="sl-nav" aria-label="Listen and follow" style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', padding: '0 1.1rem', fontFamily: 'var(--font-inter)', fontWeight: 700, fontSize: 'clamp(0.64rem, 2.9vw, 0.8rem)', letterSpacing: '0.05em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
+        <nav className="sl-nav" aria-label="Listen and follow" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', columnGap: '0.5rem', padding: '0 1.1rem', fontFamily: 'var(--font-inter)', fontWeight: 700, fontSize: 'clamp(0.78rem, 3.3vw, 0.9rem)', letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
           {p.platforms.map((pl) => (
             <a key={pl.id} href={pl.href} target="_blank" rel="noopener noreferrer" onClick={() => onPlatform(pl.id)}>{pl.label}</a>
           ))}
         </nav>
 
-        <div style={{ padding: '3.4rem 1.1rem 0', fontFamily: 'var(--font-inter)', fontWeight: 500, fontSize: 'clamp(0.64rem, 2.9vw, 0.8rem)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+        <div style={{ padding: '3.4rem 1.1rem 0', fontFamily: 'var(--font-inter)', fontWeight: 500, fontSize: 'clamp(0.78rem, 3.3vw, 0.9rem)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
           {state === 'success' ? (
             <p style={{ margin: 0 }}>{p.signupDone}</p>
           ) : (
