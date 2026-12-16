@@ -31,8 +31,9 @@ type SpWindow = Window & { onSpotifyIframeApiReady?: (api: SpApi) => void; __spA
 
 const CSS = `
 html,body{background:#fff!important;color-scheme:light}
+.gradient-blur,.bottom-blur-layer{display:none!important}
 .sl a{color:inherit;text-decoration:none}
-.sl-nav a{padding:1.1rem 0;transition:opacity .15s ease}
+.sl-nav a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 .5rem;transition:opacity .15s ease}
 .sl-nav a:hover{opacity:.45}
 .sl-in{background:transparent;color:inherit;border:0;border-bottom:1px solid currentColor;border-radius:0;outline:0}
 .sl-in::placeholder{color:inherit;opacity:.4}
@@ -56,7 +57,7 @@ export default function SmartLink(p: SmartLinkProps) {
     const w = window as SpWindow;
     const mount = (api: SpApi) => {
       if (!holder.current) return;
-      api.createController(holder.current, { uri: `spotify:track:${p.spotifyTrackId}`, width: '100%', height: 352 }, (c) => {
+      api.createController(holder.current, { uri: `spotify:track:${p.spotifyTrackId}`, width: '100%', height: 80 }, (c) => {
         c.addListener('ready', () => c.play());
       });
     };
@@ -116,47 +117,50 @@ export default function SmartLink(p: SmartLinkProps) {
   const ink = 'var(--color-ink-primary)';
 
   return (
-    <main className="sl" style={{ '--page-solid': '#FFFFFF', '--color-ink-primary': '#0A0A0A', minHeight: '100svh', background: '#FFFFFF', color: '#0A0A0A', display: 'flex', justifyContent: 'center', padding: '1.1rem 0 14rem' } as React.CSSProperties}>
+    <main className="sl" style={{ '--page-solid': '#FFFFFF', '--color-ink-primary': '#0A0A0A', minHeight: '100svh', background: '#FFFFFF', color: '#0A0A0A', display: 'flex', justifyContent: 'center', alignItems: 'flex-start', padding: 'env(safe-area-inset-top) 0 max(1.5rem, env(safe-area-inset-bottom))' } as React.CSSProperties}>
       <style>{CSS}</style>
-      <div style={{ width: '100%', maxWidth: 560, display: 'flex', flexDirection: 'column' }}>
-        {/* The cover is the play button: a tap loads Spotify's player. Full width, nothing around it. */}
-        {embed ? (
-          fallback ? (
-            <iframe
-              title={p.title}
-              src={`https://open.spotify.com/embed/track/${p.spotifyTrackId}?theme=0`}
-              width="100%" height="352" style={{ border: 0, display: 'block' }}
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            />
-          ) : (
-            <div style={{ minHeight: 352 }}><div ref={holder} /></div>
-          )
-        ) : (
-          <button type="button" onClick={openPlayer} aria-label={p.playLabel} style={{ position: 'relative', padding: 0, border: 0, background: 'none', cursor: 'pointer', display: 'block', width: '100%' }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={p.cover} alt={p.title} width={560} height={560} style={{ width: '100%', height: 'auto', aspectRatio: '1 / 1', objectFit: 'cover', display: 'block' }} />
-            <span aria-hidden style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)', width: 64, height: 64, borderRadius: '50%', background: 'rgba(20,16,12,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <span style={{ marginLeft: 4, borderStyle: 'solid', borderWidth: '11px 0 11px 18px', borderColor: 'transparent transparent transparent #fff' }} />
+      <div style={{ width: '100%', maxWidth: 440, display: 'flex', flexDirection: 'column' }}>
+        {/* The cover is the play button and stays on screen. A tap adds Spotify's small player underneath instead of replacing the cover. */}
+        <button type="button" onClick={openPlayer} disabled={embed} aria-label={p.playLabel} style={{ position: 'relative', padding: 0, border: 0, background: 'none', cursor: embed ? 'default' : 'pointer', display: 'block', width: '100%', WebkitTapHighlightColor: 'transparent' }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={p.cover} alt={p.title} width={560} height={560} style={{ width: '100%', height: 'auto', aspectRatio: '1 / 1', objectFit: 'cover', display: 'block' }} />
+          {!embed && (
+            <span aria-hidden style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)', width: 72, height: 72, borderRadius: '50%', background: 'rgba(20,16,12,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <span style={{ marginLeft: 5, borderStyle: 'solid', borderWidth: '12px 0 12px 20px', borderColor: 'transparent transparent transparent #fff' }} />
             </span>
-          </button>
+          )}
+        </button>
+        {embed && (
+          <div style={{ padding: '0.6rem 0.6rem 0' }}>
+            {fallback ? (
+              <iframe
+                title={p.title}
+                src={`https://open.spotify.com/embed/track/${p.spotifyTrackId}?theme=0`}
+                width="100%" height="80" style={{ border: 0, display: 'block', borderRadius: 12 }}
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              />
+            ) : (
+              <div style={{ minHeight: 80 }}><div ref={holder} /></div>
+            )}
+          </div>
         )}
 
         {/* The cover art already carries the title and name; keep them for screen readers and search. */}
         <h1 style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>{p.title} — {p.artist}</h1>
 
         {/* One system: small uppercase type, same size everywhere, edge to edge. Position does the talking. */}
-        <nav className="sl-nav" aria-label="Listen and follow" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', columnGap: '0.5rem', padding: '0 1.1rem', fontFamily: 'var(--font-inter)', fontWeight: 700, fontSize: 'clamp(0.78rem, 3.3vw, 0.9rem)', letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
+        <nav className="sl-nav" aria-label="Listen and follow" style={{ display: 'flex', justifyContent: 'space-evenly', alignItems: 'stretch', padding: '0.4rem 0.6rem 0', fontFamily: 'var(--font-inter)', fontWeight: 700, fontSize: '0.95rem', letterSpacing: '0.06em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
           {p.platforms.map((pl) => (
             <a key={pl.id} href={pl.href} target="_blank" rel="noopener noreferrer" onClick={() => onPlatform(pl.id)}>{pl.label}</a>
           ))}
         </nav>
 
-        <div style={{ padding: '3.4rem 1.1rem 0', fontFamily: 'var(--font-inter)', fontWeight: 500, fontSize: 'clamp(0.78rem, 3.3vw, 0.9rem)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+        <div style={{ padding: '1.4rem 1.1rem 0', fontFamily: 'var(--font-inter)', fontWeight: 500, fontSize: 'clamp(0.78rem, 3.3vw, 0.9rem)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
           {state === 'success' ? (
             <p style={{ margin: 0 }}>{p.signupDone}</p>
           ) : (
             <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: '1rem' }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.8rem' }}>
                 <span>{p.signupHeading}</span>
                 <input className="sl-in" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="your@email.com" aria-label="Email" disabled={state === 'loading'}
                   style={{ flex: 1, minWidth: 0, fontFamily: 'var(--font-inter)', fontWeight: 400, fontSize: '1rem', letterSpacing: 0, textTransform: 'none', padding: '0.4rem 0' }} />
@@ -173,7 +177,7 @@ export default function SmartLink(p: SmartLinkProps) {
           )}
 
           {!asked && (
-            <div role="group" aria-label={p.consentQuestion} style={{ marginTop: '3rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+            <div role="group" aria-label={p.consentQuestion} style={{ marginTop: '1.6rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
               <span>{p.consentQuestion}</span>
               <span style={{ display: 'flex', gap: '1.2rem' }}>
                 <button type="button" className="sl-send" onClick={() => answer('no')} style={{ padding: '0.5rem 0', font: 'inherit', letterSpacing: 'inherit', textTransform: 'inherit' }}>{p.consentNo}</button>

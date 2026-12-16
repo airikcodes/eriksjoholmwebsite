@@ -30,10 +30,8 @@ export default async function Listen({ params, searchParams }: { params: Promise
     song.playlist
       ? { id: 'spotify-playlist', label: 'Spotify', href: song.playlist }
       : { id: 'spotify-track', label: 'Spotify', href: `https://open.spotify.com/track/${song.trackId}` },
-    { id: 'tidal', label: 'Tidal', href: 'https://tidal.com/artist/47687355' },
-    { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/channel/UCKmXPSStGZbkvGFXnq6koBg' },
     { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/eriksjoholmofficial' },
-    { id: 'facebook', label: 'Facebook', href: 'https://facebook.com/eriksjoholmffofficial/' },
+    { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/channel/UCKmXPSStGZbkvGFXnq6koBg' },
   ];
 
   // English first; other languages follow later.
