@@ -51,7 +51,7 @@ export default async function Listen({ params, searchParams }: { params: Promise
       signupDone="You're in. Watch for the first letter."
       signupError="Something went wrong. Try again or write to erik@eriksjoholm.com."
       signupConsent="Agree to receive the newsletter by email."
-      consentQuestion="Allow ad tracking?"
+      consentQuestion="Allow ad tracking and heatmaps?"
       consentNo="No thanks"
       consentYes="Accept"
     />

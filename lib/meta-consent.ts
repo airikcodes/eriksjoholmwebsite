@@ -23,8 +23,20 @@ type Fbq = {
 };
 type FbWindow = Window & { fbq?: Fbq; _fbq?: Fbq };
 
+// Contentsquare heatmap tag: loaded only after the same Accept as the Meta Pixel (no session replay, no masking needed on public pages).
+export const CS_TAG_ID = "3e926c9ff774d";
+export function loadHeatmap() {
+  if (document.getElementById("cs-tag")) return;
+  const s = document.createElement("script");
+  s.id = "cs-tag";
+  s.async = true;
+  s.src = `https://t.contentsquare.net/uxa/${CS_TAG_ID}.js`;
+  document.head.appendChild(s);
+}
+
 export function loadPixel() {
   const w = window as FbWindow;
+  loadHeatmap();
   if (w.fbq) return;
   const fbq: Fbq = function (...args: unknown[]) {
     if (fbq.callMethod) fbq.callMethod(...args);

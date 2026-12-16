@@ -33,7 +33,7 @@ const CSS = `
 html,body{background:#fff!important;color-scheme:light}
 .gradient-blur,.bottom-blur-layer{display:none!important}
 .sl a{color:inherit;text-decoration:none}
-.sl-nav a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 .5rem;transition:opacity .15s ease}
+.sl-nav a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0;transition:opacity .15s ease}
 .sl-nav a:hover{opacity:.45}
 .sl-in{background:transparent;color:inherit;border:0;border-bottom:1px solid currentColor;border-radius:0;outline:0}
 .sl-in::placeholder{color:inherit;opacity:.4}
@@ -150,7 +150,7 @@ export default function SmartLink(p: SmartLinkProps) {
         <h1 style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>{p.title} — {p.artist}</h1>
 
         {/* One system: small uppercase type, same size everywhere, edge to edge. Position does the talking. */}
-        <nav className="sl-nav" aria-label="Listen and follow" style={{ display: 'flex', justifyContent: 'space-evenly', alignItems: 'stretch', margin: '0.7rem 0 0', padding: '0 0.6rem', borderTop: line, borderBottom: line, fontFamily: 'var(--font-inter)', fontWeight: 700, fontSize: '0.95rem', letterSpacing: '0.06em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
+        <nav className="sl-nav" aria-label="Listen and follow" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'stretch', margin: '0.7rem 0 0', padding: '0 1.1rem', borderTop: line, borderBottom: line, fontFamily: 'var(--font-inter)', fontWeight: 700, fontSize: '0.95rem', letterSpacing: '0.06em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
           {p.platforms.map((pl) => (
             <a key={pl.id} href={pl.href} target="_blank" rel="noopener noreferrer" onClick={() => onPlatform(pl.id)}>{pl.label}</a>
           ))}
