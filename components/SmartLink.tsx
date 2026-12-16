@@ -38,6 +38,7 @@ html,body{background:#fff!important;color-scheme:light}
 .sl-in{background:transparent;color:inherit;border:0;border-bottom:1px solid currentColor;border-radius:0;outline:0}
 .sl-in::placeholder{color:inherit;opacity:.4}
 .sl-send{background:transparent;border:0;color:inherit;cursor:pointer;transition:opacity .15s ease}
+@media (min-width:760px){.sl{padding-top:max(5vh,2rem)!important}.sl>div{max-width:500px!important}}
 .sl-send:hover{opacity:.45}
 `;
 
