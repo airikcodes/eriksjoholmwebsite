@@ -4,7 +4,7 @@ const TOP_PICKS = 'https://open.spotify.com/playlist/17R0zcBpIDT5KMDeq84AQg';
 
 export type SmartLinkSong = {
   work: string;      // slug in data/works.ts (title and cover come from there)
-  trackId: string;   // Spotify track id for the tap-to-play preview
+  trackId: string;   // Spotify track id, used for the Spotify link when there is no playlist
   artist: string;
   playlist?: string;
 };

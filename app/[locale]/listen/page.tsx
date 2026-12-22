@@ -40,10 +40,8 @@ export default async function Listen({ params, searchParams }: { params: Promise
       title={w.title}
       artist={song.artist}
       cover={w.coverImage ?? '/images/portrait.jpg'}
-      spotifyTrackId={song.trackId}
       platforms={platforms}
       playlistLabel="More songs"
-      playLabel="Play preview"
       platformsHeading="Listen on"
       signupHeading="Newsletter"
       signupSub=""
