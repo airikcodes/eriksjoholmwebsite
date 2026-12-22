@@ -31,7 +31,7 @@ html,body{background:#fff!important;color-scheme:light}
 .sl-nav a:hover{opacity:.45}
 .sl-in{background:transparent;color:inherit;border:0;border-bottom:1px solid currentColor;border-radius:0;outline:0}
 .sl-in::placeholder{color:inherit;opacity:.4}
-.sl-send{background:transparent;border:0;color:inherit;cursor:pointer;transition:opacity .15s ease}
+.sl-send{background:transparent;border:0;border-radius:0;color:inherit;cursor:pointer;transition:opacity .15s ease}
 @media (min-width:760px){.sl{align-items:center!important;padding-top:2rem!important;padding-bottom:2rem!important}.sl>div{max-width:500px!important}}
 .sl-send:hover{opacity:.45}
 `;
@@ -83,7 +83,7 @@ export default function SmartLink(p: SmartLinkProps) {
   const line = '1px solid rgba(10,10,10,0.14)'; // thin dividers: cover | links | newsletter | tracking
 
   return (
-    <main className="sl" style={{ '--page-solid': '#FFFFFF', '--color-ink-primary': '#0A0A0A', minHeight: '100svh', background: '#FFFFFF', color: '#0A0A0A', display: 'flex', justifyContent: 'center', alignItems: 'flex-start', padding: 'env(safe-area-inset-top) 0 max(1.5rem, env(safe-area-inset-bottom))' } as React.CSSProperties}>
+    <main className="sl" style={{ '--page-solid': '#FFFFFF', '--color-ink-primary': '#0A0A0A', minHeight: '100svh', background: '#FFFFFF', color: '#0A0A0A', display: 'flex', justifyContent: 'center', alignItems: 'flex-start', padding: 'env(safe-area-inset-top) 0 max(1.5rem, env(safe-area-inset-bottom))', paddingBottom: asked ? undefined : '8rem' } as React.CSSProperties}>
       <style>{CSS}</style>
       <div style={{ width: '100%', maxWidth: 440, display: 'flex', flexDirection: 'column' }}>
         {/* The cover opens the same Spotify link as the word below it. No preview on the page: listening happens on Spotify or YouTube. */}
@@ -123,12 +123,14 @@ export default function SmartLink(p: SmartLinkProps) {
             </form>
           )}
 
+          {/* Fixed to the bottom of the screen so it is seen on arrival: the pixel and heatmap load only after Accept. Both answers look the same. */}
           {!asked && (
-            <div role="group" aria-label={p.consentQuestion} style={{ margin: '1.5rem -1.1rem 0', padding: '0.9rem 1.1rem 0', borderTop: line, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+            <div role="group" aria-label={p.consentQuestion} style={{ position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 20, background: '#FFFFFF', borderTop: '1px solid #0A0A0A', padding: '0.9rem 1.1rem max(0.9rem, env(safe-area-inset-bottom))', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: '0.8rem 1.4rem' }}>
               <span>{p.consentQuestion}</span>
-              <span style={{ display: 'flex', gap: '1.2rem' }}>
-                <button type="button" className="sl-send" onClick={() => answer('no')} style={{ padding: '0.5rem 0', font: 'inherit', letterSpacing: 'inherit', textTransform: 'inherit' }}>{p.consentNo}</button>
-                <button type="button" className="sl-send" onClick={() => answer('yes')} style={{ padding: '0.5rem 0', font: 'inherit', letterSpacing: 'inherit', textTransform: 'inherit' }}>{p.consentYes}</button>
+              <span style={{ display: 'flex', gap: '0.8rem' }}>
+                {(['no', 'yes'] as const).map((v) => (
+                  <button key={v} type="button" className="sl-send" onClick={() => answer(v)} style={{ minHeight: 44, minWidth: 112, padding: '0 1rem', border: '1px solid #0A0A0A', font: 'inherit', letterSpacing: 'inherit', textTransform: 'inherit' }}>{v === 'no' ? p.consentNo : p.consentYes}</button>
+                ))}
               </span>
             </div>
           )}
