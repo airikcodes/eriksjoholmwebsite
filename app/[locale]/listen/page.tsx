@@ -20,7 +20,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
 export default async function Listen({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ song?: string | string[] }> }) {
   const { locale } = await params;
   const { song: songParam } = await searchParams;
-  const { song } = pickSong(songParam);
+  const { key, song } = pickSong(songParam);
   if (!hasLocale(locale)) notFound();
   const w = getWork(song.work);
   if (!w) notFound();
@@ -37,6 +37,7 @@ export default async function Listen({ params, searchParams }: { params: Promise
   // English first; other languages follow later.
   return (
     <SmartLink
+      songKey={key}
       title={w.title}
       artist={song.artist}
       cover={w.coverImage ?? '/images/portrait.jpg'}

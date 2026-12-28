@@ -4,7 +4,13 @@ import { useEffect, useState } from 'react';
 import { track, readUtm } from '@/lib/track';
 import { getConsent, setConsent } from '@/lib/meta-consent';
 
+// Anonymous first-party count (no cookie, no id), sent with or without consent.
+function count(event: string, song: string) {
+  try { navigator.sendBeacon('/api/listen-event', JSON.stringify({ event, song })); } catch {}
+}
+
 export interface SmartLinkProps {
+  songKey: string;
   title: string;
   artist: string;
   cover: string;
@@ -43,6 +49,8 @@ export default function SmartLink(p: SmartLinkProps) {
   useEffect(() => { setAsked(getConsent() !== null); }, []);
   function answer(v: 'yes' | 'no') { setConsent(v); setAsked(true); }
 
+  useEffect(() => { count('view', p.songKey); }, [p.songKey]);
+
   // Capture UTMs on arrival, and fire a custom ViewContent-style event once the pixel exists (it loads after consent).
   useEffect(() => {
     readUtm();
@@ -57,6 +65,7 @@ export default function SmartLink(p: SmartLinkProps) {
   }, [p.title]);
 
   function onPlatform(id: string) {
+    count(id.startsWith('cover-') ? 'cover' : id.split('-')[0], p.songKey);
     track('PlatformClick', { platform: id, content_name: p.title }, true);
   }
 
@@ -70,6 +79,7 @@ export default function SmartLink(p: SmartLinkProps) {
         body: JSON.stringify({ email, ...readUtm(), source: 'smartlink' }),
       });
       if (res.ok) {
+        count('signup', p.songKey);
         track('Lead', { content_name: p.title });
         setState('success');
         setEmail('');
@@ -122,6 +132,8 @@ export default function SmartLink(p: SmartLinkProps) {
               {state === 'error' && <p style={{ margin: 0 }}>{p.signupError}</p>}
             </form>
           )}
+
+          <p style={{ margin: '1.4rem 0 0', fontWeight: 400, letterSpacing: 0, textTransform: 'none', fontSize: '0.72rem', opacity: 0.55 }}>Visits and taps on this page are counted anonymously, without cookies.</p>
 
           {/* Fixed to the bottom of the screen so it is seen on arrival: the pixel and heatmap load only after Accept. Both answers look the same. */}
           {!asked && (
